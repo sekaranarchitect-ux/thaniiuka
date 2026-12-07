@@ -25,8 +25,8 @@
    "qpf": 0.023,
    "hours_left": 24,
    "why": "v2 55%, NWS 60%, ensemble 83%, amount 0.02 in; fair 55¢ vs ask 39¢",
-   "mark_bidC": 17,
-   "mark_pnl": -5.92
+   "mark_bidC": 9,
+   "mark_pnl": -7.92
   },
   {
    "id": "B_loose-KATL-2026-12-07",
@@ -168,8 +168,8 @@
    "qpf": 0.017,
    "hours_left": 24,
    "why": "v2 68%, NWS 50%, ensemble 100%, amount 0.02 in; fair 32¢ vs ask 21¢",
-   "mark_bidC": 16,
-   "mark_pnl": -2.9
+   "mark_bidC": 7,
+   "mark_pnl": -7.13
   },
   {
    "id": "B_loose-KMIA-2026-12-07",
@@ -196,8 +196,8 @@
    "qpf": 0,
    "hours_left": 24,
    "why": "v2 10%, NWS 20%, ensemble 95%, amount 0.00 in; fair 90¢ vs ask 75¢",
-   "mark_bidC": 67,
-   "mark_pnl": -1.22
+   "mark_bidC": 77,
+   "mark_pnl": 0.08
   },
   {
    "id": "B_loose-KPIT-2026-12-07",
@@ -224,8 +224,8 @@
    "qpf": 0.09,
    "hours_left": 24,
    "why": "v2 85%, NWS 99%, ensemble 100%, amount 0.09 in; fair 15¢ vs ask 3¢",
-   "mark_bidC": 1,
-   "mark_pnl": -7.34
+   "mark_bidC": 0,
+   "mark_pnl": -10.67
   },
   {
    "id": "B_loose-KSDF-2026-12-07",
@@ -252,13 +252,13 @@
    "qpf": 0.008,
    "hours_left": 24,
    "why": "v2 2%, NWS 6%, ensemble 29%, amount 0.01 in; fair 98¢ vs ask 90¢",
-   "mark_bidC": 91,
-   "mark_pnl": 0.04
+   "mark_bidC": 92,
+   "mark_pnl": 0.15
   },
   {
    "id": "C_snipe-KOKC-2026-12-06",
    "book": "C_snipe",
-   "status": "open",
+   "status": "lost",
    "opened_utc": "2026-12-07T04:49:54.443Z",
    "opened_ct": "Dec 6, 10:49 PM CT",
    "opened_ct_date": "2026-12-06",
@@ -281,7 +281,10 @@
    "hours_left": 1.2,
    "why": "1.2 h left, nothing measured, v2 1%, NWS 0%",
    "mark_bidC": 0,
-   "mark_pnl": -10.7
+   "mark_pnl": -10.7,
+   "cli": "0.01",
+   "settled_utc": "2026-12-07T08:50:33.592Z",
+   "pnl": -10.7
   },
   {
    "id": "C_snipe-KMSP-2026-12-06",
@@ -348,7 +351,7 @@
   {
    "id": "C_snipe-KCLL-2026-12-06",
    "book": "C_snipe",
-   "status": "open",
+   "status": "lost",
    "opened_utc": "2026-12-07T04:49:54.443Z",
    "opened_ct": "Dec 6, 10:49 PM CT",
    "opened_ct_date": "2026-12-06",
@@ -371,12 +374,15 @@
    "hours_left": 1.2,
    "why": "1.2 h left, nothing measured, v2 1%, NWS 0%",
    "mark_bidC": 0,
-   "mark_pnl": -10.7
+   "mark_pnl": -10.7,
+   "cli": "0.11",
+   "settled_utc": "2026-12-07T08:50:33.592Z",
+   "pnl": -10.7
   },
   {
    "id": "C_snipe-KAUS-2026-12-06",
    "book": "C_snipe",
-   "status": "open",
+   "status": "lost",
    "opened_utc": "2026-12-07T04:49:54.443Z",
    "opened_ct": "Dec 6, 10:49 PM CT",
    "opened_ct_date": "2026-12-06",
@@ -399,7 +405,10 @@
    "hours_left": 1.2,
    "why": "1.2 h left, nothing measured, v2 1%, NWS 0%",
    "mark_bidC": 0,
-   "mark_pnl": -10.7
+   "mark_pnl": -10.7,
+   "cli": "0.08",
+   "settled_utc": "2026-12-07T08:50:33.592Z",
+   "pnl": -10.7
   },
   {
    "id": "B_loose-KTPA-2026-12-07",
@@ -426,8 +435,8 @@
    "qpf": 0,
    "hours_left": 23.1,
    "why": "v2 3%, NWS 13%, ensemble 68%, amount 0.00 in; fair 97¢ vs ask 84¢",
-   "mark_bidC": 83,
-   "mark_pnl": -0.22
+   "mark_bidC": 81,
+   "mark_pnl": -0.44
   },
   {
    "id": "B_loose-KDJT-2026-12-07",
@@ -482,13 +491,13 @@
    "qpf": 0,
    "hours_left": 24,
    "why": "v2 1%, NWS 13%, ensemble 0%, amount 0.00 in; fair 99¢ vs ask 91¢",
-   "mark_bidC": 93,
-   "mark_pnl": 0.14
+   "mark_bidC": 98,
+   "mark_pnl": 0.64
   },
   {
    "id": "C_snipe-KHOU-2026-12-06",
    "book": "C_snipe",
-   "status": "open",
+   "status": "lost",
    "opened_utc": "2026-12-07T05:55:11.783Z",
    "opened_ct": "Dec 6, 11:55 PM CT",
    "opened_ct_date": "2026-12-06",
@@ -511,12 +520,15 @@
    "hours_left": 0.1,
    "why": "0.1 h left, nothing measured, v2 1%, NWS 0%",
    "mark_bidC": 0,
-   "mark_pnl": -10.7
+   "mark_pnl": -10.7,
+   "cli": "0.09",
+   "settled_utc": "2026-12-07T08:50:33.592Z",
+   "pnl": -10.7
   },
   {
    "id": "C_snipe-KDEN-2026-12-06",
    "book": "C_snipe",
-   "status": "open",
+   "status": "lost",
    "opened_utc": "2026-12-07T05:55:11.783Z",
    "opened_ct": "Dec 6, 11:55 PM CT",
    "opened_ct_date": "2026-12-06",
@@ -539,7 +551,10 @@
    "hours_left": 1.1,
    "why": "1.1 h left, nothing measured, v2 1%, NWS 3%",
    "mark_bidC": 0,
-   "mark_pnl": -10.7
+   "mark_pnl": -10.7,
+   "cli": "0.02",
+   "settled_utc": "2026-12-07T08:50:33.592Z",
+   "pnl": -10.7
   },
   {
    "id": "B_loose-KDTW-2026-12-07",
@@ -566,8 +581,8 @@
    "qpf": 0,
    "hours_left": 21.9,
    "why": "v2 1%, NWS 7%, ensemble 11%, amount 0.00 in; fair 99¢ vs ask 91¢",
-   "mark_bidC": 90,
-   "mark_pnl": -0.16
+   "mark_bidC": 89,
+   "mark_pnl": -0.26
   }
  ],
  "cache": {
@@ -840,6 +855,6 @@
   }
  },
  "lastSummary": "2026-12-06",
- "runs": 6,
- "lastSnapSlot": "2026-12-07T07:00"
+ "runs": 7,
+ "lastSnapSlot": "2026-12-07T08:30"
 }

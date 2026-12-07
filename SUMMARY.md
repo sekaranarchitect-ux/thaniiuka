@@ -1,11 +1,11 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 7, 1:08 AM CT. Runs so far: 6.
+Paper trading only: no real orders. Updated Dec 7, 2:50 AM CT. Runs so far: 7.
 
 | Book | Trades | Settled | Won | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
-| B_loose | 13 | 1 | 0 | 0% | $-10.59 | -100.0% | 12 ($119.55) | $-57.34 |
-| C_snipe | 7 | 2 | 0 | 0% | $-21.40 | -100.0% | 5 ($53.50) | $-53.50 |
+| B_loose | 13 | 1 | 0 | 0% | $-10.59 | -100.0% | 12 ($119.55) | $-65.31 |
+| C_snipe | 7 | 7 | 0 | 0% | $-74.90 | -100.0% | 0 ($0.00) | $0.00 |
 
 ## Open positions
 
@@ -19,22 +19,22 @@ Paper trading only: no real orders. Updated Dec 7, 1:08 AM CT. Runs so far: 6.
 | B_loose | Miami | 2026-12-07 | NO | 75¢ | 13 | v2 10%, NWS 20%, ensemble 95%, amount 0.00 in; fair 90¢ vs ask 75¢ |
 | B_loose | Pittsburgh | 2026-12-07 | NO | 3¢ | 333 | v2 85%, NWS 99%, ensemble 100%, amount 0.09 in; fair 15¢ vs ask 3¢ |
 | B_loose | Louisville | 2026-12-07 | NO | 90¢ | 11 | v2 2%, NWS 6%, ensemble 29%, amount 0.01 in; fair 98¢ vs ask 90¢ |
-| C_snipe | Oklahoma City | 2026-12-06 | NO | 1¢ | 1000 | 1.2 h left, nothing measured, v2 1%, NWS 0% |
-| C_snipe | College Station | 2026-12-06 | NO | 1¢ | 1000 | 1.2 h left, nothing measured, v2 1%, NWS 0% |
-| C_snipe | Austin | 2026-12-06 | NO | 1¢ | 1000 | 1.2 h left, nothing measured, v2 1%, NWS 0% |
 | B_loose | Tampa | 2026-12-07 | NO | 84¢ | 11 | v2 3%, NWS 13%, ensemble 68%, amount 0.00 in; fair 97¢ vs ask 84¢ |
 | B_loose | West Palm Beach | 2026-12-07 | NO | 73¢ | 13 | v2 17%, NWS 32%, ensemble 74%, amount 0.00 in; fair 83¢ vs ask 73¢ |
 | B_loose | San Diego | 2026-12-07 | NO | 91¢ | 10 | v2 1%, NWS 13%, ensemble 0%, amount 0.00 in; fair 99¢ vs ask 91¢ |
-| C_snipe | Houston | 2026-12-06 | NO | 1¢ | 1000 | 0.1 h left, nothing measured, v2 1%, NWS 0% |
-| C_snipe | Denver | 2026-12-06 | NO | 1¢ | 1000 | 1.1 h left, nothing measured, v2 1%, NWS 3% |
 | B_loose | Detroit | 2026-12-07 | NO | 91¢ | 10 | v2 1%, NWS 7%, ensemble 11%, amount 0.00 in; fair 99¢ vs ask 91¢ |
 
 ## Last settled trades
 
 | Book | City | Day | Side | Price | Official report | Result | Profit |
 |---|---|---|---|---|---|---|---|
+| C_snipe | Denver | 2026-12-06 | NO | 1¢ | 0.02 in | lost | $-10.70 |
+| C_snipe | Houston | 2026-12-06 | NO | 1¢ | 0.09 in | lost | $-10.70 |
+| C_snipe | Austin | 2026-12-06 | NO | 1¢ | 0.08 in | lost | $-10.70 |
+| C_snipe | College Station | 2026-12-06 | NO | 1¢ | 0.11 in | lost | $-10.70 |
 | C_snipe | Dallas | 2026-12-06 | NO | 1¢ | 0.05 in | lost | $-10.70 |
 | C_snipe | Minneapolis | 2026-12-06 | NO | 1¢ | 0.01 in | lost | $-10.70 |
+| C_snipe | Oklahoma City | 2026-12-06 | NO | 1¢ | 0.01 in | lost | $-10.70 |
 | B_loose | Providence | 2026-12-06 | YES | 7¢ | 0.00 in | lost | $-10.59 |
 
 Full detail: data/trades.csv. Every Kalshi price the bot saw: data/prices/.
