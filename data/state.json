@@ -171,8 +171,8 @@
    "qpf": 0.017,
    "hours_left": 24,
    "why": "v2 68%, NWS 50%, ensemble 100%, amount 0.02 in; fair 32¢ vs ask 21¢",
-   "mark_bidC": 25,
-   "mark_pnl": 1.33
+   "mark_bidC": 26,
+   "mark_pnl": 1.8
   },
   {
    "id": "B_loose-KMIA-2026-12-07",
@@ -612,8 +612,8 @@
    "qpf": 0,
    "hours_left": 24,
    "why": "v2 6%, NWS 16%, ensemble 34%, amount 0.00 in; fair 94¢ vs ask 78¢",
-   "mark_bidC": 77,
-   "mark_pnl": -0.27
+   "mark_bidC": 76,
+   "mark_pnl": -0.39
   },
   {
    "id": "B_loose-KCLL-2026-12-08",
@@ -668,8 +668,8 @@
    "qpf": 0,
    "hours_left": 24,
    "why": "v2 1%, NWS 5%, ensemble 61%, amount 0.00 in; fair 99¢ vs ask 89¢",
-   "mark_bidC": 91,
-   "mark_pnl": 0.14
+   "mark_bidC": 93,
+   "mark_pnl": 0.36
   },
   {
    "id": "B_loose-KAUS-2026-12-08",
@@ -843,7 +843,7 @@
   {
    "id": "B_loose_exit-KSEA-2026-12-07",
    "book": "B_loose_exit",
-   "status": "open",
+   "status": "sold",
    "opened_utc": "2026-12-07T19:02:01.968Z",
    "opened_ct": "Dec 7, 1:02 PM CT",
    "opened_ct_date": "2026-12-07",
@@ -867,7 +867,13 @@
    "hours_left": 13,
    "why": "v2 85%, NWS 91%, ensemble 100%, amount 0.01 in; fair 85¢ vs ask 75¢",
    "mark_bidC": 74,
-   "mark_pnl": -0.31
+   "mark_pnl": -0.31,
+   "sold_utc": "2026-12-07T19:07:04.384Z",
+   "sold_ct": "Dec 7, 1:07 PM CT",
+   "sold_bidC": 72.8,
+   "sell_fee": 0.19,
+   "sell_why": "rain expected near midnight (69%): timing could go either way",
+   "pnl": -0.66
   },
   {
    "id": "B_loose_exit-KSAT-2026-12-08",
@@ -895,8 +901,8 @@
    "qpf": 0.02,
    "hours_left": 24,
    "why": "v2 10%, NWS 20%, ensemble 40%, amount 0.02 in; fair 90¢ vs ask 81¢",
-   "mark_bidC": 77,
-   "mark_pnl": -0.61
+   "mark_bidC": 76,
+   "mark_pnl": -0.73
   },
   {
    "id": "B_loose_exit-KTPA-2026-12-07",
@@ -1198,7 +1204,7 @@
   }
  },
  "lastSummary": "2026-12-07",
- "runs": 16,
+ "runs": 17,
  "lastSnapSlot": "2026-12-07T19:00",
  "metarSeen": {
   "KSFO": {
@@ -4973,6 +4979,11 @@
     "obsTime": 1796669460,
     "rawOb": "METAR KPVD 071851Z 30022G43KT 10SM SCT044 SCT055 BKN070 BKN250 17/10 A2944 RMK AO2 PK WND 31043/1845 RAB1756E14 PRESRR SLP968 VIRGA NE P0000 T01670100",
     "metarType": "METAR"
+   },
+   "1796670060": {
+    "obsTime": 1796670060,
+    "rawOb": "SPECI KPVD 071901Z 31018G32KT 10SM FEW046 SCT060 BKN070 BKN250 16/09 A2946 RMK AO2 PK WND 32032/1901 WSHFT 1841 PRESRR T01560094",
+    "metarType": "SPECI"
    }
   },
   "KPWM": {
@@ -5990,6 +6001,11 @@
     "obsTime": 1796669520,
     "rawOb": "METAR KCVG 071852Z 28005KT 10SM BKN030 04/M03 A3018 RMK AO2 SLP222 T00391028",
     "metarType": "METAR"
+   },
+   "1796670060": {
+    "obsTime": 1796670060,
+    "rawOb": "SPECI KCVG 071901Z 26008KT 10SM OVC028 04/M02 A3019 RMK AO2 BINOVC T00391022",
+    "metarType": "SPECI"
    }
   }
  }

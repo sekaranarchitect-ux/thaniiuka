@@ -1,12 +1,12 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 7, 1:02 PM CT. Runs so far: 16.
+Paper trading only: no real orders. Updated Dec 7, 1:07 PM CT. Runs so far: 17.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
 | A_careful | 1 | 0 | 0 | — | $0.00 | — | 1 ($9.80) | $-0.05 |
-| B_loose | 20 | 2 | 0 | 0% | $-20.56 | -100.0% | 18 ($177.24) | $-60.20 |
-| B_loose_exit | 4 | 0 | 0 | — | $0.00 | — | 4 ($39.35) | $-1.46 |
+| B_loose | 20 | 2 | 0 | 0% | $-20.56 | -100.0% | 18 ($177.24) | $-59.63 |
+| B_loose_exit | 4 | 1 | 0 | 0% | $-0.66 | -6.6% | 3 ($29.42) | $-1.27 |
 | C_snipe | 7 | 0 | 0 | — | $0.00 | — | 0 ($0.00) | $0.00 |
 
 ## Open positions
@@ -33,7 +33,6 @@ Paper trading only: no real orders. Updated Dec 7, 1:02 PM CT. Runs so far: 16.
 | B_loose | Tampa | 2026-12-08 | NO | 70¢ | 14 | v2 22%, NWS 38%, ensemble 93%, amount 0.02 in; fair 78¢ vs ask 70¢ |
 | B_loose | Houston | 2026-12-08 | NO | 88¢ | 11 | v2 4%, NWS 9%, ensemble 21%, amount 0.00 in; fair 96¢ vs ask 88¢ |
 | B_loose_exit | Miami | 2026-12-07 | NO | 67¢ | 14 | v2 1%, NWS 9%, ensemble 79%, amount 0.00 in; fair 99¢ vs ask 67¢ |
-| B_loose_exit | Seattle | 2026-12-07 | YES | 75¢ | 13 | v2 85%, NWS 91%, ensemble 100%, amount 0.01 in; fair 85¢ vs ask 75¢ |
 | B_loose_exit | San Antonio | 2026-12-08 | NO | 81¢ | 12 | v2 10%, NWS 20%, ensemble 40%, amount 0.02 in; fair 90¢ vs ask 81¢ |
 | B_loose_exit | Tampa | 2026-12-07 | NO | 90¢ | 11 | v2 2%, NWS 12%, ensemble 66%, amount 0.00 in; fair 98¢ vs ask 90¢ |
 
@@ -41,6 +40,7 @@ Paper trading only: no real orders. Updated Dec 7, 1:02 PM CT. Runs so far: 16.
 
 | Book | City | Day | Side | Price | Official report | Result | Profit |
 |---|---|---|---|---|---|---|---|
+| B_loose_exit | Seattle | 2026-12-07 | YES | 75¢ | sold early at 72.8¢ | sold | $-0.66 |
 | B_loose | Seattle | 2026-12-06 | NO | 82¢ | 0.02 in | lost | $-9.97 |
 | B_loose | Providence | 2026-12-06 | YES | 7¢ | 0.00 in | lost | $-10.59 |
 
