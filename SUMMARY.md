@@ -1,11 +1,11 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 7, 10:51 AM CT. Runs so far: 14.
+Paper trading only: no real orders. Updated Dec 7, 11:53 AM CT. Runs so far: 15.
 
 | Book | Trades | Settled | Won | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
 | A_careful | 1 | 0 | 0 | — | $0.00 | — | 1 ($9.80) | $-0.05 |
-| B_loose | 19 | 2 | 0 | 0% | $-20.56 | -100.0% | 17 ($167.47) | $-67.23 |
+| B_loose | 20 | 2 | 0 | 0% | $-20.56 | -100.0% | 18 ($177.24) | $-61.86 |
 | C_snipe | 7 | 7 | 0 | 0% | $-74.90 | -100.0% | 0 ($0.00) | $0.00 |
 
 ## Open positions
@@ -30,6 +30,7 @@ Paper trading only: no real orders. Updated Dec 7, 10:51 AM CT. Runs so far: 14.
 | B_loose | West Palm Beach | 2026-12-08 | NO | 86¢ | 11 | v2 6%, NWS 16%, ensemble 50%, amount 0.01 in; fair 94¢ vs ask 86¢ |
 | A_careful | Austin | 2026-12-08 | NO | 74¢ | 13 | v2 13%, NWS 16%, ensemble 46%, amount 0.00 in; fair 84¢ vs ask 74¢ |
 | B_loose | Tampa | 2026-12-08 | NO | 70¢ | 14 | v2 22%, NWS 38%, ensemble 93%, amount 0.02 in; fair 78¢ vs ask 70¢ |
+| B_loose | Houston | 2026-12-08 | NO | 88¢ | 11 | v2 4%, NWS 9%, ensemble 21%, amount 0.00 in; fair 96¢ vs ask 88¢ |
 
 ## Last settled trades
 
