@@ -70,3 +70,24 @@ export function exitCheck(book, t, m, f, meas, isToday) {
     return { bidC: bid, why: `rain expected near midnight (${f.boundaryPop}%): timing could go either way` };
   return null;
 }
+
+/**
+ * Fill a paper BUY against real order-book depth: take the cheapest offers up to limitC, spending at most stake dollars.
+ * Returns { contracts, avgC, levels } or null when nothing is available at or below the limit.
+ */
+export function fillBuy(asks, limitC, stake) {
+  let budget = stake * 100, n = 0, spent = 0; const used = [];
+  for (const [p, q] of asks || []) {
+    if (p > limitC || budget < p) break;
+    const take = Math.min(q, Math.floor(budget / p));
+    if (take <= 0) break;
+    n += take; spent += take * p; budget -= take * p; used.push([p, take]);
+  }
+  return n ? { contracts: n, avgC: Math.round((spent / n) * 10) / 10, levels: used } : null;
+}
+/** Fill a paper SELL of n contracts against real bids (best first). Returns { avgC, filled } or null if the book can't take them all. */
+export function fillSell(bids, n) {
+  let left = n, got = 0;
+  for (const [p, q] of bids || []) { const take = Math.min(q, left); got += take * p; left -= take; if (!left) break; }
+  return left ? null : { avgC: Math.round((got / n) * 10) / 10, filled: n };
+}

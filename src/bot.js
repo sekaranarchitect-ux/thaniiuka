@@ -4,9 +4,9 @@ import fs from "node:fs";
 import path from "node:path";
 import { CITIES, cityByName } from "./cities.js";
 import { dateKeyOf, addDays, dayWindow, fmtCT, localParts, pool } from "./util.js";
-import { kalshiMarkets, nwsGrids, openMeteo, metars, measuredSince, getCLIs } from "./sources.js";
+import { kalshiMarkets, nwsGrids, openMeteo, metars, measuredSince, getCLIs, orderBook } from "./sources.js";
 import { assess } from "./model.js";
-import { decide, feeFor, contractsFor, wins, pnlOf, exitCheck } from "./strategy.js";
+import { decide, feeFor, contractsFor, wins, pnlOf, exitCheck, fillBuy, fillSell } from "./strategy.js";
 import { loadState, saveAll, bookStats } from "./ledger.js";
 import { notify } from "./notify.js";
 
@@ -44,9 +44,24 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
     f.now = now.getTime();
     const meas = isToday ? measuredSince(mets[c.station], s, now.getTime()) : null;
     seen.push({ m, c, f, meas, isToday });
+  }
+
+  /* 2b. order books (how many shares are really on offer at each price) for markets that are still in play */
+  const held = new Set(state.trades.filter(t => t.status === "open").map(t => t.city + "|" + t.market_date));
+  const live = seen.filter(x => x.m.ticker && ((x.m.yesAsk != null && x.m.yesAsk > 1 && x.m.yesAsk < 99) || held.has(x.c.city + "|" + x.m.date)));
+  let books = 0;
+  await pool(live, 5, async x => { try { x.book = await orderBook(x.m.ticker); books++; } catch (e) { x.book = null; } });
+  status.orderbooks = `${books}/${live.length}`;
+  const top = (lv, k = 3) => (lv || []).slice(0, k).map(([p, q]) => `${p}x${q}`).join(" ");
+  const within = (lv, c) => (lv || []).filter(([p]) => lv.length && p <= lv[0][0] + c).reduce((t, [, q]) => t + q, 0);
+  for (const { m, c, f, meas, book } of seen) {
     snap.push({ run_utc: now.toISOString(), city: c.city, market_date: m.date, hours_left: f.hoursLeft.toFixed(1), yesBid: m.yesBid, yesAsk: m.yesAsk,
-      noBid: m.noBid, noAsk: m.noAsk, last: m.last, volume: m.volume, v2: f.v2, v1: f.v1, nws: f.nws, nbm: f.nbm, ens: f.ens, ensN: f.ensN,
-      qpf: f.qpf == null ? null : f.qpf.toFixed(3), boundaryPop: f.boundaryPop, measured: meas ? meas.total : null, trace: meas ? meas.trace : null, ticker: m.ticker });
+      noBid: m.noBid, noAsk: m.noAsk, last: m.last, volume: m.volume, v2: f.v2, v1: f.v1, nws: f.nws, nbm: f.nbm, nbmAmt: f.nbmAmt == null ? null : f.nbmAmt.toFixed(3),
+      hrrrAmt: f.hrrrAmt == null ? null : f.hrrrAmt.toFixed(3), ens: f.ens, ensN: f.ensN,
+      qpf: f.qpf == null ? null : f.qpf.toFixed(3), boundaryPop: f.boundaryPop, measured: meas ? meas.total : null, trace: meas ? meas.trace : null,
+      yesAskQty: book && book.yesAsks[0] ? book.yesAsks[0][1] : null, noAskQty: book && book.noAsks[0] ? book.noAsks[0][1] : null,
+      yesDepth5: book ? within(book.yesAsks, 5) : null, noDepth5: book ? within(book.noAsks, 5) : null,
+      book: book ? `Ybid ${top(book.yesBids)} | Nbid ${top(book.noBids)}` : null, ticker: m.ticker });
   }
 
   /* 3. paper trades */
@@ -66,10 +81,18 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
     let n = 0;
     for (const { x, d } of cands) {
       if (n >= cfg.max_new_trades_per_run || dayCount >= cfg.max_trades_per_book_per_day) break;
-      const contracts = contractsFor(cfg.stake_dollars, d.priceC), fee = feeFor(contracts, d.priceC, cfg.fee_rate);
+      // Fill against the real order book: only shares actually offered, at prices no worse than our limit
+      let contracts, priceC = d.priceC, fill = "top of book (no order book)";
+      if (x.book) {
+        const limit = rules.type === "snipe" ? (d.side === "YES" ? rules.max_yes_ask : rules.max_no_ask) : Math.floor(d.fair - rules.min_edge);
+        const fb = fillBuy(d.side === "YES" ? x.book.yesAsks : x.book.noAsks, limit, cfg.stake_dollars);
+        if (!fb) { status.no_fill = (status.no_fill || 0) + 1; continue; }
+        contracts = fb.contracts; priceC = fb.avgC; fill = fb.levels.map(([p, q]) => `${q}@${p}`).join(" ");
+      } else contracts = contractsFor(cfg.stake_dollars, d.priceC);
+      const fee = feeFor(contracts, priceC, cfg.fee_rate);
       const t = { id: `${book}-${x.c.station}-${x.m.date}`, book, status: "open", opened_utc: now.toISOString(), opened_ct: fmtCT(now), opened_ct_date: todayCT,
-        city: x.c.city, station: x.c.station, market_date: x.m.date, ticker: x.m.ticker, side: d.side, priceC: d.priceC, contracts,
-        cost: Math.round(contracts * d.priceC) / 100, fee, fair: d.fair, edge: d.edge, v2: x.f.v2, v1: x.f.v1, nws: x.f.nws, ens: x.f.ens,
+        city: x.c.city, station: x.c.station, market_date: x.m.date, ticker: x.m.ticker, side: d.side, priceC, contracts, fill,
+        cost: Math.round(contracts * priceC) / 100, fee, fair: d.fair, edge: Math.round((d.fair - priceC) * 10) / 10, v2: x.f.v2, v1: x.f.v1, nws: x.f.nws, ens: x.f.ens,
         qpf: x.f.qpf == null ? null : +x.f.qpf.toFixed(3), hours_left: +x.f.hoursLeft.toFixed(1), why: d.why };
       state.trades.push(t); fresh.push(t); n++; dayCount++;
     }
@@ -85,6 +108,11 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
     const e = exitCheck(rules, t, x.m, x.f, x.meas, x.isToday);
     if (process.env.BOT_DEBUG) console.log("exitcheck", t.book, t.city, x.m.yesBid, x.f.v2, x.f.nws, x.f.boundaryPop, !!e);
     if (!e) continue;
+    if (x.book) {                                                           // sell into the real bids; wait if they can't take the whole position
+      const fs = fillSell(t.side === "YES" ? x.book.yesBids : x.book.noBids, t.contracts);
+      if (!fs) { status.no_exit_fill = (status.no_exit_fill || 0) + 1; continue; }
+      e.bidC = fs.avgC;
+    }
     const sellFee = feeFor(t.contracts, e.bidC, cfg.fee_rate);
     const pnl = Math.round((t.contracts * e.bidC / 100 - sellFee - t.cost - t.fee) * 100) / 100;
     Object.assign(t, { status: "sold", sold_utc: now.toISOString(), sold_ct: fmtCT(now), sold_bidC: e.bidC, sell_fee: sellFee, sell_why: e.why, pnl });

@@ -52,6 +52,24 @@ export async function kalshiMarkets(status) {
   return best;
 }
 
+// Order book for one market. Kalshi lists only BIDS for each side: YES bids and NO bids, as [price in cents, shares].
+// A YES ask at p is the same as a NO bid at 100 - p, so asks are built from the other side's bids.
+export async function orderBook(ticker) {
+  const j = await getJson(`${KALSHI}/markets/${encodeURIComponent(ticker)}/orderbook?depth=20`, { tries: 2, timeout: 15000 });
+  const ob = j.orderbook || j.orderbook_fp || {};
+  const side = k => {
+    const raw = ob[k] || ob[k + "_dollars"] || [];
+    return raw.map(l => Array.isArray(l) ? [/\./.test(String(l[0])) ? Math.round(parseFloat(l[0]) * 100) : +l[0], +l[1]] : [+l.price, +l.count])
+      .filter(l => l[0] > 0 && l[0] < 100 && l[1] > 0);
+  };
+  const yesBids = side("yes").sort((a, b) => b[0] - a[0]), noBids = side("no").sort((a, b) => b[0] - a[0]);
+  return {
+    yesBids, noBids,
+    yesAsks: noBids.map(([p, q]) => [100 - p, q]).sort((a, b) => a[0] - b[0]),
+    noAsks: yesBids.map(([p, q]) => [100 - p, q]).sort((a, b) => a[0] - b[0])
+  };
+}
+
 /* ---------------- NWS forecast grid (chance + amount) ---------------- */
 function parseDur(s) {
   const m = /P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?)?/.exec(s || "") || [];

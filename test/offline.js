@@ -30,6 +30,12 @@ const sent = [];
 globalThis.fetch = async (url, opts = {}) => {
   const u = new URL(url), j = b => ({ ok: true, status: 200, json: async () => b });
   if (u.host === "ntfy.sh") { sent.push({ title: u.searchParams.get("title"), body: opts.body }); return j({}); }
+  if (/\/markets\/[^/]+\/orderbook$/.test(u.pathname)) {
+    const tk = decodeURIComponent(u.pathname.split("/").slice(-2)[0]);
+    const st = tk.split("-").pop(), d = tk.includes(tick(0)) ? 0 : 1, c = CITIES.find(c => c.station === st), x = sc(c.city);
+    const [bid, ask] = d === x.day ? x.yes : def.yes, deep = x.thin ? 5 : 100;
+    return j({ orderbook: { yes: [[bid, 30], [bid - 1, deep]].filter(l => l[0] > 0), no: [[100 - ask, 8], [99 - ask, deep]].filter(l => l[0] > 0) } });
+  }
   if (u.pathname.endsWith("/markets")) {
     const s = u.searchParams.get("series_ticker");
     if (s !== "KXRAIN") return j({ markets: [] });
@@ -87,6 +93,9 @@ const st = JSON.parse(fs.readFileSync(path.join(tmp, "data", "state.json"), "utf
 const trades = st.trades;
 const pick = (b, c, d = 0) => trades.find(t => t.book === b && t.city === c && t.market_date === dk(d));
 console.log("sources:", JSON.stringify(r.status));
+const dal = trades.find(t => t.book === "A_careful" && t.city === "Dallas" && t.market_date === dk(0));
+console.log("Dallas fill:", dal && dal.fill, dal && dal.priceC, dal && dal.contracts);
+assert.ok(dal && /@/.test(dal.fill), "fills come from the order book");
 console.log(trades.map(t => `${t.book} ${t.city} ${t.market_date} ${t.side} @${t.priceC} x${t.contracts} fee ${t.fee} ${t.status}${t.pnl != null ? " pnl " + t.pnl : ""} | ${t.why || ""}`).join("\n"));
 
 assert.equal(pick("A_careful", "Dallas")?.side, "YES", "careful book buys Dallas YES");

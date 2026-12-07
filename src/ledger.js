@@ -13,7 +13,7 @@ export function loadState() {
 const csvCell = v => v == null ? "" : /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v);
 const toCsv = (cols, rows) => [cols.join(","), ...rows.map(r => cols.map(c => csvCell(r[c])).join(","))].join("\n") + "\n";
 
-const TRADE_COLS = ["id", "book", "status", "opened_utc", "opened_ct", "city", "station", "market_date", "ticker", "side", "priceC", "contracts",
+const TRADE_COLS = ["id", "book", "status", "opened_utc", "opened_ct", "city", "station", "market_date", "ticker", "side", "priceC", "contracts", "fill",
   "cost", "fee", "fair", "edge", "v2", "v1", "nws", "ens", "qpf", "hours_left", "why", "cli", "settled_utc", "sold_ct", "sold_bidC", "sell_fee", "sell_why", "pnl", "mark_bidC", "mark_pnl"];
 
 export function saveAll(state, snapRows, now) {
@@ -21,8 +21,10 @@ export function saveAll(state, snapRows, now) {
   fs.writeFileSync(f("state.json"), JSON.stringify(state, null, 1));
   fs.writeFileSync(f("trades.csv"), toCsv(TRADE_COLS, state.trades));
   if (snapRows.length) {
-    const cols = ["run_utc", "city", "market_date", "hours_left", "yesBid", "yesAsk", "noBid", "noAsk", "last", "volume", "v2", "v1", "nws", "nbm", "ens", "ensN", "qpf", "boundaryPop", "measured", "trace", "ticker"];
-    const file = f(`prices/${now.toISOString().slice(0, 10)}.csv`);
+    const cols = ["run_utc", "city", "market_date", "hours_left", "yesBid", "yesAsk", "noBid", "noAsk", "last", "volume", "v2", "v1", "nws", "nbm", "nbmAmt", "hrrrAmt", "ens", "ensN", "qpf", "boundaryPop", "measured", "trace", "yesAskQty", "noAskQty", "yesDepth5", "noDepth5", "book", "ticker"];
+    let file = f(`prices/${now.toISOString().slice(0, 10)}.csv`);
+    // if the columns changed (new bot version), start a separate file for the rest of the day instead of mixing layouts
+    if (fs.existsSync(file) && fs.readFileSync(file, "utf8").split("\n", 1)[0] !== cols.join(",")) file = file.replace(/\.csv$/, "-v2.csv");
     const exists = fs.existsSync(file);
     fs.appendFileSync(file, (exists ? "" : cols.join(",") + "\n") + snapRows.map(r => cols.map(c => csvCell(r[c])).join(",")).join("\n") + "\n");
   }
