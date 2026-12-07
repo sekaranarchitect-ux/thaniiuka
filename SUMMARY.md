@@ -1,13 +1,13 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 7, 1:26 PM CT. Runs so far: 21.
+Paper trading only: no real orders. Updated Dec 7, 2:41 PM CT. Runs so far: 22.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
-| A_careful | 2 | 0 | 0 | — | $0.00 | — | 2 ($19.47) | $-0.10 |
-| A_careful_exit | 1 | 0 | 0 | — | $0.00 | — | 1 ($9.67) | $-0.05 |
-| B_loose | 20 | 2 | 0 | 0% | $-20.56 | -100.0% | 18 ($177.24) | $-59.09 |
-| B_loose_exit | 5 | 1 | 0 | 0% | $-0.66 | -6.6% | 4 ($38.97) | $-0.52 |
+| A_careful | 2 | 0 | 0 | — | $0.00 | — | 2 ($19.47) | $0.81 |
+| A_careful_exit | 1 | 1 | 1 | 100% | $0.04 | 0.4% | 0 ($0.00) | $0.00 |
+| B_loose | 20 | 2 | 0 | 0% | $-20.56 | -100.0% | 18 ($177.24) | $-56.84 |
+| B_loose_exit | 6 | 1 | 0 | 0% | $-0.66 | -6.6% | 5 ($49.02) | $-0.14 |
 | C_snipe | 7 | 0 | 0 | — | $0.00 | — | 0 ($0.00) | $0.00 |
 
 ## Open positions
@@ -37,13 +37,14 @@ Paper trading only: no real orders. Updated Dec 7, 1:26 PM CT. Runs so far: 21.
 | B_loose_exit | San Antonio | 2026-12-08 | NO | 81¢ | 12 | v2 10%, NWS 20%, ensemble 40%, amount 0.02 in; fair 90¢ vs ask 81¢ |
 | B_loose_exit | Tampa | 2026-12-07 | NO | 90¢ | 11 | v2 2%, NWS 12%, ensemble 66%, amount 0.00 in; fair 98¢ vs ask 90¢ |
 | A_careful | Seattle | 2026-12-07 | YES | 73¢ | 13 | v2 94%, NWS 99%, ensemble 100%, amount 0.05 in; fair 94¢ vs ask 73¢ |
-| A_careful_exit | Seattle | 2026-12-07 | YES | 73¢ | 13 | v2 94%, NWS 99%, ensemble 100%, amount 0.05 in; fair 94¢ vs ask 73¢ |
 | B_loose_exit | Tampa | 2026-12-08 | NO | 72¢ | 13 | v2 19%, NWS 29%, ensemble 94%, amount 0.00 in; fair 81¢ vs ask 72¢ |
+| B_loose_exit | College Station | 2026-12-08 | NO | 76¢ | 13 | v2 15%, NWS 29%, ensemble 57%, amount 0.01 in; fair 85¢ vs ask 76¢ |
 
 ## Last settled trades
 
 | Book | City | Day | Side | Price | Official report | Result | Profit |
 |---|---|---|---|---|---|---|---|
+| A_careful_exit | Seattle | 2026-12-07 | YES | 73¢ | sold early at 76¢ | sold | $0.04 |
 | B_loose_exit | Seattle | 2026-12-07 | YES | 75¢ | sold early at 72.8¢ | sold | $-0.66 |
 | B_loose | Seattle | 2026-12-06 | NO | 82¢ | 0.02 in | lost | $-9.97 |
 | B_loose | Providence | 2026-12-06 | YES | 7¢ | 0.00 in | lost | $-10.59 |
