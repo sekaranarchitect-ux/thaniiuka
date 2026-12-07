@@ -1,0 +1,444 @@
+{
+ "trades": [
+  {
+   "id": "B_loose-KLEX-2026-12-07",
+   "book": "B_loose",
+   "status": "open",
+   "opened_utc": "2026-12-07T01:44:27.366Z",
+   "opened_ct": "Dec 6, 7:44 PM CT",
+   "opened_ct_date": "2026-12-06",
+   "city": "Lexington",
+   "station": "KLEX",
+   "market_date": "2026-12-07",
+   "ticker": "KXRAIN-26DEC07-LEX",
+   "side": "YES",
+   "priceC": 39,
+   "contracts": 25,
+   "cost": 9.75,
+   "fee": 0.42,
+   "fair": 55,
+   "edge": 16,
+   "v2": 55,
+   "v1": 62,
+   "nws": 60,
+   "ens": 83,
+   "qpf": 0.023,
+   "hours_left": 24,
+   "why": "v2 55%, NWS 60%, ensemble 83%, amount 0.02 in; fair 55¢ vs ask 39¢",
+   "mark_bidC": 38,
+   "mark_pnl": -0.67
+  },
+  {
+   "id": "B_loose-KATL-2026-12-07",
+   "book": "B_loose",
+   "status": "open",
+   "opened_utc": "2026-12-07T01:44:27.366Z",
+   "opened_ct": "Dec 6, 7:44 PM CT",
+   "opened_ct_date": "2026-12-06",
+   "city": "Atlanta",
+   "station": "KATL",
+   "market_date": "2026-12-07",
+   "ticker": "KXRAIN-26DEC07-ATL",
+   "side": "YES",
+   "priceC": 31,
+   "contracts": 32,
+   "cost": 9.92,
+   "fee": 0.48,
+   "fair": 45,
+   "edge": 14,
+   "v2": 45,
+   "v1": 52,
+   "nws": 41,
+   "ens": 95,
+   "qpf": 0.12,
+   "hours_left": 24,
+   "why": "v2 45%, NWS 41%, ensemble 95%, amount 0.12 in; fair 45¢ vs ask 31¢",
+   "mark_bidC": 30,
+   "mark_pnl": -0.8
+  },
+  {
+   "id": "B_loose-KCMH-2026-12-07",
+   "book": "B_loose",
+   "status": "open",
+   "opened_utc": "2026-12-07T01:44:27.366Z",
+   "opened_ct": "Dec 6, 7:44 PM CT",
+   "opened_ct_date": "2026-12-06",
+   "city": "Columbus, OH",
+   "station": "KCMH",
+   "market_date": "2026-12-07",
+   "ticker": "KXRAIN-26DEC07-CMH",
+   "side": "NO",
+   "priceC": 4,
+   "contracts": 250,
+   "cost": 10,
+   "fee": 0.68,
+   "fair": 17,
+   "edge": 13,
+   "v2": 83,
+   "v1": 89,
+   "nws": 73,
+   "ens": 98,
+   "qpf": 0.06,
+   "hours_left": 24,
+   "why": "v2 83%, NWS 73%, ensemble 98%, amount 0.06 in; fair 17¢ vs ask 4¢",
+   "mark_bidC": 2,
+   "mark_pnl": -5.68
+  },
+  {
+   "id": "B_loose-KSEA-2026-12-06",
+   "book": "B_loose",
+   "status": "open",
+   "opened_utc": "2026-12-07T01:44:27.366Z",
+   "opened_ct": "Dec 6, 7:44 PM CT",
+   "opened_ct_date": "2026-12-06",
+   "city": "Seattle",
+   "station": "KSEA",
+   "market_date": "2026-12-06",
+   "ticker": "KXRAIN-26DEC06-SEA",
+   "side": "NO",
+   "priceC": 82,
+   "contracts": 12,
+   "cost": 9.84,
+   "fee": 0.13,
+   "fair": 94,
+   "edge": 12,
+   "v2": 6,
+   "v1": 16,
+   "nws": 15,
+   "ens": 38,
+   "qpf": 0,
+   "hours_left": 6.3,
+   "why": "v2 6%, NWS 15%, ensemble 38%, amount 0.00 in; fair 94¢ vs ask 82¢",
+   "mark_bidC": 80,
+   "mark_pnl": -0.37
+  },
+  {
+   "id": "B_loose-KPVD-2026-12-06",
+   "book": "B_loose",
+   "status": "open",
+   "opened_utc": "2026-12-07T01:44:27.366Z",
+   "opened_ct": "Dec 6, 7:44 PM CT",
+   "opened_ct_date": "2026-12-06",
+   "city": "Providence",
+   "station": "KPVD",
+   "market_date": "2026-12-06",
+   "ticker": "KXRAIN-26DEC06-PVD",
+   "side": "YES",
+   "priceC": 7,
+   "contracts": 142,
+   "cost": 9.94,
+   "fee": 0.65,
+   "fair": 19,
+   "edge": 12,
+   "v2": 19,
+   "v1": 29,
+   "nws": 18,
+   "ens": 83,
+   "qpf": 0,
+   "hours_left": 3.3,
+   "why": "v2 19%, NWS 18%, ensemble 83%, amount 0.00 in; fair 19¢ vs ask 7¢",
+   "mark_bidC": 5,
+   "mark_pnl": -3.49
+  },
+  {
+   "id": "B_loose-KSEA-2026-12-07",
+   "book": "B_loose",
+   "status": "open",
+   "opened_utc": "2026-12-07T01:44:27.366Z",
+   "opened_ct": "Dec 6, 7:44 PM CT",
+   "opened_ct_date": "2026-12-06",
+   "city": "Seattle",
+   "station": "KSEA",
+   "market_date": "2026-12-07",
+   "ticker": "KXRAIN-26DEC07-SEA",
+   "side": "NO",
+   "priceC": 21,
+   "contracts": 47,
+   "cost": 9.87,
+   "fee": 0.55,
+   "fair": 32,
+   "edge": 11,
+   "v2": 68,
+   "v1": 74,
+   "nws": 50,
+   "ens": 100,
+   "qpf": 0.017,
+   "hours_left": 24,
+   "why": "v2 68%, NWS 50%, ensemble 100%, amount 0.02 in; fair 32¢ vs ask 21¢",
+   "mark_bidC": 20,
+   "mark_pnl": -1.02
+  }
+ ],
+ "cache": {
+  "grid": {
+   "KDEN": {
+    "lat": 39.84658,
+    "lon": -104.65622,
+    "url": "https://api.weather.gov/gridpoints/BOU/75,66"
+   },
+   "KAUS": {
+    "lat": 30.18304,
+    "lon": -97.67987,
+    "url": "https://api.weather.gov/gridpoints/EWX/158,87"
+   },
+   "KMIA": {
+    "lat": 25.79056,
+    "lon": -80.31639,
+    "url": "https://api.weather.gov/gridpoints/MFL/105,51"
+   },
+   "KNYC": {
+    "lat": 40.78333,
+    "lon": -73.96667,
+    "url": "https://api.weather.gov/gridpoints/OKX/34,45"
+   },
+   "KORD": {
+    "lat": 41.97972,
+    "lon": -87.90444,
+    "url": "https://api.weather.gov/gridpoints/LOT/66,77"
+   },
+   "KPHL": {
+    "lat": 39.87327,
+    "lon": -75.22678,
+    "url": "https://api.weather.gov/gridpoints/PHI/48,75"
+   },
+   "KMCO": {
+    "lat": 28.41826,
+    "lon": -81.32413,
+    "url": "https://api.weather.gov/gridpoints/MLB/29,63"
+   },
+   "KLAX": {
+    "lat": 33.93806,
+    "lon": -118.38889,
+    "url": "https://api.weather.gov/gridpoints/LOX/149,41"
+   },
+   "KLAS": {
+    "lat": 36.07188,
+    "lon": -115.1634,
+    "url": "https://api.weather.gov/gridpoints/VEF/121,94"
+   },
+   "KMSY": {
+    "lat": 29.99278,
+    "lon": -90.25083,
+    "url": "https://api.weather.gov/gridpoints/LIX/61,90"
+   },
+   "KDCA": {
+    "lat": 38.84833,
+    "lon": -77.03417,
+    "url": "https://api.weather.gov/gridpoints/LWX/97,69"
+   },
+   "KSFO": {
+    "lat": 37.61961,
+    "lon": -122.36558,
+    "url": "https://api.weather.gov/gridpoints/MTR/85,98"
+   },
+   "KBOS": {
+    "lat": 42.36056,
+    "lon": -71.01056,
+    "url": "https://api.weather.gov/gridpoints/BOX/73,101"
+   },
+   "KSEA": {
+    "lat": 47.44472,
+    "lon": -122.31361,
+    "url": "https://api.weather.gov/gridpoints/SEW/124,60"
+   },
+   "KATL": {
+    "lat": 33.64028,
+    "lon": -84.42694,
+    "url": "https://api.weather.gov/gridpoints/FFC/50,82"
+   },
+   "KMSP": {
+    "lat": 44.88306,
+    "lon": -93.22889,
+    "url": "https://api.weather.gov/gridpoints/MPX/110,68"
+   },
+   "KDFW": {
+    "lat": 32.89743,
+    "lon": -97.02196,
+    "url": "https://api.weather.gov/gridpoints/FWD/81,109"
+   },
+   "KSAT": {
+    "lat": 29.53278,
+    "lon": -98.46361,
+    "url": "https://api.weather.gov/gridpoints/EWX/128,59"
+   },
+   "KHOU": {
+    "lat": 29.6375,
+    "lon": -95.2825,
+    "url": "https://api.weather.gov/gridpoints/HGX/66,89"
+   },
+   "KOKC": {
+    "lat": 35.38861,
+    "lon": -97.60028,
+    "url": "https://api.weather.gov/gridpoints/OUN/94,90"
+   },
+   "KTTN": {
+    "lat": 40.27639,
+    "lon": -74.81639,
+    "url": "https://api.weather.gov/gridpoints/PHI/60,95"
+   },
+   "KEWR": {
+    "lat": 40.6825,
+    "lon": -74.16944,
+    "url": "https://api.weather.gov/gridpoints/OKX/28,40"
+   },
+   "KDTW": {
+    "lat": 42.23139,
+    "lon": -83.33083,
+    "url": "https://api.weather.gov/gridpoints/DTX/57,28"
+   },
+   "KMKE": {
+    "lat": 42.955,
+    "lon": -87.90444,
+    "url": "https://api.weather.gov/gridpoints/MKX/89,61"
+   },
+   "KLEX": {
+    "lat": 38.0339,
+    "lon": -84.61146,
+    "url": "https://api.weather.gov/gridpoints/LMK/91,71"
+   },
+   "KCMH": {
+    "lat": 39.9907,
+    "lon": -82.87691,
+    "url": "https://api.weather.gov/gridpoints/ILN/89,83"
+   },
+   "KPVD": {
+    "lat": 41.72233,
+    "lon": -71.42772,
+    "url": "https://api.weather.gov/gridpoints/BOX/64,70"
+   },
+   "KCLL": {
+    "lat": 30.58222,
+    "lon": -96.36167,
+    "url": "https://api.weather.gov/gridpoints/HGX/25,131"
+   },
+   "KPIT": {
+    "lat": 40.4846,
+    "lon": -80.21447,
+    "url": "https://api.weather.gov/gridpoints/PBZ/70,67"
+   },
+   "KABQ": {
+    "lat": 35.04167,
+    "lon": -106.61472,
+    "url": "https://api.weather.gov/gridpoints/ABQ/99,119"
+   },
+   "KIND": {
+    "lat": 39.72518,
+    "lon": -86.2816,
+    "url": "https://api.weather.gov/gridpoints/IND/54,67"
+   },
+   "KSTL": {
+    "lat": 38.7525,
+    "lon": -90.37361,
+    "url": "https://api.weather.gov/gridpoints/LSX/89,80"
+   },
+   "KTPA": {
+    "lat": 27.96139,
+    "lon": -82.54028,
+    "url": "https://api.weather.gov/gridpoints/TBW/68,98"
+   },
+   "KDJT": {
+    "lat": 26.6851,
+    "lon": -80.09919,
+    "url": "https://api.weather.gov/gridpoints/MFL/109,91"
+   },
+   "KSGF": {
+    "lat": 37.23972,
+    "lon": -93.38972,
+    "url": "https://api.weather.gov/gridpoints/SGF/63,36"
+   },
+   "KSDF": {
+    "lat": 38.17406,
+    "lon": -85.7365,
+    "url": "https://api.weather.gov/gridpoints/LMK/51,74"
+   },
+   "KSAN": {
+    "lat": 32.73361,
+    "lon": -117.18306,
+    "url": "https://api.weather.gov/gridpoints/SGX/56,15"
+   },
+   "KCLE": {
+    "lat": 41.40569,
+    "lon": -81.85193,
+    "url": "https://api.weather.gov/gridpoints/CLE/78,60"
+   },
+   "KPIE": {
+    "lat": 27.91259,
+    "lon": -82.68554,
+    "url": "https://api.weather.gov/gridpoints/TBW/62,95"
+   },
+   "PANC": {
+    "lat": 61.17444,
+    "lon": -149.99611,
+    "url": "https://api.weather.gov/gridpoints/AER/141,235"
+   },
+   "KSAC": {
+    "lat": 38.50674,
+    "lon": -121.49597,
+    "url": "https://api.weather.gov/gridpoints/STO/40,65"
+   },
+   "PHNL": {
+    "lat": 21.3275,
+    "lon": -157.94306,
+    "url": "https://api.weather.gov/gridpoints/HFO/151,146"
+   },
+   "KMSN": {
+    "lat": 43.14056,
+    "lon": -89.34528,
+    "url": "https://api.weather.gov/gridpoints/MKX/40,67"
+   },
+   "KPWM": {
+    "lat": 43.64222,
+    "lon": -70.30444,
+    "url": "https://api.weather.gov/gridpoints/GYX/71,57"
+   },
+   "KAPC": {
+    "lat": 38.2075,
+    "lon": -122.27944,
+    "url": "https://api.weather.gov/gridpoints/MTR/93,123"
+   },
+   "KDSM": {
+    "lat": 41.53399,
+    "lon": -93.65307,
+    "url": "https://api.weather.gov/gridpoints/DMX/72,47"
+   },
+   "KSJC": {
+    "lat": 37.35917,
+    "lon": -121.92417,
+    "url": "https://api.weather.gov/gridpoints/MTR/98,83"
+   },
+   "KPNS": {
+    "lat": 30.47806,
+    "lon": -87.18694,
+    "url": "https://api.weather.gov/gridpoints/MOB/85,60"
+   },
+   "KJAX": {
+    "lat": 30.49534,
+    "lon": -81.6937,
+    "url": "https://api.weather.gov/gridpoints/JAX/64,72"
+   },
+   "KONT": {
+    "lat": 34.05316,
+    "lon": -117.57685,
+    "url": "https://api.weather.gov/gridpoints/SGX/51,75"
+   },
+   "KICT": {
+    "lat": 37.64722,
+    "lon": -97.42944,
+    "url": "https://api.weather.gov/gridpoints/ICT/59,32"
+   },
+   "KGNV": {
+    "lat": 29.69194,
+    "lon": -82.27556,
+    "url": "https://api.weather.gov/gridpoints/JAX/45,34"
+   },
+   "KCVG": {
+    "lat": 39.04456,
+    "lon": -84.67229,
+    "url": "https://api.weather.gov/gridpoints/ILN/30,35"
+   }
+  }
+ },
+ "lastSummary": "2026-12-06",
+ "runs": 1,
+ "lastSnapSlot": "2026-12-07T01:30"
+}
