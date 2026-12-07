@@ -171,8 +171,8 @@
    "qpf": 0.017,
    "hours_left": 24,
    "why": "v2 68%, NWS 50%, ensemble 100%, amount 0.02 in; fair 32¢ vs ask 21¢",
-   "mark_bidC": 23,
-   "mark_pnl": 0.39
+   "mark_bidC": 18,
+   "mark_pnl": -1.96
   },
   {
    "id": "B_loose-KMIA-2026-12-07",
@@ -199,8 +199,8 @@
    "qpf": 0,
    "hours_left": 24,
    "why": "v2 10%, NWS 20%, ensemble 95%, amount 0.00 in; fair 90¢ vs ask 75¢",
-   "mark_bidC": 72,
-   "mark_pnl": -0.57
+   "mark_bidC": 69,
+   "mark_pnl": -0.96
   },
   {
    "id": "B_loose-KPIT-2026-12-07",
@@ -837,8 +837,8 @@
    "qpf": 0,
    "hours_left": 10,
    "why": "v2 1%, NWS 9%, ensemble 79%, amount 0.00 in; fair 99¢ vs ask 67¢",
-   "mark_bidC": 72,
-   "mark_pnl": 0.48
+   "mark_bidC": 69,
+   "mark_pnl": 0.06
   },
   {
    "id": "B_loose_exit-KSEA-2026-12-07",
@@ -959,8 +959,8 @@
    "qpf": 0.055,
    "hours_left": 12.8,
    "why": "v2 94%, NWS 99%, ensemble 100%, amount 0.05 in; fair 94¢ vs ask 73¢",
-   "mark_bidC": 76,
-   "mark_pnl": 0.21
+   "mark_bidC": 81,
+   "mark_pnl": 0.86
   },
   {
    "id": "A_careful_exit-KSEA-2026-12-07",
@@ -1326,7 +1326,7 @@
   }
  },
  "lastSummary": "2026-12-07",
- "runs": 22,
+ "runs": 23,
  "lastSnapSlot": "2026-12-07T20:30",
  "metarSeen": {
   "KSFO": {
@@ -3735,6 +3735,11 @@
    "1796675760": {
     "obsTime": 1796675760,
     "rawOb": "SPECI KJAX 072036Z 24007KT 2SM +RA BR SCT030 BKN065 BKN110 OVC250 23/22 A2995 RMK AO2 RAB07 P0005 T02330222 $",
+    "metarType": "SPECI"
+   },
+   "1796676180": {
+    "obsTime": 1796676180,
+    "rawOb": "SPECI KJAX 072043Z 23007KT 4SM RA BR SCT030 BKN065 BKN110 OVC250 23/22 A2996 RMK AO2 RAB07 P0012 T02330217 $",
     "metarType": "SPECI"
    }
   },
