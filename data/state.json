@@ -24,7 +24,7 @@
    "ens": 83,
    "qpf": 0.023,
    "hours_left": 24,
-   "why": "v2 55%, NWS 60%, ensemble 83%, amount 0.02 in; fair 55¢ vs ask 39¢",
+   "why": "v2 55%, NWS 60%, ensemble 83%, amount 0.02 in; fair 55\u00a2 vs ask 39\u00a2",
    "mark_bidC": 0,
    "mark_pnl": -10.17
   },
@@ -52,7 +52,7 @@
    "ens": 95,
    "qpf": 0.12,
    "hours_left": 24,
-   "why": "v2 45%, NWS 41%, ensemble 95%, amount 0.12 in; fair 45¢ vs ask 31¢",
+   "why": "v2 45%, NWS 41%, ensemble 95%, amount 0.12 in; fair 45\u00a2 vs ask 31\u00a2",
    "mark_bidC": 0,
    "mark_pnl": -10.4
   },
@@ -80,7 +80,7 @@
    "ens": 98,
    "qpf": 0.06,
    "hours_left": 24,
-   "why": "v2 83%, NWS 73%, ensemble 98%, amount 0.06 in; fair 17¢ vs ask 4¢",
+   "why": "v2 83%, NWS 73%, ensemble 98%, amount 0.06 in; fair 17\u00a2 vs ask 4\u00a2",
    "mark_bidC": 0,
    "mark_pnl": -10.68
   },
@@ -108,7 +108,7 @@
    "ens": 38,
    "qpf": 0,
    "hours_left": 6.3,
-   "why": "v2 6%, NWS 15%, ensemble 38%, amount 0.00 in; fair 94¢ vs ask 82¢",
+   "why": "v2 6%, NWS 15%, ensemble 38%, amount 0.00 in; fair 94\u00a2 vs ask 82\u00a2",
    "mark_bidC": 0,
    "mark_pnl": -9.97,
    "cli": "0.02",
@@ -139,7 +139,7 @@
    "ens": 83,
    "qpf": 0,
    "hours_left": 3.3,
-   "why": "v2 19%, NWS 18%, ensemble 83%, amount 0.00 in; fair 19¢ vs ask 7¢",
+   "why": "v2 19%, NWS 18%, ensemble 83%, amount 0.00 in; fair 19\u00a2 vs ask 7\u00a2",
    "mark_bidC": 0,
    "mark_pnl": -10.59,
    "cli": "0.00",
@@ -170,7 +170,7 @@
    "ens": 100,
    "qpf": 0.017,
    "hours_left": 24,
-   "why": "v2 68%, NWS 50%, ensemble 100%, amount 0.02 in; fair 32¢ vs ask 21¢",
+   "why": "v2 68%, NWS 50%, ensemble 100%, amount 0.02 in; fair 32\u00a2 vs ask 21\u00a2",
    "mark_bidC": 21,
    "mark_pnl": -0.55
   },
@@ -198,7 +198,7 @@
    "ens": 95,
    "qpf": 0,
    "hours_left": 24,
-   "why": "v2 10%, NWS 20%, ensemble 95%, amount 0.00 in; fair 90¢ vs ask 75¢",
+   "why": "v2 10%, NWS 20%, ensemble 95%, amount 0.00 in; fair 90\u00a2 vs ask 75\u00a2",
    "mark_bidC": 73,
    "mark_pnl": -0.44
   },
@@ -226,7 +226,7 @@
    "ens": 100,
    "qpf": 0.09,
    "hours_left": 24,
-   "why": "v2 85%, NWS 99%, ensemble 100%, amount 0.09 in; fair 15¢ vs ask 3¢",
+   "why": "v2 85%, NWS 99%, ensemble 100%, amount 0.09 in; fair 15\u00a2 vs ask 3\u00a2",
    "mark_bidC": 0,
    "mark_pnl": -10.67
   },
@@ -254,14 +254,14 @@
    "ens": 29,
    "qpf": 0.008,
    "hours_left": 24,
-   "why": "v2 2%, NWS 6%, ensemble 29%, amount 0.01 in; fair 98¢ vs ask 90¢",
+   "why": "v2 2%, NWS 6%, ensemble 29%, amount 0.01 in; fair 98\u00a2 vs ask 90\u00a2",
    "mark_bidC": 99,
    "mark_pnl": 0.92
   },
   {
    "id": "C_snipe-KOKC-2026-12-06",
    "book": "C_snipe",
-   "status": "lost",
+   "status": "void",
    "opened_utc": "2026-12-07T04:49:54.443Z",
    "opened_ct": "Dec 6, 10:49 PM CT",
    "opened_ct_date": "2026-12-06",
@@ -282,17 +282,17 @@
    "ens": 0,
    "qpf": 0,
    "hours_left": 1.2,
-   "why": "1.2 h left, nothing measured, v2 1%, NWS 0%",
+   "why": "1.2 h left, nothing measured, v2 1%, NWS 0% [VOID: bot bug, rain already measured earlier in the day was missed; fixed Dec 7]",
    "mark_bidC": 0,
    "mark_pnl": -10.7,
    "cli": "0.01",
    "settled_utc": "2026-12-07T08:50:33.592Z",
-   "pnl": -10.7
+   "pnl": 0
   },
   {
    "id": "C_snipe-KMSP-2026-12-06",
    "book": "C_snipe",
-   "status": "lost",
+   "status": "void",
    "opened_utc": "2026-12-07T04:49:54.443Z",
    "opened_ct": "Dec 6, 10:49 PM CT",
    "opened_ct_date": "2026-12-06",
@@ -313,17 +313,17 @@
    "ens": 0,
    "qpf": 0,
    "hours_left": 1.2,
-   "why": "1.2 h left, nothing measured, v2 1%, NWS 0%",
+   "why": "1.2 h left, nothing measured, v2 1%, NWS 0% [VOID: bot bug, rain already measured earlier in the day was missed; fixed Dec 7]",
    "mark_bidC": 0,
    "mark_pnl": -10.7,
    "cli": "0.01",
    "settled_utc": "2026-12-07T07:08:36.390Z",
-   "pnl": -10.7
+   "pnl": 0
   },
   {
    "id": "C_snipe-KDFW-2026-12-06",
    "book": "C_snipe",
-   "status": "lost",
+   "status": "void",
    "opened_utc": "2026-12-07T04:49:54.443Z",
    "opened_ct": "Dec 6, 10:49 PM CT",
    "opened_ct_date": "2026-12-06",
@@ -344,17 +344,17 @@
    "ens": 0,
    "qpf": 0,
    "hours_left": 1.2,
-   "why": "1.2 h left, nothing measured, v2 1%, NWS 0%",
+   "why": "1.2 h left, nothing measured, v2 1%, NWS 0% [VOID: bot bug, rain already measured earlier in the day was missed; fixed Dec 7]",
    "mark_bidC": 0,
    "mark_pnl": -10.7,
    "cli": "0.05",
    "settled_utc": "2026-12-07T07:08:36.390Z",
-   "pnl": -10.7
+   "pnl": 0
   },
   {
    "id": "C_snipe-KCLL-2026-12-06",
    "book": "C_snipe",
-   "status": "lost",
+   "status": "void",
    "opened_utc": "2026-12-07T04:49:54.443Z",
    "opened_ct": "Dec 6, 10:49 PM CT",
    "opened_ct_date": "2026-12-06",
@@ -375,17 +375,17 @@
    "ens": 0,
    "qpf": 0,
    "hours_left": 1.2,
-   "why": "1.2 h left, nothing measured, v2 1%, NWS 0%",
+   "why": "1.2 h left, nothing measured, v2 1%, NWS 0% [VOID: bot bug, rain already measured earlier in the day was missed; fixed Dec 7]",
    "mark_bidC": 0,
    "mark_pnl": -10.7,
    "cli": "0.11",
    "settled_utc": "2026-12-07T08:50:33.592Z",
-   "pnl": -10.7
+   "pnl": 0
   },
   {
    "id": "C_snipe-KAUS-2026-12-06",
    "book": "C_snipe",
-   "status": "lost",
+   "status": "void",
    "opened_utc": "2026-12-07T04:49:54.443Z",
    "opened_ct": "Dec 6, 10:49 PM CT",
    "opened_ct_date": "2026-12-06",
@@ -406,12 +406,12 @@
    "ens": 0,
    "qpf": 0,
    "hours_left": 1.2,
-   "why": "1.2 h left, nothing measured, v2 1%, NWS 0%",
+   "why": "1.2 h left, nothing measured, v2 1%, NWS 0% [VOID: bot bug, rain already measured earlier in the day was missed; fixed Dec 7]",
    "mark_bidC": 0,
    "mark_pnl": -10.7,
    "cli": "0.08",
    "settled_utc": "2026-12-07T08:50:33.592Z",
-   "pnl": -10.7
+   "pnl": 0
   },
   {
    "id": "B_loose-KTPA-2026-12-07",
@@ -437,7 +437,7 @@
    "ens": 68,
    "qpf": 0,
    "hours_left": 23.1,
-   "why": "v2 3%, NWS 13%, ensemble 68%, amount 0.00 in; fair 97¢ vs ask 84¢",
+   "why": "v2 3%, NWS 13%, ensemble 68%, amount 0.00 in; fair 97\u00a2 vs ask 84\u00a2",
    "mark_bidC": 87,
    "mark_pnl": 0.22
   },
@@ -465,7 +465,7 @@
    "ens": 74,
    "qpf": 0,
    "hours_left": 23.1,
-   "why": "v2 17%, NWS 32%, ensemble 74%, amount 0.00 in; fair 83¢ vs ask 73¢",
+   "why": "v2 17%, NWS 32%, ensemble 74%, amount 0.00 in; fair 83\u00a2 vs ask 73\u00a2",
    "mark_bidC": 0,
    "mark_pnl": -9.67
   },
@@ -493,14 +493,14 @@
    "ens": 0,
    "qpf": 0,
    "hours_left": 24,
-   "why": "v2 1%, NWS 13%, ensemble 0%, amount 0.00 in; fair 99¢ vs ask 91¢",
+   "why": "v2 1%, NWS 13%, ensemble 0%, amount 0.00 in; fair 99\u00a2 vs ask 91\u00a2",
    "mark_bidC": 99,
    "mark_pnl": 0.74
   },
   {
    "id": "C_snipe-KHOU-2026-12-06",
    "book": "C_snipe",
-   "status": "lost",
+   "status": "void",
    "opened_utc": "2026-12-07T05:55:11.783Z",
    "opened_ct": "Dec 6, 11:55 PM CT",
    "opened_ct_date": "2026-12-06",
@@ -521,17 +521,17 @@
    "ens": 0,
    "qpf": 0,
    "hours_left": 0.1,
-   "why": "0.1 h left, nothing measured, v2 1%, NWS 0%",
+   "why": "0.1 h left, nothing measured, v2 1%, NWS 0% [VOID: bot bug, rain already measured earlier in the day was missed; fixed Dec 7]",
    "mark_bidC": 0,
    "mark_pnl": -10.7,
    "cli": "0.09",
    "settled_utc": "2026-12-07T08:50:33.592Z",
-   "pnl": -10.7
+   "pnl": 0
   },
   {
    "id": "C_snipe-KDEN-2026-12-06",
    "book": "C_snipe",
-   "status": "lost",
+   "status": "void",
    "opened_utc": "2026-12-07T05:55:11.783Z",
    "opened_ct": "Dec 6, 11:55 PM CT",
    "opened_ct_date": "2026-12-06",
@@ -552,12 +552,12 @@
    "ens": 0,
    "qpf": 0,
    "hours_left": 1.1,
-   "why": "1.1 h left, nothing measured, v2 1%, NWS 3%",
+   "why": "1.1 h left, nothing measured, v2 1%, NWS 3% [VOID: bot bug, rain already measured earlier in the day was missed; fixed Dec 7]",
    "mark_bidC": 0,
    "mark_pnl": -10.7,
    "cli": "0.02",
    "settled_utc": "2026-12-07T08:50:33.592Z",
-   "pnl": -10.7
+   "pnl": 0
   },
   {
    "id": "B_loose-KDTW-2026-12-07",
@@ -583,7 +583,7 @@
    "ens": 11,
    "qpf": 0,
    "hours_left": 21.9,
-   "why": "v2 1%, NWS 7%, ensemble 11%, amount 0.00 in; fair 99¢ vs ask 91¢",
+   "why": "v2 1%, NWS 7%, ensemble 11%, amount 0.00 in; fair 99\u00a2 vs ask 91\u00a2",
    "mark_bidC": 0,
    "mark_pnl": -9.16
   },
@@ -611,7 +611,7 @@
    "ens": 34,
    "qpf": 0,
    "hours_left": 24,
-   "why": "v2 6%, NWS 16%, ensemble 34%, amount 0.00 in; fair 94¢ vs ask 78¢",
+   "why": "v2 6%, NWS 16%, ensemble 34%, amount 0.00 in; fair 94\u00a2 vs ask 78\u00a2",
    "mark_bidC": 76,
    "mark_pnl": -0.39
   },
@@ -639,7 +639,7 @@
    "ens": 54,
    "qpf": 0,
    "hours_left": 24,
-   "why": "v2 15%, NWS 14%, ensemble 54%, amount 0.00 in; fair 85¢ vs ask 72¢",
+   "why": "v2 15%, NWS 14%, ensemble 54%, amount 0.00 in; fair 85\u00a2 vs ask 72\u00a2",
    "mark_bidC": 68,
    "mark_pnl": -0.71
   },
@@ -667,7 +667,7 @@
    "ens": 61,
    "qpf": 0,
    "hours_left": 24,
-   "why": "v2 1%, NWS 5%, ensemble 61%, amount 0.00 in; fair 99¢ vs ask 89¢",
+   "why": "v2 1%, NWS 5%, ensemble 61%, amount 0.00 in; fair 99\u00a2 vs ask 89\u00a2",
    "mark_bidC": 89,
    "mark_pnl": -0.08
   },
@@ -695,7 +695,7 @@
    "ens": 49,
    "qpf": 0,
    "hours_left": 24,
-   "why": "v2 15%, NWS 16%, ensemble 49%, amount 0.00 in; fair 85¢ vs ask 77¢",
+   "why": "v2 15%, NWS 16%, ensemble 49%, amount 0.00 in; fair 85\u00a2 vs ask 77\u00a2",
    "mark_bidC": 75,
    "mark_pnl": -0.39
   },
@@ -723,7 +723,7 @@
    "ens": 50,
    "qpf": 0.01,
    "hours_left": 24,
-   "why": "v2 6%, NWS 16%, ensemble 50%, amount 0.01 in; fair 94¢ vs ask 86¢",
+   "why": "v2 6%, NWS 16%, ensemble 50%, amount 0.01 in; fair 94\u00a2 vs ask 86\u00a2",
    "mark_bidC": 88,
    "mark_pnl": 0.12
   },
@@ -751,7 +751,7 @@
    "ens": 46,
    "qpf": 0,
    "hours_left": 24,
-   "why": "v2 13%, NWS 16%, ensemble 46%, amount 0.00 in; fair 84¢ vs ask 74¢",
+   "why": "v2 13%, NWS 16%, ensemble 46%, amount 0.00 in; fair 84\u00a2 vs ask 74\u00a2",
    "mark_bidC": 75,
    "mark_pnl": -0.05
   },
@@ -779,7 +779,7 @@
    "ens": 93,
    "qpf": 0.02,
    "hours_left": 24,
-   "why": "v2 22%, NWS 38%, ensemble 93%, amount 0.02 in; fair 78¢ vs ask 70¢",
+   "why": "v2 22%, NWS 38%, ensemble 93%, amount 0.02 in; fair 78\u00a2 vs ask 70\u00a2",
    "mark_bidC": 69,
    "mark_pnl": -0.35
   },
@@ -807,7 +807,7 @@
    "ens": 21,
    "qpf": 0,
    "hours_left": 24,
-   "why": "v2 4%, NWS 9%, ensemble 21%, amount 0.00 in; fair 96¢ vs ask 88¢",
+   "why": "v2 4%, NWS 9%, ensemble 21%, amount 0.00 in; fair 96\u00a2 vs ask 88\u00a2",
    "mark_bidC": 87,
    "mark_pnl": -0.2
   }

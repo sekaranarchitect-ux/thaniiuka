@@ -1,7 +1,7 @@
 # Rain paper bot
 
 A fully automatic **paper-trading** bot for Kalshi's daily "Where will it rain?" markets.
-It reads Kalshi prices and the weather data by itself every 10 minutes, decides what it *would* buy, settles each trade from the official NWS climate report the next morning, and messages your phone. **It never places a real order and needs no Kalshi login.**
+It reads Kalshi prices and the weather data by itself every 5 minutes (in 28-minute jobs started twice an hour), decides what it *would* buy, settles each trade from the official NWS climate report the next morning, and messages your phone. **It never places a real order and needs no Kalshi login.**
 
 Results: **SUMMARY.md** (front page of the repository) · every trade: `data/trades.csv` · every Kalshi price it saw, every half hour: `data/prices/`.
 

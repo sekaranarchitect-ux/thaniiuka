@@ -19,7 +19,17 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
 
   /* 1. prices and data */
   const [markets, grids] = await Promise.all([kalshiMarkets(status).catch(e => { status.kalshi = "failed: " + e.message; return {}; }), nwsGrids(state.cache, status)]);
-  const [om, mets] = await Promise.all([openMeteo(state.cache, status), metars(status)]);
+  const [om, metsNow] = await Promise.all([openMeteo(state.cache, status), metars(status)]);
+  // The airport-report feed only returns the most recent hours, so earlier rain drops out of it during the day.
+  // Keep every report seen in the last 48 h (by station and time) and add up from that memory instead.
+  state.metarSeen ||= {};
+  const keepAfter = now.getTime() / 1000 - 48 * 3600;
+  for (const [st, list] of Object.entries(metsNow)) {
+    const mem = state.metarSeen[st] ||= {};
+    for (const r of list) if (r.obsTime && r.rawOb) mem[r.obsTime] = { obsTime: r.obsTime, rawOb: r.rawOb, metarType: r.metarType };
+  }
+  for (const st of Object.keys(state.metarSeen)) for (const t of Object.keys(state.metarSeen[st])) if (+t < keepAfter) delete state.metarSeen[st][t];
+  const mets = Object.fromEntries(Object.entries(state.metarSeen).map(([st, m]) => [st, Object.values(m)]));
   log("sources", JSON.stringify(status));
 
   /* 2. assess every open market for today / tomorrow (each city's own calendar) */

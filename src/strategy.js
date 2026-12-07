@@ -35,6 +35,8 @@ function snipe(book, m, f, meas, isToday) {
   if (meas.total >= book.min_measured_in && m.yesAsk != null && m.yesAsk <= book.max_yes_ask && m.yesAsk > 0)
     return { side: "YES", priceC: m.yesAsk, fair: 98, edge: 98 - m.yesAsk, why: `${meas.total.toFixed(2)} in already measured at the airport` };
   const quiet = meas.total < 0.005 && !(meas.lastRainT && (f.now ?? Date.now()) - meas.lastRainT < 2 * 3600e3);
+  // Safety check: if the market already prices rain as likely (YES bid 30¢+), it probably knows of rain we missed. Stay out.
+  if (m.yesBid != null && m.yesBid >= 30) return null;
   if (quiet && f.hoursLeft <= book.late_no_hours_left && f.v2 != null && f.v2 <= book.late_no_max_chance &&
       (f.nws ?? 0) <= book.late_no_max_chance && m.noAsk != null && m.noAsk <= book.max_no_ask && m.noAsk > 0)
     return { side: "NO", priceC: m.noAsk, fair: 100 - f.v2, edge: 100 - f.v2 - m.noAsk, why: `${f.hoursLeft.toFixed(1)} h left, nothing measured, v2 ${f.v2}%, NWS ${f.nws}%` };

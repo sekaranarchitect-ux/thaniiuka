@@ -2,7 +2,8 @@ name: Rain paper bot
 
 on:
   schedule:
-    - cron: "*/10 * * * *"      # every 10 minutes (GitHub may run it a few minutes late)
+    - cron: "*/30 * * * *"      # starts a 28-minute job twice an hour; inside it the bot runs every 5 minutes
+                                 # (GitHub often starts scheduled jobs late, so one long job beats many short ones)
   workflow_dispatch: {}          # "Run workflow" button for a manual run
 
 permissions:
@@ -15,7 +16,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
 
@@ -34,17 +35,21 @@ jobs:
           key: om-${{ steps.hour.outputs.h }}
           restore-keys: om-
 
-      - name: Run the bot (paper trading only)
+      - name: Run the bot every 5 minutes for 28 minutes (paper trading only)
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-        run: node src/bot.js
-
-      - name: Save results
         run: |
           git config user.name "rain-paper-bot"
           git config user.email "rain-paper-bot@users.noreply.github.com"
-          git add data SUMMARY.md
-          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
-          git commit -m "Paper bot run $(date -u +%Y-%m-%dT%H:%MZ)"
-          for i in 1 2 3; do git pull --rebase --quiet && git push --quiet && exit 0; sleep 5; done
-          exit 1
+          end=$(( $(date +%s) + 28*60 ))
+          while :; do
+            git pull --rebase --quiet || true
+            node src/bot.js || echo "run failed, will retry next round"
+            git add data SUMMARY.md
+            if ! git diff --cached --quiet; then
+              git commit -q -m "Paper bot run $(date -u +%Y-%m-%dT%H:%MZ)"
+              for i in 1 2 3; do git pull --rebase --quiet && git push --quiet && break; sleep 5; done
+            fi
+            [ $(( $(date +%s) + 5*60 )) -lt $end ] || break
+            sleep $(( 5*60 - 30 ))
+          done
