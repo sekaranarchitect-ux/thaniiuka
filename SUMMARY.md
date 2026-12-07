@@ -1,13 +1,13 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 7, 3:05 PM CT. Runs so far: 27.
+Paper trading only: no real orders. Updated Dec 7, 3:49 PM CT. Runs so far: 28.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
-| A_careful | 2 | 0 | 0 | — | $0.00 | — | 2 ($19.47) | $1.20 |
+| A_careful | 2 | 0 | 0 | — | $0.00 | — | 2 ($19.47) | $1.46 |
 | A_careful_exit | 1 | 1 | 1 | 100% | $0.04 | 0.4% | 0 ($0.00) | $0.00 |
-| B_loose | 20 | 2 | 0 | 0% | $-20.56 | -100.0% | 18 ($177.24) | $-59.92 |
-| B_loose_exit | 6 | 1 | 0 | 0% | $-0.66 | -6.6% | 5 ($49.02) | $0.38 |
+| B_loose | 20 | 2 | 0 | 0% | $-20.56 | -100.0% | 18 ($177.24) | $-60.81 |
+| B_loose_exit | 6 | 1 | 0 | 0% | $-0.66 | -6.6% | 5 ($49.02) | $0.97 |
 | C_snipe | 7 | 0 | 0 | — | $0.00 | — | 0 ($0.00) | $0.00 |
 
 ## Open positions
@@ -48,5 +48,11 @@ Paper trading only: no real orders. Updated Dec 7, 3:05 PM CT. Runs so far: 27.
 | B_loose_exit | Seattle | 2026-12-07 | YES | 75¢ | sold early at 72.8¢ | sold | $-0.66 |
 | B_loose | Seattle | 2026-12-06 | NO | 82¢ | 0.02 in | lost | $-9.97 |
 | B_loose | Providence | 2026-12-06 | YES | 7¢ | 0.00 in | lost | $-10.59 |
+
+## Scoreboard: our model vs NWS vs the market
+
+Every city, recorded at 7 PM Central the evening before and 9 AM Central on the day, scored against the official result. Brier score: lower is better (0 = perfect). "Hit" = right side of 50%.
+
+No finished city-days yet. The first scores appear the morning after the first 7 PM recording.
 
 Full detail: data/trades.csv. Every Kalshi price the bot saw: data/prices/.
