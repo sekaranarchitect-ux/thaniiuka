@@ -2,6 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fmtCT } from "./util.js";
+import { scoreboard } from "./research.js";
 
 export const DATA = process.env.BOT_DATA || path.resolve("data");
 const f = p => path.join(DATA, p);
@@ -60,6 +61,37 @@ export function summaryMd(state, now) {
   if (!last.length) L.push(`None yet. Trades settle the morning after their market day, from the official NWS climate report.`);
   else { L.push(`| Book | City | Day | Side | Price | Official report | Result | Profit |`, `|---|---|---|---|---|---|---|---|`);
     last.forEach(t => L.push(`| ${t.book} | ${t.city} | ${t.market_date} | ${t.side} | ${t.priceC}¢ | ${t.status === "sold" ? "sold early at " + t.sold_bidC + "¢" : t.cli + " in"} | ${t.status} | $${t.pnl.toFixed(2)} |`)); }
+  // Scoreboard: is our model more accurate than NWS and the market price?
+  const sb = scoreboard(state);
+  L.push(``, `## Scoreboard: our model vs NWS vs the market`, ``,
+    `Every city, recorded at 7 PM Central the evening before and 9 AM Central on the day, scored against the official result. Brier score: lower is better (0 = perfect). "Hit" = right side of 50%.`, ``);
+  if (!sb.n) L.push(`No finished city-days yet. The first scores appear the morning after the first 7 PM recording.`);
+  else {
+    const f3 = v => v == null ? "—" : v.toFixed(3), pc = v => v == null ? "—" : Math.round(100 * v) + "%";
+    L.push(`| When | City-days | Brier v2 | Brier NWS | Brier market | Hit v2 | Hit NWS | Hit market |`, `|---|---|---|---|---|---|---|---|`);
+    for (const [k, lab] of [["eve", "7 PM evening before"], ["morn", "9 AM same day"], ["all", "Both"]]) {
+      const a = sb.bySlot[k]; if (!a) continue;
+      L.push(`| ${lab} | ${a.n} | ${f3(a.v2)} | ${f3(a.nws)} | ${f3(a.mkt)} | ${pc(a.hv2)} | ${pc(a.hnws)} | ${pc(a.hmkt)} |`);
+    }
+    const cs = sb.cities.filter(c => c.n >= 2).map(c => ({ ...c, gain: c.mkt - c.v2 })).sort((a, b) => b.gain - a.gain);
+    if (cs.length) {
+      L.push(``, `**Where our model beats the market most** (positive = v2 better than the market price):`, ``, `| City | City-days | Brier v2 | Brier market | v2 better by |`, `|---|---|---|---|---|`);
+      [...cs.slice(0, 5), ...(cs.length > 10 ? [{ city: "…" }] : []), ...cs.slice(Math.max(5, cs.length - 5))].forEach(c =>
+        L.push(c.city === "…" ? `| … | | | | |` : `| ${c.city} | ${c.n} | ${f3(c.v2)} | ${f3(c.mkt)} | ${c.gain >= 0 ? "+" : ""}${c.gain.toFixed(3)} |`));
+    }
+  }
+  // D_all research account by time slot and city
+  const ra = state.trades.filter(t => t.slot && (t.status === "won" || t.status === "lost"));
+  if (ra.length) {
+    const sum = list => ({ n: list.length, pnl: list.reduce((s, t) => s + t.pnl, 0), stake: list.reduce((s, t) => s + t.cost + t.fee, 0), won: list.filter(t => t.status === "won").length });
+    L.push(``, `## Research bets (D_all, $1 each)`, ``, `| Group | Bets | Won | Profit | Return |`, `|---|---|---|---|---|`);
+    const row = (lab, x) => L.push(`| ${lab} | ${x.n} | ${x.won} | $${x.pnl.toFixed(2)} | ${x.stake ? (100 * x.pnl / x.stake).toFixed(1) + "%" : "—"} |`);
+    row("All", sum(ra)); row("7 PM evening before", sum(ra.filter(t => t.slot === "eve"))); row("9 AM same day", sum(ra.filter(t => t.slot === "morn")));
+    row("Bought YES", sum(ra.filter(t => t.side === "YES"))); row("Bought NO", sum(ra.filter(t => t.side === "NO")));
+    row("Edge under 10 pts", sum(ra.filter(t => t.edge < 10))); row("Edge 10+ pts", sum(ra.filter(t => t.edge >= 10)));
+    const byCity = [...new Set(ra.map(t => t.city))].map(c => ({ c, ...sum(ra.filter(t => t.city === c)) })).sort((a, b) => b.pnl - a.pnl);
+    L.push(``, `Best cities: ${byCity.slice(0, 5).map(x => `${x.c} $${x.pnl.toFixed(2)}`).join(", ")}. Worst: ${byCity.slice(-5).reverse().map(x => `${x.c} $${x.pnl.toFixed(2)}`).join(", ")}.`);
+  }
   L.push(``, `Full detail: data/trades.csv. Every Kalshi price the bot saw: data/prices/.`);
   return L.join("\n") + "\n";
 }

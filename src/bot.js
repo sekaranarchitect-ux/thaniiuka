@@ -8,6 +8,7 @@ import { kalshiMarkets, nwsGrids, openMeteo, metars, measuredSince, getCLIs, ord
 import { assess } from "./model.js";
 import { decide, feeFor, contractsFor, wins, pnlOf, exitCheck, fillBuy, fillSell } from "./strategy.js";
 import { loadState, saveAll, bookStats } from "./ledger.js";
+import { researchSlot, recordCalls, researchTrades, fetchOutcomes } from "./research.js";
 import { notify } from "./notify.js";
 
 export async function run({ now = new Date(), configPath = path.resolve("config.json") } = {}) {
@@ -67,8 +68,14 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
   /* 3. paper trades */
   const fresh = [];
   const todayCT = dateKeyOf(now, "America/Chicago");
+  const slot = researchSlot(now);
+  if (slot) recordCalls(state, seen, slot, now);
   for (const [book, rules] of Object.entries(cfg.books)) {
     if (!rules.enabled) continue;
+    if (rules.type === "research") {
+      if (slot) { const r = researchTrades(book, rules, seen, slot, state, now, cfg); state.trades.push(...r); status[book] = `${r.length} research bets`; }
+      continue;
+    }
     const already = new Set(state.trades.filter(t => t.book === book).map(t => t.city + "|" + t.market_date));
     let dayCount = state.trades.filter(t => t.book === book && t.opened_ct_date === todayCT).length;
     const cands = [];
@@ -141,13 +148,23 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
     } else if (now - new Date(t.opened_utc) > 5 * 86400e3) { t.status = "unsettled"; t.pnl = 0; }
   }
 
+  /* 5b. once a day, fetch official results for every recorded city-day (for the scoreboard) */
+  if (localParts(now, "America/Chicago").h >= 9 && state.lastOutcomes !== todayCT) {
+    const n = await fetchOutcomes(state, now).catch(e => { console.error("outcomes failed", e.message); return -1; });
+    if (n >= 0) state.lastOutcomes = todayCT;
+    status.outcomes = n;
+  }
+
   /* 6. save and tell the phone */
   // keep the price log to one snapshot per half hour (the first run after :00 and :30) so the files stay small
-  const slot = now.toISOString().slice(0, 13) + (now.getUTCMinutes() < 30 ? ":00" : ":30");
-  const keepSnap = state.lastSnapSlot !== slot; if (keepSnap) state.lastSnapSlot = slot;
+  const snapSlot = now.toISOString().slice(0, 13) + (now.getUTCMinutes() < 30 ? ":00" : ":30");
+  const keepSnap = state.lastSnapSlot !== snapSlot; if (keepSnap) state.lastSnapSlot = snapSlot;
   saveAll(state, keepSnap ? snap : [], now);
   const topic = process.env.NTFY_TOPIC;
   if (topic) {
+    const research = state.trades.filter(t => t.opened_utc === now.toISOString() && cfg.books[t.book] && cfg.books[t.book].type === "research");
+    if (research.length) await notify(topic, `🤖 Paper bot: ${research.length} research bets ($1 each)`,
+      `${research.filter(t => t.side === "YES").length} YES, ${research.filter(t => t.side === "NO").length} NO at the ${research[0].slot === "eve" ? "7 PM" : "9 AM"} check. Used only to measure where our model beats the market.`, "min");
     if (fresh.length) await notify(topic, `🤖 Paper bot: ${fresh.length} new paper trade${fresh.length > 1 ? "s" : ""}`,
       fresh.map(t => `${t.book}: ${t.city} ${t.market_date} ${t.side} at ${t.priceC}¢ ×${t.contracts} (edge +${t.edge}) — ${t.why}`).join("\n") + "\n\nPaper only, no real money.");
     if (sold.length) await notify(topic, `🤖 Paper bot: sold ${sold.length} early`,

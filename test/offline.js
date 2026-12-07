@@ -75,7 +75,7 @@ globalThis.fetch = async (url, opts = {}) => {
   }
   if ((m = /\/products\/types\/CLI\/locations\/(\w+)$/.exec(u.pathname))) return j({ "@graph": [{ id: "cli-" + m[1], issuanceTime: NOW.toISOString() }] });
   if ((m = /\/products\/cli-(\w+)$/.exec(u.pathname))) {
-    const [y, mo, d] = dk(-1).split("-");
+    const [y, mo, d] = (globalThis.CLI_DATE || dk(-1)).split("-");
     const mon = ["JANUARY","FEBRUARY","MARCH","APRIL","MAY","JUNE","JULY","AUGUST","SEPTEMBER","OCTOBER","NOVEMBER","DECEMBER"][+mo - 1];
     return j({ issuanceTime: NOW.toISOString(), productText: `CLIMATE SUMMARY FOR ${mon} ${+d} ${y}\n...\nPRECIPITATION (IN)\n  YESTERDAY        0.12   0.10\n` });
   }
@@ -121,5 +121,21 @@ console.log("exit:", dx.status, dx.sold_bidC, dx.pnl, dx.sell_why);
 assert.equal(dx.status, "sold"); assert.equal(dx.sold_bidC, 60); assert.equal(dp.status, "open", "book without exits keeps holding");
 assert.ok(sent.some(s => /sold .* early/.test(s.title)), "sold message sent");
 console.log("\n" + fs.readFileSync(path.join(tmp, "SUMMARY.md"), "utf8").split("\n").slice(0, 12).join("\n"));
+// research account: 7:10 PM Central records every city for tomorrow and places $1 bets
+const rEve = await run({ now: new Date("2026-12-07T01:10:00Z"), configPath: path.join(tmp, "config.json") });
+let st3 = JSON.parse(fs.readFileSync(path.join(tmp, "data", "state.json"), "utf8"));
+const dall = st3.trades.filter(t => t.book === "D_all");
+console.log("research:", rEve.status.D_all, "| calls recorded:", Object.values(st3.calls).filter(c => c.eve).length);
+assert.ok(dall.length > 0 && dall.every(t => t.slot === "eve" && t.market_date === dk(1) && t.cost <= 1.01), "D_all bets are $1, for tomorrow, at the 7 PM slot");
+const again = await run({ now: new Date("2026-12-07T01:20:00Z"), configPath: path.join(tmp, "config.json") });
+assert.equal(JSON.parse(fs.readFileSync(path.join(tmp, "data", "state.json"), "utf8")).trades.filter(t => t.book === "D_all").length, dall.length, "one research bet per city per slot");
+// next morning after 9 AM: official results for every recorded city, research bets settle, scoreboard appears
+globalThis.CLI_DATE = dk(1);
+await run({ now: new Date("2026-12-08T16:00:00Z"), configPath: path.join(tmp, "config.json") });
+st3 = JSON.parse(fs.readFileSync(path.join(tmp, "data", "state.json"), "utf8"));
+console.log("outcomes:", Object.keys(st3.outcomes).length, "| D_all settled:", st3.trades.filter(t => t.book === "D_all" && t.status !== "open").length);
+const md = fs.readFileSync(path.join(tmp, "SUMMARY.md"), "utf8");
+assert.ok(/## Scoreboard/.test(md) && /7 PM evening before \| \d+/.test(md) && /## Research bets/.test(md), "scoreboard and research tables in SUMMARY.md");
+console.log(md.slice(md.indexOf("## Scoreboard")).split("\n").slice(0, 24).join("\n"));
 console.log("\nALL OFFLINE CHECKS PASSED");
 process.chdir(cwd);

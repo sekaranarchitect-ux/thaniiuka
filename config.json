@@ -70,6 +70,13 @@
       "late_no_hours_left": 2,
       "late_no_max_chance": 5,
       "max_no_ask": 95
+    },
+    "D_all": {
+      "_what": "Research account: at 7 PM Central (for tomorrow) and 9 AM Central (for today), a $1 paper bet on every city where our chance differs from the market midpoint by 3+ points, on our side, only if the order book offers a price below our own value. Measures where our model makes money.",
+      "enabled": true,
+      "type": "research",
+      "stake_dollars": 1,
+      "min_diff": 3
     }
   }
 }
