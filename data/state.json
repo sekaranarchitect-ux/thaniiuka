@@ -25,8 +25,8 @@
    "qpf": 0.023,
    "hours_left": 24,
    "why": "v2 55%, NWS 60%, ensemble 83%, amount 0.02 in; fair 55¢ vs ask 39¢",
-   "mark_bidC": 20,
-   "mark_pnl": -5.17
+   "mark_bidC": 17,
+   "mark_pnl": -5.92
   },
   {
    "id": "B_loose-KATL-2026-12-07",
@@ -53,8 +53,8 @@
    "qpf": 0.12,
    "hours_left": 24,
    "why": "v2 45%, NWS 41%, ensemble 95%, amount 0.12 in; fair 45¢ vs ask 31¢",
-   "mark_bidC": 12,
-   "mark_pnl": -6.56
+   "mark_bidC": 3,
+   "mark_pnl": -9.44
   },
   {
    "id": "B_loose-KCMH-2026-12-07",
@@ -196,8 +196,8 @@
    "qpf": 0,
    "hours_left": 24,
    "why": "v2 10%, NWS 20%, ensemble 95%, amount 0.00 in; fair 90¢ vs ask 75¢",
-   "mark_bidC": 72,
-   "mark_pnl": -0.57
+   "mark_bidC": 67,
+   "mark_pnl": -1.22
   },
   {
    "id": "B_loose-KPIT-2026-12-07",
@@ -224,8 +224,8 @@
    "qpf": 0.09,
    "hours_left": 24,
    "why": "v2 85%, NWS 99%, ensemble 100%, amount 0.09 in; fair 15¢ vs ask 3¢",
-   "mark_bidC": 2,
-   "mark_pnl": -4.01
+   "mark_bidC": 1,
+   "mark_pnl": -7.34
   },
   {
    "id": "B_loose-KSDF-2026-12-07",
@@ -252,8 +252,8 @@
    "qpf": 0.008,
    "hours_left": 24,
    "why": "v2 2%, NWS 6%, ensemble 29%, amount 0.01 in; fair 98¢ vs ask 90¢",
-   "mark_bidC": 92,
-   "mark_pnl": 0.15
+   "mark_bidC": 91,
+   "mark_pnl": 0.04
   },
   {
    "id": "C_snipe-KOKC-2026-12-06",
@@ -286,7 +286,7 @@
   {
    "id": "C_snipe-KMSP-2026-12-06",
    "book": "C_snipe",
-   "status": "open",
+   "status": "lost",
    "opened_utc": "2026-12-07T04:49:54.443Z",
    "opened_ct": "Dec 6, 10:49 PM CT",
    "opened_ct_date": "2026-12-06",
@@ -309,12 +309,15 @@
    "hours_left": 1.2,
    "why": "1.2 h left, nothing measured, v2 1%, NWS 0%",
    "mark_bidC": 0,
-   "mark_pnl": -10.7
+   "mark_pnl": -10.7,
+   "cli": "0.01",
+   "settled_utc": "2026-12-07T07:08:36.390Z",
+   "pnl": -10.7
   },
   {
    "id": "C_snipe-KDFW-2026-12-06",
    "book": "C_snipe",
-   "status": "open",
+   "status": "lost",
    "opened_utc": "2026-12-07T04:49:54.443Z",
    "opened_ct": "Dec 6, 10:49 PM CT",
    "opened_ct_date": "2026-12-06",
@@ -337,7 +340,10 @@
    "hours_left": 1.2,
    "why": "1.2 h left, nothing measured, v2 1%, NWS 0%",
    "mark_bidC": 0,
-   "mark_pnl": -10.7
+   "mark_pnl": -10.7,
+   "cli": "0.05",
+   "settled_utc": "2026-12-07T07:08:36.390Z",
+   "pnl": -10.7
   },
   {
    "id": "C_snipe-KCLL-2026-12-06",
@@ -420,8 +426,8 @@
    "qpf": 0,
    "hours_left": 23.1,
    "why": "v2 3%, NWS 13%, ensemble 68%, amount 0.00 in; fair 97¢ vs ask 84¢",
-   "mark_bidC": 82,
-   "mark_pnl": -0.33
+   "mark_bidC": 83,
+   "mark_pnl": -0.22
   },
   {
    "id": "B_loose-KDJT-2026-12-07",
@@ -448,8 +454,8 @@
    "qpf": 0,
    "hours_left": 23.1,
    "why": "v2 17%, NWS 32%, ensemble 74%, amount 0.00 in; fair 83¢ vs ask 73¢",
-   "mark_bidC": 71,
-   "mark_pnl": -0.44
+   "mark_bidC": 0,
+   "mark_pnl": -9.67
   },
   {
    "id": "B_loose-KSAN-2026-12-07",
@@ -476,8 +482,8 @@
    "qpf": 0,
    "hours_left": 24,
    "why": "v2 1%, NWS 13%, ensemble 0%, amount 0.00 in; fair 99¢ vs ask 91¢",
-   "mark_bidC": 90,
-   "mark_pnl": -0.16
+   "mark_bidC": 93,
+   "mark_pnl": 0.14
   },
   {
    "id": "C_snipe-KHOU-2026-12-06",
@@ -534,6 +540,34 @@
    "why": "1.1 h left, nothing measured, v2 1%, NWS 3%",
    "mark_bidC": 0,
    "mark_pnl": -10.7
+  },
+  {
+   "id": "B_loose-KDTW-2026-12-07",
+   "book": "B_loose",
+   "status": "open",
+   "opened_utc": "2026-12-07T07:08:36.390Z",
+   "opened_ct": "Dec 7, 1:08 AM CT",
+   "opened_ct_date": "2026-12-07",
+   "city": "Detroit",
+   "station": "KDTW",
+   "market_date": "2026-12-07",
+   "ticker": "KXRAIN-26DEC07-DTW",
+   "side": "NO",
+   "priceC": 91,
+   "contracts": 10,
+   "cost": 9.1,
+   "fee": 0.06,
+   "fair": 99,
+   "edge": 8,
+   "v2": 1,
+   "v1": 9,
+   "nws": 7,
+   "ens": 11,
+   "qpf": 0,
+   "hours_left": 21.9,
+   "why": "v2 1%, NWS 7%, ensemble 11%, amount 0.00 in; fair 99¢ vs ask 91¢",
+   "mark_bidC": 90,
+   "mark_pnl": -0.16
   }
  ],
  "cache": {
@@ -806,6 +840,6 @@
   }
  },
  "lastSummary": "2026-12-06",
- "runs": 5,
- "lastSnapSlot": "2026-12-07T05:30"
+ "runs": 6,
+ "lastSnapSlot": "2026-12-07T07:00"
 }
