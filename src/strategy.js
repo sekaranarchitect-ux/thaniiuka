@@ -1,0 +1,49 @@
+// Trading rules. Each "book" is a separate paper account so different rule sets can be compared side by side.
+
+// Kalshi trading fee per order: 7% x contracts x price x (1 - price), rounded up to the cent
+export const feeFor = (contracts, priceC, rate = 0.07) => Math.ceil(rate * contracts * (priceC / 100) * (1 - priceC / 100) * 100 - 1e-9) / 100;
+export const contractsFor = (stake, priceC) => Math.max(1, Math.floor((stake * 100) / priceC));
+
+/**
+ * m: market { yesAsk, noAsk, ... }; f: features from assess(); meas: measured today (or null); isToday
+ * returns { side, priceC, fair, edge, why } or null
+ */
+export function decide(book, m, f, meas, isToday) {
+  if (book.type === "snipe") return snipe(book, m, f, meas, isToday);
+  if (f.v2 == null || m.yesAsk == null || m.noAsk == null) return null;
+  if (isToday && meas && meas.total >= 0.01) return null;            // already measured: the snipe book's job
+  if (f.hoursLeft < (book.min_hours_left ?? 0)) return null;
+  const v2 = f.v2, nws = f.nws;
+  if (!book.use_v2_only && nws == null) return null;
+  if (f.ens != null && nws != null && Math.abs(f.ens - nws) > (book.max_source_gap ?? 100)) return null;   // sources disagree
+  if (book.skip_boundary_risk && (f.boundaryPop ?? 0) >= 40 && v2 > 8 && v2 < 92) return null;          // rain expected near midnight
+  const fairYes = book.use_v2_only ? v2 : Math.min(v2, nws);
+  const fairNo = 100 - (book.use_v2_only ? v2 : Math.max(v2, nws));
+  const cands = [];
+  if (m.yesAsk >= book.min_ask && m.yesAsk <= book.max_ask) cands.push({ side: "YES", priceC: m.yesAsk, fair: fairYes, edge: fairYes - m.yesAsk });
+  // a trace already today makes NO riskier: the careful book stays out
+  const traceRisk = isToday && meas && meas.trace && !book.use_v2_only;
+  if (!traceRisk && m.noAsk >= book.min_ask && m.noAsk <= book.max_ask) cands.push({ side: "NO", priceC: m.noAsk, fair: fairNo, edge: fairNo - m.noAsk });
+  const best = cands.filter(c => c.edge >= book.min_edge).sort((x, y) => y.edge - x.edge)[0];
+  if (!best) return null;
+  best.why = `v2 ${v2}%, NWS ${nws ?? "?"}%, ensemble ${f.ens ?? "?"}%, amount ${f.qpf == null ? "?" : f.qpf.toFixed(2)} in; fair ${best.fair}¢ vs ask ${best.priceC}¢`;
+  return best;
+}
+
+function snipe(book, m, f, meas, isToday) {
+  if (!isToday || !meas) return null;
+  if (meas.total >= book.min_measured_in && m.yesAsk != null && m.yesAsk <= book.max_yes_ask && m.yesAsk > 0)
+    return { side: "YES", priceC: m.yesAsk, fair: 98, edge: 98 - m.yesAsk, why: `${meas.total.toFixed(2)} in already measured at the airport` };
+  const quiet = meas.total < 0.005 && !(meas.lastRainT && (f.now ?? Date.now()) - meas.lastRainT < 2 * 3600e3);
+  if (quiet && f.hoursLeft <= book.late_no_hours_left && f.v2 != null && f.v2 <= book.late_no_max_chance &&
+      (f.nws ?? 0) <= book.late_no_max_chance && m.noAsk != null && m.noAsk <= book.max_no_ask && m.noAsk > 0)
+    return { side: "NO", priceC: m.noAsk, fair: 100 - f.v2, edge: 100 - f.v2 - m.noAsk, why: `${f.hoursLeft.toFixed(1)} h left, nothing measured, v2 ${f.v2}%, NWS ${f.nws}%` };
+  return null;
+}
+
+// Did a position win, given the official report?
+export const wins = (side, cliVal) => side === "YES" ? cliVal > 0.0005 : cliVal <= 0.0005;
+export function pnlOf(t, won) {
+  const cost = t.contracts * t.priceC / 100;
+  return Math.round(((won ? t.contracts - cost : -cost) - t.fee) * 100) / 100;
+}

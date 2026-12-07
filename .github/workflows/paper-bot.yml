@@ -1,0 +1,50 @@
+name: Rain paper bot
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"      # every 10 minutes (GitHub may run it a few minutes late)
+  workflow_dispatch: {}          # "Run workflow" button for a manual run
+
+permissions:
+  contents: write                # lets the bot save its trade log back to this repository
+
+concurrency:
+  group: paper-bot
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Hour stamp for the model cache
+        id: hour
+        run: echo "h=$(date -u +%Y%m%d%H)" >> "$GITHUB_OUTPUT"
+
+      - name: Reuse model data for up to an hour
+        uses: actions/cache@v4
+        with:
+          path: .omcache
+          key: om-${{ steps.hour.outputs.h }}
+          restore-keys: om-
+
+      - name: Run the bot (paper trading only)
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: node src/bot.js
+
+      - name: Save results
+        run: |
+          git config user.name "rain-paper-bot"
+          git config user.email "rain-paper-bot@users.noreply.github.com"
+          git add data SUMMARY.md
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -m "Paper bot run $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull --rebase --quiet && git push --quiet && exit 0; sleep 5; done
+          exit 1

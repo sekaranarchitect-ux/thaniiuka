@@ -1,0 +1,81 @@
+// Our chance of 0.01 in or more in a market day: the same method as the rain dashboard (v1, then the corrected v2).
+import { HOUR, MM } from "./util.js";
+import { TROPICAL, SHOWERY } from "./cities.js";
+import { omSeries } from "./sources.js";
+
+export function sumWindow(series, a, b) {     // prorated total over [a, b); null unless 90% of the window is covered
+  if (b <= a) return 0;
+  let tot = 0, cov = 0;
+  series.forEach(x => { const o = Math.min(x.e, b) - Math.max(x.s, a); if (o > 0 && x.v != null) { tot += x.v * o / (x.e - x.s); cov += o; } });
+  return cov >= 0.9 * (b - a) ? tot : null;
+}
+// 6-hour blocks move together, separate blocks independent (same as the dashboard)
+export function blockChance(series, a, b) {
+  if (b <= a) return null;
+  let q = 1, any = false;
+  for (let t = a; t < b; t += 6 * HOUR) {
+    const te = Math.min(b, t + 6 * HOUR);
+    let m = null;
+    series.forEach(x => { if (x.e > t && x.s < te && x.p != null) m = Math.max(m == null ? 0 : m, x.p); });
+    if (m != null) { any = true; q *= 1 - Math.min(100, m) / 100; }
+  }
+  return any ? 1 - q : null;
+}
+const pct = x => x == null ? null : Math.round(x * 100);
+function ensCount(h, a, b) {                   // members with 0.01 in (0.254 mm) or more in the window
+  let n = 0, k = 0;
+  Object.keys(h).filter(key => /^precipitation(_member\d+)?/.test(key) && !/probability/.test(key)).forEach(key => {
+    const s = sumWindow(omSeries(h, key), a, b);
+    if (s == null) return;
+    n++; if (s >= 0.254) k++;
+  });
+  return { n, k };
+}
+const peakPop = (series, a, b) => { let m = null; series.forEach(x => { if (x.e > a && x.s < b && x.p != null) m = Math.max(m ?? 0, x.p); }); return m; };
+
+// Calibration from the dashboard log (Nov 28 - Dec 4, 306 city-days): bin -> [average raw chance, what actually happened (shrunk)]
+const CAL_BINS = [0, 5, 30, 50, 70, 95, 101];
+const CAL = { 0: [1.2, 0.1], 1: [15.0, 4.7], 2: [39.6, 25.0], 3: [58.9, 51.5], 4: [83.9, 77.8], 5: [98.2, 97.6] };
+const binOf = v => { for (let i = 0; i < CAL_BINS.length - 1; i++) if (v >= CAL_BINS[i] && v < CAL_BINS[i + 1]) return i; return CAL_BINS.length - 2; };
+
+/**
+ * x: { city, a, b, isToday, grid, om, measured, cli }
+ * returns the features and chances used by the strategies
+ */
+export function assess({ city, a, b, isToday, grid, om, st }) {
+  const f = { hoursLeft: (b - a) / HOUR };
+  if (grid) {
+    f.nws = pct(blockChance(grid.pop, a, b));
+    f.qpf = sumWindow(grid.qpf, a, b);
+    // rain expected within 3 hours either side of a market-day boundary (the Austin / Minneapolis trap)
+    const startB = isToday ? null : a, endB = b;
+    const nearEnd = peakPop(grid.pop, endB - 3 * HOUR, endB + 3 * HOUR);
+    const nearStart = startB == null ? null : peakPop(grid.pop, startB - 3 * HOUR, startB + 3 * HOUR);
+    f.boundaryPop = Math.max(nearEnd ?? 0, nearStart ?? 0);
+  }
+  const nbm = om.nbm && om.nbm[st], hr = om.hrrr && om.hrrr[st];
+  if (nbm) { f.nbm = pct(blockChance(omSeries(nbm, "precipitation_probability"), a, b)); const s = sumWindow(omSeries(nbm, "precipitation"), a, b); f.nbmAmt = s == null ? null : s / MM; }
+  if (hr) { const s = sumWindow(omSeries(hr, "precipitation"), a, b); f.hrrrAmt = s == null ? null : s / MM; }
+  let n = 0, k = 0;
+  for (const id of ["gefs", "ecens"]) { const h = om[id] && om[id][st]; if (!h) continue; const e = ensCount(h, a, b); n += e.n; k += e.k; }
+  f.ens = n ? Math.round(100 * k / n) : null; f.ensN = n;
+
+  // v1: average of NWS, NBM, ensemble; amount adjustments; cap at NWS + 30 (+10 Hawaii/Florida)
+  const probs = [f.nws, f.nbm, f.ens].filter(v => v != null);
+  if (!probs.length) return f;
+  let p = probs.reduce((s, v) => s + v, 0) / probs.length / 100;
+  const amts = [f.qpf, f.hrrrAmt, f.nbmAmt].filter(v => v != null).sort((x, y) => x - y);
+  if (amts.length) {
+    const med = amts[Math.floor((amts.length - 1) / 2)];
+    if (med < 0.005 && p > 0.15) p *= 0.75;
+    else if (med >= 0.05) p += (1 - p) * 0.25;
+  }
+  if (f.nws != null) p = Math.min(p, (f.nws + (TROPICAL.has(city) ? 10 : 30)) / 100);
+  p = Math.min(0.99, Math.max(0.01, p));
+  f.v1 = Math.round(p * 100);
+  // v2: showery cities capped at NWS, then calibrated against what actually happened
+  const raw = SHOWERY.has(city) && f.nws != null ? Math.min(f.v1, f.nws) : f.v1;
+  const c = CAL[binOf(raw)];
+  f.v2 = Math.round(Math.min(99, Math.max(1, c ? raw + (c[1] - c[0]) : raw)));
+  return f;
+}

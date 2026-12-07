@@ -1,0 +1,24 @@
+{
+  "_note": "Paper trading only. Edit numbers here to change the rules; the bot reads this file on every run.",
+  "stake_dollars": 10,
+  "fee_rate": 0.07,
+  "max_new_trades_per_run": 6,
+  "max_trades_per_book_per_day": 12,
+  "books": {
+    "A_careful": {
+      "_what": "Main book. Bets only when our chance AND the NWS chance both beat the price by min_edge, the sources roughly agree, and no rain is expected near midnight.",
+      "enabled": true, "type": "forecast", "min_edge": 10, "max_source_gap": 35, "skip_boundary_risk": true,
+      "min_ask": 5, "max_ask": 92, "min_hours_left": 2
+    },
+    "B_loose": {
+      "_what": "Comparison book. Same idea with looser rules (our chance only, smaller edge, no filters), to see whether the filters earn their keep.",
+      "enabled": true, "type": "forecast", "min_edge": 8, "max_source_gap": 100, "skip_boundary_risk": false, "use_v2_only": true,
+      "min_ask": 3, "max_ask": 95, "min_hours_left": 1
+    },
+    "C_snipe": {
+      "_what": "Speed book. Buys YES once the airport has measured 0.02 in or more and YES is still 96 cents or less; buys NO late in the day when nothing fell and nothing more is forecast.",
+      "enabled": true, "type": "snipe", "min_measured_in": 0.02, "max_yes_ask": 96,
+      "late_no_hours_left": 2, "late_no_max_chance": 5, "max_no_ask": 95
+    }
+  }
+}

@@ -1,0 +1,108 @@
+// Offline test: replaces the internet with made-up data and checks the bot's decisions, settlement, files and messages.
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import assert from "node:assert/strict";
+
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "rainbot-"));
+fs.mkdirSync(path.join(tmp, "data"));
+process.env.BOT_DATA = path.join(tmp, "data");
+process.env.NTFY_TOPIC = "test-topic";
+
+const NOW = new Date("2026-12-06T18:00:00Z");                  // noon Central
+const H = 3600e3;
+const { CITIES } = await import("../src/cities.js");
+// scenario per city: [our-ish chance, NWS pop %, qpf in per 6h, ensemble share 0..1, measured P-group (hundredths) or null, yesBid, yesAsk, date offset]
+const S = {
+  "Dallas": { pop: 90, qpf: 0.10, ens: 0.95, nbm: 90, yes: [68, 70], day: 0 },                       // clear YES value for careful book
+  "Minneapolis": { pop: 11, qpf: 0.0, ens: 0.93, nbm: 10, yes: [50, 52], day: 1 },                   // big source gap: careful skips
+  "Oklahoma City": { pop: 20, qpf: 0.0, ens: 0.3, nbm: 20, yes: [88, 90], day: 0, P: 3 },          // measured 0.03: snipe YES
+  "Seattle": { pop: 10, qpf: 0.0, ens: 0.1, nbm: 8, yes: [40, 42], day: 0 },                          // NO value
+};
+const def = { pop: 5, qpf: 0, ens: 0.02, nbm: 3, yes: [3, 5], day: 0 };
+const sc = c => S[c] || def;
+const coord = Object.fromEntries(CITIES.map((c, i) => [c.station, { lat: 30 + i * 0.1, lon: -90 - i * 0.1 }]));
+const byLat = lat => CITIES.find(c => Math.abs(coord[c.station].lat - lat) < 0.0005);
+const dk = d => new Date(NOW.getTime() + d * 86400e3).toISOString().slice(0, 10);
+const tick = d => { const [y, m, dd] = dk(d).split("-"); return `${y.slice(2)}${["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"][+m - 1]}${dd}`; };
+
+const sent = [];
+globalThis.fetch = async (url, opts = {}) => {
+  const u = new URL(url), j = b => ({ ok: true, status: 200, json: async () => b });
+  if (u.host === "ntfy.sh") { sent.push({ title: u.searchParams.get("title"), body: opts.body }); return j({}); }
+  if (u.pathname.endsWith("/markets")) {
+    const s = u.searchParams.get("series_ticker");
+    if (s !== "KXRAIN") return j({ markets: [] });
+    const ms = [];
+    CITIES.forEach(c => { const x = sc(c.city); for (const d of [0, 1]) {
+      const [b, a] = d === x.day ? x.yes : [def.yes[0], def.yes[1]];
+      ms.push({ ticker: `KXRAIN-${tick(d)}-${c.station}`, event_ticker: `KXRAIN-${tick(d)}`, yes_sub_title: c.city, title: "Where will it rain?", floor_strike: 0, yes_bid: b, yes_ask: a, no_bid: 100 - a, no_ask: 100 - b, last_price: a });
+    } });
+    return j({ markets: ms, cursor: "" });
+  }
+  if (u.pathname.endsWith("/series")) return j({ series: [] });
+  let m;
+  if ((m = /\/stations\/(\w+)$/.exec(u.pathname))) return j({ geometry: { coordinates: [coord[m[1]].lon, coord[m[1]].lat] } });
+  if ((m = /\/points\/([-\d.]+),([-\d.]+)$/.exec(u.pathname))) return j({ properties: { forecastGridData: `https://api.weather.gov/gridpoints/X/${byLat(+m[1]).station}` } });
+  if ((m = /\/gridpoints\/X\/(\w+)$/.exec(u.pathname))) {
+    const c = CITIES.find(c => c.station === m[1]), x = sc(c.city), vals = [], q = [];
+    for (let t = NOW.getTime() - 12 * H; t < NOW.getTime() + 60 * H; t += 6 * H) {
+      const iso = new Date(t).toISOString().replace(".000Z", "+00:00") + "/PT6H";
+      vals.push({ validTime: iso, value: x.pop }); q.push({ validTime: iso, value: x.qpf * 25.4 });
+    }
+    return j({ properties: { probabilityOfPrecipitation: { values: vals }, quantitativePrecipitation: { uom: "wmoUnit:mm", values: q } } });
+  }
+  if (/open-meteo/.test(u.host)) {
+    const lats = u.searchParams.get("latitude").split(",").map(Number), ens = /ensemble/.test(u.host);
+    const time = []; for (let t = NOW.getTime() - 24 * H; t < NOW.getTime() + 72 * H; t += H) time.push(t / 1000);
+    return j(lats.map(lat => { const x = sc(byLat(lat).city), h = { time };
+      if (ens) { for (let k = 1; k <= 30; k++) h[`precipitation_member${String(k).padStart(2, "0")}`] = time.map(() => (k / 30 <= x.ens ? 0.1 : 0)); }
+      else { h.precipitation = time.map(() => x.qpf * 25.4 / 6); h.precipitation_probability = time.map(() => x.nbm); }
+      return { hourly: h }; }));
+  }
+  if (u.host === "aviationweather.gov") {
+    const out = [];
+    u.searchParams.get("ids").split(",").forEach(id => { const c = CITIES.find(c => c.station === id), x = sc(c.city);
+      for (let t = NOW.getTime() - 6 * H + 7 * 60e3; t < NOW.getTime(); t += H)
+        out.push({ icaoId: id, obsTime: t / 1000, metarType: "METAR", rawOb: `METAR ${id} RMK AO2${x.P && t > NOW.getTime() - 2 * H ? " P000" + x.P : ""}` }); });
+    return j(out);
+  }
+  if ((m = /\/products\/types\/CLI\/locations\/(\w+)$/.exec(u.pathname))) return j({ "@graph": [{ id: "cli-" + m[1], issuanceTime: NOW.toISOString() }] });
+  if ((m = /\/products\/cli-(\w+)$/.exec(u.pathname))) {
+    const [y, mo, d] = dk(-1).split("-");
+    const mon = ["JANUARY","FEBRUARY","MARCH","APRIL","MAY","JUNE","JULY","AUGUST","SEPTEMBER","OCTOBER","NOVEMBER","DECEMBER"][+mo - 1];
+    return j({ issuanceTime: NOW.toISOString(), productText: `CLIMATE SUMMARY FOR ${mon} ${+d} ${y}\n...\nPRECIPITATION (IN)\n  YESTERDAY        0.12   0.10\n` });
+  }
+  return { ok: false, status: 404, json: async () => ({}) };
+};
+
+// an open trade from yesterday that should settle as a win
+fs.writeFileSync(path.join(tmp, "data", "state.json"), JSON.stringify({ runs: 3, cache: { grid: {} }, trades: [
+  { id: "A_careful-KAUS-x", book: "A_careful", status: "open", opened_utc: new Date(NOW - 20 * H).toISOString(), city: "Austin", station: "KAUS", market_date: dk(-1), side: "YES", priceC: 40, contracts: 25, cost: 10, fee: 0.42 }] }));
+
+const cwd = process.cwd(); process.chdir(tmp); fs.copyFileSync(path.join(cwd, "config.json"), path.join(tmp, "config.json"));
+const { run } = await import("../src/bot.js");
+const r = await run({ now: NOW, configPath: path.join(tmp, "config.json") });
+const st = JSON.parse(fs.readFileSync(path.join(tmp, "data", "state.json"), "utf8"));
+const trades = st.trades;
+const pick = (b, c, d = 0) => trades.find(t => t.book === b && t.city === c && t.market_date === dk(d));
+console.log("sources:", JSON.stringify(r.status));
+console.log(trades.map(t => `${t.book} ${t.city} ${t.market_date} ${t.side} @${t.priceC} x${t.contracts} fee ${t.fee} ${t.status}${t.pnl != null ? " pnl " + t.pnl : ""} | ${t.why || ""}`).join("\n"));
+
+assert.equal(pick("A_careful", "Dallas")?.side, "YES", "careful book buys Dallas YES");
+assert.ok(!pick("A_careful", "Minneapolis", 1), "careful book skips Minneapolis (sources disagree)");
+assert.equal(pick("B_loose", "Minneapolis", 1)?.side, "NO", "loose book takes Minneapolis NO");
+assert.equal(pick("C_snipe", "Oklahoma City")?.side, "YES", "snipe buys measured Oklahoma City");
+assert.equal(pick("A_careful", "Seattle")?.side, "NO", "careful book buys Seattle NO");
+const aus = trades.find(t => t.city === "Austin");
+assert.equal(aus.status, "won"); assert.equal(aus.pnl, Math.round((25 - 10 - 0.42) * 100) / 100);
+assert.ok(fs.existsSync(path.join(tmp, "data", "trades.csv")) && fs.existsSync(path.join(tmp, "SUMMARY.md")));
+assert.ok(fs.readdirSync(path.join(tmp, "data", "prices")).length === 1, "price log written");
+assert.ok(sent.some(s => /new paper trade/.test(s.title)) && sent.some(s => /settled/.test(s.title)) && sent.some(s => /daily summary/.test(s.title)));
+// second run in the same day must not duplicate positions
+const before = trades.length; await run({ now: new Date(NOW.getTime() + 600e3), configPath: path.join(tmp, "config.json") });
+const after = JSON.parse(fs.readFileSync(path.join(tmp, "data", "state.json"), "utf8")).trades.length;
+assert.equal(after, before, "no duplicate trades on the next run");
+console.log("\n" + fs.readFileSync(path.join(tmp, "SUMMARY.md"), "utf8").split("\n").slice(0, 12).join("\n"));
+console.log("\nALL OFFLINE CHECKS PASSED");
+process.chdir(cwd);

@@ -1,0 +1,179 @@
+// Data sources. Everything here is public and needs no login.
+import fs from "node:fs";
+import path from "node:path";
+import { getJson, pool, MM } from "./util.js";
+import { CITIES, CLI_LOCS, cityFromText } from "./cities.js";
+
+/* ---------------- Kalshi (public market data) ---------------- */
+export const KALSHI = process.env.KALSHI_API || "https://api.elections.kalshi.com/trade-api/v2";
+const MON = { JAN: 1, FEB: 2, MAR: 3, APR: 4, MAY: 5, JUN: 6, JUL: 7, AUG: 8, SEP: 9, OCT: 10, NOV: 11, DEC: 12 };
+function kalDate(m) {                       // event tickers end in -26DEC06 (year, month, day)
+  const x = /-(\d{2})([A-Z]{3})(\d{2})(?:-|$)/.exec(String(m.event_ticker || m.ticker || ""));
+  return x && MON[x[2]] ? `20${x[1]}-${String(MON[x[2]]).padStart(2, "0")}-${x[3]}` : null;
+}
+const cents = (m, k) => { const d = m[k + "_dollars"]; if (d != null && d !== "") return Math.round(parseFloat(d) * 100); const v = m[k]; return v == null ? null : +v; };
+
+async function marketsOfSeries(series) {
+  const out = []; let cursor = "";
+  for (let page = 0; page < 10; page++) {
+    const j = await getJson(`${KALSHI}/markets?series_ticker=${encodeURIComponent(series)}&status=open&limit=1000${cursor ? "&cursor=" + encodeURIComponent(cursor) : ""}`);
+    out.push(...(j.markets || []));
+    cursor = j.cursor; if (!cursor || !(j.markets || []).length) break;
+  }
+  return out;
+}
+// Returns { "City|YYYY-MM-DD": { ticker, yesBid, yesAsk, noBid, noAsk, last, strike } } for the lowest-strike ("any rain") market
+export async function kalshiMarkets(status) {
+  const raw = [];
+  // 1) the daily "Where will it rain?" series (one event per day, one market per city)
+  for (const s of ["KXRAIN"]) { try { raw.push(...await marketsOfSeries(s)); } catch (e) { status.kalshi_err = String(e.message); } }
+  // 2) any per-city rain series (older layout), found from the series list
+  try {
+    const j = await getJson(`${KALSHI}/series?category=${encodeURIComponent("Climate and Weather")}`);
+    const per = (j.series || []).filter(x => /rain|precip/i.test((x.title || "") + " " + (x.ticker || "")) && x.ticker !== "KXRAIN" &&
+      !/snow|month|week|year|season|total/i.test(x.title || "") && cityFromText(x.title));
+    const res = await pool(per, 4, s => marketsOfSeries(s.ticker).then(ms => ms.map(m => ({ ...m, _seriesCity: cityFromText(s.title) }))));
+    res.forEach(r => { if (Array.isArray(r)) raw.push(...r); });
+  } catch (e) { /* series list is optional */ }
+  const best = {};
+  for (const m of raw) {
+    const city = m._seriesCity || cityFromText([m.yes_sub_title, m.subtitle, m.title, m.no_sub_title].filter(Boolean).join(" "));
+    const date = kalDate(m);
+    if (!city || !date) continue;
+    const strike = m.floor_strike == null ? 0 : +m.floor_strike;
+    const yesBid = cents(m, "yes_bid"), yesAsk = cents(m, "yes_ask");
+    let noBid = cents(m, "no_bid"), noAsk = cents(m, "no_ask");
+    if (noAsk == null && yesBid != null) noAsk = 100 - yesBid;
+    if (noBid == null && yesAsk != null) noBid = 100 - yesAsk;
+    const k = city + "|" + date;
+    if (!best[k] || strike < best[k].strike) best[k] = { city, date, ticker: m.ticker, strike, yesBid, yesAsk, noBid, noAsk, last: cents(m, "last_price"), volume: m.volume ?? null };
+  }
+  status.kalshi = `${Object.keys(best).length} city-day markets from ${raw.length} listed`;
+  return best;
+}
+
+/* ---------------- NWS forecast grid (chance + amount) ---------------- */
+function parseDur(s) {
+  const m = /P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?)?/.exec(s || "") || [];
+  return ((+m[1] || 0) * 24 + (+m[2] || 0)) * 3600e3 + (+m[3] || 0) * 60e3;
+}
+const gridSeries = (prop, k = 1) => ((prop && prop.values) || []).map(v => {
+  const [st, du] = String(v.validTime).split("/"); const s = new Date(st).getTime();
+  return { s, e: s + parseDur(du), v: v.value == null ? null : v.value * k, p: v.value };
+});
+export async function nwsGrids(cache, status) {
+  let ok = 0;
+  const res = await pool(CITIES, 6, async c => {
+    let meta = cache.grid[c.station];
+    if (!meta || !meta.url) {
+      const st = await getJson(`https://api.weather.gov/stations/${c.station}`);
+      const [lon, lat] = st.geometry.coordinates;
+      const pt = await getJson(`https://api.weather.gov/points/${lat.toFixed(4)},${lon.toFixed(4)}`);
+      meta = cache.grid[c.station] = { lat, lon, url: pt.properties.forecastGridData };
+    }
+    const g = await getJson(meta.url);
+    const qp = g.properties.quantitativePrecipitation || {};
+    const k = /mm/.test(qp.uom || "wmoUnit:mm") ? 1 / MM : 1;
+    ok++;
+    return { pop: gridSeries(g.properties.probabilityOfPrecipitation), qpf: gridSeries(qp, k) };
+  });
+  status.nws = `${ok}/${CITIES.length}`;
+  const out = {}; CITIES.forEach((c, i) => { if (res[i] && !res[i].error) out[c.station] = res[i]; });
+  return out;
+}
+
+/* ---------------- Open-Meteo models (one request per model for all cities) ---------------- */
+const OM = [
+  { id: "nbm", host: "https://api.open-meteo.com/v1/forecast", models: ["ncep_nbm_conus"], vars: "precipitation,precipitation_probability", conus: true },
+  { id: "hrrr", host: "https://api.open-meteo.com/v1/forecast", models: ["ncep_hrrr_conus", "gfs_hrrr"], vars: "precipitation", conus: true },
+  { id: "gefs", host: "https://ensemble-api.open-meteo.com/v1/ensemble", models: ["gfs025", "ncep_gefs025", "gfs_seamless"], vars: "precipitation" },
+  { id: "ecens", host: "https://ensemble-api.open-meteo.com/v1/ensemble", models: ["ecmwf_ifs025", "ecmwf_ifs025_ensemble"], vars: "precipitation" }
+];
+// Open-Meteo allows about 10,000 location-calls a day, so model data is reused for up to an hour (GitHub Actions cache keeps the folder between runs)
+const OM_DIR = process.env.OM_CACHE || path.resolve(".omcache");
+const OM_MAX_AGE = 55 * 60e3;
+function omCached(id) { try { const x = JSON.parse(fs.readFileSync(path.join(OM_DIR, id + ".json"), "utf8")); return Date.now() - x.at < OM_MAX_AGE ? x.data : null; } catch (e) { return null; } }
+function omSave(id, data) { try { fs.mkdirSync(OM_DIR, { recursive: true }); fs.writeFileSync(path.join(OM_DIR, id + ".json"), JSON.stringify({ at: Date.now(), data })); } catch (e) {} }
+export async function openMeteo(cache, status) {
+  const locs = CITIES.map(c => cache.grid[c.station]).map(m => m && m.lat != null ? m : null);
+  const all = locs.map((l, i) => l ? i : -1).filter(i => i >= 0);
+  const conus = all.filter(i => locs[i].lat > 24 && locs[i].lat < 50 && locs[i].lon > -125.5 && locs[i].lon < -66);   // NBM/HRRR cover the lower 48 only
+  const out = {};
+  for (const set of OM) {
+    out[set.id] = {};
+    const idx = set.conus ? conus : all;
+    const lat = idx.map(i => locs[i].lat.toFixed(3)).join(","), lon = idx.map(i => locs[i].lon.toFixed(3)).join(",");
+    const hit = process.env.OM_NO_CACHE ? null : omCached(set.id);
+    if (hit) { out[set.id] = hit; status[set.id] = "cached"; continue; }
+    for (const m of set.models) {
+      try {
+        const j = await getJson(`${set.host}?latitude=${lat}&longitude=${lon}&hourly=${set.vars}&timeformat=unixtime&timezone=GMT&forecast_days=3&past_days=1&models=${m}`, { timeout: 60000 });
+        const arr = Array.isArray(j) ? j : [j];
+        idx.forEach((ci, k) => { if (arr[k] && arr[k].hourly) out[set.id][CITIES[ci].station] = arr[k].hourly; });
+        status[set.id] = "ok"; omSave(set.id, out[set.id]); break;
+      } catch (e) { status[set.id] = "unavailable"; }
+    }
+  }
+  return out;
+}
+export const omSeries = (h, key) => (h.time || []).map((te, i) => { const v = (h[key] || [])[i]; return { s: te * 1000 - 3600e3, e: te * 1000, v, p: v }; });
+
+/* ---------------- Airport reports (METAR/SPECI) for rain already measured ---------------- */
+export async function metars(status) {
+  const ids = CITIES.map(c => c.station);
+  const out = {};
+  for (let i = 0; i < ids.length; i += 25) {
+    const chunk = ids.slice(i, i + 25);
+    try {
+      const j = await getJson(`https://aviationweather.gov/api/data/metar?ids=${chunk.join(",")}&format=json&hours=30`);
+      (Array.isArray(j) ? j : []).forEach(r => { const id = r.icaoId || r.stationId; if (id) (out[id] || (out[id] = [])).push(r); });
+    } catch (e) { status.metar = "partly unavailable"; }
+  }
+  if (!status.metar) status.metar = `${Object.keys(out).length}/${ids.length}`;
+  return out;
+}
+// Measured rain since local midnight from hourly P-groups (routine reports hold the hour's total; a SPECI holds the total since the last routine report)
+export function measuredSince(reports, startMs, endMs) {
+  const rs = (reports || []).map(r => ({ t: (r.obsTime || 0) * 1000, raw: String(r.rawOb || ""), type: String(r.metarType || (/^SPECI/.test(r.rawOb || "") ? "SPECI" : "METAR")) }))
+    .filter(r => r.t > startMs && r.t <= endMs + 120000).sort((a, b) => a.t - b.t);
+  let total = 0, trace = false, lastRoutine = -Infinity, pending = 0, lastRainT = null;
+  for (const r of rs) {
+    const m = /\bP(\d{4})\b/.exec(r.raw);
+    const v = m ? +m[1] / 100 : null;
+    if (m && +m[1] === 0) trace = true;
+    if (/SPECI/.test(r.type)) { if (v != null && r.t > lastRoutine) { pending = Math.max(pending, v); if (v > 0) lastRainT = r.t; } continue; }
+    if (v != null) { total += v; if (v > 0) lastRainT = r.t; }
+    pending = 0; lastRoutine = r.t;
+  }
+  total += pending;
+  return { total: Math.round(total * 100) / 100, trace: trace && total < 0.005, reports: rs.length, lastRainT };
+}
+
+/* ---------------- Official Daily Climate Report (settlement) ---------------- */
+const MONTHS = ["JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"];
+export async function getCLIs(station, dateKeys) {
+  const found = {};
+  let list = null;
+  for (const loc of (CLI_LOCS[station] || [station.slice(1)])) {
+    try { const l = await getJson(`https://api.weather.gov/products/types/CLI/locations/${loc}`); if ((l["@graph"] || []).length) { list = l; break; } } catch (e) {}
+  }
+  if (!list) return found;
+  for (const it of (list["@graph"] || []).slice(0, 10)) {
+    if (dateKeys.every(k => found[k] && found[k].final)) break;
+    const prod = await getJson(`https://api.weather.gov/products/${it.id}`);
+    const txt = (prod.productText || "").toUpperCase();
+    const m = txt.match(/CLIMATE SUMMARY FOR\s+([A-Z]+)\s+(\d{1,2})\s+(\d{4})/);
+    if (!m) continue;
+    const key = `${m[3]}-${String(MONTHS.indexOf(m[1]) + 1).padStart(2, "0")}-${String(+m[2]).padStart(2, "0")}`;
+    if (!dateKeys.includes(key)) continue;
+    const pm = txt.match(/PRECIPITATION \(IN\)[\s\S]*?\n\s*(?:TODAY|YESTERDAY)\s+(T|MM|M|\d+\.\d+)/);
+    if (!pm) continue;
+    const issued = new Date(prod.issuanceTime || it.issuanceTime);
+    // A report saying "YESTERDAY" is the final one issued the next morning; "TODAY" is the same-day preliminary
+    const final = /\n\s*YESTERDAY\s/.test(txt.slice(txt.indexOf("PRECIPITATION (IN)")));
+    if (found[key] && (found[key].final || !final)) continue;
+    const raw = pm[1];
+    found[key] = { raw, val: raw === "T" ? 0 : /^M/.test(raw) ? null : parseFloat(raw), trace: raw === "T", issued: issued.toISOString(), final };
+  }
+  return found;
+}

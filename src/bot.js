@@ -1,0 +1,122 @@
+// Rain paper bot: one run = read prices and forecasts, place paper trades, settle finished days, save, notify.
+// Paper trading only. This program never places a real order and needs no Kalshi login.
+import fs from "node:fs";
+import path from "node:path";
+import { CITIES, cityByName } from "./cities.js";
+import { dateKeyOf, addDays, dayWindow, fmtCT, localParts, pool } from "./util.js";
+import { kalshiMarkets, nwsGrids, openMeteo, metars, measuredSince, getCLIs } from "./sources.js";
+import { assess } from "./model.js";
+import { decide, feeFor, contractsFor, wins, pnlOf } from "./strategy.js";
+import { loadState, saveAll, bookStats } from "./ledger.js";
+import { notify } from "./notify.js";
+
+export async function run({ now = new Date(), configPath = path.resolve("config.json") } = {}) {
+  const cfg = JSON.parse(fs.readFileSync(configPath, "utf8"));
+  const state = loadState();
+  state.runs = (state.runs || 0) + 1;
+  const status = {};
+  const log = (...a) => console.log(...a);
+
+  /* 1. prices and data */
+  const [markets, grids] = await Promise.all([kalshiMarkets(status).catch(e => { status.kalshi = "failed: " + e.message; return {}; }), nwsGrids(state.cache, status)]);
+  const [om, mets] = await Promise.all([openMeteo(state.cache, status), metars(status)]);
+  log("sources", JSON.stringify(status));
+
+  /* 2. assess every open market for today / tomorrow (each city's own calendar) */
+  const snap = [], seen = [];
+  for (const key of Object.keys(markets)) {
+    const m = markets[key], c = cityByName(m.city); if (!c) continue;
+    const today = dateKeyOf(now, c.tz), isToday = m.date === today;
+    if (!isToday && m.date !== addDays(today, 1)) continue;
+    const [s, e] = dayWindow(m.date, c.tz), a = Math.max(now.getTime(), s);
+    if (e <= a) continue;
+    const f = assess({ city: c.city, a, b: e, isToday, grid: grids[c.station], om, st: c.station });
+    f.now = now.getTime();
+    const meas = isToday ? measuredSince(mets[c.station], s, now.getTime()) : null;
+    seen.push({ m, c, f, meas, isToday });
+    snap.push({ run_utc: now.toISOString(), city: c.city, market_date: m.date, hours_left: f.hoursLeft.toFixed(1), yesBid: m.yesBid, yesAsk: m.yesAsk,
+      noBid: m.noBid, noAsk: m.noAsk, last: m.last, volume: m.volume, v2: f.v2, v1: f.v1, nws: f.nws, nbm: f.nbm, ens: f.ens, ensN: f.ensN,
+      qpf: f.qpf == null ? null : f.qpf.toFixed(3), boundaryPop: f.boundaryPop, measured: meas ? meas.total : null, trace: meas ? meas.trace : null, ticker: m.ticker });
+  }
+
+  /* 3. paper trades */
+  const fresh = [];
+  const todayCT = dateKeyOf(now, "America/Chicago");
+  for (const [book, rules] of Object.entries(cfg.books)) {
+    if (!rules.enabled) continue;
+    const already = new Set(state.trades.filter(t => t.book === book).map(t => t.city + "|" + t.market_date));
+    let dayCount = state.trades.filter(t => t.book === book && t.opened_ct_date === todayCT).length;
+    const cands = [];
+    for (const x of seen) {
+      if (already.has(x.c.city + "|" + x.m.date)) continue;                 // one position per city-day per book
+      const d = decide(rules, x.m, x.f, x.meas, x.isToday);
+      if (d) cands.push({ x, d });
+    }
+    cands.sort((p, q) => q.d.edge - p.d.edge);
+    let n = 0;
+    for (const { x, d } of cands) {
+      if (n >= cfg.max_new_trades_per_run || dayCount >= cfg.max_trades_per_book_per_day) break;
+      const contracts = contractsFor(cfg.stake_dollars, d.priceC), fee = feeFor(contracts, d.priceC, cfg.fee_rate);
+      const t = { id: `${book}-${x.c.station}-${x.m.date}`, book, status: "open", opened_utc: now.toISOString(), opened_ct: fmtCT(now), opened_ct_date: todayCT,
+        city: x.c.city, station: x.c.station, market_date: x.m.date, ticker: x.m.ticker, side: d.side, priceC: d.priceC, contracts,
+        cost: Math.round(contracts * d.priceC) / 100, fee, fair: d.fair, edge: d.edge, v2: x.f.v2, v1: x.f.v1, nws: x.f.nws, ens: x.f.ens,
+        qpf: x.f.qpf == null ? null : +x.f.qpf.toFixed(3), hours_left: +x.f.hoursLeft.toFixed(1), why: d.why };
+      state.trades.push(t); fresh.push(t); n++; dayCount++;
+    }
+  }
+
+  /* 4. mark open positions at the current bid (what they could be sold for) */
+  for (const t of state.trades.filter(t => t.status === "open")) {
+    const m = markets[t.city + "|" + t.market_date]; if (!m) continue;
+    const bid = t.side === "YES" ? m.yesBid : m.noBid;
+    if (bid != null) { t.mark_bidC = bid; t.mark_pnl = Math.round((t.contracts * (bid - t.priceC) / 100 - t.fee) * 100) / 100; }
+  }
+
+  /* 5. settle finished days from the official climate report (final = issued the next morning) */
+  const settled = [];
+  const due = state.trades.filter(t => t.status === "open" && t.market_date < dateKeyOf(now, cityByName(t.city).tz));
+  const byStation = {}; due.forEach(t => (byStation[t.station] ||= new Set()).add(t.market_date));
+  const clis = {};
+  await pool(Object.keys(byStation), 4, async st => { clis[st] = await getCLIs(st, [...byStation[st]]).catch(() => ({})); });
+  for (const t of due) {
+    const r = clis[t.station] && clis[t.station][t.market_date];
+    if (r && r.final && r.val != null) {
+      const w = wins(t.side, r.val);
+      Object.assign(t, { status: w ? "won" : "lost", cli: r.trace ? "T" : r.val.toFixed(2), settled_utc: now.toISOString(), pnl: pnlOf(t, w) });
+      settled.push(t);
+    } else if (now - new Date(t.opened_utc) > 5 * 86400e3) { t.status = "unsettled"; t.pnl = 0; }
+  }
+
+  /* 6. save and tell the phone */
+  // keep the price log to one snapshot per half hour (the first run after :00 and :30) so the files stay small
+  const slot = now.toISOString().slice(0, 13) + (now.getUTCMinutes() < 30 ? ":00" : ":30");
+  const keepSnap = state.lastSnapSlot !== slot; if (keepSnap) state.lastSnapSlot = slot;
+  saveAll(state, keepSnap ? snap : [], now);
+  const topic = process.env.NTFY_TOPIC;
+  if (topic) {
+    if (fresh.length) await notify(topic, `🤖 Paper bot: ${fresh.length} new paper trade${fresh.length > 1 ? "s" : ""}`,
+      fresh.map(t => `${t.book}: ${t.city} ${t.market_date} ${t.side} at ${t.priceC}¢ ×${t.contracts} (edge +${t.edge}) — ${t.why}`).join("\n") + "\n\nPaper only, no real money.");
+    if (settled.length) await notify(topic, `🤖 Paper bot: ${settled.length} settled`,
+      settled.map(t => `${t.book}: ${t.city} ${t.market_date} ${t.side} at ${t.priceC}¢ → CLI ${t.cli} → ${t.status.toUpperCase()} ${t.pnl >= 0 ? "+" : ""}$${t.pnl.toFixed(2)}`).join("\n"));
+    if (!Object.keys(markets).length && state.lastKalshiWarn !== todayCT) {
+      state.lastKalshiWarn = todayCT;
+      await notify(topic, "🤖 Paper bot: no Kalshi rain markets found", `The bot could not read any open rain markets (${status.kalshi}). It will keep trying every run; trades and the price log pause until it can.`, "default");
+    }
+    const ct = localParts(now, "America/Chicago");
+    if (ct.h >= 8 && state.lastSummary !== todayCT) {
+      state.lastSummary = todayCT;
+      const books = Object.keys(cfg.books).filter(b => cfg.books[b].enabled);
+      await notify(topic, `🤖 Paper bot daily summary · ${todayCT}`, books.map(b => {
+        const s = bookStats(state.trades, b);
+        return `${b}: ${s.done} settled, ${s.won} won${s.done ? ` (${Math.round(100 * s.won / s.done)}%)` : ""}, profit $${s.pnl.toFixed(2)}${s.roi != null ? ` (${(100 * s.roi).toFixed(1)}% of stake)` : ""}; ${s.open} open`;
+      }).join("\n") + "\n\nPaper only, no real money.", "low");
+      saveAll(state, [], now);
+    }
+  }
+  log(`markets ${Object.keys(markets).length}, assessed ${seen.length}, new trades ${fresh.length}, settled ${settled.length}`);
+  return { status, fresh, settled, seen: seen.length };
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {
+  run().catch(e => { console.error(e); process.exit(1); });
+}
