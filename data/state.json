@@ -25,8 +25,8 @@
    "qpf": 0.023,
    "hours_left": 24,
    "why": "v2 55%, NWS 60%, ensemble 83%, amount 0.02 in; fair 55¢ vs ask 39¢",
-   "mark_bidC": 2,
-   "mark_pnl": -9.67
+   "mark_bidC": 0,
+   "mark_pnl": -10.17
   },
   {
    "id": "B_loose-KATL-2026-12-07",
@@ -53,8 +53,8 @@
    "qpf": 0.12,
    "hours_left": 24,
    "why": "v2 45%, NWS 41%, ensemble 95%, amount 0.12 in; fair 45¢ vs ask 31¢",
-   "mark_bidC": 2,
-   "mark_pnl": -9.76
+   "mark_bidC": 0,
+   "mark_pnl": -10.4
   },
   {
    "id": "B_loose-KCMH-2026-12-07",
@@ -171,8 +171,8 @@
    "qpf": 0.017,
    "hours_left": 24,
    "why": "v2 68%, NWS 50%, ensemble 100%, amount 0.02 in; fair 32¢ vs ask 21¢",
-   "mark_bidC": 11,
-   "mark_pnl": -5.25
+   "mark_bidC": 10,
+   "mark_pnl": -5.72
   },
   {
    "id": "B_loose-KMIA-2026-12-07",
@@ -199,8 +199,8 @@
    "qpf": 0,
    "hours_left": 24,
    "why": "v2 10%, NWS 20%, ensemble 95%, amount 0.00 in; fair 90¢ vs ask 75¢",
-   "mark_bidC": 74,
-   "mark_pnl": -0.31
+   "mark_bidC": 72,
+   "mark_pnl": -0.57
   },
   {
    "id": "B_loose-KPIT-2026-12-07",
@@ -255,8 +255,8 @@
    "qpf": 0.008,
    "hours_left": 24,
    "why": "v2 2%, NWS 6%, ensemble 29%, amount 0.01 in; fair 98¢ vs ask 90¢",
-   "mark_bidC": 95,
-   "mark_pnl": 0.48
+   "mark_bidC": 99,
+   "mark_pnl": 0.92
   },
   {
    "id": "C_snipe-KOKC-2026-12-06",
@@ -438,8 +438,8 @@
    "qpf": 0,
    "hours_left": 23.1,
    "why": "v2 3%, NWS 13%, ensemble 68%, amount 0.00 in; fair 97¢ vs ask 84¢",
-   "mark_bidC": 79,
-   "mark_pnl": -0.66
+   "mark_bidC": 74,
+   "mark_pnl": -1.21
   },
   {
    "id": "B_loose-KDJT-2026-12-07",
@@ -584,8 +584,8 @@
    "qpf": 0,
    "hours_left": 21.9,
    "why": "v2 1%, NWS 7%, ensemble 11%, amount 0.00 in; fair 99¢ vs ask 91¢",
-   "mark_bidC": 91,
-   "mark_pnl": -0.06
+   "mark_bidC": 0,
+   "mark_pnl": -9.16
   },
   {
    "id": "B_loose-KSAT-2026-12-08",
@@ -612,8 +612,8 @@
    "qpf": 0,
    "hours_left": 24,
    "why": "v2 6%, NWS 16%, ensemble 34%, amount 0.00 in; fair 94¢ vs ask 78¢",
-   "mark_bidC": 75,
-   "mark_pnl": -0.51
+   "mark_bidC": 76,
+   "mark_pnl": -0.39
   },
   {
    "id": "B_loose-KCLL-2026-12-08",
@@ -696,8 +696,36 @@
    "qpf": 0,
    "hours_left": 24,
    "why": "v2 15%, NWS 16%, ensemble 49%, amount 0.00 in; fair 85¢ vs ask 77¢",
-   "mark_bidC": 75,
-   "mark_pnl": -0.39
+   "mark_bidC": 73,
+   "mark_pnl": -0.63
+  },
+  {
+   "id": "B_loose-KDJT-2026-12-08",
+   "book": "B_loose",
+   "status": "open",
+   "opened_utc": "2026-12-07T12:18:37.915Z",
+   "opened_ct": "Dec 7, 6:18 AM CT",
+   "opened_ct_date": "2026-12-07",
+   "city": "West Palm Beach",
+   "station": "KDJT",
+   "market_date": "2026-12-08",
+   "ticker": "KXRAIN-26DEC08-WPB",
+   "side": "NO",
+   "priceC": 86,
+   "contracts": 11,
+   "cost": 9.46,
+   "fee": 0.1,
+   "fair": 94,
+   "edge": 8,
+   "v2": 6,
+   "v1": 26,
+   "nws": 16,
+   "ens": 50,
+   "qpf": 0.01,
+   "hours_left": 24,
+   "why": "v2 6%, NWS 16%, ensemble 50%, amount 0.01 in; fair 94¢ vs ask 86¢",
+   "mark_bidC": 82,
+   "mark_pnl": -0.54
   }
  ],
  "cache": {
@@ -970,6 +998,6 @@
   }
  },
  "lastSummary": "2026-12-06",
- "runs": 9,
- "lastSnapSlot": "2026-12-07T11:00"
+ "runs": 10,
+ "lastSnapSlot": "2026-12-07T12:00"
 }
