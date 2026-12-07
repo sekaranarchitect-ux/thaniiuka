@@ -7,18 +7,69 @@
   "books": {
     "A_careful": {
       "_what": "Main book. Bets only when our chance AND the NWS chance both beat the price by min_edge, the sources roughly agree, and no rain is expected near midnight.",
-      "enabled": true, "type": "forecast", "min_edge": 10, "max_source_gap": 35, "skip_boundary_risk": true,
-      "min_ask": 5, "max_ask": 92, "min_hours_left": 2
+      "enabled": true,
+      "type": "forecast",
+      "min_edge": 10,
+      "max_source_gap": 35,
+      "skip_boundary_risk": true,
+      "min_ask": 5,
+      "max_ask": 92,
+      "min_hours_left": 2
+    },
+    "A_careful_exit": {
+      "_what": "Same buying rules as A_careful, but also sells early (see exit) when holding is worth less than selling.",
+      "enabled": true,
+      "type": "forecast",
+      "min_edge": 10,
+      "max_source_gap": 35,
+      "skip_boundary_risk": true,
+      "min_ask": 5,
+      "max_ask": 92,
+      "min_hours_left": 2,
+      "exit": {
+        "_what": "Sell at the bid when: (1) the bid is 5+ points above what we think the position is worth (covers both stop-loss and take-profit); (2) rain is expected within 3 h of midnight (40%+) and nothing is measured yet; (3) a NO position after rain has been measured.",
+        "margin_pts": 5,
+        "midnight_risk_pct": 40
+      }
     },
     "B_loose": {
       "_what": "Comparison book. Same idea with looser rules (our chance only, smaller edge, no filters), to see whether the filters earn their keep.",
-      "enabled": true, "type": "forecast", "min_edge": 8, "max_source_gap": 100, "skip_boundary_risk": false, "use_v2_only": true,
-      "min_ask": 3, "max_ask": 95, "min_hours_left": 1
+      "enabled": true,
+      "type": "forecast",
+      "min_edge": 8,
+      "max_source_gap": 100,
+      "skip_boundary_risk": false,
+      "use_v2_only": true,
+      "min_ask": 3,
+      "max_ask": 95,
+      "min_hours_left": 1
+    },
+    "B_loose_exit": {
+      "_what": "Same buying rules as B_loose, but also sells early (see exit).",
+      "enabled": true,
+      "type": "forecast",
+      "min_edge": 8,
+      "max_source_gap": 100,
+      "skip_boundary_risk": false,
+      "use_v2_only": true,
+      "min_ask": 3,
+      "max_ask": 95,
+      "min_hours_left": 1,
+      "exit": {
+        "_what": "Sell at the bid when: (1) the bid is 5+ points above what we think the position is worth (covers both stop-loss and take-profit); (2) rain is expected within 3 h of midnight (40%+) and nothing is measured yet; (3) a NO position after rain has been measured.",
+        "margin_pts": 5,
+        "midnight_risk_pct": 40
+      }
     },
     "C_snipe": {
       "_what": "Speed book. Buys YES once the airport has measured 0.02 in or more and YES is still 96 cents or less; buys NO late in the day when nothing fell and nothing more is forecast.",
-      "enabled": true, "type": "snipe", "min_measured_in": 0.02, "max_yes_ask": 96,
-      "late_no_hours_left": 2, "late_no_max_chance": 5, "max_no_ask": 95
+      "enabled": true,
+      "type": "snipe",
+      "min_measured_in": 0.02,
+      "max_yes_ask": 96,
+      "late_no_hours_left": 2,
+      "late_no_max_chance": 5,
+      "max_no_ask": 95
     }
   }
 }

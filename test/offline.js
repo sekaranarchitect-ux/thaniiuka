@@ -99,10 +99,18 @@ assert.equal(aus.status, "won"); assert.equal(aus.pnl, Math.round((25 - 10 - 0.4
 assert.ok(fs.existsSync(path.join(tmp, "data", "trades.csv")) && fs.existsSync(path.join(tmp, "SUMMARY.md")));
 assert.ok(fs.readdirSync(path.join(tmp, "data", "prices")).length === 1, "price log written");
 assert.ok(sent.some(s => /new paper trade/.test(s.title)) && sent.some(s => /settled/.test(s.title)) && sent.some(s => /daily summary/.test(s.title)));
+assert.equal(pick("A_careful_exit", "Dallas")?.side, "YES", "exit twin buys the same Dallas YES");
+// forecast turns dry and Dallas YES falls to 60c: the exit twin should sell, the plain book should hold
+S["Dallas"] = { pop: 3, qpf: 0, ens: 0.05, nbm: 3, yes: [60, 62], day: 0 };
 // second run in the same day must not duplicate positions
 const before = trades.length; await run({ now: new Date(NOW.getTime() + 600e3), configPath: path.join(tmp, "config.json") });
 const after = JSON.parse(fs.readFileSync(path.join(tmp, "data", "state.json"), "utf8")).trades.length;
 assert.equal(after, before, "no duplicate trades on the next run");
+const st2 = JSON.parse(fs.readFileSync(path.join(tmp, "data", "state.json"), "utf8")).trades;
+const dx = st2.find(t => t.book === "A_careful_exit" && t.city === "Dallas" && t.market_date === dk(0)), dp = st2.find(t => t.book === "A_careful" && t.city === "Dallas" && t.market_date === dk(0));
+console.log("exit:", dx.status, dx.sold_bidC, dx.pnl, dx.sell_why);
+assert.equal(dx.status, "sold"); assert.equal(dx.sold_bidC, 60); assert.equal(dp.status, "open", "book without exits keeps holding");
+assert.ok(sent.some(s => /sold .* early/.test(s.title)), "sold message sent");
 console.log("\n" + fs.readFileSync(path.join(tmp, "SUMMARY.md"), "utf8").split("\n").slice(0, 12).join("\n"));
 console.log("\nALL OFFLINE CHECKS PASSED");
 process.chdir(cwd);

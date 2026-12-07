@@ -49,3 +49,24 @@ export function pnlOf(t, won) {
   const cost = t.contracts * t.priceC / 100;
   return Math.round(((won ? t.contracts - cost : -cost) - t.fee) * 100) / 100;
 }
+
+/**
+ * Should an open position be sold now? Returns { bidC, why } or null.
+ * Holding is worth our fair value; selling gets the bid. Sell when the bid beats our value by a margin,
+ * when rain is expected near midnight (timing could go either way), or when a NO is already beaten by measured rain.
+ */
+export function exitCheck(book, t, m, f, meas, isToday) {
+  const ex = book.exit; if (!ex || !m) return null;
+  const bid = t.side === "YES" ? m.yesBid : m.noBid;
+  if (bid == null || bid <= 0) return null;
+  if (isToday && meas && meas.total >= 0.01) {
+    return t.side === "NO" ? { bidC: bid, why: `${meas.total.toFixed(2)} in already measured: NO is beaten, sell what's left` } : null;
+  }
+  if (!f || f.v2 == null) return null;
+  const nws = f.nws ?? f.v2;
+  const fair = t.side === "YES" ? (book.use_v2_only ? f.v2 : Math.min(f.v2, nws)) : 100 - (book.use_v2_only ? f.v2 : Math.max(f.v2, nws));
+  if (bid >= fair + (ex.margin_pts ?? 5)) return { bidC: bid, why: `bid ${bid}¢ beats our value ${fair}¢ (v2 ${f.v2}%, NWS ${f.nws ?? "?"}%)` };
+  if ((f.boundaryPop ?? 0) >= (ex.midnight_risk_pct ?? 40) && f.v2 > 8 && f.v2 < 92)
+    return { bidC: bid, why: `rain expected near midnight (${f.boundaryPop}%): timing could go either way` };
+  return null;
+}

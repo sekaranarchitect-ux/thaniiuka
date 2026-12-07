@@ -13,6 +13,7 @@ Results: **SUMMARY.md** (front page of the repository) · every trade: `data/tra
    - **A_careful**: buys only when *both* our chance and the NWS chance beat the price by 10+ points, the sources roughly agree (ensemble within 35 points of NWS), and no rain is forecast within 3 hours of midnight (the Austin/Minneapolis trap).
    - **B_loose**: same idea, our chance only, no filters. Shows whether the filters are worth it.
    - **C_snipe**: buys YES once 0.02 in or more has been measured and YES is still 96¢ or less; buys NO in the last 2 hours of a day with nothing measured and nothing forecast.
+   - **A_careful_exit / B_loose_exit**: identical buying rules to A and B, but they also **sell early at the bid** when (1) the bid is 5+ points above what we think the position is worth, (2) rain is expected within 3 hours of midnight (40%+) and nothing is measured yet, or (3) a NO has already been beaten by measured rain. Comparing each pair shows whether selling early saves money.
 4. Pays the ask price (what a real buy would cost) and Kalshi's fee (7% × contracts × price × (1 − price)).
 5. Settles finished days from the final NWS Daily Climate Report, the same report Kalshi settles on.
 6. Messages your phone (ntfy): new paper trades, settled trades, and a daily summary at 8 AM Central.

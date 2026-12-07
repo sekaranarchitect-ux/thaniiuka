@@ -6,7 +6,7 @@ import { CITIES, cityByName } from "./cities.js";
 import { dateKeyOf, addDays, dayWindow, fmtCT, localParts, pool } from "./util.js";
 import { kalshiMarkets, nwsGrids, openMeteo, metars, measuredSince, getCLIs } from "./sources.js";
 import { assess } from "./model.js";
-import { decide, feeFor, contractsFor, wins, pnlOf } from "./strategy.js";
+import { decide, feeFor, contractsFor, wins, pnlOf, exitCheck } from "./strategy.js";
 import { loadState, saveAll, bookStats } from "./ledger.js";
 import { notify } from "./notify.js";
 
@@ -75,6 +75,22 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
     }
   }
 
+  /* 3b. early exits for books that have them (sell at the bid, pay the fee again) */
+  const sold = [];
+  const seenBy = Object.fromEntries(seen.map(x => [x.c.city + "|" + x.m.date, x]));
+  for (const t of state.trades.filter(t => t.status === "open")) {
+    const rules = cfg.books[t.book]; if (!rules || !rules.exit) continue;
+    if (t.opened_utc === now.toISOString()) continue;                         // never sell in the same run it was bought
+    const x = seenBy[t.city + "|" + t.market_date]; if (!x) continue;
+    const e = exitCheck(rules, t, x.m, x.f, x.meas, x.isToday);
+    if (process.env.BOT_DEBUG) console.log("exitcheck", t.book, t.city, x.m.yesBid, x.f.v2, x.f.nws, x.f.boundaryPop, !!e);
+    if (!e) continue;
+    const sellFee = feeFor(t.contracts, e.bidC, cfg.fee_rate);
+    const pnl = Math.round((t.contracts * e.bidC / 100 - sellFee - t.cost - t.fee) * 100) / 100;
+    Object.assign(t, { status: "sold", sold_utc: now.toISOString(), sold_ct: fmtCT(now), sold_bidC: e.bidC, sell_fee: sellFee, sell_why: e.why, pnl });
+    sold.push(t);
+  }
+
   /* 4. mark open positions at the current bid (what they could be sold for) */
   for (const t of state.trades.filter(t => t.status === "open")) {
     const m = markets[t.city + "|" + t.market_date]; if (!m) continue;
@@ -106,6 +122,8 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
   if (topic) {
     if (fresh.length) await notify(topic, `🤖 Paper bot: ${fresh.length} new paper trade${fresh.length > 1 ? "s" : ""}`,
       fresh.map(t => `${t.book}: ${t.city} ${t.market_date} ${t.side} at ${t.priceC}¢ ×${t.contracts} (edge +${t.edge}) — ${t.why}`).join("\n") + "\n\nPaper only, no real money.");
+    if (sold.length) await notify(topic, `🤖 Paper bot: sold ${sold.length} early`,
+      sold.map(t => `${t.book}: ${t.city} ${t.market_date} ${t.side} bought ${t.priceC}¢ → sold ${t.sold_bidC}¢ (${t.pnl >= 0 ? "+" : ""}$${t.pnl.toFixed(2)}) — ${t.sell_why}`).join("\n"));
     if (settled.length) await notify(topic, `🤖 Paper bot: ${settled.length} settled`,
       settled.map(t => `${t.book}: ${t.city} ${t.market_date} ${t.side} at ${t.priceC}¢ → CLI ${t.cli} → ${t.status.toUpperCase()} ${t.pnl >= 0 ? "+" : ""}$${t.pnl.toFixed(2)}`).join("\n"));
     if (!Object.keys(markets).length && state.lastKalshiWarn !== todayCT) {
@@ -123,8 +141,8 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
       saveAll(state, [], now);
     }
   }
-  log(`markets ${Object.keys(markets).length}, assessed ${seen.length}, new trades ${fresh.length}, settled ${settled.length}`);
-  return { status, fresh, settled, seen: seen.length };
+  log(`markets ${Object.keys(markets).length}, assessed ${seen.length}, new trades ${fresh.length}, sold ${sold.length}, settled ${settled.length}`);
+  return { status, fresh, settled, sold, seen: seen.length };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {
