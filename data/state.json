@@ -171,8 +171,8 @@
    "qpf": 0.017,
    "hours_left": 24,
    "why": "v2 68%, NWS 50%, ensemble 100%, amount 0.02 in; fair 32¢ vs ask 21¢",
-   "mark_bidC": 30,
-   "mark_pnl": 3.68
+   "mark_bidC": 35,
+   "mark_pnl": 6.03
   },
   {
    "id": "B_loose-KMIA-2026-12-07",
@@ -438,8 +438,8 @@
    "qpf": 0,
    "hours_left": 23.1,
    "why": "v2 3%, NWS 13%, ensemble 68%, amount 0.00 in; fair 97¢ vs ask 84¢",
-   "mark_bidC": 99,
-   "mark_pnl": 1.54
+   "mark_bidC": 98,
+   "mark_pnl": 1.43
   },
   {
    "id": "B_loose-KDJT-2026-12-07",
@@ -808,8 +808,8 @@
    "qpf": 0,
    "hours_left": 24,
    "why": "v2 4%, NWS 9%, ensemble 21%, amount 0.00 in; fair 96¢ vs ask 88¢",
-   "mark_bidC": 92,
-   "mark_pnl": 0.35
+   "mark_bidC": 91,
+   "mark_pnl": 0.24
   },
   {
    "id": "B_loose_exit-KMIA-2026-12-07",
@@ -965,8 +965,8 @@
    "qpf": 0.055,
    "hours_left": 12.8,
    "why": "v2 94%, NWS 99%, ensemble 100%, amount 0.05 in; fair 94¢ vs ask 73¢",
-   "mark_bidC": 69,
-   "mark_pnl": -0.7
+   "mark_bidC": 64,
+   "mark_pnl": -1.35
   },
   {
    "id": "A_careful_exit-KSEA-2026-12-07",
@@ -1482,8 +1482,8 @@
   }
  },
  "lastSummary": "2026-12-07",
- "runs": 75,
- "lastSnapSlot": "2026-12-08T02:00",
+ "runs": 81,
+ "lastSnapSlot": "2026-12-08T02:30",
  "metarSeen": {
   "KSFO": {
    "1796626560": {
@@ -2713,6 +2713,11 @@
     "obsTime": 1796694780,
     "rawOb": "METAR KSEA 080153Z 18012KT 10SM BKN027 OVC032 09/06 A3033 RMK AO2 SLP277 T00940061",
     "metarType": "METAR"
+   },
+   "1796696760": {
+    "obsTime": 1796696760,
+    "rawOb": "SPECI KSEA 080226Z 19008KT 10SM SCT027 BKN035 BKN044 10/06 A3032 RMK AO2 T01000056",
+    "metarType": "SPECI"
    }
   },
   "KMSP": {
@@ -3024,6 +3029,11 @@
     "obsTime": 1796694780,
     "rawOb": "METAR KMSY 080153Z 01010KT 10SM BKN032 OVC150 14/09 A3020 RMK AO2 SLP228 T01440089",
     "metarType": "METAR"
+   },
+   "1796696700": {
+    "obsTime": 1796696700,
+    "rawOb": "SPECI KMSY 080225Z 01008G16KT 10SM BKN027 OVC032 14/08 A3021 RMK AO2 T01440083",
+    "metarType": "SPECI"
    }
   },
   "KLAX": {
