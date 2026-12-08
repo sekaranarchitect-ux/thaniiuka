@@ -23,9 +23,10 @@ export function saveAll(state, snapRows, now) {
   fs.writeFileSync(f("trades.csv"), toCsv(TRADE_COLS, state.trades));
   if (snapRows.length) {
     const cols = ["run_utc", "city", "market_date", "hours_left", "yesBid", "yesAsk", "noBid", "noAsk", "last", "volume", "v2", "v1", "nws", "nbm", "nbmAmt", "hrrrAmt", "ens", "ensN", "qpf", "boundaryPop", "measured", "measured5", "measured1", "trace", "yesAskQty", "noAskQty", "yesDepth5", "noDepth5", "book", "ticker"];
-    let file = f(`prices/${now.toISOString().slice(0, 10)}.csv`);
-    // if the columns changed (new bot version), start a separate file for the rest of the day instead of mixing layouts
-    if (fs.existsSync(file) && fs.readFileSync(file, "utf8").split("\n", 1)[0] !== cols.join(",")) file = file.replace(/\.csv$/, "-v2.csv");
+    // If the columns changed (new bot version), use the next file (-v2, -v3, ...) whose header matches, so layouts never mix
+    const base = f(`prices/${now.toISOString().slice(0, 10)}`);
+    let file = base + ".csv";
+    for (let n = 2; fs.existsSync(file) && fs.readFileSync(file, "utf8").split("\n", 1)[0] !== cols.join(","); n++) file = `${base}-v${n}.csv`;
     const exists = fs.existsSync(file);
     fs.appendFileSync(file, (exists ? "" : cols.join(",") + "\n") + snapRows.map(r => cols.map(c => csvCell(r[c])).join(",")).join("\n") + "\n");
   }
