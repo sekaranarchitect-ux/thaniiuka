@@ -1555,8 +1555,8 @@
    "qpf": 0.07,
    "hours_left": 24,
    "why": "v2 69%, NWS 67%, ensemble 83%, amount 0.07 in; fair 67¢ vs ask 56¢",
-   "mark_bidC": 64,
-   "mark_pnl": 1.06
+   "mark_bidC": 63,
+   "mark_pnl": 0.89
   },
   {
    "id": "A_careful_exit-KAUS-2026-12-09",
@@ -1619,8 +1619,8 @@
    "qpf": 0.07,
    "hours_left": 24,
    "why": "v2 69%, NWS 67%, ensemble 83%, amount 0.07 in; fair 69¢ vs ask 56¢",
-   "mark_bidC": 64,
-   "mark_pnl": 1.06
+   "mark_bidC": 63,
+   "mark_pnl": 0.89
   },
   {
    "id": "B_loose-KMSY-2026-12-09",
@@ -1875,8 +1875,8 @@
    "qpf": 0.05,
    "hours_left": 24,
    "why": "v2 55%, NWS 60%, ensemble 68%, amount 0.05 in; fair 55¢ vs ask 45¢",
-   "mark_bidC": 60,
-   "mark_pnl": 2.91
+   "mark_bidC": 55,
+   "mark_pnl": 1.81
   },
   {
    "id": "A_careful_exit-KCLL-2026-12-09",
@@ -1939,8 +1939,8 @@
    "qpf": 0.05,
    "hours_left": 24,
    "why": "v2 55%, NWS 60%, ensemble 68%, amount 0.05 in; fair 55¢ vs ask 45¢",
-   "mark_bidC": 60,
-   "mark_pnl": 2.91
+   "mark_bidC": 55,
+   "mark_pnl": 1.81
   },
   {
    "id": "B_loose_exit-KCLL-2026-12-09",
@@ -2218,8 +2218,8 @@
    "qpf": 0,
    "hours_left": 24,
    "why": "v2 9%, NWS 35%, ensemble 23%, amount 0.00 in; fair 91¢ vs ask 83¢",
-   "mark_bidC": 89,
-   "mark_pnl": 0.6
+   "mark_bidC": 90,
+   "mark_pnl": 0.72
   },
   {
    "id": "B_loose_exit-KHOU-2026-12-09",
@@ -2247,8 +2247,8 @@
    "qpf": 0,
    "hours_left": 24,
    "why": "v2 9%, NWS 35%, ensemble 23%, amount 0.00 in; fair 91¢ vs ask 83¢",
-   "mark_bidC": 89,
-   "mark_pnl": 0.6
+   "mark_bidC": 90,
+   "mark_pnl": 0.72
   },
   {
    "id": "D_all-KDJT-2026-12-08-morn",
@@ -2939,7 +2939,7 @@
   }
  },
  "lastSummary": "2026-12-08",
- "runs": 1266,
+ "runs": 1271,
  "lastSnapSlot": "2026-12-08T22:00",
  "metarSeen": {
   "KSFO": {
@@ -12162,6 +12162,11 @@
     "obsTime": 1796766780,
     "rawOb": "METAR PANC 082153Z 01003KT 10SM FEW040 SCT048 BKN060 M03/M03 A2918 RMK AO2 SLP884 T10281028",
     "metarType": "METAR"
+   },
+   "1796768160": {
+    "obsTime": 1796768160,
+    "rawOb": "SPECI PANC 082216Z 00000KT 10SM -FZRA BKN040 OVC060 M03/M03 A2918 RMK AO2 UPB06E16FZRAB16 P0000 I1000 T10281033",
+    "metarType": "SPECI"
    }
   },
   "KABQ": {
@@ -16584,9 +16589,9 @@
   "Minneapolis|2026-12-09": "25,26,,,,58,75",
   "Lexington|2026-12-09": "12,13,,,,2,10",
   "Indianapolis|2026-12-09": "11,12,,,,1,6",
-  "Houston|2026-12-09": "10,11,,,,5,13",
-  "College Station|2026-12-09": "60,62,,,,18,56",
-  "Austin|2026-12-09": "64,66,,,,55,51",
+  "Houston|2026-12-09": "9,10,,,,5,13",
+  "College Station|2026-12-09": "55,60,,,,18,56",
+  "Austin|2026-12-09": "63,64,,,,55,51",
   "Atlanta|2026-12-09": "87,88,,,,84,94",
   "West Palm Beach|2026-12-08": "5,6,0,0,0,2,12",
   "Austin|2026-12-08": "8,9,0,0,0,4,19",
