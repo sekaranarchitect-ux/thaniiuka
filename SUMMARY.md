@@ -1,22 +1,21 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 8, 3:32 AM CT. Runs so far: 501.
+Paper trading only: no real orders. Updated Dec 8, 3:37 AM CT. Runs so far: 506.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
-| A_careful | 4 | 1 | 0 | 0% | $-9.67 | -100.0% | 3 ($30.04) | $15.78 |
+| A_careful | 4 | 1 | 0 | 0% | $-9.67 | -100.0% | 3 ($30.04) | $16.10 |
 | A_careful_exit | 3 | 3 | 3 | 100% | $15.89 | 53.1% | 0 ($0.00) | $0.00 |
-| B_loose | 21 | 9 | 2 | 22% | $-34.03 | -37.0% | 12 ($115.70) | $-5.11 |
-| B_loose_exit | 10 | 2 | 1 | 50% | $-0.10 | -0.5% | 8 ($78.02) | $3.64 |
+| B_loose | 21 | 10 | 3 | 30% | $-32.38 | -31.9% | 11 ($106.35) | $-6.51 |
+| B_loose_exit | 10 | 2 | 1 | 50% | $-0.10 | -0.5% | 8 ($78.02) | $3.76 |
 | C_snipe | 7 | 0 | 0 | — | $0.00 | — | 0 ($0.00) | $0.00 |
-| D_all | 5 | 0 | 0 | — | $0.00 | — | 5 ($4.20) | $-0.25 |
+| D_all | 5 | 0 | 0 | — | $0.00 | — | 5 ($4.20) | $-0.23 |
 
 ## Open positions
 
 | Book | City | Day | Side | Price | Contracts | Why |
 |---|---|---|---|---|---|---|
 | B_loose | Miami | 2026-12-07 | NO | 75¢ | 13 | v2 10%, NWS 20%, ensemble 95%, amount 0.00 in; fair 90¢ vs ask 75¢ |
-| B_loose | Tampa | 2026-12-07 | NO | 84¢ | 11 | v2 3%, NWS 13%, ensemble 68%, amount 0.00 in; fair 97¢ vs ask 84¢ |
 | B_loose | West Palm Beach | 2026-12-07 | NO | 73¢ | 13 | v2 17%, NWS 32%, ensemble 74%, amount 0.00 in; fair 83¢ vs ask 73¢ |
 | B_loose | San Diego | 2026-12-07 | NO | 91¢ | 10 | v2 1%, NWS 13%, ensemble 0%, amount 0.00 in; fair 99¢ vs ask 91¢ |
 | B_loose | San Antonio | 2026-12-08 | NO | 78¢ | 12 | v2 6%, NWS 16%, ensemble 34%, amount 0.00 in; fair 94¢ vs ask 78¢ |
@@ -48,6 +47,7 @@ Paper trading only: no real orders. Updated Dec 8, 3:32 AM CT. Runs so far: 501.
 
 | Book | City | Day | Side | Price | Official report | Result | Profit |
 |---|---|---|---|---|---|---|---|
+| B_loose | Tampa | 2026-12-07 | NO | 84¢ | 0.00 in | won | $1.65 |
 | A_careful | Seattle | 2026-12-07 | YES | 73¢ | T in | lost | $-9.67 |
 | B_loose | Seattle | 2026-12-07 | NO | 21¢ | T in | won | $36.58 |
 | B_loose | Atlanta | 2026-12-07 | YES | 31¢ | T in | lost | $-10.40 |
