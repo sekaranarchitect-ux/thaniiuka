@@ -97,6 +97,20 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
       book: book ? `Ybid ${top(book.yesBids)} | Nbid ${top(book.noBids)}` : null, ticker: m.ticker });
   }
 
+  /* 2c. tick log: every minute, record any market still in play whose price or measured rain changed (shows who moves first) */
+  state.lastTick ||= {};
+  const ticks = [];
+  for (const { m, c, f, meas, isToday } of seen) {
+    if (m.yesAsk == null || m.yesBid == null) continue;
+    const k = c.city + "|" + m.date, cur = [m.yesBid, m.yesAsk, meas ? meas.total : null, meas && meas.hf != null ? meas.hf : null, meas && meas.syn != null ? meas.syn : null, f.v2, f.nws].join(",");
+    const inPlay = (m.yesBid > 2 && m.yesAsk < 98) || (state.lastTick[k] && state.lastTick[k] !== cur);
+    if (!inPlay || state.lastTick[k] === cur) continue;
+    state.lastTick[k] = cur;
+    ticks.push({ run_utc: now.toISOString(), city: c.city, market_date: m.date, yesBid: m.yesBid, yesAsk: m.yesAsk, measured: meas ? meas.total : null,
+      measured5: meas && meas.hf != null ? meas.hf : null, measured1: meas && meas.syn != null ? meas.syn : null, v2: f.v2, nws: f.nws, today: isToday ? 1 : 0 });
+  }
+  for (const k of Object.keys(state.lastTick)) { const d = k.split("|")[1]; if (now - new Date(d + "T12:00:00Z") > 3 * 86400e3) delete state.lastTick[k]; }
+
   /* 3. paper trades */
   const fresh = [];
   const todayCT = dateKeyOf(now, "America/Chicago");
@@ -191,7 +205,7 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
   // keep the price log to one snapshot per half hour (the first run after :00 and :30) so the files stay small
   const snapSlot = now.toISOString().slice(0, 13) + (now.getUTCMinutes() < 30 ? ":00" : ":30");
   const keepSnap = state.lastSnapSlot !== snapSlot; if (keepSnap) state.lastSnapSlot = snapSlot;
-  saveAll(state, keepSnap ? snap : [], now);
+  saveAll(state, keepSnap ? snap : [], now, ticks);
   const topic = process.env.NTFY_TOPIC;
   if (topic) {
     const research = state.trades.filter(t => t.opened_utc === now.toISOString() && cfg.books[t.book] && cfg.books[t.book].type === "research");

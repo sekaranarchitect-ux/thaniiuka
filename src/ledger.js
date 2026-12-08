@@ -17,8 +17,15 @@ const toCsv = (cols, rows) => [cols.join(","), ...rows.map(r => cols.map(c => cs
 const TRADE_COLS = ["id", "book", "status", "opened_utc", "opened_ct", "city", "station", "market_date", "ticker", "side", "priceC", "contracts", "fill",
   "cost", "fee", "fair", "edge", "v2", "v1", "nws", "ens", "qpf", "hours_left", "why", "cli", "settled_utc", "sold_ct", "sold_bidC", "sell_fee", "sell_why", "pnl", "mark_bidC", "mark_pnl"];
 
-export function saveAll(state, snapRows, now) {
+export function saveAll(state, snapRows, now, ticks = []) {
   fs.mkdirSync(f("prices"), { recursive: true });
+  if (ticks.length) {                                        // minute-by-minute changes for markets still in play
+    fs.mkdirSync(f("ticks"), { recursive: true });
+    const tc = ["run_utc", "city", "market_date", "today", "yesBid", "yesAsk", "measured", "measured5", "measured1", "v2", "nws"];
+    const tf = f(`ticks/${now.toISOString().slice(0, 10)}.csv`);
+    const ex = fs.existsSync(tf);
+    fs.appendFileSync(tf, (ex ? "" : tc.join(",") + "\n") + ticks.map(r => tc.map(c => csvCell(r[c])).join(",")).join("\n") + "\n");
+  }
   fs.writeFileSync(f("state.json"), JSON.stringify(state, null, 1));
   fs.writeFileSync(f("trades.csv"), toCsv(TRADE_COLS, state.trades));
   if (snapRows.length) {
