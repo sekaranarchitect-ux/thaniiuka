@@ -89,7 +89,14 @@ export async function nwsGrids(cache, status) {
       const pt = await getJson(`https://api.weather.gov/points/${lat.toFixed(4)},${lon.toFixed(4)}`);
       meta = cache.grid[c.station] = { lat, lon, url: pt.properties.forecastGridData };
     }
-    const g = await getJson(meta.url);
+    // NWS updates its grid about hourly: reuse a copy for up to 10 minutes so a 1-minute server loop stays polite
+    const gfile = path.join(OM_DIR, "grid-" + c.station + ".json");
+    let g = null;
+    try { const x = JSON.parse(fs.readFileSync(gfile, "utf8")); if (Date.now() - x.at < (+process.env.GRID_MAX_AGE_MIN || 10) * 60e3) g = x.g; } catch (e) {}
+    if (!g) {
+      g = await getJson(meta.url);
+      try { fs.mkdirSync(OM_DIR, { recursive: true }); fs.writeFileSync(gfile, JSON.stringify({ at: Date.now(), g: { properties: { probabilityOfPrecipitation: g.properties.probabilityOfPrecipitation, quantitativePrecipitation: g.properties.quantitativePrecipitation } } })); } catch (e) {}
+    }
     const qp = g.properties.quantitativePrecipitation || {};
     const k = /mm/.test(qp.uom || "wmoUnit:mm") ? 1 / MM : 1;
     ok++;

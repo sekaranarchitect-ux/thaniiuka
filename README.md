@@ -44,3 +44,13 @@ If the first run shows `"kalshi":"0 city-day markets"` or an error, copy that lo
 - **GitHub runs scheduled jobs a few minutes late**, sometimes more at busy times. That's fine for testing the rules.
 - **Before any real money**: let it run at least 2 weeks, then compare the books in SUMMARY.md. A book is worth considering only if it is profitable after fees over 50+ settled trades.
 - Test without internet: `npm test` (uses made-up data).
+
+## Running on your own server (faster: every minute)
+
+On a fresh Ubuntu server (e.g. a DigitalOcean Droplet), open the console and run:
+
+```
+curl -fsSL https://raw.githubusercontent.com/sekaranarchitect-ux/thaniiuka/main/server/setup.sh -o setup.sh && sudo bash setup.sh
+```
+
+It asks for a GitHub token (fine-grained, this repository only, Contents: read and write) and your ntfy topic, installs Node.js, and starts the bot as a service that runs every minute and saves results here every 5 minutes. Watch it with `journalctl -u rainbot -f`. When the server is running, turn off the GitHub schedule so the two don't run at once.
