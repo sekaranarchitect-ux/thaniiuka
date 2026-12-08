@@ -171,8 +171,8 @@
    "qpf": 0.017,
    "hours_left": 24,
    "why": "v2 68%, NWS 50%, ensemble 100%, amount 0.02 in; fair 32¢ vs ask 21¢",
-   "mark_bidC": 14,
-   "mark_pnl": -3.84
+   "mark_bidC": 15,
+   "mark_pnl": -3.37
   },
   {
    "id": "B_loose-KMIA-2026-12-07",
@@ -965,8 +965,8 @@
    "qpf": 0.055,
    "hours_left": 12.8,
    "why": "v2 94%, NWS 99%, ensemble 100%, amount 0.05 in; fair 94¢ vs ask 73¢",
-   "mark_bidC": 85,
-   "mark_pnl": 1.38
+   "mark_bidC": 83,
+   "mark_pnl": 1.12
   },
   {
    "id": "A_careful_exit-KSEA-2026-12-07",
@@ -1511,7 +1511,7 @@
   }
  },
  "lastSummary": "2026-12-07",
- "runs": 144,
+ "runs": 149,
  "lastSnapSlot": "2026-12-08T03:30",
  "metarSeen": {
   "KSFO": {
@@ -6442,6 +6442,11 @@
     "obsTime": 1796698380,
     "rawOb": "METAR KTPA 080253Z 18005KT 5SM BR OVC006 24/23 A3005 RMK AO2 CIG 002V009 SLP176 T02390233 51007",
     "metarType": "METAR"
+   },
+   "1796700900": {
+    "obsTime": 1796700900,
+    "rawOb": "SPECI KTPA 080335Z 18005KT 5SM BR BKN004 BKN008 24/23 A3006 RMK AO2 T02390233",
+    "metarType": "SPECI"
    }
   },
   "PANC": {
