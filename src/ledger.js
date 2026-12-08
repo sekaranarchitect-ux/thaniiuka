@@ -22,7 +22,7 @@ export function saveAll(state, snapRows, now) {
   fs.writeFileSync(f("state.json"), JSON.stringify(state, null, 1));
   fs.writeFileSync(f("trades.csv"), toCsv(TRADE_COLS, state.trades));
   if (snapRows.length) {
-    const cols = ["run_utc", "city", "market_date", "hours_left", "yesBid", "yesAsk", "noBid", "noAsk", "last", "volume", "v2", "v1", "nws", "nbm", "nbmAmt", "hrrrAmt", "ens", "ensN", "qpf", "boundaryPop", "measured", "measured5", "trace", "yesAskQty", "noAskQty", "yesDepth5", "noDepth5", "book", "ticker"];
+    const cols = ["run_utc", "city", "market_date", "hours_left", "yesBid", "yesAsk", "noBid", "noAsk", "last", "volume", "v2", "v1", "nws", "nbm", "nbmAmt", "hrrrAmt", "ens", "ensN", "qpf", "boundaryPop", "measured", "measured5", "measured1", "trace", "yesAskQty", "noAskQty", "yesDepth5", "noDepth5", "book", "ticker"];
     let file = f(`prices/${now.toISOString().slice(0, 10)}.csv`);
     // if the columns changed (new bot version), start a separate file for the rest of the day instead of mixing layouts
     if (fs.existsSync(file) && fs.readFileSync(file, "utf8").split("\n", 1)[0] !== cols.join(",")) file = file.replace(/\.csv$/, "-v2.csv");
@@ -91,6 +91,18 @@ export function summaryMd(state, now) {
     row("Edge under 10 pts", sum(ra.filter(t => t.edge < 10))); row("Edge 10+ pts", sum(ra.filter(t => t.edge >= 10)));
     const byCity = [...new Set(ra.map(t => t.city))].map(c => ({ c, ...sum(ra.filter(t => t.city === c)) })).sort((a, b) => b.pnl - a.pnl);
     L.push(``, `Best cities: ${byCity.slice(0, 5).map(x => `${x.c} $${x.pnl.toFixed(2)}`).join(", ")}. Worst: ${byCity.slice(-5).reverse().map(x => `${x.c} $${x.pnl.toFixed(2)}`).join(", ")}.`);
+  }
+  // Speed race: who spots measured rain first, and does Kalshi move before or after?
+  const races = Object.values(state.race || {}).filter(r => r.mkt90 && r.firstSeen && r.mkt90 > r.firstSeen && (r.hourly || r.min5 || r.min1));
+  if (races.length) {
+    const mins = (a, b) => (new Date(a) - new Date(b)) / 60000;
+    const med = xs => { const v = xs.slice().sort((a, b) => a - b); return v.length ? v[Math.floor(v.length / 2)] : null; };
+    L.push(``, `## Speed race: first 0.01 in vs Kalshi`, ``, `For city-days where the bot was watching before Kalshi's YES bid reached 90¢. Negative = our source saw the rain before the market moved.`, ``,
+      `| Source | City-days | Median minutes vs market | Saw it first |`, `|---|---|---|---|`);
+    for (const [k, lab] of [["hourly", "Hourly reports"], ["min5", "MADIS 5-minute"], ["min1", "Synoptic 1-minute"]]) {
+      const d = races.filter(r => r[k]).map(r => mins(r[k], r.mkt90));
+      if (d.length) L.push(`| ${lab} | ${d.length} | ${med(d).toFixed(0)} | ${d.filter(x => x < 0).length} of ${d.length} |`);
+    }
   }
   L.push(``, `Full detail: data/trades.csv. Every Kalshi price the bot saw: data/prices/.`);
   return L.join("\n") + "\n";

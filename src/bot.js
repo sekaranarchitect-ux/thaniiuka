@@ -9,6 +9,7 @@ import { assess } from "./model.js";
 import { decide, feeFor, contractsFor, wins, pnlOf, exitCheck, fillBuy, fillSell } from "./strategy.js";
 import { loadState, saveAll, bookStats } from "./ledger.js";
 import { researchSlot, recordCalls, researchTrades, fetchOutcomes } from "./research.js";
+import { synopticLoad, synMeasured } from "./synoptic.js";
 import { notify } from "./notify.js";
 
 export async function run({ now = new Date(), configPath = path.resolve("config.json") } = {}) {
@@ -32,6 +33,8 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
   for (const st of Object.keys(state.metarSeen)) for (const t of Object.keys(state.metarSeen[st])) if (+t < keepAfter) delete state.metarSeen[st][t];
   const mets = Object.fromEntries(Object.entries(state.metarSeen).map(([st, m]) => [st, Object.values(m)]));
   const hf = hfLoad(CITIES.map(c => c.station), status);                 // MADIS 5-minute readings (server only)
+  const syn = await synopticLoad(CITIES.map(c => c.station), status).catch(e => { status.synoptic = "failed: " + e.message; return null; });   // Synoptic 1-minute (trial)
+  state.race ||= {};
   log("sources", JSON.stringify(status));
 
   /* 2. assess every open market for today / tomorrow (each city's own calendar) */
@@ -45,6 +48,7 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
     const f = assess({ city: c.city, a, b: e, isToday, grid: grids[c.station], om, st: c.station });
     f.now = now.getTime();
     const meas = isToday ? measuredSince(mets[c.station], s, now.getTime()) : null;
+    const hourlyOnly = meas ? meas.total : null;
     if (meas && hf) {                                                      // the 5-minute readings usually see rain sooner than the hourly reports
       const h = hfMeasured(hf[c.station], s, now.getTime());
       if (h) {
@@ -54,8 +58,25 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
         if (h.trace && meas.total < 0.005) meas.trace = true;
       }
     }
+    let synTotal = null;
+    if (meas && syn) {
+      const y = synMeasured(syn[c.station], s, now.getTime());
+      if (y) { synTotal = y.total; meas.syn = y.total; if (y.total > meas.total) { meas.total = y.total; meas.src = "1-min"; } }
+    }
+    // Speed race: when did each source first show 0.01 in, and when did Kalshi's YES bid reach 90¢?
+    if (isToday) {
+      const k = c.city + "|" + m.date, r = state.race[k] ||= { city: c.city, date: m.date };
+      const at = now.toISOString();
+      if (!r.hourly && hourlyOnly >= 0.01) r.hourly = at;
+      if (!r.min5 && meas && meas.hf >= 0.01) r.min5 = at;
+      if (!r.min1 && synTotal >= 0.01) r.min1 = at;
+      if (!r.mkt90 && m.yesBid >= 90) r.mkt90 = at;
+      if (!r.firstSeen) r.firstSeen = at;
+    }
     seen.push({ m, c, f, meas, isToday });
   }
+
+  for (const k of Object.keys(state.race)) if (now - new Date(state.race[k].date + "T12:00:00Z") > 12 * 86400e3) delete state.race[k];
 
   /* 2b. order books (how many shares are really on offer at each price) for markets that are still in play */
   const held = new Set(state.trades.filter(t => t.status === "open").map(t => t.city + "|" + t.market_date));
@@ -69,7 +90,7 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
     snap.push({ run_utc: now.toISOString(), city: c.city, market_date: m.date, hours_left: f.hoursLeft.toFixed(1), yesBid: m.yesBid, yesAsk: m.yesAsk,
       noBid: m.noBid, noAsk: m.noAsk, last: m.last, volume: m.volume, v2: f.v2, v1: f.v1, nws: f.nws, nbm: f.nbm, nbmAmt: f.nbmAmt == null ? null : f.nbmAmt.toFixed(3),
       hrrrAmt: f.hrrrAmt == null ? null : f.hrrrAmt.toFixed(3), ens: f.ens, ensN: f.ensN,
-      qpf: f.qpf == null ? null : f.qpf.toFixed(3), boundaryPop: f.boundaryPop, measured: meas ? meas.total : null, measured5: meas && meas.hf != null ? meas.hf : null, trace: meas ? meas.trace : null,
+      qpf: f.qpf == null ? null : f.qpf.toFixed(3), boundaryPop: f.boundaryPop, measured: meas ? meas.total : null, measured5: meas && meas.hf != null ? meas.hf : null, measured1: meas && meas.syn != null ? meas.syn : null, trace: meas ? meas.trace : null,
       yesAskQty: book && book.yesAsks[0] ? book.yesAsks[0][1] : null, noAskQty: book && book.noAsks[0] ? book.noAsks[0][1] : null,
       yesDepth5: book ? within(book.yesAsks, 5) : null, noDepth5: book ? within(book.noAsks, 5) : null,
       book: book ? `Ybid ${top(book.yesBids)} | Nbid ${top(book.noBids)}` : null, ticker: m.ticker });
