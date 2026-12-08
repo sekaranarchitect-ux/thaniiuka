@@ -1,15 +1,15 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 8, 12:54 PM CT. Runs so far: 1063.
+Paper trading only: no real orders. Updated Dec 8, 12:59 PM CT. Runs so far: 1068.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
-| A_careful | 9 | 1 | 0 | 0% | $-9.67 | -100.0% | 8 ($80.79) | $15.54 |
+| A_careful | 9 | 1 | 0 | 0% | $-9.67 | -100.0% | 8 ($80.79) | $15.80 |
 | A_careful_exit | 9 | 8 | 6 | 75% | $18.96 | 23.5% | 1 ($10.49) | $0.73 |
-| B_loose | 29 | 13 | 5 | 38% | $-38.14 | -29.3% | 16 ($148.47) | $-12.45 |
-| B_loose_exit | 18 | 9 | 3 | 33% | $-0.71 | -0.9% | 9 ($88.76) | $-13.54 |
+| B_loose | 29 | 13 | 5 | 38% | $-38.14 | -29.3% | 16 ($148.47) | $-11.88 |
+| B_loose_exit | 18 | 9 | 3 | 33% | $-0.71 | -0.9% | 9 ($88.76) | $-12.78 |
 | C_snipe | 7 | 0 | 0 | — | $0.00 | — | 0 ($0.00) | $0.00 |
-| D_all | 11 | 0 | 0 | — | $0.00 | — | 11 ($9.09) | $-2.02 |
+| D_all | 11 | 0 | 0 | — | $0.00 | — | 11 ($9.09) | $-1.93 |
 
 ## Open positions
 
@@ -103,6 +103,7 @@ For city-days where the bot was watching before Kalshi's YES bid reached 90¢. N
 
 | Source | City-days | Median minutes vs market | Saw it first |
 |---|---|---|---|
+| Hourly reports | 1 | 45 | 0 of 1 |
 | MADIS 5-minute | 1 | 38 | 0 of 1 |
 | Synoptic 5-minute | 1 | 27 | 0 of 1 |
 
