@@ -7,6 +7,6 @@
   "engines": { "node": ">=20" },
   "scripts": {
     "start": "node src/bot.js",
-    "test": "node test/offline.js"
+    "test": "node test/hf.js && node test/offline.js"
   }
 }

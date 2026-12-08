@@ -22,7 +22,7 @@ export function saveAll(state, snapRows, now) {
   fs.writeFileSync(f("state.json"), JSON.stringify(state, null, 1));
   fs.writeFileSync(f("trades.csv"), toCsv(TRADE_COLS, state.trades));
   if (snapRows.length) {
-    const cols = ["run_utc", "city", "market_date", "hours_left", "yesBid", "yesAsk", "noBid", "noAsk", "last", "volume", "v2", "v1", "nws", "nbm", "nbmAmt", "hrrrAmt", "ens", "ensN", "qpf", "boundaryPop", "measured", "trace", "yesAskQty", "noAskQty", "yesDepth5", "noDepth5", "book", "ticker"];
+    const cols = ["run_utc", "city", "market_date", "hours_left", "yesBid", "yesAsk", "noBid", "noAsk", "last", "volume", "v2", "v1", "nws", "nbm", "nbmAmt", "hrrrAmt", "ens", "ensN", "qpf", "boundaryPop", "measured", "measured5", "trace", "yesAskQty", "noAskQty", "yesDepth5", "noDepth5", "book", "ticker"];
     let file = f(`prices/${now.toISOString().slice(0, 10)}.csv`);
     // if the columns changed (new bot version), start a separate file for the rest of the day instead of mixing layouts
     if (fs.existsSync(file) && fs.readFileSync(file, "utf8").split("\n", 1)[0] !== cols.join(",")) file = file.replace(/\.csv$/, "-v2.csv");

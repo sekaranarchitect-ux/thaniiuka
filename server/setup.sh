@@ -11,7 +11,7 @@ read -rp "ntfy topic for bot messages (e.g. thaniiruka-bot): " NTFY
 echo "== Installing Node.js 22 and git =="
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq
-apt-get install -y -qq git curl ca-certificates >/dev/null
+apt-get install -y -qq git curl ca-certificates python3-netcdf4 >/dev/null
 curl -fsSL https://deb.nodesource.com/setup_22.x | bash - >/dev/null
 apt-get install -y -qq nodejs >/dev/null
 node --version

@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { CITIES, cityByName } from "./cities.js";
 import { dateKeyOf, addDays, dayWindow, fmtCT, localParts, pool } from "./util.js";
-import { kalshiMarkets, nwsGrids, openMeteo, metars, measuredSince, getCLIs, orderBook } from "./sources.js";
+import { kalshiMarkets, nwsGrids, openMeteo, metars, measuredSince, getCLIs, orderBook, hfLoad, hfMeasured } from "./sources.js";
 import { assess } from "./model.js";
 import { decide, feeFor, contractsFor, wins, pnlOf, exitCheck, fillBuy, fillSell } from "./strategy.js";
 import { loadState, saveAll, bookStats } from "./ledger.js";
@@ -31,6 +31,7 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
   }
   for (const st of Object.keys(state.metarSeen)) for (const t of Object.keys(state.metarSeen[st])) if (+t < keepAfter) delete state.metarSeen[st][t];
   const mets = Object.fromEntries(Object.entries(state.metarSeen).map(([st, m]) => [st, Object.values(m)]));
+  const hf = hfLoad(CITIES.map(c => c.station), status);                 // MADIS 5-minute readings (server only)
   log("sources", JSON.stringify(status));
 
   /* 2. assess every open market for today / tomorrow (each city's own calendar) */
@@ -44,6 +45,15 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
     const f = assess({ city: c.city, a, b: e, isToday, grid: grids[c.station], om, st: c.station });
     f.now = now.getTime();
     const meas = isToday ? measuredSince(mets[c.station], s, now.getTime()) : null;
+    if (meas && hf) {                                                      // the 5-minute readings usually see rain sooner than the hourly reports
+      const h = hfMeasured(hf[c.station], s, now.getTime());
+      if (h) {
+        meas.hf = h.total;
+        if (h.total > meas.total) { meas.total = h.total; meas.src = "5-min"; }
+        if (h.lastRainT && (!meas.lastRainT || h.lastRainT > meas.lastRainT)) meas.lastRainT = h.lastRainT;
+        if (h.trace && meas.total < 0.005) meas.trace = true;
+      }
+    }
     seen.push({ m, c, f, meas, isToday });
   }
 
@@ -59,7 +69,7 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
     snap.push({ run_utc: now.toISOString(), city: c.city, market_date: m.date, hours_left: f.hoursLeft.toFixed(1), yesBid: m.yesBid, yesAsk: m.yesAsk,
       noBid: m.noBid, noAsk: m.noAsk, last: m.last, volume: m.volume, v2: f.v2, v1: f.v1, nws: f.nws, nbm: f.nbm, nbmAmt: f.nbmAmt == null ? null : f.nbmAmt.toFixed(3),
       hrrrAmt: f.hrrrAmt == null ? null : f.hrrrAmt.toFixed(3), ens: f.ens, ensN: f.ensN,
-      qpf: f.qpf == null ? null : f.qpf.toFixed(3), boundaryPop: f.boundaryPop, measured: meas ? meas.total : null, trace: meas ? meas.trace : null,
+      qpf: f.qpf == null ? null : f.qpf.toFixed(3), boundaryPop: f.boundaryPop, measured: meas ? meas.total : null, measured5: meas && meas.hf != null ? meas.hf : null, trace: meas ? meas.trace : null,
       yesAskQty: book && book.yesAsks[0] ? book.yesAsks[0][1] : null, noAskQty: book && book.noAsks[0] ? book.noAsks[0][1] : null,
       yesDepth5: book ? within(book.yesAsks, 5) : null, noDepth5: book ? within(book.noAsks, 5) : null,
       book: book ? `Ybid ${top(book.yesBids)} | Nbid ${top(book.noBids)}` : null, ticker: m.ticker });

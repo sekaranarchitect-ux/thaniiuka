@@ -15,6 +15,7 @@ Results: **SUMMARY.md** (front page of the repository), including a daily **scor
    - **C_snipe**: buys YES once 0.02 in or more has been measured and YES is still 96¢ or less; buys NO in the last 2 hours of a day with nothing measured and nothing forecast.
    - **A_careful_exit / B_loose_exit**: identical buying rules to A and B, but they also **sell early at the bid** when (1) the bid is 5+ points above what we think the position is worth, (2) rain is expected within 3 hours of midnight (40%+) and nothing is measured yet, or (3) a NO has already been beaten by measured rain. Comparing each pair shows whether selling early saves money.
    - **D_all** (research): at **7 PM Central** (for tomorrow) and **9 AM Central** (for today), a **$1** bet on every city where our chance differs from the market midpoint by 3+ points, on our side, only if the order book offers a price below our value. It measures where our model makes money.
+   - On the server it also reads **MADIS public 5-minute airport data** (HFMETAR) and uses it alongside the hourly reports for rain already measured. The raw MADIS files stay on the server (`.omcache/`) and are never saved here.
 4. Fills against the real Kalshi order book (only the shares actually on offer, up to a price limit) and pays Kalshi's fee (7% × contracts × price × (1 − price)).
 5. Settles finished days from the final NWS Daily Climate Report, the same report Kalshi settles on.
 6. Messages your phone (ntfy): new paper trades, settled trades, and a daily summary at 8 AM Central.

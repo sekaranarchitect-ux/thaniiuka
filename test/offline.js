@@ -8,6 +8,7 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "rainbot-"));
 fs.mkdirSync(path.join(tmp, "data"));
 process.env.BOT_DATA = path.join(tmp, "data");
 process.env.NTFY_TOPIC = "test-topic";
+process.env.HF_DISABLE = "1";
 
 const NOW = new Date("2026-12-06T18:00:00Z");                  // noon Central
 const H = 3600e3;

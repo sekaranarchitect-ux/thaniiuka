@@ -202,3 +202,45 @@ export async function getCLIs(station, dateKeys) {
   }
   return found;
 }
+
+/* ---------------- MADIS 5-minute airport data (HFMETAR), public access ---------------- */
+// Fetched by server/hf_fetch.py (needs python3-netcdf4, installed on the server) into .omcache/hf.json, which never goes to GitHub.
+import { execFileSync } from "node:child_process";
+export function hfLoad(stations, status) {
+  if (process.env.HF_DISABLE) return null;
+  const file = path.join(OM_DIR, "hf.json");
+  if (!process.env.HF_JSON) {
+    try {
+      const out = execFileSync("python3", [path.resolve("server/hf_fetch.py"), stations.join(",")], { timeout: 120000, env: { ...process.env, OM_CACHE: OM_DIR }, encoding: "utf8" });
+      status.hf = out.trim().split("\n").pop();
+    } catch (e) { status.hf = "unavailable"; }
+  }
+  try {
+    const j = JSON.parse(fs.readFileSync(process.env.HF_JSON || file, "utf8"));
+    const st = j.stations || {};
+    // how late the data arrives: median of (received - observed) over each station's newest report
+    const lags = Object.values(st).map(r => Object.values(r).sort((a, b) => b[0] - a[0])[0]).filter(r => r && r[1]).map(r => (r[1] - r[0]) / 60).sort((a, b) => a - b);
+    if (lags.length) status.hf_delay_min = Math.round(lags[Math.floor(lags.length / 2)]);
+    return st;
+  } catch (e) { return null; }
+}
+// Rain since local midnight from 5-minute running accumulations (mm). The accumulation resets about once an hour,
+// so add up each period's peak; the period running at midnight starts from its value just before midnight.
+export function hfMeasured(recsObj, startMs, endMs) {
+  if (!recsObj) return null;
+  const s = startMs / 1000, e = endMs / 1000 + 60;
+  const recs = Object.values(recsObj).filter(r => r[2] != null && !/[XB]/.test(r[4] || "")).sort((a, b) => a[0] - b[0]);
+  const before = recs.filter(r => r[0] <= s).pop(), after = recs.filter(r => r[0] > s && r[0] <= e);
+  if (!after.length) return null;
+  let start = before ? before[2] : 0, peak = start, total = 0, lastRainT = null, prev = start;
+  for (const r of after) {
+    const a = r[2];
+    if (a < peak - 0.05) { total += peak - start; start = 0; peak = a; if (a > 0.05) lastRainT = r[0] * 1000; }
+    else { if (a > prev + 0.05) lastRainT = r[0] * 1000; peak = Math.max(peak, a); }
+    prev = a;
+  }
+  total += Math.max(0, peak - start);
+  const inches = Math.round((total / 25.4) * 100) / 100;
+  const wxRain = after.some(r => /(RA|DZ|SN|UP|PL|GR|GS)/.test(r[3] || ""));
+  return { total: inches, trace: inches < 0.005 && wxRain, lastRainT, reports: after.length, newest: after[after.length - 1][0] * 1000 };
+}
