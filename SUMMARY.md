@@ -1,15 +1,15 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 8, 4:21 AM CT. Runs so far: 550.
+Paper trading only: no real orders. Updated Dec 8, 4:26 AM CT. Runs so far: 555.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
-| A_careful | 6 | 1 | 0 | 0% | $-9.67 | -100.0% | 5 ($50.02) | $12.27 |
-| A_careful_exit | 5 | 3 | 3 | 100% | $15.89 | 53.1% | 2 ($19.98) | $-6.03 |
-| B_loose | 24 | 12 | 4 | 33% | $-38.98 | -32.2% | 12 ($116.74) | $-6.73 |
-| B_loose_exit | 13 | 4 | 2 | 50% | $1.04 | 2.6% | 9 ($88.40) | $-5.00 |
+| A_careful | 7 | 1 | 0 | 0% | $-9.67 | -100.0% | 6 ($60.31) | $10.86 |
+| A_careful_exit | 6 | 3 | 3 | 100% | $15.89 | 53.1% | 3 ($30.27) | $-7.96 |
+| B_loose | 25 | 12 | 4 | 33% | $-38.98 | -32.2% | 13 ($127.03) | $-7.02 |
+| B_loose_exit | 14 | 4 | 2 | 50% | $1.04 | 2.6% | 10 ($98.69) | $-6.43 |
 | C_snipe | 7 | 0 | 0 | — | $0.00 | — | 0 ($0.00) | $0.00 |
-| D_all | 5 | 0 | 0 | — | $0.00 | — | 5 ($4.20) | $-0.23 |
+| D_all | 5 | 0 | 0 | — | $0.00 | — | 5 ($4.20) | $-0.19 |
 
 ## Open positions
 
@@ -48,6 +48,10 @@ Paper trading only: no real orders. Updated Dec 8, 4:21 AM CT. Runs so far: 550.
 | A_careful_exit | San Antonio | 2026-12-09 | YES | 36¢ | 27 | v2 49%, NWS 61%, ensemble 65%, amount 0.00 in; fair 49¢ vs ask 33¢ |
 | B_loose | San Antonio | 2026-12-09 | YES | 36¢ | 27 | v2 49%, NWS 61%, ensemble 65%, amount 0.00 in; fair 49¢ vs ask 33¢ |
 | B_loose_exit | San Antonio | 2026-12-09 | YES | 36¢ | 27 | v2 49%, NWS 61%, ensemble 65%, amount 0.00 in; fair 49¢ vs ask 33¢ |
+| A_careful | College Station | 2026-12-09 | YES | 45¢ | 22 | v2 55%, NWS 60%, ensemble 68%, amount 0.05 in; fair 55¢ vs ask 45¢ |
+| A_careful_exit | College Station | 2026-12-09 | YES | 45¢ | 22 | v2 55%, NWS 60%, ensemble 68%, amount 0.05 in; fair 55¢ vs ask 45¢ |
+| B_loose | College Station | 2026-12-09 | YES | 45¢ | 22 | v2 55%, NWS 60%, ensemble 68%, amount 0.05 in; fair 55¢ vs ask 45¢ |
+| B_loose_exit | College Station | 2026-12-09 | YES | 45¢ | 22 | v2 55%, NWS 60%, ensemble 68%, amount 0.05 in; fair 55¢ vs ask 45¢ |
 
 ## Last settled trades
 
