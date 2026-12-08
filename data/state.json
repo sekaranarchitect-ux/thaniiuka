@@ -171,8 +171,8 @@
    "qpf": 0.017,
    "hours_left": 24,
    "why": "v2 68%, NWS 50%, ensemble 100%, amount 0.02 in; fair 32¢ vs ask 21¢",
-   "mark_bidC": 33,
-   "mark_pnl": 5.09
+   "mark_bidC": 25,
+   "mark_pnl": 1.33
   },
   {
    "id": "B_loose-KMIA-2026-12-07",
@@ -438,8 +438,8 @@
    "qpf": 0,
    "hours_left": 23.1,
    "why": "v2 3%, NWS 13%, ensemble 68%, amount 0.00 in; fair 97¢ vs ask 84¢",
-   "mark_bidC": 92,
-   "mark_pnl": 0.77
+   "mark_bidC": 96,
+   "mark_pnl": 1.21
   },
   {
    "id": "B_loose-KDJT-2026-12-07",
@@ -640,8 +640,8 @@
    "qpf": 0,
    "hours_left": 24,
    "why": "v2 15%, NWS 14%, ensemble 54%, amount 0.00 in; fair 85¢ vs ask 72¢",
-   "mark_bidC": 69,
-   "mark_pnl": -0.58
+   "mark_bidC": 70,
+   "mark_pnl": -0.45
   },
   {
    "id": "B_loose-KMIA-2026-12-08",
@@ -965,8 +965,8 @@
    "qpf": 0.055,
    "hours_left": 12.8,
    "why": "v2 94%, NWS 99%, ensemble 100%, amount 0.05 in; fair 94¢ vs ask 73¢",
-   "mark_bidC": 65,
-   "mark_pnl": -1.22
+   "mark_bidC": 73,
+   "mark_pnl": -0.18
   },
   {
    "id": "A_careful_exit-KSEA-2026-12-07",
@@ -1058,8 +1058,8 @@
    "qpf": 0.01,
    "hours_left": 24,
    "why": "v2 15%, NWS 29%, ensemble 57%, amount 0.01 in; fair 85¢ vs ask 76¢",
-   "mark_bidC": 69,
-   "mark_pnl": -1.08
+   "mark_bidC": 70,
+   "mark_pnl": -0.95
   },
   {
    "id": "D_all-KDJT-2026-12-08-eve",
@@ -1178,8 +1178,8 @@
    "qpf": 0.01,
    "hours_left": 24,
    "why": "7 PM research bet: v2 12% vs market 22.5%",
-   "mark_bidC": 69,
-   "mark_pnl": -0.11
+   "mark_bidC": 70,
+   "mark_pnl": -0.1
   },
   {
    "id": "D_all-KAUS-2026-12-08-eve",
@@ -1511,7 +1511,7 @@
   }
  },
  "lastSummary": "2026-12-07",
- "runs": 183,
+ "runs": 188,
  "lastSnapSlot": "2026-12-08T04:00",
  "metarSeen": {
   "KSFO": {
@@ -6007,6 +6007,11 @@
     "obsTime": 1796701980,
     "rawOb": "METAR KPIE 080353Z AUTO 24005KT 9SM OVC005 24/24 A3005 RMK AO2 SLP176 T02440239",
     "metarType": "METAR"
+   },
+   "1796703180": {
+    "obsTime": 1796703180,
+    "rawOb": "SPECI KPIE 080413Z AUTO 23005KT 8SM OVC004 24/24 A3006 RMK AO2 T02440239",
+    "metarType": "SPECI"
    }
   },
   "KMSN": {
