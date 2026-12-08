@@ -1,21 +1,20 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 8, 3:26 AM CT. Runs so far: 495.
+Paper trading only: no real orders. Updated Dec 8, 3:32 AM CT. Runs so far: 501.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
-| A_careful | 4 | 0 | 0 | — | $0.00 | — | 4 ($39.71) | $6.64 |
+| A_careful | 4 | 1 | 0 | 0% | $-9.67 | -100.0% | 3 ($30.04) | $15.78 |
 | A_careful_exit | 3 | 3 | 3 | 100% | $15.89 | 53.1% | 0 ($0.00) | $0.00 |
-| B_loose | 21 | 8 | 1 | 13% | $-70.61 | -86.5% | 13 ($126.12) | $31.03 |
-| B_loose_exit | 10 | 2 | 1 | 50% | $-0.10 | -0.5% | 8 ($78.02) | $4.17 |
+| B_loose | 21 | 9 | 2 | 22% | $-34.03 | -37.0% | 12 ($115.70) | $-5.11 |
+| B_loose_exit | 10 | 2 | 1 | 50% | $-0.10 | -0.5% | 8 ($78.02) | $3.64 |
 | C_snipe | 7 | 0 | 0 | — | $0.00 | — | 0 ($0.00) | $0.00 |
-| D_all | 5 | 0 | 0 | — | $0.00 | — | 5 ($4.20) | $-0.22 |
+| D_all | 5 | 0 | 0 | — | $0.00 | — | 5 ($4.20) | $-0.25 |
 
 ## Open positions
 
 | Book | City | Day | Side | Price | Contracts | Why |
 |---|---|---|---|---|---|---|
-| B_loose | Seattle | 2026-12-07 | NO | 21¢ | 47 | v2 68%, NWS 50%, ensemble 100%, amount 0.02 in; fair 32¢ vs ask 21¢ |
 | B_loose | Miami | 2026-12-07 | NO | 75¢ | 13 | v2 10%, NWS 20%, ensemble 95%, amount 0.00 in; fair 90¢ vs ask 75¢ |
 | B_loose | Tampa | 2026-12-07 | NO | 84¢ | 11 | v2 3%, NWS 13%, ensemble 68%, amount 0.00 in; fair 97¢ vs ask 84¢ |
 | B_loose | West Palm Beach | 2026-12-07 | NO | 73¢ | 13 | v2 17%, NWS 32%, ensemble 74%, amount 0.00 in; fair 83¢ vs ask 73¢ |
@@ -30,7 +29,6 @@ Paper trading only: no real orders. Updated Dec 8, 3:26 AM CT. Runs so far: 495.
 | B_loose | Houston | 2026-12-08 | NO | 88¢ | 11 | v2 4%, NWS 9%, ensemble 21%, amount 0.00 in; fair 96¢ vs ask 88¢ |
 | B_loose_exit | Miami | 2026-12-07 | NO | 67¢ | 14 | v2 1%, NWS 9%, ensemble 79%, amount 0.00 in; fair 99¢ vs ask 67¢ |
 | B_loose_exit | San Antonio | 2026-12-08 | NO | 81¢ | 12 | v2 10%, NWS 20%, ensemble 40%, amount 0.02 in; fair 90¢ vs ask 81¢ |
-| A_careful | Seattle | 2026-12-07 | YES | 73¢ | 13 | v2 94%, NWS 99%, ensemble 100%, amount 0.05 in; fair 94¢ vs ask 73¢ |
 | B_loose_exit | Tampa | 2026-12-08 | NO | 72¢ | 13 | v2 19%, NWS 29%, ensemble 94%, amount 0.00 in; fair 81¢ vs ask 72¢ |
 | B_loose_exit | College Station | 2026-12-08 | NO | 76¢ | 13 | v2 15%, NWS 29%, ensemble 57%, amount 0.01 in; fair 85¢ vs ask 76¢ |
 | D_all | West Palm Beach | 2026-12-08 | NO | 87¢ | 1 | 7 PM research bet: v2 10% vs market 13.5% |
@@ -50,6 +48,8 @@ Paper trading only: no real orders. Updated Dec 8, 3:26 AM CT. Runs so far: 495.
 
 | Book | City | Day | Side | Price | Official report | Result | Profit |
 |---|---|---|---|---|---|---|---|
+| A_careful | Seattle | 2026-12-07 | YES | 73¢ | T in | lost | $-9.67 |
+| B_loose | Seattle | 2026-12-07 | NO | 21¢ | T in | won | $36.58 |
 | B_loose | Atlanta | 2026-12-07 | YES | 31¢ | T in | lost | $-10.40 |
 | A_careful_exit | Tampa | 2026-12-08 | NO | 38¢ | sold early at 92¢ | sold | $13.47 |
 | A_careful_exit | Orlando | 2026-12-08 | NO | 47.9¢ | sold early at 63.2¢ | sold | $2.38 |
