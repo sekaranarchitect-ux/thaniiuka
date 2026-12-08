@@ -1,13 +1,13 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 8, 3:21 AM CT. Runs so far: 490.
+Paper trading only: no real orders. Updated Dec 8, 3:26 AM CT. Runs so far: 495.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
-| A_careful | 4 | 0 | 0 | — | $0.00 | — | 4 ($39.71) | $5.24 |
+| A_careful | 4 | 0 | 0 | — | $0.00 | — | 4 ($39.71) | $6.64 |
 | A_careful_exit | 3 | 3 | 3 | 100% | $15.89 | 53.1% | 0 ($0.00) | $0.00 |
-| B_loose | 21 | 7 | 1 | 14% | $-60.21 | -84.6% | 14 ($136.52) | $19.83 |
-| B_loose_exit | 10 | 2 | 1 | 50% | $-0.10 | -0.5% | 8 ($78.02) | $3.38 |
+| B_loose | 21 | 8 | 1 | 13% | $-70.61 | -86.5% | 13 ($126.12) | $31.03 |
+| B_loose_exit | 10 | 2 | 1 | 50% | $-0.10 | -0.5% | 8 ($78.02) | $4.17 |
 | C_snipe | 7 | 0 | 0 | — | $0.00 | — | 0 ($0.00) | $0.00 |
 | D_all | 5 | 0 | 0 | — | $0.00 | — | 5 ($4.20) | $-0.22 |
 
@@ -15,7 +15,6 @@ Paper trading only: no real orders. Updated Dec 8, 3:21 AM CT. Runs so far: 490.
 
 | Book | City | Day | Side | Price | Contracts | Why |
 |---|---|---|---|---|---|---|
-| B_loose | Atlanta | 2026-12-07 | YES | 31¢ | 32 | v2 45%, NWS 41%, ensemble 95%, amount 0.12 in; fair 45¢ vs ask 31¢ |
 | B_loose | Seattle | 2026-12-07 | NO | 21¢ | 47 | v2 68%, NWS 50%, ensemble 100%, amount 0.02 in; fair 32¢ vs ask 21¢ |
 | B_loose | Miami | 2026-12-07 | NO | 75¢ | 13 | v2 10%, NWS 20%, ensemble 95%, amount 0.00 in; fair 90¢ vs ask 75¢ |
 | B_loose | Tampa | 2026-12-07 | NO | 84¢ | 11 | v2 3%, NWS 13%, ensemble 68%, amount 0.00 in; fair 97¢ vs ask 84¢ |
@@ -51,6 +50,7 @@ Paper trading only: no real orders. Updated Dec 8, 3:21 AM CT. Runs so far: 490.
 
 | Book | City | Day | Side | Price | Official report | Result | Profit |
 |---|---|---|---|---|---|---|---|
+| B_loose | Atlanta | 2026-12-07 | YES | 31¢ | T in | lost | $-10.40 |
 | A_careful_exit | Tampa | 2026-12-08 | NO | 38¢ | sold early at 92¢ | sold | $13.47 |
 | A_careful_exit | Orlando | 2026-12-08 | NO | 47.9¢ | sold early at 63.2¢ | sold | $2.38 |
 | B_loose | Pittsburgh | 2026-12-07 | NO | 3¢ | 0.22 in | lost | $-10.67 |
