@@ -30,8 +30,11 @@ def main():
     import numpy as np
     from netCDF4 import Dataset
     fetched = 0
-    for name, modified in listing[-2:]:                       # current hour (still growing) and the previous hour
-        if meta.get(name) == modified: continue               # unchanged since last download
+    # Always refresh the current and previous hour; also backfill up to 30 hours (so the whole local day is covered),
+    # at most MAX_FILES per run so each run stays short. Older hourly files don't change once complete.
+    window = listing[-31:]
+    todo = [x for x in window[-2:] if meta.get(x[0]) != x[1]] + [x for x in reversed(window[:-2]) if meta.get(x[0]) != x[1]]
+    for name, modified in todo[:int(os.environ.get("HF_MAX_FILES", "6"))]:
         ds = Dataset("x", memory=gzip.decompress(get(BASE + name)))
         ids = [text(r) for r in np.ma.filled(ds.variables["stationId"][:], b"")]
         obs = np.ma.filled(ds.variables["observationTime"][:], np.nan)
@@ -48,15 +51,17 @@ def main():
             recs = store["stations"].setdefault(sid, {})
             recs[str(int(obs[i]))] = [int(obs[i]), None if np.isnan(rcv[i]) else int(rcv[i]), a, wx[i] if wx else "", (dd[i] if dd else "")]
         meta[name] = modified; fetched += 1
+        json.dump(store, open(OUT, "w")); json.dump(meta, open(META, "w"))   # save after each file in case the run is cut short
     cut = time.time() - KEEP
     for sid in list(store["stations"]):
         recs = store["stations"][sid]
         for k in [k for k in recs if int(k) < cut]: del recs[k]
     store["updated"] = int(time.time())
-    for k in [k for k in meta if k not in dict(listing[-6:])]: del meta[k]
+    for k in [k for k in meta if k not in dict(listing[-32:])]: del meta[k]
     json.dump(store, open(OUT, "w")); json.dump(meta, open(META, "w"))
     newest = max((r[0] for s in store["stations"].values() for r in s.values()), default=0)
-    print(f"hf: files fetched {fetched}, stations {len(store['stations'])}, newest obs {int((time.time()-newest)/60) if newest else '?'} min ago")
+    missing = len([x for x in window if meta.get(x[0]) != x[1]])
+    print(f"hf: files fetched {fetched} (still to backfill {missing}), stations {len(store['stations'])}, newest obs {int((time.time()-newest)/60) if newest else '?'} min ago")
 
 if __name__ == "__main__":
     try: main()
