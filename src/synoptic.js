@@ -8,23 +8,34 @@ const DIR = process.env.OM_CACHE || path.resolve(".omcache");
 const FILE = path.join(DIR, "syn.json");
 const API = process.env.SYNOPTIC_API || "https://api.synopticdata.com/v2";
 const KEEP_S = 30 * 3600;
+export let synMode = null;          // "1M" (1-minute network) or "5min" (regular stations, when 1-minute access is not available)
 
 export async function synopticLoad(stations, status) {
   const token = process.env.SYNOPTIC_TOKEN;
   if (!token) return null;
   let store = { stations: {}, backfilled: {} };
   try { store = JSON.parse(fs.readFileSync(FILE, "utf8")); store.stations ||= {}; store.backfilled ||= {}; } catch (e) {}
-  const ids = stations.map(s => s + "1M");
+  // Try the 1-minute network (KMSP1M...). If the account can't see it (e.g. the trial), retry in 6 hours and meanwhile
+  // use the regular airport stations with Synoptic's 5-minute readings blended in (hfmetars=1).
+  const try1M = !(store.no1mUntil && Date.now() < store.no1mUntil);
+  store.mode = try1M ? "1M" : "5min";
+  const ids = stations.map(s => try1M ? s + "1M" : s);
+  const extra = try1M ? "" : "&hfmetars=1";
   let got = 0, vars = new Set(), errs = 0;
   for (let i = 0; i < ids.length; i += 20) {
     const chunk = ids.slice(i, i + 20);
     const needBack = chunk.some(id => !store.backfilled[id]);
     const recent = needBack ? 1800 : 15;                    // first time: 30 hours; afterwards the last 15 minutes
     try {
-      const j = await getJson(`${API}/stations/timeseries?token=${encodeURIComponent(token)}&stid=${chunk.join(",")}&recent=${recent}&units=english&obtimezone=utc&qc=on&qc_remove_data=on`, { timeout: 60000, tries: 2 });
-      if (j.SUMMARY && j.SUMMARY.RESPONSE_CODE !== 1 && !(j.STATION || []).length) { status.synoptic_msg = String(j.SUMMARY.RESPONSE_MESSAGE || "").slice(0, 120); errs++; continue; }
+      const j = await getJson(`${API}/stations/timeseries?token=${encodeURIComponent(token)}&stid=${chunk.join(",")}&recent=${recent}&units=english&obtimezone=utc&qc=on&qc_remove_data=on${extra}`, { timeout: 60000, tries: 2 });
+      if (j.SUMMARY && j.SUMMARY.RESPONSE_CODE !== 1 && !(j.STATION || []).length) {
+        status.synoptic_msg = String(j.SUMMARY.RESPONSE_MESSAGE || "").slice(0, 120); errs++;
+        if (try1M && /no stations|access/i.test(status.synoptic_msg)) { store.no1mUntil = Date.now() + 6 * 3600e3; store.stations = {}; store.backfilled = {}; break; }
+        continue;
+      }
       for (const st of j.STATION || []) {
         const id = String(st.STID || "").replace(/1M$/, ""); const ob = st.OBSERVATIONS || {};
+        if (st.STID !== id && store.mode !== "1M") continue;
         const times = ob.date_time || [];
         const pv = Object.keys(ob).filter(k => /^precip/.test(k));
         pv.forEach(k => vars.add(k.replace(/_set_\d+$/, "")));
@@ -45,8 +56,9 @@ export async function synopticLoad(stations, status) {
   try { fs.mkdirSync(DIR, { recursive: true }); fs.writeFileSync(FILE, JSON.stringify(store)); } catch (e) {}
   // delay: how long after the observation time we first saw it (newest record per station)
   const lags = Object.values(store.stations).map(m => Object.values(m).sort((a, b) => b.t - a.t)[0]).filter(r => r && r.seen).map(r => (r.seen - r.t) / 60).sort((a, b) => a - b);
-  status.synoptic = `${Object.keys(store.stations).length} stations, ${got} readings this run${errs ? `, ${errs} errors` : ""}; precip fields: ${[...vars].join(" ") || "none"}`;
+  status.synoptic = `${store.mode === "1M" ? "1-minute" : "5-minute (no 1-minute access)"}: ${Object.keys(store.stations).length} stations, ${got} readings this run${errs ? `, ${errs} errors` : ""}; precip fields: ${[...vars].join(" ") || "none"}`;
   if (lags.length) status.syn_delay_min = Math.round(lags[Math.floor(lags.length / 2)]);
+  synMode = store.mode;
   return store.stations;
 }
 

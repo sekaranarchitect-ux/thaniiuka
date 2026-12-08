@@ -9,7 +9,7 @@ import { assess } from "./model.js";
 import { decide, feeFor, contractsFor, wins, pnlOf, exitCheck, fillBuy, fillSell } from "./strategy.js";
 import { loadState, saveAll, bookStats } from "./ledger.js";
 import { researchSlot, recordCalls, researchTrades, fetchOutcomes } from "./research.js";
-import { synopticLoad, synMeasured } from "./synoptic.js";
+import { synopticLoad, synMeasured, synMode } from "./synoptic.js";
 import { notify } from "./notify.js";
 
 export async function run({ now = new Date(), configPath = path.resolve("config.json") } = {}) {
@@ -69,7 +69,8 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
       const at = now.toISOString();
       if (!r.hourly && hourlyOnly >= 0.01) r.hourly = at;
       if (!r.min5 && meas && meas.hf >= 0.01) r.min5 = at;
-      if (!r.min1 && synTotal >= 0.01) r.min1 = at;
+      const sk = synMode === "1M" ? "min1" : "syn5";
+      if (!r[sk] && synTotal >= 0.01) r[sk] = at;
       if (!r.mkt90 && m.yesBid >= 90) r.mkt90 = at;
       if (!r.firstSeen) r.firstSeen = at;
     }

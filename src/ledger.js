@@ -94,13 +94,13 @@ export function summaryMd(state, now) {
     L.push(``, `Best cities: ${byCity.slice(0, 5).map(x => `${x.c} $${x.pnl.toFixed(2)}`).join(", ")}. Worst: ${byCity.slice(-5).reverse().map(x => `${x.c} $${x.pnl.toFixed(2)}`).join(", ")}.`);
   }
   // Speed race: who spots measured rain first, and does Kalshi move before or after?
-  const races = Object.values(state.race || {}).filter(r => r.mkt90 && r.firstSeen && r.mkt90 > r.firstSeen && (r.hourly || r.min5 || r.min1));
+  const races = Object.values(state.race || {}).filter(r => r.mkt90 && r.firstSeen && r.mkt90 > r.firstSeen && (r.hourly || r.min5 || r.min1 || r.syn5));
   if (races.length) {
     const mins = (a, b) => (new Date(a) - new Date(b)) / 60000;
     const med = xs => { const v = xs.slice().sort((a, b) => a - b); return v.length ? v[Math.floor(v.length / 2)] : null; };
     L.push(``, `## Speed race: first 0.01 in vs Kalshi`, ``, `For city-days where the bot was watching before Kalshi's YES bid reached 90¢. Negative = our source saw the rain before the market moved.`, ``,
       `| Source | City-days | Median minutes vs market | Saw it first |`, `|---|---|---|---|`);
-    for (const [k, lab] of [["hourly", "Hourly reports"], ["min5", "MADIS 5-minute"], ["min1", "Synoptic 1-minute"]]) {
+    for (const [k, lab] of [["hourly", "Hourly reports"], ["min5", "MADIS 5-minute"], ["syn5", "Synoptic 5-minute"], ["min1", "Synoptic 1-minute"]]) {
       const d = races.filter(r => r[k]).map(r => mins(r[k], r.mkt90));
       if (d.length) L.push(`| ${lab} | ${d.length} | ${med(d).toFixed(0)} | ${d.filter(x => x < 0).length} of ${d.length} |`);
     }
