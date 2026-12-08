@@ -171,8 +171,8 @@
    "qpf": 0.017,
    "hours_left": 24,
    "why": "v2 68%, NWS 50%, ensemble 100%, amount 0.02 in; fair 32¢ vs ask 21¢",
-   "mark_bidC": 23,
-   "mark_pnl": 0.39
+   "mark_bidC": 20,
+   "mark_pnl": -1.02
   },
   {
    "id": "B_loose-KMIA-2026-12-07",
@@ -640,8 +640,8 @@
    "qpf": 0,
    "hours_left": 24,
    "why": "v2 15%, NWS 14%, ensemble 54%, amount 0.00 in; fair 85¢ vs ask 72¢",
-   "mark_bidC": 67,
-   "mark_pnl": -0.84
+   "mark_bidC": 69,
+   "mark_pnl": -0.58
   },
   {
    "id": "B_loose-KMIA-2026-12-08",
@@ -965,8 +965,8 @@
    "qpf": 0.055,
    "hours_left": 12.8,
    "why": "v2 94%, NWS 99%, ensemble 100%, amount 0.05 in; fair 94¢ vs ask 73¢",
-   "mark_bidC": 76,
-   "mark_pnl": 0.21
+   "mark_bidC": 79,
+   "mark_pnl": 0.6
   },
   {
    "id": "A_careful_exit-KSEA-2026-12-07",
@@ -1058,8 +1058,8 @@
    "qpf": 0.01,
    "hours_left": 24,
    "why": "v2 15%, NWS 29%, ensemble 57%, amount 0.01 in; fair 85¢ vs ask 76¢",
-   "mark_bidC": 67,
-   "mark_pnl": -1.34
+   "mark_bidC": 69,
+   "mark_pnl": -1.08
   },
   {
    "id": "D_all-KDJT-2026-12-08-eve",
@@ -1178,8 +1178,8 @@
    "qpf": 0.01,
    "hours_left": 24,
    "why": "7 PM research bet: v2 12% vs market 22.5%",
-   "mark_bidC": 67,
-   "mark_pnl": -0.13
+   "mark_bidC": 69,
+   "mark_pnl": -0.11
   },
   {
    "id": "D_all-KAUS-2026-12-08-eve",
@@ -1210,6 +1210,35 @@
    "why": "7 PM research bet: v2 12% vs market 19%",
    "mark_bidC": 76,
    "mark_pnl": -0.08
+  },
+  {
+   "id": "B_loose_exit-KAUS-2026-12-08",
+   "book": "B_loose_exit",
+   "status": "open",
+   "opened_utc": "2026-12-08T03:18:40.888Z",
+   "opened_ct": "Dec 7, 9:18 PM CT",
+   "opened_ct_date": "2026-12-07",
+   "city": "Austin",
+   "station": "KAUS",
+   "market_date": "2026-12-08",
+   "ticker": "KXRAIN-26DEC08-AUS",
+   "side": "NO",
+   "priceC": 77,
+   "contracts": 12,
+   "fill": "12@77",
+   "cost": 9.24,
+   "fee": 0.15,
+   "fair": 88,
+   "edge": 11,
+   "v2": 12,
+   "v1": 22,
+   "nws": 37,
+   "ens": 39,
+   "qpf": 0,
+   "hours_left": 24,
+   "why": "v2 12%, NWS 37%, ensemble 39%, amount 0.00 in; fair 88¢ vs ask 77¢",
+   "mark_bidC": 76,
+   "mark_pnl": -0.27
   }
  ],
  "cache": {
@@ -1482,7 +1511,7 @@
   }
  },
  "lastSummary": "2026-12-07",
- "runs": 126,
+ "runs": 132,
  "lastSnapSlot": "2026-12-08T03:00",
  "metarSeen": {
   "KSFO": {
