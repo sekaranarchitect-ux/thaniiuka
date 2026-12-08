@@ -171,8 +171,8 @@
    "qpf": 0.017,
    "hours_left": 24,
    "why": "v2 68%, NWS 50%, ensemble 100%, amount 0.02 in; fair 32¢ vs ask 21¢",
-   "mark_bidC": 35,
-   "mark_pnl": 6.03
+   "mark_bidC": 31,
+   "mark_pnl": 4.15
   },
   {
    "id": "B_loose-KMIA-2026-12-07",
@@ -808,8 +808,8 @@
    "qpf": 0,
    "hours_left": 24,
    "why": "v2 4%, NWS 9%, ensemble 21%, amount 0.00 in; fair 96¢ vs ask 88¢",
-   "mark_bidC": 91,
-   "mark_pnl": 0.24
+   "mark_bidC": 90,
+   "mark_pnl": 0.13
   },
   {
    "id": "B_loose_exit-KMIA-2026-12-07",
@@ -965,8 +965,8 @@
    "qpf": 0.055,
    "hours_left": 12.8,
    "why": "v2 94%, NWS 99%, ensemble 100%, amount 0.05 in; fair 94¢ vs ask 73¢",
-   "mark_bidC": 64,
-   "mark_pnl": -1.35
+   "mark_bidC": 68,
+   "mark_pnl": -0.83
   },
   {
    "id": "A_careful_exit-KSEA-2026-12-07",
@@ -1482,7 +1482,7 @@
   }
  },
  "lastSummary": "2026-12-07",
- "runs": 81,
+ "runs": 86,
  "lastSnapSlot": "2026-12-08T02:30",
  "metarSeen": {
   "KSFO": {
@@ -4747,6 +4747,11 @@
     "obsTime": 1796694960,
     "rawOb": "METAR KJAX 080156Z 32006KT 10SM BKN004 OVC029 21/20 A3002 RMK AO2 RAE50 SLP164 P0001 T02060200 $",
     "metarType": "METAR"
+   },
+   "1796697120": {
+    "obsTime": 1796697120,
+    "rawOb": "SPECI KJAX 080232Z 30003KT 10SM -RA SCT005 OVC035 20/19 A3003 RMK AO2 RAB0159 P0000 T02000189 $",
+    "metarType": "SPECI"
    }
   },
   "KIND": {
@@ -8022,6 +8027,11 @@
     "obsTime": 1796694780,
     "rawOb": "METAR KGNV 080153Z 27007KT 10SM FEW011 BKN026 OVC037 23/22 A3004 RMK AO2 RAE45 SLP170 P0005 T02330222",
     "metarType": "METAR"
+   },
+   "1796697120": {
+    "obsTime": 1796697120,
+    "rawOb": "SPECI KGNV 080232Z 33008KT 10SM FEW006 BKN012 OVC038 23/22 A3005 RMK AO2 T02330222",
+    "metarType": "SPECI"
    }
   },
   "KCVG": {
