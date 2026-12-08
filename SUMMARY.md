@@ -1,15 +1,15 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 8, 12:37 PM CT. Runs so far: 1046.
+Paper trading only: no real orders. Updated Dec 8, 12:43 PM CT. Runs so far: 1052.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
-| A_careful | 9 | 1 | 0 | 0% | $-9.67 | -100.0% | 8 ($80.79) | $15.34 |
-| A_careful_exit | 9 | 8 | 6 | 75% | $18.96 | 23.5% | 1 ($10.49) | $0.07 |
-| B_loose | 29 | 13 | 5 | 38% | $-38.14 | -29.3% | 16 ($148.47) | $-13.33 |
-| B_loose_exit | 18 | 9 | 3 | 33% | $-0.71 | -0.9% | 9 ($88.76) | $-15.33 |
+| A_careful | 9 | 1 | 0 | 0% | $-9.67 | -100.0% | 8 ($80.79) | $16.00 |
+| A_careful_exit | 9 | 8 | 6 | 75% | $18.96 | 23.5% | 1 ($10.49) | $0.73 |
+| B_loose | 29 | 13 | 5 | 38% | $-38.14 | -29.3% | 16 ($148.47) | $-12.11 |
+| B_loose_exit | 18 | 9 | 3 | 33% | $-0.71 | -0.9% | 9 ($88.76) | $-14.06 |
 | C_snipe | 7 | 0 | 0 | — | $0.00 | — | 0 ($0.00) | $0.00 |
-| D_all | 11 | 0 | 0 | — | $0.00 | — | 11 ($9.09) | $-2.20 |
+| D_all | 11 | 0 | 0 | — | $0.00 | — | 11 ($9.09) | $-2.14 |
 
 ## Open positions
 
@@ -96,5 +96,13 @@ Paper trading only: no real orders. Updated Dec 8, 12:37 PM CT. Runs so far: 104
 Every city, recorded at 7 PM Central the evening before and 9 AM Central on the day, scored against the official result. Brier score: lower is better (0 = perfect). "Hit" = right side of 50%.
 
 No finished city-days yet. The first scores appear the morning after the first 7 PM recording.
+
+## Speed race: first 0.01 in vs Kalshi
+
+For city-days where the bot was watching before Kalshi's YES bid reached 90¢. Negative = our source saw the rain before the market moved.
+
+| Source | City-days | Median minutes vs market | Saw it first |
+|---|---|---|---|
+| Synoptic 5-minute | 1 | 27 | 0 of 1 |
 
 Full detail: data/trades.csv. Every Kalshi price the bot saw: data/prices/.
