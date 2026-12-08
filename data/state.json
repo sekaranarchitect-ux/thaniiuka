@@ -438,8 +438,8 @@
    "qpf": 0,
    "hours_left": 23.1,
    "why": "v2 3%, NWS 13%, ensemble 68%, amount 0.00 in; fair 97¢ vs ask 84¢",
-   "mark_bidC": 97,
-   "mark_pnl": 1.32
+   "mark_bidC": 96,
+   "mark_pnl": 1.21
   },
   {
    "id": "B_loose-KDJT-2026-12-07",
@@ -640,8 +640,8 @@
    "qpf": 0,
    "hours_left": 24,
    "why": "v2 15%, NWS 14%, ensemble 54%, amount 0.00 in; fair 85¢ vs ask 72¢",
-   "mark_bidC": 72,
-   "mark_pnl": -0.19
+   "mark_bidC": 69,
+   "mark_pnl": -0.58
   },
   {
    "id": "B_loose-KMIA-2026-12-08",
@@ -780,8 +780,8 @@
    "qpf": 0.02,
    "hours_left": 24,
    "why": "v2 22%, NWS 38%, ensemble 93%, amount 0.02 in; fair 78¢ vs ask 70¢",
-   "mark_bidC": 57,
-   "mark_pnl": -2.03
+   "mark_bidC": 58,
+   "mark_pnl": -1.89
   },
   {
    "id": "B_loose-KHOU-2026-12-08",
@@ -965,8 +965,8 @@
    "qpf": 0.055,
    "hours_left": 12.8,
    "why": "v2 94%, NWS 99%, ensemble 100%, amount 0.05 in; fair 94¢ vs ask 73¢",
-   "mark_bidC": 69,
-   "mark_pnl": -0.7
+   "mark_bidC": 66,
+   "mark_pnl": -1.09
   },
   {
    "id": "A_careful_exit-KSEA-2026-12-07",
@@ -1029,8 +1029,8 @@
    "qpf": 0,
    "hours_left": 24,
    "why": "v2 19%, NWS 29%, ensemble 94%, amount 0.00 in; fair 81¢ vs ask 72¢",
-   "mark_bidC": 57,
-   "mark_pnl": -2.14
+   "mark_bidC": 58,
+   "mark_pnl": -2.01
   },
   {
    "id": "B_loose_exit-KCLL-2026-12-08",
@@ -1058,8 +1058,8 @@
    "qpf": 0.01,
    "hours_left": 24,
    "why": "v2 15%, NWS 29%, ensemble 57%, amount 0.01 in; fair 85¢ vs ask 76¢",
-   "mark_bidC": 72,
-   "mark_pnl": -0.69
+   "mark_bidC": 69,
+   "mark_pnl": -1.08
   },
   {
    "id": "D_all-KDJT-2026-12-08-eve",
@@ -1118,8 +1118,8 @@
    "qpf": 0,
    "hours_left": 24,
    "why": "7 PM research bet: v2 19% vs market 23%",
-   "mark_bidC": 57,
-   "mark_pnl": -0.23
+   "mark_bidC": 58,
+   "mark_pnl": -0.22
   },
   {
    "id": "D_all-KSAT-2026-12-08-eve",
@@ -1178,8 +1178,8 @@
    "qpf": 0.01,
    "hours_left": 24,
    "why": "7 PM research bet: v2 12% vs market 22.5%",
-   "mark_bidC": 72,
-   "mark_pnl": -0.08
+   "mark_bidC": 69,
+   "mark_pnl": -0.11
   },
   {
    "id": "D_all-KAUS-2026-12-08-eve",
@@ -1511,7 +1511,7 @@
   }
  },
  "lastSummary": "2026-12-07",
- "runs": 172,
+ "runs": 177,
  "lastSnapSlot": "2026-12-08T04:00",
  "metarSeen": {
   "KSFO": {
@@ -8601,6 +8601,11 @@
     "obsTime": 1796701980,
     "rawOb": "METAR KGNV 080353Z AUTO 33010G16KT 10SM OVC008 21/19 A3008 RMK AO2 RAE0256 CIG 006V013 SLP184 P0000 T02060189",
     "metarType": "METAR"
+   },
+   "1796702760": {
+    "obsTime": 1796702760,
+    "rawOb": "SPECI KGNV 080406Z AUTO 33008KT 10SM FEW007 BKN012 OVC019 20/19 A3009 RMK AO2 T02000189",
+    "metarType": "SPECI"
    }
   },
   "KCVG": {
