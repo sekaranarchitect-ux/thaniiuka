@@ -1,21 +1,20 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 8, 4:26 AM CT. Runs so far: 555.
+Paper trading only: no real orders. Updated Dec 8, 4:31 AM CT. Runs so far: 560.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
 | A_careful | 7 | 1 | 0 | 0% | $-9.67 | -100.0% | 6 ($60.31) | $10.86 |
 | A_careful_exit | 6 | 3 | 3 | 100% | $15.89 | 53.1% | 3 ($30.27) | $-7.96 |
-| B_loose | 25 | 12 | 4 | 33% | $-38.98 | -32.2% | 13 ($127.03) | $-7.02 |
-| B_loose_exit | 14 | 4 | 2 | 50% | $1.04 | 2.6% | 10 ($98.69) | $-6.43 |
+| B_loose | 25 | 13 | 5 | 38% | $-38.14 | -29.3% | 12 ($117.87) | $-7.21 |
+| B_loose_exit | 14 | 4 | 2 | 50% | $1.04 | 2.6% | 10 ($98.69) | $-6.30 |
 | C_snipe | 7 | 0 | 0 | — | $0.00 | — | 0 ($0.00) | $0.00 |
-| D_all | 5 | 0 | 0 | — | $0.00 | — | 5 ($4.20) | $-0.19 |
+| D_all | 5 | 0 | 0 | — | $0.00 | — | 5 ($4.20) | $-0.18 |
 
 ## Open positions
 
 | Book | City | Day | Side | Price | Contracts | Why |
 |---|---|---|---|---|---|---|
-| B_loose | San Diego | 2026-12-07 | NO | 91¢ | 10 | v2 1%, NWS 13%, ensemble 0%, amount 0.00 in; fair 99¢ vs ask 91¢ |
 | B_loose | San Antonio | 2026-12-08 | NO | 78¢ | 12 | v2 6%, NWS 16%, ensemble 34%, amount 0.00 in; fair 94¢ vs ask 78¢ |
 | B_loose | College Station | 2026-12-08 | NO | 72¢ | 13 | v2 15%, NWS 14%, ensemble 54%, amount 0.00 in; fair 85¢ vs ask 72¢ |
 | B_loose | Miami | 2026-12-08 | NO | 89¢ | 11 | v2 1%, NWS 5%, ensemble 61%, amount 0.00 in; fair 99¢ vs ask 89¢ |
@@ -57,6 +56,7 @@ Paper trading only: no real orders. Updated Dec 8, 4:26 AM CT. Runs so far: 555.
 
 | Book | City | Day | Side | Price | Official report | Result | Profit |
 |---|---|---|---|---|---|---|---|
+| B_loose | San Diego | 2026-12-07 | NO | 91¢ | 0.00 in | won | $0.84 |
 | B_loose_exit | New Orleans | 2026-12-09 | YES | 70¢ | sold early at 50¢ | sold | $-3.26 |
 | B_loose | West Palm Beach | 2026-12-07 | NO | 73¢ | 0.16 in | lost | $-9.67 |
 | B_loose_exit | Miami | 2026-12-07 | NO | 67¢ | 0.00 in | won | $4.40 |
