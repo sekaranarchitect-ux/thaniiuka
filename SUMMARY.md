@@ -1,14 +1,15 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 7, 6:56 PM CT. Runs so far: 47.
+Paper trading only: no real orders. Updated Dec 7, 7:01 PM CT. Runs so far: 48.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
 | A_careful | 2 | 0 | 0 | — | $0.00 | — | 2 ($19.47) | $0.68 |
 | A_careful_exit | 1 | 1 | 1 | 100% | $0.04 | 0.4% | 0 ($0.00) | $0.00 |
-| B_loose | 20 | 2 | 0 | 0% | $-20.56 | -100.0% | 18 ($177.24) | $-52.02 |
-| B_loose_exit | 6 | 2 | 1 | 50% | $-0.10 | -0.5% | 4 ($39.05) | $4.49 |
+| B_loose | 20 | 2 | 0 | 0% | $-20.56 | -100.0% | 18 ($177.24) | $-51.89 |
+| B_loose_exit | 6 | 2 | 1 | 50% | $-0.10 | -0.5% | 4 ($39.05) | $4.62 |
 | C_snipe | 7 | 0 | 0 | — | $0.00 | — | 0 ($0.00) | $0.00 |
+| D_all | 5 | 0 | 0 | — | $0.00 | — | 5 ($4.20) | $-0.17 |
 
 ## Open positions
 
@@ -38,6 +39,11 @@ Paper trading only: no real orders. Updated Dec 7, 6:56 PM CT. Runs so far: 47.
 | A_careful | Seattle | 2026-12-07 | YES | 73¢ | 13 | v2 94%, NWS 99%, ensemble 100%, amount 0.05 in; fair 94¢ vs ask 73¢ |
 | B_loose_exit | Tampa | 2026-12-08 | NO | 72¢ | 13 | v2 19%, NWS 29%, ensemble 94%, amount 0.00 in; fair 81¢ vs ask 72¢ |
 | B_loose_exit | College Station | 2026-12-08 | NO | 76¢ | 13 | v2 15%, NWS 29%, ensemble 57%, amount 0.01 in; fair 85¢ vs ask 76¢ |
+| D_all | West Palm Beach | 2026-12-08 | NO | 87¢ | 1 | 7 PM research bet: v2 10% vs market 13.5% |
+| D_all | Tampa | 2026-12-08 | NO | 78¢ | 1 | 7 PM research bet: v2 19% vs market 23% |
+| D_all | San Antonio | 2026-12-08 | NO | 87¢ | 1 | 7 PM research bet: v2 6% vs market 14% |
+| D_all | College Station | 2026-12-08 | NO | 78¢ | 1 | 7 PM research bet: v2 12% vs market 22.5% |
+| D_all | Austin | 2026-12-08 | NO | 83¢ | 1 | 7 PM research bet: v2 12% vs market 19% |
 
 ## Last settled trades
 
