@@ -1,15 +1,15 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 8, 9:08 AM CT. Runs so far: 837.
+Paper trading only: no real orders. Updated Dec 8, 9:14 AM CT. Runs so far: 843.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
-| A_careful | 9 | 1 | 0 | 0% | $-9.67 | -100.0% | 8 ($80.79) | $17.96 |
+| A_careful | 9 | 1 | 0 | 0% | $-9.67 | -100.0% | 8 ($80.79) | $16.71 |
 | A_careful_exit | 9 | 6 | 4 | 67% | $15.08 | 25.0% | 3 ($30.77) | $0.04 |
-| B_loose | 28 | 13 | 5 | 38% | $-38.14 | -29.3% | 15 ($139.31) | $-7.01 |
-| B_loose_exit | 17 | 8 | 2 | 25% | $-1.95 | -2.8% | 9 ($89.89) | $0.14 |
+| B_loose | 28 | 13 | 5 | 38% | $-38.14 | -29.3% | 15 ($139.31) | $-9.07 |
+| B_loose_exit | 17 | 8 | 2 | 25% | $-1.95 | -2.8% | 9 ($89.89) | $-1.33 |
 | C_snipe | 7 | 0 | 0 | — | $0.00 | — | 0 ($0.00) | $0.00 |
-| D_all | 11 | 0 | 0 | — | $0.00 | — | 11 ($9.09) | $-1.41 |
+| D_all | 11 | 0 | 0 | — | $0.00 | — | 11 ($9.09) | $-1.76 |
 
 ## Open positions
 
