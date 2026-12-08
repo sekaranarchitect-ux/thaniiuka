@@ -171,8 +171,8 @@
    "qpf": 0.017,
    "hours_left": 24,
    "why": "v2 68%, NWS 50%, ensemble 100%, amount 0.02 in; fair 32¢ vs ask 21¢",
-   "mark_bidC": 31,
-   "mark_pnl": 4.15
+   "mark_bidC": 36,
+   "mark_pnl": 6.5
   },
   {
    "id": "B_loose-KMIA-2026-12-07",
@@ -780,8 +780,8 @@
    "qpf": 0.02,
    "hours_left": 24,
    "why": "v2 22%, NWS 38%, ensemble 93%, amount 0.02 in; fair 78¢ vs ask 70¢",
-   "mark_bidC": 47,
-   "mark_pnl": -3.43
+   "mark_bidC": 44,
+   "mark_pnl": -3.85
   },
   {
    "id": "B_loose-KHOU-2026-12-08",
@@ -965,8 +965,8 @@
    "qpf": 0.055,
    "hours_left": 12.8,
    "why": "v2 94%, NWS 99%, ensemble 100%, amount 0.05 in; fair 94¢ vs ask 73¢",
-   "mark_bidC": 65,
-   "mark_pnl": -1.22
+   "mark_bidC": 62,
+   "mark_pnl": -1.61
   },
   {
    "id": "A_careful_exit-KSEA-2026-12-07",
@@ -1029,8 +1029,8 @@
    "qpf": 0,
    "hours_left": 24,
    "why": "v2 19%, NWS 29%, ensemble 94%, amount 0.00 in; fair 81¢ vs ask 72¢",
-   "mark_bidC": 47,
-   "mark_pnl": -3.44
+   "mark_bidC": 44,
+   "mark_pnl": -3.83
   },
   {
    "id": "B_loose_exit-KCLL-2026-12-08",
@@ -1118,8 +1118,8 @@
    "qpf": 0,
    "hours_left": 24,
    "why": "7 PM research bet: v2 19% vs market 23%",
-   "mark_bidC": 47,
-   "mark_pnl": -0.33
+   "mark_bidC": 44,
+   "mark_pnl": -0.36
   },
   {
    "id": "D_all-KSAT-2026-12-08-eve",
@@ -1268,6 +1268,64 @@
    "why": "v2 9%, NWS 30%, ensemble 27%, amount 0.00 in; fair 91¢ vs ask 80¢",
    "mark_bidC": 81,
    "mark_pnl": -0.13
+  },
+  {
+   "id": "B_loose-KMCO-2026-12-08",
+   "book": "B_loose",
+   "status": "open",
+   "opened_utc": "2026-12-08T05:20:41.025Z",
+   "opened_ct": "Dec 7, 11:20 PM CT",
+   "opened_ct_date": "2026-12-07",
+   "city": "Orlando",
+   "station": "KMCO",
+   "market_date": "2026-12-08",
+   "ticker": "KXRAIN-26DEC08-ORL",
+   "side": "NO",
+   "priceC": 75,
+   "contracts": 13,
+   "fill": "13@75",
+   "cost": 9.75,
+   "fee": 0.18,
+   "fair": 85,
+   "edge": 10,
+   "v2": 15,
+   "v1": 30,
+   "nws": 38,
+   "ens": 72,
+   "qpf": 0,
+   "hours_left": 23.7,
+   "why": "v2 15%, NWS 38%, ensemble 72%, amount 0.00 in; fair 85¢ vs ask 75¢",
+   "mark_bidC": 67,
+   "mark_pnl": -1.22
+  },
+  {
+   "id": "B_loose_exit-KMCO-2026-12-08",
+   "book": "B_loose_exit",
+   "status": "open",
+   "opened_utc": "2026-12-08T05:20:41.025Z",
+   "opened_ct": "Dec 7, 11:20 PM CT",
+   "opened_ct_date": "2026-12-07",
+   "city": "Orlando",
+   "station": "KMCO",
+   "market_date": "2026-12-08",
+   "ticker": "KXRAIN-26DEC08-ORL",
+   "side": "NO",
+   "priceC": 75,
+   "contracts": 13,
+   "fill": "13@75",
+   "cost": 9.75,
+   "fee": 0.18,
+   "fair": 85,
+   "edge": 10,
+   "v2": 15,
+   "v1": 30,
+   "nws": 38,
+   "ens": 72,
+   "qpf": 0,
+   "hours_left": 23.7,
+   "why": "v2 15%, NWS 38%, ensemble 72%, amount 0.00 in; fair 85¢ vs ask 75¢",
+   "mark_bidC": 67,
+   "mark_pnl": -1.22
   }
  ],
  "cache": {
@@ -1540,7 +1598,7 @@
   }
  },
  "lastSummary": "2026-12-07",
- "runs": 245,
+ "runs": 251,
  "lastSnapSlot": "2026-12-08T05:00",
  "metarSeen": {
   "KSFO": {
