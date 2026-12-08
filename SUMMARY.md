@@ -1,15 +1,15 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 8, 2:13 AM CT. Runs so far: 422.
+Paper trading only: no real orders. Updated Dec 8, 2:19 AM CT. Runs so far: 428.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
-| A_careful | 4 | 0 | 0 | — | $0.00 | — | 4 ($39.71) | $6.38 |
-| A_careful_exit | 3 | 2 | 2 | 100% | $2.42 | 12.3% | 1 ($10.31) | $13.09 |
-| B_loose | 21 | 7 | 1 | 14% | $-60.21 | -84.6% | 14 ($136.52) | $19.65 |
-| B_loose_exit | 10 | 2 | 1 | 50% | $-0.10 | -0.5% | 8 ($78.02) | $3.13 |
+| A_careful | 4 | 0 | 0 | — | $0.00 | — | 4 ($39.71) | $9.16 |
+| A_careful_exit | 3 | 3 | 3 | 100% | $15.89 | 53.1% | 0 ($0.00) | $0.00 |
+| B_loose | 21 | 7 | 1 | 14% | $-60.21 | -84.6% | 14 ($136.52) | $20.94 |
+| B_loose_exit | 10 | 2 | 1 | 50% | $-0.10 | -0.5% | 8 ($78.02) | $4.35 |
 | C_snipe | 7 | 0 | 0 | — | $0.00 | — | 0 ($0.00) | $0.00 |
-| D_all | 5 | 0 | 0 | — | $0.00 | — | 5 ($4.20) | $-0.32 |
+| D_all | 5 | 0 | 0 | — | $0.00 | — | 5 ($4.20) | $-0.30 |
 
 ## Open positions
 
@@ -44,7 +44,6 @@ Paper trading only: no real orders. Updated Dec 8, 2:13 AM CT. Runs so far: 422.
 | B_loose | Orlando | 2026-12-08 | NO | 75¢ | 13 | v2 15%, NWS 38%, ensemble 72%, amount 0.00 in; fair 85¢ vs ask 75¢ |
 | B_loose_exit | Orlando | 2026-12-08 | NO | 75¢ | 13 | v2 15%, NWS 38%, ensemble 72%, amount 0.00 in; fair 85¢ vs ask 75¢ |
 | A_careful | Tampa | 2026-12-08 | NO | 38¢ | 26 | v2 17%, NWS 29%, ensemble 63%, amount 0.00 in; fair 71¢ vs ask 38¢ |
-| A_careful_exit | Tampa | 2026-12-08 | NO | 38¢ | 26 | v2 17%, NWS 29%, ensemble 63%, amount 0.00 in; fair 71¢ vs ask 38¢ |
 | B_loose_exit | West Palm Beach | 2026-12-08 | NO | 74¢ | 13 | v2 16%, NWS 26%, ensemble 50%, amount 0.00 in; fair 84¢ vs ask 74¢ |
 | A_careful | Orlando | 2026-12-08 | NO | 47.9¢ | 20 | v2 15%, NWS 42%, ensemble 61%, amount 0.00 in; fair 58¢ vs ask 48¢ |
 
@@ -52,6 +51,7 @@ Paper trading only: no real orders. Updated Dec 8, 2:13 AM CT. Runs so far: 422.
 
 | Book | City | Day | Side | Price | Official report | Result | Profit |
 |---|---|---|---|---|---|---|---|
+| A_careful_exit | Tampa | 2026-12-08 | NO | 38¢ | sold early at 92¢ | sold | $13.47 |
 | A_careful_exit | Orlando | 2026-12-08 | NO | 47.9¢ | sold early at 63.2¢ | sold | $2.38 |
 | B_loose | Pittsburgh | 2026-12-07 | NO | 3¢ | 0.22 in | lost | $-10.67 |
 | B_loose | Detroit | 2026-12-07 | NO | 91¢ | 0.01 in | lost | $-9.16 |
