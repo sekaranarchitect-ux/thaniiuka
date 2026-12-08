@@ -795,8 +795,8 @@
    "qpf": 0.02,
    "hours_left": 24,
    "why": "v2 22%, NWS 38%, ensemble 93%, amount 0.02 in; fair 78¢ vs ask 70¢",
-   "mark_bidC": 66,
-   "mark_pnl": -0.77
+   "mark_bidC": 46,
+   "mark_pnl": -3.57
   },
   {
    "id": "B_loose-KHOU-2026-12-08",
@@ -823,8 +823,8 @@
    "qpf": 0,
    "hours_left": 24,
    "why": "v2 4%, NWS 9%, ensemble 21%, amount 0.00 in; fair 96¢ vs ask 88¢",
-   "mark_bidC": 81,
-   "mark_pnl": -0.86
+   "mark_bidC": 79,
+   "mark_pnl": -1.08
   },
   {
    "id": "B_loose_exit-KMIA-2026-12-07",
@@ -1044,8 +1044,8 @@
    "qpf": 0,
    "hours_left": 24,
    "why": "v2 19%, NWS 29%, ensemble 94%, amount 0.00 in; fair 81¢ vs ask 72¢",
-   "mark_bidC": 66,
-   "mark_pnl": -0.97
+   "mark_bidC": 46,
+   "mark_pnl": -3.57
   },
   {
    "id": "B_loose_exit-KCLL-2026-12-08",
@@ -1133,8 +1133,8 @@
    "qpf": 0,
    "hours_left": 24,
    "why": "7 PM research bet: v2 19% vs market 23%",
-   "mark_bidC": 66,
-   "mark_pnl": -0.14
+   "mark_bidC": 46,
+   "mark_pnl": -0.34
   },
   {
    "id": "D_all-KSAT-2026-12-08-eve",
@@ -1281,8 +1281,8 @@
    "qpf": 0,
    "hours_left": 24,
    "why": "v2 9%, NWS 30%, ensemble 27%, amount 0.00 in; fair 91¢ vs ask 80¢",
-   "mark_bidC": 81,
-   "mark_pnl": -0.13
+   "mark_bidC": 79,
+   "mark_pnl": -0.37
   },
   {
    "id": "B_loose-KMCO-2026-12-08",
@@ -1368,8 +1368,8 @@
    "qpf": 0,
    "hours_left": 23.3,
    "why": "v2 17%, NWS 29%, ensemble 63%, amount 0.00 in; fair 71¢ vs ask 38¢",
-   "mark_bidC": 66,
-   "mark_pnl": 6.85
+   "mark_bidC": 46,
+   "mark_pnl": 1.65
   },
   {
    "id": "A_careful_exit-KTPA-2026-12-08",
@@ -1397,8 +1397,8 @@
    "qpf": 0,
    "hours_left": 23.3,
    "why": "v2 17%, NWS 29%, ensemble 63%, amount 0.00 in; fair 71¢ vs ask 38¢",
-   "mark_bidC": 66,
-   "mark_pnl": 6.85
+   "mark_bidC": 46,
+   "mark_pnl": 1.65
   },
   {
    "id": "B_loose_exit-KDJT-2026-12-08",
@@ -1758,8 +1758,8 @@
   }
  },
  "lastSummary": "2026-12-07",
- "runs": 373,
- "lastSnapSlot": "2026-12-08T07:00",
+ "runs": 379,
+ "lastSnapSlot": "2026-12-08T07:30",
  "metarSeen": {
   "KSFO": {
    "1796626560": {
@@ -7529,6 +7529,11 @@
     "obsTime": 1796712780,
     "rawOb": "METAR KTPA 080653Z 22004KT 4SM BR OVC003 24/24 A3005 RMK AO2 CIG 002V007 SLP175 T02390239",
     "metarType": "METAR"
+   },
+   "1796714820": {
+    "obsTime": 1796714820,
+    "rawOb": "SPECI KTPA 080727Z 23005KT 5SM BR SCT004 BKN012 OVC070 24/23 A3005 RMK AO2 RAB09E22 P0000 T02390233",
+    "metarType": "SPECI"
    }
   },
   "PANC": {
