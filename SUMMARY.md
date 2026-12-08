@@ -1,15 +1,15 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 8, 4:58 AM CT. Runs so far: 587.
+Paper trading only: no real orders. Updated Dec 8, 5:04 AM CT. Runs so far: 593.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
-| A_careful | 7 | 1 | 0 | 0% | $-9.67 | -100.0% | 6 ($60.31) | $11.34 |
-| A_careful_exit | 6 | 3 | 3 | 100% | $15.89 | 53.1% | 3 ($30.27) | $-8.21 |
-| B_loose | 26 | 13 | 5 | 38% | $-38.14 | -29.3% | 13 ($118.74) | $-7.48 |
-| B_loose_exit | 15 | 4 | 2 | 50% | $1.04 | 2.6% | 11 ($99.56) | $-6.46 |
+| A_careful | 7 | 1 | 0 | 0% | $-9.67 | -100.0% | 6 ($60.31) | $12.40 |
+| A_careful_exit | 6 | 3 | 3 | 100% | $15.89 | 53.1% | 3 ($30.27) | $-7.87 |
+| B_loose | 26 | 13 | 5 | 38% | $-38.14 | -29.3% | 13 ($118.74) | $-5.01 |
+| B_loose_exit | 15 | 5 | 2 | 40% | $0.24 | 0.5% | 10 ($90.17) | $-4.55 |
 | C_snipe | 7 | 0 | 0 | — | $0.00 | — | 0 ($0.00) | $0.00 |
-| D_all | 5 | 0 | 0 | — | $0.00 | — | 5 ($4.20) | $-0.18 |
+| D_all | 5 | 0 | 0 | — | $0.00 | — | 5 ($4.20) | $-0.12 |
 
 ## Open positions
 
@@ -31,7 +31,6 @@ Paper trading only: no real orders. Updated Dec 8, 4:58 AM CT. Runs so far: 587.
 | D_all | San Antonio | 2026-12-08 | NO | 87¢ | 1 | 7 PM research bet: v2 6% vs market 14% |
 | D_all | College Station | 2026-12-08 | NO | 78¢ | 1 | 7 PM research bet: v2 12% vs market 22.5% |
 | D_all | Austin | 2026-12-08 | NO | 83¢ | 1 | 7 PM research bet: v2 12% vs market 19% |
-| B_loose_exit | Austin | 2026-12-08 | NO | 77¢ | 12 | v2 12%, NWS 37%, ensemble 39%, amount 0.00 in; fair 88¢ vs ask 77¢ |
 | B_loose_exit | Houston | 2026-12-08 | NO | 81¢ | 12 | v2 9%, NWS 30%, ensemble 27%, amount 0.00 in; fair 91¢ vs ask 80¢ |
 | B_loose | Orlando | 2026-12-08 | NO | 75¢ | 13 | v2 15%, NWS 38%, ensemble 72%, amount 0.00 in; fair 85¢ vs ask 75¢ |
 | B_loose_exit | Orlando | 2026-12-08 | NO | 75¢ | 13 | v2 15%, NWS 38%, ensemble 72%, amount 0.00 in; fair 85¢ vs ask 75¢ |
@@ -58,6 +57,7 @@ Paper trading only: no real orders. Updated Dec 8, 4:58 AM CT. Runs so far: 587.
 
 | Book | City | Day | Side | Price | Official report | Result | Profit |
 |---|---|---|---|---|---|---|---|
+| B_loose_exit | Austin | 2026-12-08 | NO | 77¢ | sold early at 73¢ | sold | $-0.80 |
 | B_loose | San Diego | 2026-12-07 | NO | 91¢ | 0.00 in | won | $0.84 |
 | B_loose_exit | New Orleans | 2026-12-09 | YES | 70¢ | sold early at 50¢ | sold | $-3.26 |
 | B_loose | West Palm Beach | 2026-12-07 | NO | 73¢ | 0.16 in | lost | $-9.67 |
