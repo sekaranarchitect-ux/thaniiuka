@@ -1,9 +1,8 @@
 name: Rain paper bot
 
 on:
-  schedule:
-    - cron: "*/30 * * * *"      # starts a 28-minute job twice an hour; inside it the bot runs every 5 minutes
-                                 # (GitHub often starts scheduled jobs late, so one long job beats many short ones)
+  # The bot now runs every minute on the DigitalOcean server (server/), so the GitHub schedule is off.
+  # Use "Run workflow" only as a backup if the server is down.
   workflow_dispatch: {}          # "Run workflow" button for a manual run
 
 permissions:
