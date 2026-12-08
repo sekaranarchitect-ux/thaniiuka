@@ -838,8 +838,8 @@
    "qpf": 0,
    "hours_left": 24,
    "why": "v2 4%, NWS 9%, ensemble 21%, amount 0.00 in; fair 96¢ vs ask 88¢",
-   "mark_bidC": 81,
-   "mark_pnl": -0.86
+   "mark_bidC": 80,
+   "mark_pnl": -0.97
   },
   {
    "id": "B_loose_exit-KMIA-2026-12-07",
@@ -1302,8 +1302,8 @@
    "qpf": 0,
    "hours_left": 24,
    "why": "v2 9%, NWS 30%, ensemble 27%, amount 0.00 in; fair 91¢ vs ask 80¢",
-   "mark_bidC": 81,
-   "mark_pnl": -0.13
+   "mark_bidC": 80,
+   "mark_pnl": -0.25
   },
   {
    "id": "B_loose-KMCO-2026-12-08",
@@ -1791,7 +1791,7 @@
   }
  },
  "lastSummary": "2026-12-07",
- "runs": 534,
+ "runs": 539,
  "lastSnapSlot": "2026-12-08T10:00",
  "metarSeen": {
   "KSFO": {
@@ -10576,6 +10576,11 @@
     "obsTime": 1796723580,
     "rawOb": "METAR KGNV 080953Z AUTO 35005KT 10SM BKN010 17/16 A3010 RMK AO2 SLP190 T01720161",
     "metarType": "METAR"
+   },
+   "1796724180": {
+    "obsTime": 1796724180,
+    "rawOb": "SPECI KGNV 081003Z AUTO 01006KT 10SM BKN009 17/16 A3010 RMK AO2 CIG 006V010 T01670161",
+    "metarType": "SPECI"
    }
   },
   "KCVG": {
