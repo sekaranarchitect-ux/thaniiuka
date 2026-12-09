@@ -2619,8 +2619,8 @@
    "qpf": 0,
    "hours_left": 24,
    "why": "v2 1%, NWS 9%, ensemble 9%, amount 0.00 in; fair 99¢ vs ask 91¢",
-   "mark_bidC": 68,
-   "mark_pnl": -2.36
+   "mark_bidC": 69,
+   "mark_pnl": -2.26
   },
   {
    "id": "B_loose_exit-KLEX-2026-12-09",
@@ -2648,8 +2648,8 @@
    "qpf": 0,
    "hours_left": 24,
    "why": "v2 1%, NWS 9%, ensemble 9%, amount 0.00 in; fair 99¢ vs ask 91¢",
-   "mark_bidC": 68,
-   "mark_pnl": -2.36
+   "mark_bidC": 69,
+   "mark_pnl": -2.26
   },
   {
    "id": "B_loose-KMCO-2026-12-09",
@@ -2890,8 +2890,8 @@
    "qpf": 0,
    "hours_left": 24,
    "why": "7 PM research bet: v2 7% vs market 13.5%",
-   "mark_bidC": 68,
-   "mark_pnl": -0.2
+   "mark_bidC": 69,
+   "mark_pnl": -0.19
   },
   {
    "id": "D_all-KIND-2026-12-09-eve",
@@ -3099,8 +3099,8 @@
    "qpf": 0,
    "hours_left": 24,
    "why": "v2 7%, NWS 10%, ensemble 28%, amount 0.00 in; fair 90¢ vs ask 79¢",
-   "mark_bidC": 68,
-   "mark_pnl": -1.46
+   "mark_bidC": 69,
+   "mark_pnl": -1.34
   },
   {
    "id": "A_careful_exit-KLEX-2026-12-09",
@@ -3337,8 +3337,8 @@
    "qpf": 0.125,
    "hours_left": 24,
    "why": "v2 74%, NWS 73%, ensemble 74%, amount 0.13 in; fair 74¢ vs ask 44¢",
-   "mark_bidC": 43,
-   "mark_pnl": -0.6
+   "mark_bidC": 42,
+   "mark_pnl": -0.82
   },
   {
    "id": "B_loose-KCMH-2026-12-10",
@@ -4285,8 +4285,8 @@
    "qpf": 0.133,
    "hours_left": 24,
    "why": "v2 81%, NWS 87%, ensemble 100%, amount 0.13 in; fair 81¢ vs ask 70¢",
-   "mark_bidC": 71,
-   "mark_pnl": -0.11
+   "mark_bidC": 70,
+   "mark_pnl": -0.25
   },
   {
    "id": "A_careful_exit-KMCO-2026-12-10",
@@ -4567,8 +4567,8 @@
    "qpf": 0.017,
    "hours_left": 14,
    "why": "9 AM research bet: v2 16% vs market 31.5%",
-   "mark_bidC": 68,
-   "mark_pnl": -0.03
+   "mark_bidC": 69,
+   "mark_pnl": -0.02
   },
   {
    "id": "D_all-KIND-2026-12-09-morn",
@@ -4627,8 +4627,8 @@
    "qpf": 0,
    "hours_left": 14,
    "why": "9 AM research bet: v2 8% vs market 4.5%",
-   "mark_bidC": 2,
-   "mark_pnl": -0.67
+   "mark_bidC": 4,
+   "mark_pnl": -0.27
   },
   {
    "id": "D_all-KCLL-2026-12-09-morn",
@@ -5019,7 +5019,7 @@
   }
  },
  "lastSummary": "2026-12-09",
- "runs": 2617,
+ "runs": 2623,
  "lastSnapSlot": "2026-12-09T20:30",
  "metarSeen": {
   "KSFO": {
@@ -5512,11 +5512,6 @@
    }
   },
   "KBOS": {
-   "1796676840": {
-    "obsTime": 1796676840,
-    "rawOb": "METAR KBOS 072054Z 28021G29KT 10SM FEW030 FEW055 FEW250 12/00 A2956 RMK AO2 PK WND 29039/1959 SLP008 T01170000 51080 $",
-    "metarType": "METAR"
-   },
    "1796680440": {
     "obsTime": 1796680440,
     "rawOb": "METAR KBOS 072154Z 27023G38KT 10SM FEW040 11/M02 A2962 RMK AO2 PK WND 28044/2125 SLP028 T01061022 $",
@@ -5749,11 +5744,6 @@
    }
   },
   "KPHL": {
-   "1796676840": {
-    "obsTime": 1796676840,
-    "rawOb": "METAR KPHL 072054Z 32021G34KT 10SM FEW055 BKN330 12/M04 A2988 RMK AO2 PK WND 28042/1959 SLP116 T01221039 53047 $",
-    "metarType": "METAR"
-   },
    "1796680440": {
     "obsTime": 1796680440,
     "rawOb": "METAR KPHL 072154Z 31020G32KT 10SM FEW060 SCT330 11/M04 A2992 RMK AO2 PK WND 31036/2131 SLP130 T01111039 $",
@@ -5996,11 +5986,6 @@
    }
   },
   "KLEX": {
-   "1796676840": {
-    "obsTime": 1796676840,
-    "rawOb": "METAR KLEX 072054Z VRB05KT 10SM CLR 07/M01 A3019 RMK AO2 SLP224 T00671006 53002",
-    "metarType": "METAR"
-   },
    "1796680440": {
     "obsTime": 1796680440,
     "rawOb": "METAR KLEX 072154Z 33004KT 10SM CLR 06/M02 A3020 RMK AO2 SLP231 T00561017",
@@ -6238,11 +6223,6 @@
    }
   },
   "KDTW": {
-   "1796676780": {
-    "obsTime": 1796676780,
-    "rawOb": "METAR KDTW 072053Z 28011KT 10SM BKN045 04/M05 A3009 RMK AO2 SLP195 T00391050 53014",
-    "metarType": "METAR"
-   },
    "1796680380": {
     "obsTime": 1796680380,
     "rawOb": "METAR KDTW 072153Z 25012KT 10SM BKN042 OVC220 04/M05 A3011 RMK AO2 SLP202 T00391050",
@@ -6455,11 +6435,6 @@
    }
   },
   "KTTN": {
-   "1796676780": {
-    "obsTime": 1796676780,
-    "rawOb": "METAR KTTN 072053Z 30018G32KT 10SM CLR 11/M03 A2982 RMK AO2 PK WND 30037/2023 SLP092 T01111028 51045",
-    "metarType": "METAR"
-   },
    "1796680380": {
     "obsTime": 1796680380,
     "rawOb": "METAR KTTN 072153Z 29017G31KT 10SM CLR 09/M03 A2987 RMK AO2 PK WND 31031/2145 SLP110 T00941028",
@@ -6697,11 +6672,6 @@
    }
   },
   "KMIA": {
-   "1796676780": {
-    "obsTime": 1796676780,
-    "rawOb": "METAR KMIA 072053Z 15005G15KT 10SM SCT026 BKN250 29/23 A3001 RMK AO2 SLP162 T02890228 56011 $",
-    "metarType": "METAR"
-   },
    "1796680380": {
     "obsTime": 1796680380,
     "rawOb": "METAR KMIA 072153Z 16010G17KT 10SM FEW025 SCT046 SCT250 27/23 A3002 RMK AO2 SLP165 T02720228 $",
@@ -6939,11 +6909,6 @@
    }
   },
   "KMCO": {
-   "1796676780": {
-    "obsTime": 1796676780,
-    "rawOb": "METAR KMCO 072053Z 25010KT 10SM SCT040 SCT200 BKN300 28/21 A2999",
-    "metarType": "METAR"
-   },
    "1796680380": {
     "obsTime": 1796680380,
     "rawOb": "METAR KMCO 072153Z 24009KT 10SM FEW038 SCT070 SCT140 BKN300 29/21 A3000",
@@ -7216,11 +7181,6 @@
    }
   },
   "KSEA": {
-   "1796676780": {
-    "obsTime": 1796676780,
-    "rawOb": "METAR KSEA 072053Z 20016G20KT 7SM -RA BKN017 BKN022 OVC030 09/07 A3037 RMK AO2 RAB40 SLP292 P0000 60000 T00890072 55004",
-    "metarType": "METAR"
-   },
    "1796678220": {
     "obsTime": 1796678220,
     "rawOb": "SPECI KSEA 072117Z 19013KT 8SM FEW008 BKN014 OVC022 08/08 A3036 RMK AO2 RAE10 P0000 T00830078",
@@ -7578,11 +7538,6 @@
    }
   },
   "KMSP": {
-   "1796676780": {
-    "obsTime": 1796676780,
-    "rawOb": "METAR KMSP 072053Z 20008KT 10SM BKN250 07/M05 A2995 RMK AO2 SLP151 T00671050 56027",
-    "metarType": "METAR"
-   },
    "1796680380": {
     "obsTime": 1796680380,
     "rawOb": "METAR KMSP 072153Z 21010G19KT 10SM BKN250 07/M04 A2995 RMK AO2 SLP149 T00671044",
@@ -7820,11 +7775,6 @@
    }
   },
   "KAUS": {
-   "1796676780": {
-    "obsTime": 1796676780,
-    "rawOb": "METAR KAUS 072053Z 03007KT 10SM FEW060 FEW250 14/04 A3023 RMK AO2 SLP236 T01390039 56027",
-    "metarType": "METAR"
-   },
    "1796680380": {
     "obsTime": 1796680380,
     "rawOb": "METAR KAUS 072153Z 36008KT 10SM FEW250 13/04 A3023 RMK AO2 SLP236 T01330039",
@@ -8062,11 +8012,6 @@
    }
   },
   "KMSY": {
-   "1796676780": {
-    "obsTime": 1796676780,
-    "rawOb": "METAR KMSY 072053Z 36009KT 10SM BKN032 BKN250 18/11 A3011 RMK AO2 SLP200 T01780106 55010",
-    "metarType": "METAR"
-   },
    "1796680380": {
     "obsTime": 1796680380,
     "rawOb": "METAR KMSY 072153Z 36009KT 10SM BKN034 BKN150 17/10 A3012 RMK AO2 SLP203 T01720100",
@@ -8329,11 +8274,6 @@
    }
   },
   "KLAX": {
-   "1796676780": {
-    "obsTime": 1796676780,
-    "rawOb": "METAR KLAX 072053Z 17005KT 10SM FEW010 FEW032 SCT070 21/M02 A3009 RMK AO2 SLP188 T02061017 56019",
-    "metarType": "METAR"
-   },
    "1796680380": {
     "obsTime": 1796680380,
     "rawOb": "METAR KLAX 072153Z VRB06KT 10SM FEW012 FEW035 SCT070 21/M02 A3007 RMK AO2 SLP182 T02111022",
@@ -8576,11 +8516,6 @@
    }
   },
   "KDEN": {
-   "1796676780": {
-    "obsTime": 1796676780,
-    "rawOb": "METAR KDEN 072053Z 00000KT 10SM FEW090 FEW150 06/M08 A3009 RMK AO2 SLP198 T00561078 56019",
-    "metarType": "METAR"
-   },
    "1796680380": {
     "obsTime": 1796680380,
     "rawOb": "METAR KDEN 072153Z 01004KT 10SM FEW100 FEW150 06/M09 A3010 RMK AO2 SLP199 T00561089",
@@ -8818,11 +8753,6 @@
    }
   },
   "KDFW": {
-   "1796676780": {
-    "obsTime": 1796676780,
-    "rawOb": "METAR KDFW 072053Z 36009KT 10SM CLR 12/M02 A3026 RMK AO2 SLP246 T01221017 56022",
-    "metarType": "METAR"
-   },
    "1796680380": {
     "obsTime": 1796680380,
     "rawOb": "METAR KDFW 072153Z 02007KT 10SM FEW250 12/M02 A3025 RMK AO2 SLP241 T01221022",
@@ -9060,11 +8990,6 @@
    }
   },
   "KHOU": {
-   "1796676780": {
-    "obsTime": 1796676780,
-    "rawOb": "METAR KHOU 072053Z 36011G18KT 10SM FEW035 FEW250 16/07 A3020 RMK AO2 SLP230 T01560067 56021",
-    "metarType": "METAR"
-   },
    "1796680380": {
     "obsTime": 1796680380,
     "rawOb": "METAR KHOU 072153Z 02008KT 10SM SCT034 SCT250 15/07 A3019 RMK AO2 SLP229 T01500067",
@@ -9312,11 +9237,6 @@
    }
   },
   "KMKE": {
-   "1796676720": {
-    "obsTime": 1796676720,
-    "rawOb": "METAR KMKE 072052Z 23013KT 10SM CLR 04/M04 A3008 RMK AO2 SLP192 T00441044 55006",
-    "metarType": "METAR"
-   },
    "1796680320": {
     "obsTime": 1796680320,
     "rawOb": "METAR KMKE 072152Z 24009KT 10SM CLR 04/M04 A3009 RMK AO2 SLP198 T00391039",
@@ -9554,11 +9474,6 @@
    }
   },
   "KOKC": {
-   "1796676720": {
-    "obsTime": 1796676720,
-    "rawOb": "METAR KOKC 072052Z 31004KT 10SM CLR 09/M04 A3029 RMK AO2 SLP262 T00891039 56028",
-    "metarType": "METAR"
-   },
    "1796680320": {
     "obsTime": 1796680320,
     "rawOb": "METAR KOKC 072152Z 31003KT 10SM CLR 09/M03 A3027 RMK AO2 SLP255 T00891033 $",
@@ -9791,11 +9706,6 @@
    }
   },
   "KDCA": {
-   "1796676720": {
-    "obsTime": 1796676720,
-    "rawOb": "METAR KDCA 072052Z 30017G29KT 10SM FEW055 BKN250 13/M02 A2995 RMK AO2 PK WND 33029/2014 SLP143 T01281022 53034",
-    "metarType": "METAR"
-   },
    "1796680320": {
     "obsTime": 1796680320,
     "rawOb": "METAR KDCA 072152Z 30012G22KT 10SM FEW055 BKN250 12/M02 A2997 RMK AO2 PK WND 31027/2054 SLP149 T01221017",
@@ -10048,11 +9958,6 @@
    }
   },
   "KATL": {
-   "1796676720": {
-    "obsTime": 1796676720,
-    "rawOb": "METAR KATL 072052Z 30013KT 10SM FEW033 FEW250 15/07 A3005 RMK AO2 SLP171 T01500072 53002 $",
-    "metarType": "METAR"
-   },
    "1796680320": {
     "obsTime": 1796680320,
     "rawOb": "METAR KATL 072152Z 32013G20KT 10SM FEW031 FEW250 13/07 A3005 RMK AO2 SLP175 T01330067 $",
@@ -10305,11 +10210,6 @@
    }
   },
   "KNYC": {
-   "1796676660": {
-    "obsTime": 1796676660,
-    "rawOb": "METAR KNYC 072051Z AUTO 10SM CLR 12/M05 A2977 RMK AO2 PK WND 29027/2027 SLP072 T01221050 51054 $",
-    "metarType": "METAR"
-   },
    "1796680260": {
     "obsTime": 1796680260,
     "rawOb": "METAR KNYC 072151Z AUTO 10SM CLR 11/M04 A2984 RMK AO2 PK WND 30035/2057 PRESRR SLP095 T01111044 $",
@@ -10544,14 +10444,14 @@
     "obsTime": 1796845860,
     "rawOb": "METAR KNYC 091951Z AUTO 10SM CLR 11/M03 A3010 RMK AO2 SLP186 T01061033 $",
     "metarType": "METAR"
+   },
+   "1796849460": {
+    "obsTime": 1796849460,
+    "rawOb": "METAR KNYC 092051Z AUTO 10SM CLR 10/M04 A3010 RMK AO2 SLP185 T01001039 58001 $",
+    "metarType": "METAR"
    }
   },
   "KORD": {
-   "1796676660": {
-    "obsTime": 1796676660,
-    "rawOb": "METAR KORD 072051Z 22010KT 10SM CLR 05/M03 A3012 RMK AO2 SLP206 T00501033 56005",
-    "metarType": "METAR"
-   },
    "1796680260": {
     "obsTime": 1796680260,
     "rawOb": "METAR KORD 072151Z 25008KT 10SM CLR 04/M03 A3013 RMK AO2 SLP210 T00441033",
@@ -10786,14 +10686,14 @@
     "obsTime": 1796845860,
     "rawOb": "METAR KORD 091951Z 21010G17KT 10SM FEW250 08/M03 A2995 RMK AO2 SLP146 T00781033",
     "metarType": "METAR"
+   },
+   "1796849460": {
+    "obsTime": 1796849460,
+    "rawOb": "METAR KORD 092051Z 22008KT 10SM FEW250 08/M03 A2994 RMK AO2 SLP143 T00781028 56022",
+    "metarType": "METAR"
    }
   },
   "KSAT": {
-   "1796676660": {
-    "obsTime": 1796676660,
-    "rawOb": "METAR KSAT 072051Z 00000KT 10SM SCT250 16/04 A3021 RMK AO2 SLP219 T01610039 56035 $",
-    "metarType": "METAR"
-   },
    "1796680260": {
     "obsTime": 1796680260,
     "rawOb": "METAR KSAT 072151Z 36005KT 10SM FEW250 16/04 A3020 RMK AO2 SLP218 T01610039 $",
@@ -11028,14 +10928,14 @@
     "obsTime": 1796845860,
     "rawOb": "METAR KSAT 091951Z 32009KT 10SM FEW045 BKN110 BKN250 18/07 A3015 RMK AO2 SLP199 T01830072",
     "metarType": "METAR"
+   },
+   "1796849460": {
+    "obsTime": 1796849460,
+    "rawOb": "METAR KSAT 092051Z 00000KT 10SM FEW050 BKN130 BKN250 18/08 A3014 RMK AO2 SLP195 T01830078 56025",
+    "metarType": "METAR"
    }
   },
   "KEWR": {
-   "1796676660": {
-    "obsTime": 1796676660,
-    "rawOb": "METAR KEWR 072051Z 29027G41KT 10SM FEW060 SCT250 13/M06 A2977 RMK AO2 PK WND 29041/2047 SLP079 T01281056 53054 $",
-    "metarType": "METAR"
-   },
    "1796680260": {
     "obsTime": 1796680260,
     "rawOb": "METAR KEWR 072151Z 28019G33KT 10SM FEW060 SCT250 12/M04 A2983 RMK AO2 PK WND 28039/2116 PRESRR SLP100 T01171044 $",
@@ -11269,6 +11169,11 @@
    "1796845860": {
     "obsTime": 1796845860,
     "rawOb": "METAR KEWR 091951Z 28006KT 10SM FEW045 FEW250 12/M04 A3009 RMK AO2 SLP188 T01171039 $",
+    "metarType": "METAR"
+   },
+   "1796849460": {
+    "obsTime": 1796849460,
+    "rawOb": "METAR KEWR 092051Z 29007KT 10SM FEW050 SCT250 10/M04 A3009 RMK AO2 SLP188 T01001039 55002 $",
     "metarType": "METAR"
    }
   },
@@ -11837,11 +11742,6 @@
    }
   },
   "KIND": {
-   "1796676840": {
-    "obsTime": 1796676840,
-    "rawOb": "METAR KIND 072054Z VRB06KT 10SM FEW031 05/M03 A3020 RMK AO2 SLP229 T00501033 55001",
-    "metarType": "METAR"
-   },
    "1796680440": {
     "obsTime": 1796680440,
     "rawOb": "METAR KIND 072154Z 24005KT 10SM FEW031 04/M03 A3021 RMK AO2 SLP236 T00391028",
@@ -12094,11 +11994,6 @@
    }
   },
   "KDSM": {
-   "1796676840": {
-    "obsTime": 1796676840,
-    "rawOb": "METAR KDSM 072054Z 21013KT 10SM CLR 08/M04 A3012 RMK AO2 SLP206 T00831039 58022",
-    "metarType": "METAR"
-   },
    "1796680440": {
     "obsTime": 1796680440,
     "rawOb": "METAR KDSM 072154Z 22012KT 10SM CLR 08/M04 A3012 RMK AO2 SLP206 T00781039",
@@ -12336,11 +12231,6 @@
    }
   },
   "KAPC": {
-   "1796676840": {
-    "obsTime": 1796676840,
-    "rawOb": "METAR KAPC 072054Z 19006KT 10SM CLR 14/04 A3029 RMK AO2 SLP249 T01390039 58015",
-    "metarType": "METAR"
-   },
    "1796680440": {
     "obsTime": 1796680440,
     "rawOb": "METAR KAPC 072154Z 21007KT 10SM CLR 15/02 A3028 RMK AO2 SLP246 T01500017",
@@ -12723,11 +12613,6 @@
    }
   },
   "KCLL": {
-   "1796676780": {
-    "obsTime": 1796676780,
-    "rawOb": "METAR KCLL 072053Z 01010KT 10SM CLR 14/04 A3023 RMK AO2 SLP234 T01390044 56031",
-    "metarType": "METAR"
-   },
    "1796680380": {
     "obsTime": 1796680380,
     "rawOb": "METAR KCLL 072153Z 36012KT 10SM CLR 13/04 A3023 RMK AO2 SLP236 T01330044",
@@ -12965,11 +12850,6 @@
    }
   },
   "KSJC": {
-   "1796676780": {
-    "obsTime": 1796676780,
-    "rawOb": "METAR KSJC 072053Z 00000KT 10SM CLR 14/03 A3029 RMK AO2 SLP257 T01440028 58015",
-    "metarType": "METAR"
-   },
    "1796680380": {
     "obsTime": 1796680380,
     "rawOb": "METAR KSJC 072153Z 00000KT 10SM FEW030 15/02 A3028 RMK AO2 SLP253 T01500017",
@@ -13207,11 +13087,6 @@
    }
   },
   "KDJT": {
-   "1796676780": {
-    "obsTime": 1796676780,
-    "rawOb": "METAR KDJT 072053Z 36005KT 10SM FEW047 SCT250 28/23 A3001 RMK AO2 SLP162 T02830233 55011",
-    "metarType": "METAR"
-   },
    "1796680380": {
     "obsTime": 1796680380,
     "rawOb": "METAR KDJT 072153Z 15008KT 10SM FEW045 FEW250 28/23 A3002 RMK AO2 SLP164 T02780228",
@@ -13459,11 +13334,6 @@
    }
   },
   "KSAC": {
-   "1796676780": {
-    "obsTime": 1796676780,
-    "rawOb": "METAR KSAC 072053Z 30006KT 10SM CLR 13/03 A3030 RMK AO2 SLP259 T01330028 58010",
-    "metarType": "METAR"
-   },
    "1796680380": {
     "obsTime": 1796680380,
     "rawOb": "METAR KSAC 072153Z 01004KT 10SM CLR 14/02 A3028 RMK AO2 SLP253 T01440022",
@@ -13851,11 +13721,6 @@
    }
   },
   "KPIE": {
-   "1796676780": {
-    "obsTime": 1796676780,
-    "rawOb": "METAR KPIE 072053Z 21009KT 10SM SCT013 27/23 A3001 RMK AO2 SLP161 T02670233 55003",
-    "metarType": "METAR"
-   },
    "1796678160": {
     "obsTime": 1796678160,
     "rawOb": "SPECI KPIE 072116Z 24010KT 10SM BKN013 BKN020 27/24 A3001 RMK AO2 T02670239",
@@ -14178,11 +14043,6 @@
    }
   },
   "KMSN": {
-   "1796676780": {
-    "obsTime": 1796676780,
-    "rawOb": "METAR KMSN 072053Z VRB06KT 10SM CLR 05/M04 A3008 RMK AO2 SLP194 T00501044 55007",
-    "metarType": "METAR"
-   },
    "1796680380": {
     "obsTime": 1796680380,
     "rawOb": "METAR KMSN 072153Z 24008KT 10SM CLR 04/M04 A3009 RMK AO2 SLP197 T00441044",
@@ -14420,11 +14280,6 @@
    }
   },
   "KONT": {
-   "1796676780": {
-    "obsTime": 1796676780,
-    "rawOb": "METAR KONT 072053Z 04014G27KT 10SM FEW090 18/M02 A3008 RMK AO2 PK WND 04027/2046 SLP179 T01831022 58018 $",
-    "metarType": "METAR"
-   },
    "1796680380": {
     "obsTime": 1796680380,
     "rawOb": "METAR KONT 072153Z 03012G21KT 10SM FEW090 18/M02 A3008 RMK AO2 PK WND 05029/2101 WSHFT 2135 SLP178 T01831022 $",
@@ -14662,11 +14517,6 @@
    }
   },
   "PHNL": {
-   "1796676780": {
-    "obsTime": 1796676780,
-    "rawOb": "METAR PHNL 072053Z 06013G23KT 10SM FEW025 FEW045 28/16 A3018 RMK AO2 PK WND 08027/2015 SLP220 T02780161 50008 $",
-    "metarType": "METAR"
-   },
    "1796680380": {
     "obsTime": 1796680380,
     "rawOb": "METAR PHNL 072153Z 06017G25KT 10SM FEW025 SCT040 28/17 A3016 RMK AO2 PK WND 07031/2134 RAB10E20 SLP211 P0000 T02780172 $",
@@ -14904,11 +14754,6 @@
    }
   },
   "KPNS": {
-   "1796676780": {
-    "obsTime": 1796676780,
-    "rawOb": "METAR KPNS 072053Z 35010KT 10SM CLR 22/11 A3002 RMK AO2 SLP167 T02220106 55008",
-    "metarType": "METAR"
-   },
    "1796680380": {
     "obsTime": 1796680380,
     "rawOb": "METAR KPNS 072153Z 36008KT 10SM CLR 21/11 A3003 RMK AO2 SLP171 T02110111",
@@ -15186,11 +15031,6 @@
    }
   },
   "KTPA": {
-   "1796676780": {
-    "obsTime": 1796676780,
-    "rawOb": "METAR KTPA 072053Z 20006KT 10SM FEW020 BKN045 BKN240 26/23 A3001 RMK AO2 SLP162 T02610233 55011",
-    "metarType": "METAR"
-   },
    "1796680380": {
     "obsTime": 1796680380,
     "rawOb": "METAR KTPA 072153Z 21004KT 10SM SCT019 BKN045 BKN240 26/23 A3001 RMK AO2 SLP163 T02560233",
@@ -15533,11 +15373,6 @@
    }
   },
   "PANC": {
-   "1796676780": {
-    "obsTime": 1796676780,
-    "rawOb": "METAR PANC 072053Z 00000KT 10SM OVC065 M02/M06 A2886 RMK AO2 SLP775 T10221056 55001",
-    "metarType": "METAR"
-   },
    "1796680380": {
     "obsTime": 1796680380,
     "rawOb": "METAR PANC 072153Z 36004KT 10SM FEW045 BKN065 BKN110 M02/M05 A2886 RMK AO2 SLP776 T10171050",
@@ -15805,11 +15640,6 @@
    }
   },
   "KABQ": {
-   "1796676720": {
-    "obsTime": 1796676720,
-    "rawOb": "METAR KABQ 072052Z 24003KT 10SM SCT040 06/M04 A3019 RMK AO2 SLP222 MTN TOPS OBSC NE AND SE T00561044 58026 $",
-    "metarType": "METAR"
-   },
    "1796680320": {
     "obsTime": 1796680320,
     "rawOb": "METAR KABQ 072152Z VRB03KT 10SM SCT040 SCT150 06/M04 A3018 RMK AO2 SLP216 MTN TOPS OBSC NE AND SE T00611039 $",
@@ -16047,11 +15877,6 @@
    }
   },
   "KSGF": {
-   "1796676720": {
-    "obsTime": 1796676720,
-    "rawOb": "METAR KSGF 072052Z 29004KT 10SM CLR 09/M03 A3026 RMK AO2 SLP252 T00891028 56014",
-    "metarType": "METAR"
-   },
    "1796680320": {
     "obsTime": 1796680320,
     "rawOb": "METAR KSGF 072152Z 30003KT 10SM CLR 09/M03 A3026 RMK AO2 SLP256 T00891033",
@@ -16289,11 +16114,6 @@
    }
   },
   "KSAN": {
-   "1796676660": {
-    "obsTime": 1796676660,
-    "rawOb": "METAR KSAN 072051Z 33009G15KT 10SM FEW050 21/02 A3007 RMK AO2 SLP183 T02060022 58019 $",
-    "metarType": "METAR"
-   },
    "1796680260": {
     "obsTime": 1796680260,
     "rawOb": "METAR KSAN 072151Z 32009G17KT 290V350 10SM FEW050 21/03 A3005 RMK AO2 SLP176 T02060033 $",
@@ -16528,14 +16348,14 @@
     "obsTime": 1796845860,
     "rawOb": "METAR KSAN 091951Z VRB05KT 10SM CLR 22/05 A3030 RMK AO2 SLP261 T02170050",
     "metarType": "METAR"
+   },
+   "1796849460": {
+    "obsTime": 1796849460,
+    "rawOb": "METAR KSAN 092051Z 29005KT 10SM CLR 22/06 A3028 RMK AO2 SLP253 T02170056 57020",
+    "metarType": "METAR"
    }
   },
   "KSTL": {
-   "1796676660": {
-    "obsTime": 1796676660,
-    "rawOb": "METAR KSTL 072051Z COR 28005KT 10SM CLR 08/M05 A3024 RMK AO2 SLP246 T00831050 58011 $",
-    "metarType": "METAR"
-   },
    "1796680260": {
     "obsTime": 1796680260,
     "rawOb": "METAR KSTL 072151Z COR 30003KT 10SM CLR 08/M04 A3026 RMK AO2 SLP252 T00831044 $",
@@ -16770,14 +16590,14 @@
     "obsTime": 1796845860,
     "rawOb": "METAR KSTL 091951Z COR 26007KT 10SM FEW120 13/M02 A2999 RMK AO2 SLP159 T01281022 $",
     "metarType": "METAR"
+   },
+   "1796849460": {
+    "obsTime": 1796849460,
+    "rawOb": "METAR KSTL 092051Z AUTO 26006KT 10SM CLR 13/M03 A2998 RMK AO2 SLP155 T01281028 56022 $",
+    "metarType": "METAR"
    }
   },
   "KCMH": {
-   "1796676660": {
-    "obsTime": 1796676660,
-    "rawOb": "METAR KCMH 072051Z 27010KT 10SM OVC039 04/M03 A3016 RMK AO2 SLP218 T00441033 51013",
-    "metarType": "METAR"
-   },
    "1796680260": {
     "obsTime": 1796680260,
     "rawOb": "METAR KCMH 072151Z 27008KT 10SM BKN036 03/M03 A3018 RMK AO2 SLP224 T00331028",
@@ -17012,14 +16832,14 @@
     "obsTime": 1796845860,
     "rawOb": "METAR KCMH 091951Z 14003KT 10SM BKN150 BKN250 08/M02 A3004 RMK AO2 SLP178 T00831022",
     "metarType": "METAR"
+   },
+   "1796849460": {
+    "obsTime": 1796849460,
+    "rawOb": "METAR KCMH 092051Z 14005KT 10SM BKN110 BKN150 08/M02 A3004 RMK AO2 SLP176 T00831022 56017",
+    "metarType": "METAR"
    }
   },
   "KPVD": {
-   "1796676660": {
-    "obsTime": 1796676660,
-    "rawOb": "METAR KPVD 072051Z 30023G37KT 10SM FEW034 FEW075 SCT250 12/M01 A2961 RMK AO2 PK WND 29042/2002 PRESRR SLP026 60000 T01221011 53074",
-    "metarType": "METAR"
-   },
    "1796680260": {
     "obsTime": 1796680260,
     "rawOb": "METAR KPVD 072151Z 29009KT 10SM FEW034 FEW075 FEW250 11/M02 A2966 RMK AO2 PK WND 31037/2052 SLP044 T01111017",
@@ -17254,14 +17074,14 @@
     "obsTime": 1796845860,
     "rawOb": "METAR KPVD 091951Z 29008KT 10SM FEW030 11/M03 A3005 RMK AO2 SLP176 T01061033 $",
     "metarType": "METAR"
+   },
+   "1796849460": {
+    "obsTime": 1796849460,
+    "rawOb": "METAR KPVD 092051Z 31007KT 10SM FEW030 09/M04 A3007 RMK AO2 SLP184 T00941044 53010 $",
+    "metarType": "METAR"
    }
   },
   "KPWM": {
-   "1796676660": {
-    "obsTime": 1796676660,
-    "rawOb": "METAR KPWM 072051Z 27023G35KT 10SM SCT100 11/03 A2940 RMK AO2 PK WND 29036/2041 SLP956 60011 T01110028 52043",
-    "metarType": "METAR"
-   },
    "1796680260": {
     "obsTime": 1796680260,
     "rawOb": "METAR KPWM 072151Z 26016G23KT 10SM FEW100 10/01 A2947 RMK AO2 PK WND 28036/2053 SLP980 T01000006",
@@ -17496,14 +17316,14 @@
     "obsTime": 1796845860,
     "rawOb": "METAR KPWM 091951Z 32009KT 10SM BKN065 08/M02 A3000 RMK AO2 SLP157 T00781022",
     "metarType": "METAR"
+   },
+   "1796849460": {
+    "obsTime": 1796849460,
+    "rawOb": "METAR KPWM 092051Z 32005KT 10SM BKN065 07/M02 A3002 RMK AO2 SLP164 T00721017 53018",
+    "metarType": "METAR"
    }
   },
   "KPIT": {
-   "1796676660": {
-    "obsTime": 1796676660,
-    "rawOb": "METAR KPIT 072051Z 27015G23KT 10SM OVC040 04/M04 A3009 RMK AO2 PK WND 29027/2001 SLP200 T00441044 53025",
-    "metarType": "METAR"
-   },
    "1796680260": {
     "obsTime": 1796680260,
     "rawOb": "METAR KPIT 072151Z 27011G19KT 10SM OVC042 04/M05 A3012 RMK AO2 SLP210 T00391050",
@@ -17738,14 +17558,14 @@
     "obsTime": 1796845860,
     "rawOb": "METAR KPIT 091951Z VRB04KT 10SM FEW110 SCT250 08/M03 A3006 RMK AO2 SLP195 T00831028",
     "metarType": "METAR"
+   },
+   "1796849460": {
+    "obsTime": 1796849460,
+    "rawOb": "METAR KPIT 092051Z 11003KT 10SM BKN220 08/M02 A3006 RMK AO2 SLP195 T00781022 56016",
+    "metarType": "METAR"
    }
   },
   "KCLE": {
-   "1796676660": {
-    "obsTime": 1796676660,
-    "rawOb": "METAR KCLE 072051Z 28012KT 10SM OVC039 04/M04 A3009 RMK AO2 SLP211 T00391039 53019 $",
-    "metarType": "METAR"
-   },
    "1796680260": {
     "obsTime": 1796680260,
     "rawOb": "METAR KCLE 072151Z 26007KT 10SM OVC042 04/M04 A3011 RMK AO2 SLP216 T00391039 $",
@@ -17985,14 +17805,14 @@
     "obsTime": 1796845860,
     "rawOb": "METAR KCLE 091951Z 19005KT 10SM CLR 09/00 A3003",
     "metarType": "METAR"
+   },
+   "1796849460": {
+    "obsTime": 1796849460,
+    "rawOb": "METAR KCLE 092051Z 16006KT 10SM BKN180 08/M01 A3001",
+    "metarType": "METAR"
    }
   },
   "KICT": {
-   "1796676780": {
-    "obsTime": 1796676780,
-    "rawOb": "METAR KICT 072053Z 22006KT 10SM CLR 08/M04 A3027 RMK AO2 SLP261 T00781039 56023",
-    "metarType": "METAR"
-   },
    "1796680380": {
     "obsTime": 1796680380,
     "rawOb": "METAR KICT 072153Z 22006KT 10SM CLR 08/M03 A3027 RMK AO2 SLP259 T00781028",
@@ -18230,11 +18050,6 @@
    }
   },
   "KGNV": {
-   "1796676780": {
-    "obsTime": 1796676780,
-    "rawOb": "METAR KGNV 072053Z 29007KT 10SM BKN021 OVC030 24/22 A3000 RMK AO2 WSHFT 2027 RAB33E47 TSB21E36 SLP155 P0000 60000 T02390222 53002",
-    "metarType": "METAR"
-   },
    "1796679300": {
     "obsTime": 1796679300,
     "rawOb": "SPECI KGNV 072135Z 28003KT 10SM -RA FEW023 BKN042 OVC095 24/22 A2999 RMK AO2 RAB09 P0000 T02390222",
@@ -18629,14 +18444,14 @@
     "obsTime": 1796848020,
     "rawOb": "SPECI KGNV 092027Z VRB03KT 4SM BR SCT011 20/17 A3007 RMK AO2 T02000172 $",
     "metarType": "SPECI"
+   },
+   "1796849280": {
+    "obsTime": 1796849280,
+    "rawOb": "SPECI KGNV 092048Z 04005KT 4SM BR BKN013 20/17 A3006 RMK AO2 $",
+    "metarType": "SPECI"
    }
   },
   "KCVG": {
-   "1796676720": {
-    "obsTime": 1796676720,
-    "rawOb": "METAR KCVG 072052Z 30005KT 10SM SCT028 05/M03 A3019 RMK AO2 SLP224 T00501028 56000 $",
-    "metarType": "METAR"
-   },
    "1796680320": {
     "obsTime": 1796680320,
     "rawOb": "METAR KCVG 072152Z 29005KT 10SM FEW028 04/M03 A3020 RMK AO2 SLP229 T00391033 $",
@@ -21690,13 +21505,13 @@
  },
  "lastTick": {
   "West Palm Beach|2026-12-09": "0,1,0,0,0,1,2",
-  "Tampa|2026-12-09": "6,7,0,0,0,3,6",
+  "Tampa|2026-12-09": "5,7,0,0,0,3,6",
   "San Antonio|2026-12-09": "0,1,0,0,0,1,0",
   "Orlando|2026-12-09": "39,41,0,,,23,38",
   "New Orleans|2026-12-09": "99,100,6.41,0.18,6.41,15,31",
   "Minneapolis|2026-12-09": "1,2,0,0,0,1,19",
-  "Lexington|2026-12-09": "29,32,0,0,0,10,27",
-  "Indianapolis|2026-12-09": "4,5,0,0,0,1,11",
+  "Lexington|2026-12-09": "29,31,0,0,0,10,27",
+  "Indianapolis|2026-12-09": "4,5,0,0,0,1,16",
   "Houston|2026-12-09": "0,1,0,0,0,1,1",
   "College Station|2026-12-09": "0,1,0,0,0,1,0",
   "Austin|2026-12-09": "0,1,0,0,0,1,0",
@@ -21705,7 +21520,7 @@
   "Austin|2026-12-08": "99,100,0.27,0.01,0.27,1,13",
   "Tampa|2026-12-08": "0,1,0,0,0,1,3",
   "Orlando|2026-12-08": "0,1,0,,0,1,1",
-  "Columbus, OH|2026-12-09": "2,3,0,0,0,1,11",
+  "Columbus, OH|2026-12-09": "4,5,0,0,0,1,11",
   "New Orleans|2026-12-08": "0,1,0,0,0,1,0",
   "West Palm Beach|2026-12-10": "36,39,,,,14,24",
   "Trenton|2026-12-10": "23,24,,,,18,52",
@@ -21718,7 +21533,7 @@
   "Miami|2026-12-10": "13,14,,,,17,27",
   "Lexington|2026-12-10": "82,85,,,,79,81",
   "Indianapolis|2026-12-10": "76,77,,,,55,79",
-  "Washington DC|2026-12-10": "43,46,,,,62,59",
+  "Washington DC|2026-12-10": "42,46,,,,62,59",
   "Columbus, OH|2026-12-10": "17,18,,,,5,19",
   "Chicago|2026-12-10": "46,49,,,,53,64",
   "Atlanta|2026-12-10": "38,39,,,,29,23",
@@ -21726,7 +21541,7 @@
   "Newark|2026-12-10": "13,14,,,,9,27",
   "Milwaukee|2026-12-10": "41,44,,,,32,59",
   "Cleveland|2026-12-10": "6,8,,,,1,17",
-  "Orlando|2026-12-10": "71,72,,,,52,59",
+  "Orlando|2026-12-10": "70,72,,,,52,59",
   "Tampa|2026-12-10": "91,92,,,,75,81",
   "Detroit|2026-12-10": "5,6,,,,1,5",
   "Providence|2026-12-10": "1,2,,,,1,12",
@@ -23992,6 +23807,42 @@
   {
    "t": "2026-12-09T20:48:28.862Z",
    "madis5": 14,
+   "synoptic": 3,
+   "synMode": "1M"
+  },
+  {
+   "t": "2026-12-09T20:49:28.394Z",
+   "madis5": 14,
+   "synoptic": 3,
+   "synMode": "1M"
+  },
+  {
+   "t": "2026-12-09T20:50:28.620Z",
+   "madis5": 14,
+   "synoptic": 3,
+   "synMode": "1M"
+  },
+  {
+   "t": "2026-12-09T20:51:29.030Z",
+   "madis5": 14,
+   "synoptic": 3,
+   "synMode": "1M"
+  },
+  {
+   "t": "2026-12-09T20:52:29.109Z",
+   "madis5": 14,
+   "synoptic": 3,
+   "synMode": "1M"
+  },
+  {
+   "t": "2026-12-09T20:53:29.154Z",
+   "madis5": 14,
+   "synoptic": 3,
+   "synMode": "1M"
+  },
+  {
+   "t": "2026-12-09T20:54:28.838Z",
+   "madis5": 15,
    "synoptic": 3,
    "synMode": "1M"
   }
