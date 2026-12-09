@@ -1,15 +1,15 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 8, 8:53 PM CT. Runs so far: 1542.
+Paper trading only: no real orders. Updated Dec 8, 8:59 PM CT. Runs so far: 1548.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
-| A_careful | 10 | 1 | 0 | 0% | $-9.67 | -100.0% | 9 ($90.41) | $18.39 |
-| A_careful_exit | 10 | 8 | 6 | 75% | $18.96 | 23.5% | 2 ($20.11) | $3.11 |
-| B_loose | 31 | 13 | 5 | 38% | $-38.14 | -29.3% | 18 ($167.19) | $-7.67 |
-| B_loose_exit | 20 | 9 | 3 | 33% | $-0.71 | -0.9% | 11 ($107.48) | $-5.44 |
+| A_careful | 10 | 1 | 0 | 0% | $-9.67 | -100.0% | 9 ($90.41) | $18.64 |
+| A_careful_exit | 10 | 8 | 6 | 75% | $18.96 | 23.5% | 2 ($20.11) | $3.23 |
+| B_loose | 32 | 13 | 5 | 38% | $-38.14 | -29.3% | 19 ($176.99) | $-8.57 |
+| B_loose_exit | 21 | 9 | 3 | 33% | $-0.71 | -0.9% | 12 ($117.28) | $-6.35 |
 | C_snipe | 7 | 0 | 0 | — | $0.00 | — | 0 ($0.00) | $0.00 |
-| D_all | 21 | 0 | 0 | — | $0.00 | — | 21 ($18.04) | $-1.50 |
+| D_all | 21 | 0 | 0 | — | $0.00 | — | 21 ($18.04) | $-1.45 |
 
 ## Open positions
 
@@ -76,6 +76,8 @@ Paper trading only: no real orders. Updated Dec 8, 8:53 PM CT. Runs so far: 1542
 | D_all | Minneapolis | 2026-12-09 | YES | 27¢ | 3 | 7 PM research bet: v2 30% vs market 26.5% |
 | A_careful | Lexington | 2026-12-09 | NO | 79¢ | 12 | v2 7%, NWS 10%, ensemble 28%, amount 0.00 in; fair 90¢ vs ask 79¢ |
 | A_careful_exit | Lexington | 2026-12-09 | NO | 79¢ | 12 | v2 7%, NWS 10%, ensemble 28%, amount 0.00 in; fair 90¢ vs ask 79¢ |
+| B_loose | West Palm Beach | 2026-12-09 | NO | 74¢ | 13 | v2 16%, NWS 34%, ensemble 44%, amount 0.05 in; fair 84¢ vs ask 76¢ |
+| B_loose_exit | West Palm Beach | 2026-12-09 | NO | 74¢ | 13 | v2 16%, NWS 34%, ensemble 44%, amount 0.05 in; fair 84¢ vs ask 76¢ |
 
 ## Last settled trades
 
