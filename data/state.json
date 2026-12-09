@@ -2614,8 +2614,8 @@
    "qpf": 0.025,
    "hours_left": 24,
    "why": "v2 15%, NWS 30%, ensemble 90%, amount 0.03 in; fair 85¢ vs ask 73¢",
-   "mark_bidC": 74,
-   "mark_pnl": 0.06
+   "mark_bidC": 75,
+   "mark_pnl": 0.19
   },
   {
    "id": "B_loose_exit-KMCO-2026-12-09",
@@ -2643,8 +2643,8 @@
    "qpf": 0.025,
    "hours_left": 24,
    "why": "v2 15%, NWS 30%, ensemble 90%, amount 0.03 in; fair 85¢ vs ask 73¢",
-   "mark_bidC": 74,
-   "mark_pnl": 0.06
+   "mark_bidC": 75,
+   "mark_pnl": 0.19
   },
   {
    "id": "B_loose-KIND-2026-12-09",
@@ -2761,8 +2761,8 @@
    "qpf": 0.025,
    "hours_left": 24,
    "why": "7 PM research bet: v2 15% vs market 25%",
-   "mark_bidC": 74,
-   "mark_pnl": -0.04
+   "mark_bidC": 75,
+   "mark_pnl": -0.03
   },
   {
    "id": "D_all-KMSY-2026-12-09-eve",
@@ -2941,8 +2941,8 @@
    "qpf": 0.05,
    "hours_left": 24,
    "why": "7 PM research bet: v2 34% vs market 54.5%",
-   "mark_bidC": 61,
-   "mark_pnl": 0.24
+   "mark_bidC": 62,
+   "mark_pnl": 0.26
   },
   {
    "id": "D_all-KATL-2026-12-09-eve",
@@ -3088,8 +3088,8 @@
    "qpf": 0.05,
    "hours_left": 24,
    "why": "v2 16%, NWS 34%, ensemble 44%, amount 0.05 in; fair 84¢ vs ask 76¢",
-   "mark_bidC": 82,
-   "mark_pnl": 0.86
+   "mark_bidC": 81,
+   "mark_pnl": 0.73
   },
   {
    "id": "B_loose_exit-KDJT-2026-12-09",
@@ -3117,8 +3117,8 @@
    "qpf": 0.05,
    "hours_left": 24,
    "why": "v2 16%, NWS 34%, ensemble 44%, amount 0.05 in; fair 84¢ vs ask 76¢",
-   "mark_bidC": 82,
-   "mark_pnl": 0.86
+   "mark_bidC": 81,
+   "mark_pnl": 0.73
   },
   {
    "id": "A_careful-KMSY-2026-12-09",
@@ -3449,7 +3449,7 @@
   }
  },
  "lastSummary": "2026-12-08",
- "runs": 1772,
+ "runs": 1777,
  "lastSnapSlot": "2026-12-09T06:30",
  "metarSeen": {
   "KSFO": {
@@ -9756,11 +9756,6 @@
    }
   },
   "KEWR": {
-   "1796626080": {
-    "obsTime": 1796626080,
-    "rawOb": "SPECI KEWR 070648Z 16013G24KT 2SM +RA BR OVC007 14/13 A2971 RMK AO2 PK WND 13027/0555 P0008 $",
-    "metarType": "SPECI"
-   },
    "1796626260": {
     "obsTime": 1796626260,
     "rawOb": "METAR KEWR 070651Z 15011G24KT 2SM +RA BR OVC007 14/13 A2971 RMK AO2 PK WND 13027/0555 SLP059 P0009 T01440133 $",
@@ -15912,11 +15907,6 @@
    }
   },
   "KPWM": {
-   "1796625840": {
-    "obsTime": 1796625840,
-    "rawOb": "SPECI KPWM 070644Z 15006KT 3SM -RA BR SCT009 BKN013 OVC020 06/05 A3002 RMK AO2 RAB19 P0002 T00610050",
-    "metarType": "SPECI"
-   },
    "1796626260": {
     "obsTime": 1796626260,
     "rawOb": "METAR KPWM 070651Z 13008G18KT 4SM -RA BR BKN011 BKN017 OVC022 06/05 A3001 RMK AO2 RAB19 SLP161 P0002 T00610050",
@@ -19957,18 +19947,18 @@
   }
  },
  "lastTick": {
-  "West Palm Beach|2026-12-09": "17,18,0,0,0,21,36",
+  "West Palm Beach|2026-12-09": "17,19,0,0,0,21,36",
   "Tampa|2026-12-09": "4,5,0,0,0,4,14",
   "San Antonio|2026-12-09": "12,13,0,0,0,4,32",
-  "Orlando|2026-12-09": "25,26,0,,,22,37",
+  "Orlando|2026-12-09": "24,25,0,,,22,37",
   "New Orleans|2026-12-09": "75,78,0,0,0,66,52",
   "Minneapolis|2026-12-09": "14,15,0,0,0,7,38",
   "Lexington|2026-12-09": "26,27,0,0,0,18,12",
   "Indianapolis|2026-12-09": "2,3,0,0,0,1,12",
   "Houston|2026-12-09": "4,5,0,0,0,1,17",
-  "College Station|2026-12-09": "49,50,0,0,0,15,44",
-  "Austin|2026-12-09": "36,39,0,0,0,24,43",
-  "Atlanta|2026-12-09": "87,88,0,0,0,82,89",
+  "College Station|2026-12-09": "49,50,0,0,0,17,44",
+  "Austin|2026-12-09": "36,38,0,0,0,25,43",
+  "Atlanta|2026-12-09": "87,88,0,0,0,81,89",
   "West Palm Beach|2026-12-08": "0,1,0,0,0,2,5",
   "Austin|2026-12-08": "99,100,0.27,0.01,0.27,1,13",
   "Tampa|2026-12-08": "0,1,0,0,0,1,3",
