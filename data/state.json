@@ -651,7 +651,7 @@
   {
    "id": "B_loose-KCLL-2026-12-08",
    "book": "B_loose",
-   "status": "open",
+   "status": "lost",
    "opened_utc": "2026-12-07T11:14:33.498Z",
    "opened_ct": "Dec 7, 5:14 AM CT",
    "opened_ct_date": "2026-12-07",
@@ -674,7 +674,10 @@
    "hours_left": 24,
    "why": "v2 15%, NWS 14%, ensemble 54%, amount 0.00 in; fair 85¢ vs ask 72¢",
    "mark_bidC": 0,
-   "mark_pnl": -9.55
+   "mark_pnl": -9.55,
+   "cli": "0.08",
+   "settled_utc": "2026-12-09T06:36:25.104Z",
+   "pnl": -9.55
   },
   {
    "id": "B_loose-KMIA-2026-12-08",
@@ -819,7 +822,7 @@
   {
    "id": "B_loose-KHOU-2026-12-08",
    "book": "B_loose",
-   "status": "open",
+   "status": "won",
    "opened_utc": "2026-12-07T17:53:06.776Z",
    "opened_ct": "Dec 7, 11:53 AM CT",
    "opened_ct_date": "2026-12-07",
@@ -842,7 +845,10 @@
    "hours_left": 24,
    "why": "v2 4%, NWS 9%, ensemble 21%, amount 0.00 in; fair 96¢ vs ask 88¢",
    "mark_bidC": 99,
-   "mark_pnl": 1.12
+   "mark_pnl": 1.12,
+   "cli": "T",
+   "settled_utc": "2026-12-09T06:35:24.347Z",
+   "pnl": 1.23
   },
   {
    "id": "B_loose_exit-KMIA-2026-12-07",
@@ -1074,7 +1080,7 @@
   {
    "id": "B_loose_exit-KCLL-2026-12-08",
    "book": "B_loose_exit",
-   "status": "open",
+   "status": "lost",
    "opened_utc": "2026-12-07T20:41:20.415Z",
    "opened_ct": "Dec 7, 2:41 PM CT",
    "opened_ct_date": "2026-12-07",
@@ -1098,7 +1104,10 @@
    "hours_left": 24,
    "why": "v2 15%, NWS 29%, ensemble 57%, amount 0.01 in; fair 85¢ vs ask 76¢",
    "mark_bidC": 0,
-   "mark_pnl": -10.05
+   "mark_pnl": -10.05,
+   "cli": "0.08",
+   "settled_utc": "2026-12-09T06:36:25.104Z",
+   "pnl": -10.05
   },
   {
    "id": "D_all-KDJT-2026-12-08-eve",
@@ -1194,7 +1203,7 @@
    "id": "D_all-KCLL-2026-12-08-eve",
    "book": "D_all",
    "slot": "eve",
-   "status": "open",
+   "status": "lost",
    "opened_utc": "2026-12-08T01:01:30.047Z",
    "opened_ct": "Dec 7, 7:01 PM CT",
    "opened_ct_date": "2026-12-07",
@@ -1218,7 +1227,10 @@
    "hours_left": 24,
    "why": "7 PM research bet: v2 12% vs market 22.5%",
    "mark_bidC": 0,
-   "mark_pnl": -0.8
+   "mark_pnl": -0.8,
+   "cli": "0.08",
+   "settled_utc": "2026-12-09T06:36:25.104Z",
+   "pnl": -0.8
   },
   {
    "id": "D_all-KAUS-2026-12-08-eve",
@@ -1288,7 +1300,7 @@
   {
    "id": "B_loose_exit-KHOU-2026-12-08",
    "book": "B_loose_exit",
-   "status": "open",
+   "status": "won",
    "opened_utc": "2026-12-08T04:49:40.387Z",
    "opened_ct": "Dec 7, 10:49 PM CT",
    "opened_ct_date": "2026-12-07",
@@ -1312,7 +1324,10 @@
    "hours_left": 24,
    "why": "v2 9%, NWS 30%, ensemble 27%, amount 0.00 in; fair 91¢ vs ask 80¢",
    "mark_bidC": 99,
-   "mark_pnl": 2.03
+   "mark_pnl": 2.03,
+   "cli": "T",
+   "settled_utc": "2026-12-09T06:35:24.347Z",
+   "pnl": 2.15
   },
   {
    "id": "B_loose-KMCO-2026-12-08",
@@ -1555,8 +1570,8 @@
    "qpf": 0.07,
    "hours_left": 24,
    "why": "v2 69%, NWS 67%, ensemble 83%, amount 0.07 in; fair 67¢ vs ask 56¢",
-   "mark_bidC": 49,
-   "mark_pnl": -1.49
+   "mark_bidC": 42,
+   "mark_pnl": -2.68
   },
   {
    "id": "A_careful_exit-KAUS-2026-12-09",
@@ -1619,8 +1634,8 @@
    "qpf": 0.07,
    "hours_left": 24,
    "why": "v2 69%, NWS 67%, ensemble 83%, amount 0.07 in; fair 69¢ vs ask 56¢",
-   "mark_bidC": 49,
-   "mark_pnl": -1.49
+   "mark_bidC": 42,
+   "mark_pnl": -2.68
   },
   {
    "id": "B_loose-KMSY-2026-12-09",
@@ -1648,8 +1663,8 @@
    "qpf": 0.32,
    "hours_left": 24,
    "why": "v2 79%, NWS 96%, ensemble 57%, amount 0.32 in; fair 79¢ vs ask 70¢",
-   "mark_bidC": 77,
-   "mark_pnl": 0.77
+   "mark_bidC": 78,
+   "mark_pnl": 0.91
   },
   {
    "id": "B_loose_exit-KAUS-2026-12-09",
@@ -1747,8 +1762,8 @@
    "qpf": 0,
    "hours_left": 24,
    "why": "v2 49%, NWS 61%, ensemble 65%, amount 0.00 in; fair 49¢ vs ask 33¢",
-   "mark_bidC": 12,
-   "mark_pnl": -6.92
+   "mark_bidC": 11,
+   "mark_pnl": -7.19
   },
   {
    "id": "A_careful_exit-KSAT-2026-12-09",
@@ -1811,8 +1826,8 @@
    "qpf": 0,
    "hours_left": 24,
    "why": "v2 49%, NWS 61%, ensemble 65%, amount 0.00 in; fair 49¢ vs ask 33¢",
-   "mark_bidC": 12,
-   "mark_pnl": -6.92
+   "mark_bidC": 11,
+   "mark_pnl": -7.19
   },
   {
    "id": "B_loose_exit-KSAT-2026-12-09",
@@ -2356,7 +2371,7 @@
    "id": "D_all-KCLL-2026-12-08-morn",
    "book": "D_all",
    "slot": "morn",
-   "status": "open",
+   "status": "lost",
    "opened_utc": "2026-12-08T15:00:44.028Z",
    "opened_ct": "Dec 8, 9:00 AM CT",
    "opened_ct_date": "2026-12-08",
@@ -2380,7 +2395,10 @@
    "hours_left": 15,
    "why": "9 AM research bet: v2 14% vs market 35%",
    "mark_bidC": 0,
-   "mark_pnl": -0.68
+   "mark_pnl": -0.68,
+   "cli": "0.08",
+   "settled_utc": "2026-12-09T06:36:25.104Z",
+   "pnl": -0.68
   },
   {
    "id": "D_all-KAUS-2026-12-08-morn",
@@ -2416,7 +2434,7 @@
    "id": "D_all-KHOU-2026-12-08-morn",
    "book": "D_all",
    "slot": "morn",
-   "status": "open",
+   "status": "won",
    "opened_utc": "2026-12-08T15:01:43.593Z",
    "opened_ct": "Dec 8, 9:01 AM CT",
    "opened_ct_date": "2026-12-08",
@@ -2440,12 +2458,15 @@
    "hours_left": 15,
    "why": "9 AM research bet: v2 10% vs market 14%",
    "mark_bidC": 99,
-   "mark_pnl": 0.11
+   "mark_pnl": 0.11,
+   "cli": "T",
+   "settled_utc": "2026-12-09T06:35:24.347Z",
+   "pnl": 0.12
   },
   {
    "id": "A_careful-KCLL-2026-12-08",
    "book": "A_careful",
-   "status": "open",
+   "status": "lost",
    "opened_utc": "2026-12-08T15:03:43.443Z",
    "opened_ct": "Dec 8, 9:03 AM CT",
    "opened_ct_date": "2026-12-08",
@@ -2469,7 +2490,10 @@
    "hours_left": 14.9,
    "why": "v2 22%, NWS 32%, ensemble 51%, amount 0.00 in; fair 68¢ vs ask 57¢",
    "mark_bidC": 0,
-   "mark_pnl": -9.99
+   "mark_pnl": -9.99,
+   "cli": "0.08",
+   "settled_utc": "2026-12-09T06:36:25.104Z",
+   "pnl": -9.99
   },
   {
    "id": "A_careful_exit-KCLL-2026-12-08",
@@ -2917,8 +2941,8 @@
    "qpf": 0.05,
    "hours_left": 24,
    "why": "7 PM research bet: v2 34% vs market 54.5%",
-   "mark_bidC": 50,
-   "mark_pnl": 0.02
+   "mark_bidC": 57,
+   "mark_pnl": 0.16
   },
   {
    "id": "D_all-KATL-2026-12-09-eve",
@@ -3425,7 +3449,7 @@
   }
  },
  "lastSummary": "2026-12-08",
- "runs": 1761,
+ "runs": 1767,
  "lastSnapSlot": "2026-12-09T06:30",
  "metarSeen": {
   "KSFO": {
@@ -19930,15 +19954,15 @@
  "lastTick": {
   "West Palm Beach|2026-12-09": "17,18,0,0,0,21,36",
   "Tampa|2026-12-09": "4,5,0,0,0,4,14",
-  "San Antonio|2026-12-09": "12,13,0,0,0,4,32",
+  "San Antonio|2026-12-09": "11,13,0,0,0,4,32",
   "Orlando|2026-12-09": "25,26,0,,,22,37",
-  "New Orleans|2026-12-09": "77,80,0,0,0,66,52",
+  "New Orleans|2026-12-09": "78,80,0,0,0,66,52",
   "Minneapolis|2026-12-09": "14,15,0,0,0,7,38",
   "Lexington|2026-12-09": "26,27,0,0,0,18,12",
   "Indianapolis|2026-12-09": "2,3,0,0,0,1,12",
   "Houston|2026-12-09": "4,5,0,0,0,1,17",
   "College Station|2026-12-09": "50,51,0,0,0,15,44",
-  "Austin|2026-12-09": "49,50,0,0,0,24,43",
+  "Austin|2026-12-09": "42,43,0,0,0,24,43",
   "Atlanta|2026-12-09": "87,88,0,0,0,82,89",
   "West Palm Beach|2026-12-08": "0,1,0,0,0,2,5",
   "Austin|2026-12-08": "99,100,0.27,0.01,0.27,1,13",
