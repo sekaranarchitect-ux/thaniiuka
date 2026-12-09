@@ -1,15 +1,15 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 9, 4:08 AM CT. Runs so far: 1977.
+Paper trading only: no real orders. Updated Dec 9, 4:14 AM CT. Runs so far: 1983.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
-| A_careful | 11 | 5 | 2 | 40% | $-3.70 | -7.4% | 6 ($60.61) | $-22.05 |
-| A_careful_exit | 11 | 10 | 7 | 70% | $21.40 | 21.3% | 1 ($10.23) | $-4.59 |
-| B_loose | 32 | 21 | 10 | 48% | $-55.73 | -26.8% | 11 ($99.40) | $-18.55 |
-| B_loose_exit | 21 | 17 | 9 | 53% | $-6.13 | -3.9% | 4 ($38.20) | $1.81 |
+| A_careful | 14 | 5 | 2 | 40% | $-3.70 | -7.4% | 9 ($90.88) | $-36.39 |
+| A_careful_exit | 14 | 10 | 7 | 70% | $21.40 | 21.3% | 4 ($40.50) | $-18.61 |
+| B_loose | 41 | 21 | 10 | 48% | $-55.73 | -26.8% | 20 ($191.13) | $-60.95 |
+| B_loose_exit | 30 | 21 | 9 | 43% | $-30.66 | -15.3% | 9 ($88.69) | $-16.42 |
 | C_snipe | 7 | 0 | 0 | — | $0.00 | — | 0 ($0.00) | $0.00 |
-| D_all | 21 | 11 | 5 | 45% | $-4.09 | -45.0% | 10 ($8.95) | $-2.04 |
+| D_all | 21 | 11 | 5 | 45% | $-4.09 | -45.0% | 10 ($8.95) | $-2.14 |
 
 ## Open positions
 
@@ -47,11 +47,35 @@ Paper trading only: no real orders. Updated Dec 9, 4:08 AM CT. Runs so far: 1977
 | B_loose_exit | West Palm Beach | 2026-12-09 | NO | 74¢ | 13 | v2 16%, NWS 34%, ensemble 44%, amount 0.05 in; fair 84¢ vs ask 76¢ |
 | A_careful | New Orleans | 2026-12-09 | NO | 32.9¢ | 29.71 | v2 24%, NWS 44%, ensemble 56%, amount 0.02 in; fair 56¢ vs ask 32¢ |
 | A_careful_exit | New Orleans | 2026-12-09 | NO | 32.9¢ | 29.71 | v2 24%, NWS 44%, ensemble 56%, amount 0.02 in; fair 56¢ vs ask 32¢ |
+| A_careful | Tampa | 2026-12-10 | NO | 13¢ | 76 | v2 71%, NWS 77%, ensemble 100%, amount 0.23 in; fair 23¢ vs ask 13¢ |
+| A_careful_exit | Tampa | 2026-12-10 | NO | 13¢ | 76 | v2 71%, NWS 77%, ensemble 100%, amount 0.23 in; fair 23¢ vs ask 13¢ |
+| B_loose | Washington DC | 2026-12-10 | YES | 44¢ | 22 | v2 74%, NWS 73%, ensemble 74%, amount 0.13 in; fair 74¢ vs ask 44¢ |
+| B_loose | Columbus, OH | 2026-12-10 | YES | 30¢ | 33 | v2 56%, NWS 71%, ensemble 55%, amount 0.02 in; fair 56¢ vs ask 30¢ |
+| B_loose | Newark | 2026-12-10 | YES | 24¢ | 41 | v2 45%, NWS 57%, ensemble 49%, amount 0.02 in; fair 45¢ vs ask 21¢ |
+| B_loose | New York City | 2026-12-10 | YES | 21¢ | 47 | v2 44%, NWS 55%, ensemble 46%, amount 0.02 in; fair 44¢ vs ask 21¢ |
+| B_loose | West Palm Beach | 2026-12-10 | NO | 66¢ | 15 | v2 16%, NWS 26%, ensemble 93%, amount 0.00 in; fair 84¢ vs ask 66¢ |
+| B_loose | Tampa | 2026-12-10 | NO | 13¢ | 76 | v2 71%, NWS 77%, ensemble 100%, amount 0.23 in; fair 29¢ vs ask 13¢ |
+| B_loose_exit | West Palm Beach | 2026-12-10 | NO | 66¢ | 15 | v2 16%, NWS 26%, ensemble 93%, amount 0.00 in; fair 84¢ vs ask 66¢ |
+| B_loose_exit | Tampa | 2026-12-10 | NO | 13¢ | 76 | v2 71%, NWS 77%, ensemble 100%, amount 0.23 in; fair 29¢ vs ask 13¢ |
+| A_careful | Lexington | 2026-12-10 | YES | 83¢ | 12 | v2 95%, NWS 95%, ensemble 93%, amount 0.07 in; fair 95¢ vs ask 83¢ |
+| A_careful | Indianapolis | 2026-12-10 | YES | 63¢ | 15 | v2 75%, NWS 86%, ensemble 71%, amount 0.05 in; fair 75¢ vs ask 63¢ |
+| A_careful_exit | Lexington | 2026-12-10 | YES | 83¢ | 12 | v2 95%, NWS 95%, ensemble 93%, amount 0.07 in; fair 95¢ vs ask 83¢ |
+| A_careful_exit | Indianapolis | 2026-12-10 | YES | 63¢ | 15 | v2 75%, NWS 86%, ensemble 71%, amount 0.05 in; fair 75¢ vs ask 63¢ |
+| B_loose | Lexington | 2026-12-10 | YES | 83¢ | 12 | v2 95%, NWS 95%, ensemble 93%, amount 0.07 in; fair 95¢ vs ask 83¢ |
+| B_loose | Indianapolis | 2026-12-10 | YES | 63¢ | 15 | v2 75%, NWS 86%, ensemble 71%, amount 0.05 in; fair 75¢ vs ask 63¢ |
+| B_loose | Miami | 2026-12-10 | NO | 83¢ | 12 | v2 8%, NWS 18%, ensemble 61%, amount 0.00 in; fair 92¢ vs ask 83¢ |
+| B_loose_exit | Lexington | 2026-12-10 | YES | 83¢ | 12 | v2 95%, NWS 95%, ensemble 93%, amount 0.07 in; fair 95¢ vs ask 83¢ |
+| B_loose_exit | Indianapolis | 2026-12-10 | YES | 63¢ | 15 | v2 75%, NWS 86%, ensemble 71%, amount 0.05 in; fair 75¢ vs ask 63¢ |
+| B_loose_exit | Miami | 2026-12-10 | NO | 83¢ | 12 | v2 8%, NWS 18%, ensemble 61%, amount 0.00 in; fair 92¢ vs ask 83¢ |
 
 ## Last settled trades
 
 | Book | City | Day | Side | Price | Official report | Result | Profit |
 |---|---|---|---|---|---|---|---|
+| B_loose_exit | New York City | 2026-12-10 | YES | 21¢ | sold early at 4¢ | sold | $-8.67 |
+| B_loose_exit | Newark | 2026-12-10 | YES | 24¢ | sold early at 13.5¢ | sold | $-5.17 |
+| B_loose_exit | Columbus, OH | 2026-12-10 | YES | 30¢ | sold early at 14¢ | sold | $-6.05 |
+| B_loose_exit | Washington DC | 2026-12-10 | YES | 44¢ | sold early at 26¢ | sold | $-4.64 |
 | B_loose | Miami | 2026-12-08 | NO | 89¢ | 0.00 in | won | $1.13 |
 | D_all | West Palm Beach | 2026-12-08 | NO | 84¢ | 0.00 in | won | $0.15 |
 | B_loose_exit | West Palm Beach | 2026-12-08 | NO | 74¢ | 0.00 in | won | $3.20 |
@@ -73,10 +97,6 @@ Paper trading only: no real orders. Updated Dec 9, 4:08 AM CT. Runs so far: 1977
 | D_all | Orlando | 2026-12-08 | NO | 94¢ | 0.00 in | won | $0.05 |
 | A_careful | Orlando | 2026-12-08 | NO | 47.9¢ | 0.00 in | won | $10.07 |
 | B_loose_exit | Orlando | 2026-12-08 | NO | 75¢ | 0.00 in | won | $3.07 |
-| B_loose | Orlando | 2026-12-08 | NO | 75¢ | 0.00 in | won | $3.07 |
-| B_loose_exit | Orlando | 2026-12-09 | NO | 72.1¢ | sold early at 75¢ | sold | $0.01 |
-| A_careful | College Station | 2026-12-08 | NO | 57¢ | 0.08 in | lost | $-9.99 |
-| D_all | College Station | 2026-12-08 | NO | 66¢ | 0.08 in | lost | $-0.68 |
 
 ## Scoreboard: our model vs NWS vs the market
 
