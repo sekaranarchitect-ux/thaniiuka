@@ -1,15 +1,15 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 9, 4:25 AM CT. Runs so far: 1994.
+Paper trading only: no real orders. Updated Dec 9, 4:31 AM CT. Runs so far: 2000.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
-| A_careful | 15 | 5 | 2 | 40% | $-3.70 | -7.4% | 10 ($101.23) | $-41.37 |
-| A_careful_exit | 15 | 10 | 7 | 70% | $21.40 | 21.3% | 5 ($50.85) | $-23.11 |
-| B_loose | 44 | 21 | 10 | 48% | $-55.73 | -26.8% | 23 ($219.20) | $-61.37 |
-| B_loose_exit | 33 | 23 | 9 | 39% | $-35.84 | -16.4% | 10 ($99.06) | $-18.94 |
+| A_careful | 15 | 5 | 2 | 40% | $-3.70 | -7.4% | 10 ($101.23) | $-43.47 |
+| A_careful_exit | 15 | 11 | 7 | 64% | $20.18 | 18.2% | 4 ($40.77) | $-23.83 |
+| B_loose | 44 | 21 | 10 | 48% | $-55.73 | -26.8% | 23 ($219.20) | $-63.21 |
+| B_loose_exit | 33 | 24 | 9 | 38% | $-37.06 | -16.2% | 9 ($88.98) | $-17.59 |
 | C_snipe | 7 | 0 | 0 | — | $0.00 | — | 0 ($0.00) | $0.00 |
-| D_all | 21 | 11 | 5 | 45% | $-4.09 | -45.0% | 10 ($8.95) | $-2.21 |
+| D_all | 21 | 11 | 5 | 45% | $-4.09 | -45.0% | 10 ($8.95) | $-2.27 |
 
 ## Open positions
 
@@ -59,12 +59,10 @@ Paper trading only: no real orders. Updated Dec 9, 4:25 AM CT. Runs so far: 1994
 | B_loose_exit | Tampa | 2026-12-10 | NO | 13¢ | 76 | v2 71%, NWS 77%, ensemble 100%, amount 0.23 in; fair 29¢ vs ask 13¢ |
 | A_careful | Lexington | 2026-12-10 | YES | 83¢ | 12 | v2 95%, NWS 95%, ensemble 93%, amount 0.07 in; fair 95¢ vs ask 83¢ |
 | A_careful | Indianapolis | 2026-12-10 | YES | 63¢ | 15 | v2 75%, NWS 86%, ensemble 71%, amount 0.05 in; fair 75¢ vs ask 63¢ |
-| A_careful_exit | Lexington | 2026-12-10 | YES | 83¢ | 12 | v2 95%, NWS 95%, ensemble 93%, amount 0.07 in; fair 95¢ vs ask 83¢ |
 | A_careful_exit | Indianapolis | 2026-12-10 | YES | 63¢ | 15 | v2 75%, NWS 86%, ensemble 71%, amount 0.05 in; fair 75¢ vs ask 63¢ |
 | B_loose | Lexington | 2026-12-10 | YES | 83¢ | 12 | v2 95%, NWS 95%, ensemble 93%, amount 0.07 in; fair 95¢ vs ask 83¢ |
 | B_loose | Indianapolis | 2026-12-10 | YES | 63¢ | 15 | v2 75%, NWS 86%, ensemble 71%, amount 0.05 in; fair 75¢ vs ask 63¢ |
 | B_loose | Miami | 2026-12-10 | NO | 83¢ | 12 | v2 8%, NWS 18%, ensemble 61%, amount 0.00 in; fair 92¢ vs ask 83¢ |
-| B_loose_exit | Lexington | 2026-12-10 | YES | 83¢ | 12 | v2 95%, NWS 95%, ensemble 93%, amount 0.07 in; fair 95¢ vs ask 83¢ |
 | B_loose_exit | Indianapolis | 2026-12-10 | YES | 63¢ | 15 | v2 75%, NWS 86%, ensemble 71%, amount 0.05 in; fair 75¢ vs ask 63¢ |
 | B_loose_exit | Miami | 2026-12-10 | NO | 83¢ | 12 | v2 8%, NWS 18%, ensemble 61%, amount 0.00 in; fair 92¢ vs ask 83¢ |
 | B_loose | Trenton | 2026-12-10 | YES | 42¢ | 23 | v2 51%, NWS 63%, ensemble 55%, amount 0.03 in; fair 51¢ vs ask 42¢ |
@@ -78,6 +76,8 @@ Paper trading only: no real orders. Updated Dec 9, 4:25 AM CT. Runs so far: 1994
 
 | Book | City | Day | Side | Price | Official report | Result | Profit |
 |---|---|---|---|---|---|---|---|
+| B_loose_exit | Lexington | 2026-12-10 | YES | 83¢ | sold early at 75.2¢ | sold | $-1.22 |
+| A_careful_exit | Lexington | 2026-12-10 | YES | 83¢ | sold early at 75.2¢ | sold | $-1.22 |
 | B_loose_exit | Cleveland | 2026-12-10 | NO | 75¢ | sold early at 70¢ | sold | $-0.79 |
 | B_loose_exit | Trenton | 2026-12-10 | YES | 42¢ | sold early at 26¢ | sold | $-4.39 |
 | B_loose_exit | New York City | 2026-12-10 | YES | 21¢ | sold early at 4¢ | sold | $-8.67 |
@@ -101,8 +101,6 @@ Paper trading only: no real orders. Updated Dec 9, 4:25 AM CT. Runs so far: 1994
 | D_all | San Antonio | 2026-12-08 | NO | 87¢ | 0.01 in | lost | $-0.88 |
 | B_loose_exit | San Antonio | 2026-12-08 | NO | 81¢ | 0.01 in | lost | $-9.85 |
 | B_loose | San Antonio | 2026-12-08 | NO | 78¢ | 0.01 in | lost | $-9.51 |
-| A_careful_exit | Lexington | 2026-12-09 | NO | 79¢ | sold early at 80¢ | sold | $-0.16 |
-| D_all | Orlando | 2026-12-08 | NO | 94¢ | 0.00 in | won | $0.05 |
 
 ## Scoreboard: our model vs NWS vs the market
 
