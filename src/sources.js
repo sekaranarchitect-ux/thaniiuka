@@ -219,7 +219,8 @@ export function hfLoad(stations, status) {
     const j = JSON.parse(fs.readFileSync(process.env.HF_JSON || file, "utf8"));
     const st = j.stations || {};
     // how late the data arrives: median of (received - observed) over each station's newest report
-    const lags = Object.values(st).map(r => Object.values(r).sort((a, b) => b[0] - a[0])[0]).filter(r => r && r[1]).map(r => (r[1] - r[0]) / 60).sort((a, b) => a - b);
+    // delay = when this server first had the reading (index 5) minus the observation time; older records fall back to MADIS's own receipt time
+    const lags = Object.values(st).map(r => Object.values(r).sort((a, b) => b[0] - a[0])[0]).filter(r => r && (r[5] || r[1])).map(r => ((r[5] || r[1]) - r[0]) / 60).sort((a, b) => a - b);
     if (lags.length) status.hf_delay_min = Math.round(lags[Math.floor(lags.length / 2)]);
     return st;
   } catch (e) { return null; }

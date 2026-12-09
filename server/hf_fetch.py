@@ -49,7 +49,9 @@ def main():
             if np.isnan(obs[i]): continue
             a = None if np.ma.is_masked(acc[i]) or not np.isfinite(float(acc[i])) else round(float(acc[i]), 3)
             recs = store["stations"].setdefault(sid, {})
-            recs[str(int(obs[i]))] = [int(obs[i]), None if np.isnan(rcv[i]) else int(rcv[i]), a, wx[i] if wx else "", (dd[i] if dd else "")]
+            key = str(int(obs[i])); prev = recs.get(key)
+            seen = prev[5] if prev and len(prev) > 5 else int(time.time())   # when this server first got the reading
+            recs[key] = [int(obs[i]), None if np.isnan(rcv[i]) else int(rcv[i]), a, wx[i] if wx else "", (dd[i] if dd else ""), seen]
         meta[name] = modified; fetched += 1
         json.dump(store, open(OUT, "w")); json.dump(meta, open(META, "w"))   # save after each file in case the run is cut short
     cut = time.time() - KEEP
