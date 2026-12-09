@@ -2677,8 +2677,8 @@
    "qpf": 0.025,
    "hours_left": 24,
    "why": "v2 15%, NWS 30%, ensemble 90%, amount 0.03 in; fair 85¢ vs ask 73¢",
-   "mark_bidC": 73,
-   "mark_pnl": -0.07
+   "mark_bidC": 78,
+   "mark_pnl": 0.58
   },
   {
    "id": "B_loose_exit-KMCO-2026-12-09",
@@ -2830,8 +2830,8 @@
    "qpf": 0.025,
    "hours_left": 24,
    "why": "7 PM research bet: v2 15% vs market 25%",
-   "mark_bidC": 73,
-   "mark_pnl": -0.05
+   "mark_bidC": 78,
+   "mark_pnl": 0
   },
   {
    "id": "D_all-KMSY-2026-12-09-eve",
@@ -4537,8 +4537,8 @@
    "qpf": 0.027,
    "hours_left": 14,
    "why": "9 AM research bet: v2 31% vs market 40.5%",
-   "mark_bidC": 73,
-   "mark_pnl": 0.12
+   "mark_bidC": 78,
+   "mark_pnl": 0.17
   },
   {
    "id": "D_all-KLEX-2026-12-09-morn",
@@ -4627,8 +4627,8 @@
    "qpf": 0,
    "hours_left": 14,
    "why": "9 AM research bet: v2 8% vs market 4.5%",
-   "mark_bidC": 13,
-   "mark_pnl": 1.53
+   "mark_bidC": 12,
+   "mark_pnl": 1.33
   },
   {
    "id": "D_all-KCLL-2026-12-09-morn",
@@ -5135,7 +5135,7 @@
   }
  },
  "lastSummary": "2026-12-09",
- "runs": 2725,
+ "runs": 2730,
  "lastSnapSlot": "2026-12-09T22:30",
  "metarSeen": {
   "KSFO": {
@@ -7680,6 +7680,11 @@
    "1796854140": {
     "obsTime": 1796854140,
     "rawOb": "SPECI KSEA 092209Z 20013G23KT 10SM BKN011 BKN023 OVC032 12/11 A3023 RMK AO2 RAE01 P0000 T01220106 $",
+    "metarType": "SPECI"
+   },
+   "1796855760": {
+    "obsTime": 1796855760,
+    "rawOb": "SPECI KSEA 092236Z 19014G24KT 10SM -RA SCT019 BKN090 OVC110 12/11 A3022 RMK AO2 RAE01B24 P0000 T01220106 $",
     "metarType": "SPECI"
    }
   },
@@ -13977,11 +13982,6 @@
    }
   },
   "KPIE": {
-   "1796683200": {
-    "obsTime": 1796683200,
-    "rawOb": "SPECI KPIE 072240Z 21009KT 10SM BKN007 25/24 A3001 RMK AO2 T02500239",
-    "metarType": "SPECI"
-   },
    "1796683980": {
     "obsTime": 1796683980,
     "rawOb": "METAR KPIE 072253Z 20007KT 10SM BKN007 25/24 A3001 RMK AO2 SLP162 T02500239",
@@ -15313,6 +15313,11 @@
    "1796854680": {
     "obsTime": 1796854680,
     "rawOb": "SPECI KPNS 092218Z 05003KT 7SM -RA BKN004 BKN045 OVC065 12/11 A3006 RMK AO2 P0005 T01170111",
+    "metarType": "SPECI"
+   },
+   "1796855700": {
+    "obsTime": 1796855700,
+    "rawOb": "SPECI KPNS 092235Z AUTO 07004KT 7SM -RA BKN005 BKN020 OVC046 12/11 A3007 RMK AO2 P0006 T01170111",
     "metarType": "SPECI"
    }
   },
@@ -21788,7 +21793,7 @@
   "West Palm Beach|2026-12-09": "0,1,0,0,0,1,1",
   "Tampa|2026-12-09": "2,3,0,0,0,1,8",
   "San Antonio|2026-12-09": "0,1,0,0,0,1,0",
-  "Orlando|2026-12-09": "25,27,0,,,16,26",
+  "Orlando|2026-12-09": "21,22,0,,,16,26",
   "New Orleans|2026-12-09": "99,100,6.41,0.18,6.41,7,21",
   "Minneapolis|2026-12-09": "2,3,0,0,0,1,12",
   "Lexington|2026-12-09": "13,14,0,0,0,3,23",
@@ -21801,7 +21806,7 @@
   "Austin|2026-12-08": "99,100,0.27,0.01,0.27,1,13",
   "Tampa|2026-12-08": "0,1,0,0,0,1,3",
   "Orlando|2026-12-08": "0,1,0,,0,1,1",
-  "Columbus, OH|2026-12-09": "13,14,0,0,0,3,25",
+  "Columbus, OH|2026-12-09": "12,14,0,0,0,3,25",
   "New Orleans|2026-12-08": "0,1,0,0,0,1,0",
   "West Palm Beach|2026-12-10": "39,41,,,,14,24",
   "Trenton|2026-12-10": "23,24,,,,16,52",
@@ -21826,7 +21831,7 @@
   "Tampa|2026-12-10": "92,93,,,,75,81",
   "Detroit|2026-12-10": "6,7,,,,1,5",
   "Providence|2026-12-10": "2,3,,,,1,12",
-  "Louisville|2026-12-09": "1,2,0,0,0,3,5"
+  "Louisville|2026-12-09": "2,3,0,0,0,3,5"
  },
  "delays": [
   {
@@ -24737,6 +24742,36 @@
    "t": "2026-12-09T22:36:29.203Z",
    "madis5": 18,
    "synoptic": 3,
+   "synMode": "1M"
+  },
+  {
+   "t": "2026-12-09T22:37:28.832Z",
+   "madis5": 13,
+   "synoptic": 3,
+   "synMode": "1M"
+  },
+  {
+   "t": "2026-12-09T22:38:28.847Z",
+   "madis5": 13,
+   "synoptic": 3,
+   "synMode": "1M"
+  },
+  {
+   "t": "2026-12-09T22:39:28.405Z",
+   "madis5": 13,
+   "synoptic": 3,
+   "synMode": "1M"
+  },
+  {
+   "t": "2026-12-09T22:40:28.540Z",
+   "madis5": 13,
+   "synoptic": 3,
+   "synMode": "1M"
+  },
+  {
+   "t": "2026-12-09T22:41:28.675Z",
+   "madis5": 13,
+   "synoptic": 2,
    "synMode": "1M"
   }
  ]
