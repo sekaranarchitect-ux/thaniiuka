@@ -1,15 +1,15 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 9, 9:11 AM CT. Runs so far: 2280.
+Paper trading only: no real orders. Updated Dec 9, 9:17 AM CT. Runs so far: 2286.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
-| A_careful | 18 | 5 | 2 | 40% | $-3.70 | -7.4% | 13 ($118.43) | $-54.88 |
-| A_careful_exit | 18 | 12 | 7 | 58% | $19.56 | 16.1% | 6 ($47.62) | $-14.39 |
-| B_loose | 44 | 21 | 10 | 48% | $-55.73 | -26.8% | 23 ($219.20) | $-53.16 |
-| B_loose_exit | 33 | 25 | 9 | 36% | $-37.71 | -15.8% | 8 ($78.61) | $-1.90 |
+| A_careful | 18 | 5 | 2 | 40% | $-3.70 | -7.4% | 13 ($118.43) | $-52.49 |
+| A_careful_exit | 18 | 13 | 8 | 62% | $19.98 | 15.3% | 5 ($37.92) | $-14.74 |
+| B_loose | 44 | 21 | 10 | 48% | $-55.73 | -26.8% | 23 ($219.20) | $-48.69 |
+| B_loose_exit | 33 | 26 | 10 | 38% | $-37.29 | -15.0% | 7 ($68.91) | $-2.15 |
 | C_snipe | 8 | 0 | 0 | — | $0.00 | — | 1 ($10.70) | $-10.70 |
-| D_all | 28 | 11 | 5 | 45% | $-4.09 | -45.0% | 17 ($15.04) | $-1.32 |
+| D_all | 28 | 11 | 5 | 45% | $-4.09 | -45.0% | 17 ($15.04) | $-1.05 |
 
 ## Open positions
 
@@ -59,11 +59,9 @@ Paper trading only: no real orders. Updated Dec 9, 9:11 AM CT. Runs so far: 2280
 | B_loose_exit | Tampa | 2026-12-10 | NO | 13¢ | 76 | v2 71%, NWS 77%, ensemble 100%, amount 0.23 in; fair 29¢ vs ask 13¢ |
 | A_careful | Lexington | 2026-12-10 | YES | 83¢ | 12 | v2 95%, NWS 95%, ensemble 93%, amount 0.07 in; fair 95¢ vs ask 83¢ |
 | A_careful | Indianapolis | 2026-12-10 | YES | 63¢ | 15 | v2 75%, NWS 86%, ensemble 71%, amount 0.05 in; fair 75¢ vs ask 63¢ |
-| A_careful_exit | Indianapolis | 2026-12-10 | YES | 63¢ | 15 | v2 75%, NWS 86%, ensemble 71%, amount 0.05 in; fair 75¢ vs ask 63¢ |
 | B_loose | Lexington | 2026-12-10 | YES | 83¢ | 12 | v2 95%, NWS 95%, ensemble 93%, amount 0.07 in; fair 95¢ vs ask 83¢ |
 | B_loose | Indianapolis | 2026-12-10 | YES | 63¢ | 15 | v2 75%, NWS 86%, ensemble 71%, amount 0.05 in; fair 75¢ vs ask 63¢ |
 | B_loose | Miami | 2026-12-10 | NO | 83¢ | 12 | v2 8%, NWS 18%, ensemble 61%, amount 0.00 in; fair 92¢ vs ask 83¢ |
-| B_loose_exit | Indianapolis | 2026-12-10 | YES | 63¢ | 15 | v2 75%, NWS 86%, ensemble 71%, amount 0.05 in; fair 75¢ vs ask 63¢ |
 | B_loose_exit | Miami | 2026-12-10 | NO | 83¢ | 12 | v2 8%, NWS 18%, ensemble 61%, amount 0.00 in; fair 92¢ vs ask 83¢ |
 | B_loose | Trenton | 2026-12-10 | YES | 42¢ | 23 | v2 51%, NWS 63%, ensemble 55%, amount 0.03 in; fair 51¢ vs ask 42¢ |
 | B_loose | Cleveland | 2026-12-10 | NO | 75¢ | 10 | v2 16%, NWS 35%, ensemble 30%, amount 0.00 in; fair 84¢ vs ask 75¢ |
@@ -88,6 +86,8 @@ Paper trading only: no real orders. Updated Dec 9, 9:11 AM CT. Runs so far: 2280
 
 | Book | City | Day | Side | Price | Official report | Result | Profit |
 |---|---|---|---|---|---|---|---|
+| B_loose_exit | Indianapolis | 2026-12-10 | YES | 63¢ | sold early at 69¢ | sold | $0.42 |
+| A_careful_exit | Indianapolis | 2026-12-10 | YES | 63¢ | sold early at 69¢ | sold | $0.42 |
 | A_careful_exit | Pittsburgh | 2026-12-10 | YES | 32.9¢ | sold early at 34¢ | sold | $-0.62 |
 | B_loose_exit | Pittsburgh | 2026-12-10 | YES | 33¢ | sold early at 34¢ | sold | $-0.65 |
 | B_loose_exit | Lexington | 2026-12-10 | YES | 83¢ | sold early at 75.2¢ | sold | $-1.22 |
@@ -111,8 +111,6 @@ Paper trading only: no real orders. Updated Dec 9, 9:11 AM CT. Runs so far: 2280
 | D_all | Austin | 2026-12-08 | NO | 83¢ | 0.01 in | lost | $-0.84 |
 | A_careful | Austin | 2026-12-08 | NO | 74¢ | 0.01 in | lost | $-9.80 |
 | B_loose | Austin | 2026-12-08 | NO | 77¢ | 0.01 in | lost | $-9.39 |
-| D_all | San Antonio | 2026-12-08 | NO | 55¢ | 0.01 in | lost | $-0.57 |
-| D_all | San Antonio | 2026-12-08 | NO | 87¢ | 0.01 in | lost | $-0.88 |
 
 ## Scoreboard: our model vs NWS vs the market
 
@@ -160,8 +158,8 @@ Minutes between an airport reading and the bot receiving it (median across stati
 
 | Feed | Runs | Typical delay | Slow runs (90th percentile) |
 |---|---|---|---|
-| MADIS 5-minute | 40 | 9 min | 16 min |
-| Synoptic (1-minute) | 40 | 3 min | 3 min |
+| MADIS 5-minute | 46 | 9 min | 16 min |
+| Synoptic (1-minute) | 46 | 3 min | 3 min |
 
 ## Speed race: first 0.01 in vs Kalshi
 
