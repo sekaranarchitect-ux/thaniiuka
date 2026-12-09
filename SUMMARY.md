@@ -1,15 +1,15 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 9, 11:36 AM CT. Runs so far: 2425.
+Paper trading only: no real orders. Updated Dec 9, 11:42 AM CT. Runs so far: 2431.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
-| A_careful | 18 | 5 | 2 | 40% | $-3.70 | -7.4% | 13 ($118.43) | $-49.99 |
-| A_careful_exit | 18 | 14 | 9 | 64% | $20.52 | 15.5% | 4 ($36.65) | $-12.73 |
-| B_loose | 44 | 21 | 10 | 48% | $-55.73 | -26.8% | 23 ($219.20) | $-51.91 |
-| B_loose_exit | 33 | 26 | 10 | 38% | $-37.29 | -15.0% | 7 ($68.91) | $-0.49 |
+| A_careful | 18 | 5 | 2 | 40% | $-3.70 | -7.4% | 13 ($118.43) | $-50.11 |
+| A_careful_exit | 18 | 15 | 10 | 67% | $21.49 | 15.6% | 3 ($30.77) | $-13.85 |
+| B_loose | 44 | 21 | 10 | 48% | $-55.73 | -26.8% | 23 ($219.20) | $-52.53 |
+| B_loose_exit | 33 | 26 | 10 | 38% | $-37.29 | -15.0% | 7 ($68.91) | $-0.59 |
 | C_snipe | 8 | 0 | 0 | — | $0.00 | — | 1 ($10.70) | $-10.70 |
-| D_all | 28 | 11 | 5 | 45% | $-4.09 | -45.0% | 17 ($15.04) | $-0.95 |
+| D_all | 28 | 11 | 5 | 45% | $-4.09 | -45.0% | 17 ($15.04) | $-1.05 |
 
 ## Open positions
 
@@ -70,7 +70,6 @@ Paper trading only: no real orders. Updated Dec 9, 11:36 AM CT. Runs so far: 242
 | A_careful | Orlando | 2026-12-10 | YES | 70.3¢ | 14 | v2 81%, NWS 87%, ensemble 100%, amount 0.13 in; fair 81¢ vs ask 70¢ |
 | A_careful_exit | Orlando | 2026-12-10 | YES | 70.3¢ | 14 | v2 81%, NWS 87%, ensemble 100%, amount 0.13 in; fair 81¢ vs ask 70¢ |
 | A_careful | St. Louis | 2026-12-10 | YES | 57¢ | 10 | v2 67%, NWS 90%, ensemble 68%, amount 0.03 in; fair 67¢ vs ask 57¢ |
-| A_careful_exit | St. Louis | 2026-12-10 | YES | 57¢ | 10 | v2 67%, NWS 90%, ensemble 68%, amount 0.03 in; fair 67¢ vs ask 57¢ |
 | A_careful | Milwaukee | 2026-12-10 | YES | 24¢ | 5 | v2 34%, NWS 71%, ensemble 45%, amount 0.01 in; fair 34¢ vs ask 24¢ |
 | C_snipe | Springfield, MO | 2026-12-09 | YES | 1¢ | 1000 | 0.02 in already measured at the airport |
 | D_all | Tampa | 2026-12-09 | NO | 95¢ | 1 | 9 AM research bet: v2 2% vs market 5.5% |
@@ -85,6 +84,7 @@ Paper trading only: no real orders. Updated Dec 9, 11:36 AM CT. Runs so far: 242
 
 | Book | City | Day | Side | Price | Official report | Result | Profit |
 |---|---|---|---|---|---|---|---|
+| A_careful_exit | St. Louis | 2026-12-10 | YES | 57¢ | sold early at 70¢ | sold | $0.97 |
 | A_careful_exit | Milwaukee | 2026-12-10 | YES | 24¢ | sold early at 38¢ | sold | $0.54 |
 | B_loose_exit | Indianapolis | 2026-12-10 | YES | 63¢ | sold early at 69¢ | sold | $0.42 |
 | A_careful_exit | Indianapolis | 2026-12-10 | YES | 63¢ | sold early at 69¢ | sold | $0.42 |
@@ -109,7 +109,6 @@ Paper trading only: no real orders. Updated Dec 9, 11:36 AM CT. Runs so far: 242
 | B_loose | Tampa | 2026-12-08 | NO | 70¢ | T in | won | $3.99 |
 | D_all | Austin | 2026-12-08 | NO | 46¢ | 0.01 in | lost | $-0.96 |
 | D_all | Austin | 2026-12-08 | NO | 83¢ | 0.01 in | lost | $-0.84 |
-| A_careful | Austin | 2026-12-08 | NO | 74¢ | 0.01 in | lost | $-9.80 |
 
 ## Scoreboard: our model vs NWS vs the market
 
@@ -157,8 +156,8 @@ Minutes between an airport reading and the bot receiving it (median across stati
 
 | Feed | Runs | Typical delay | Slow runs (90th percentile) |
 |---|---|---|---|
-| MADIS 5-minute | 185 | 14 min | 18 min |
-| Synoptic (1-minute) | 185 | 3 min | 3 min |
+| MADIS 5-minute | 191 | 14 min | 18 min |
+| Synoptic (1-minute) | 191 | 3 min | 3 min |
 
 ## Speed race: first 0.01 in vs Kalshi
 
