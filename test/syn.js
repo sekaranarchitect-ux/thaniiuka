@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs"; import os from "node:os"; import path from "node:path";
 process.env.OM_CACHE = fs.mkdtempSync(path.join(os.tmpdir(), "syn-")); process.env.SYNOPTIC_TOKEN = "test";
-const t0 = Date.UTC(2026, 11, 8, 6, 0) / 1000;               // midnight Central = 06:00 UTC
+const t0 = Math.floor(Date.now() / 1000 / 3600) * 3600 - 6 * 3600;   // a recent hour (kept within the 30-hour memory)
 const times = [], hr = [], mid = [];
 for (let k = -10; k <= 40; k++) { const t = t0 + k * 60; times.push(new Date(t * 1000).toISOString()); hr.push(k < 0 ? 0.02 : k < 20 ? 0.02 + 0.001 * k : 0.001 * (k - 20)); mid.push(k < 0 ? null : 0.001 * k); }
 let calls = 0;

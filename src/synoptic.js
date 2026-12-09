@@ -18,7 +18,9 @@ export async function synopticLoad(stations, status) {
   // Try the 1-minute network (KMSP1M...). If the account can't see it (e.g. the trial), retry in 6 hours and meanwhile
   // use the regular airport stations with Synoptic's 5-minute readings blended in (hfmetars=1).
   const try1M = !(store.no1mUntil && Date.now() < store.no1mUntil);
+  const prevMode = store.mode;
   store.mode = try1M ? "1M" : "5min";
+  if (!try1M && store.had1M) { store.stations = {}; store.backfilled = {}; store.had1M = false; }
   const ids = stations.map(s => try1M ? s + "1M" : s);
   const extra = try1M ? "" : "&hfmetars=1";
   let got = 0, vars = new Set(), errs = 0;
@@ -30,7 +32,8 @@ export async function synopticLoad(stations, status) {
       const j = await getJson(`${API}/stations/timeseries?token=${encodeURIComponent(token)}&stid=${chunk.join(",")}&recent=${recent}&units=english&obtimezone=utc&qc=on&qc_remove_data=on${extra}`, { timeout: 60000, tries: 2 });
       if (j.SUMMARY && j.SUMMARY.RESPONSE_CODE !== 1 && !(j.STATION || []).length) {
         status.synoptic_msg = String(j.SUMMARY.RESPONSE_MESSAGE || "").slice(0, 120); errs++;
-        if (try1M && /no stations|access/i.test(status.synoptic_msg)) { store.no1mUntil = Date.now() + 6 * 3600e3; store.stations = {}; store.backfilled = {}; break; }
+        // no 1-minute access: keep the 5-minute memory as it is, use it this run, and try 1-minute again in 6 hours
+        if (try1M && /no stations|access/i.test(status.synoptic_msg)) { store.no1mUntil = Date.now() + 6 * 3600e3; store.mode = store.had1M ? "1M" : "5min"; break; }
         continue;
       }
       for (const st of j.STATION || []) {
@@ -47,6 +50,7 @@ export async function synopticLoad(stations, status) {
           got++;
         });
         if (needBack) store.backfilled[st.STID] = true;
+        if (try1M) store.had1M = true;
       }
       if (needBack) chunk.forEach(id => { store.backfilled[id] = true; });
     } catch (e) { errs++; status.synoptic_msg = String(e.message).slice(0, 80); }
@@ -58,7 +62,7 @@ export async function synopticLoad(stations, status) {
   const lags = Object.values(store.stations).map(m => Object.values(m).sort((a, b) => b.t - a.t)[0]).filter(r => r && r.seen).map(r => (r.seen - r.t) / 60).sort((a, b) => a - b);
   status.synoptic = `${store.mode === "1M" ? "1-minute" : "5-minute (no 1-minute access)"}: ${Object.keys(store.stations).length} stations, ${got} readings this run${errs ? `, ${errs} errors` : ""}; precip fields: ${[...vars].join(" ") || "none"}`;
   if (lags.length) status.syn_delay_min = Math.round(lags[Math.floor(lags.length / 2)]);
-  synMode = store.mode;
+  synMode = store.mode === "1M" && store.had1M ? "1M" : "5min";
   return store.stations;
 }
 

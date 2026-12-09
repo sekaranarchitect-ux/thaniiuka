@@ -100,6 +100,16 @@ export function summaryMd(state, now) {
     const byCity = [...new Set(ra.map(t => t.city))].map(c => ({ c, ...sum(ra.filter(t => t.city === c)) })).sort((a, b) => b.pnl - a.pnl);
     L.push(``, `Best cities: ${byCity.slice(0, 5).map(x => `${x.c} $${x.pnl.toFixed(2)}`).join(", ")}. Worst: ${byCity.slice(-5).reverse().map(x => `${x.c} $${x.pnl.toFixed(2)}`).join(", ")}.`);
   }
+  // Feed delays: minutes between the reading and the bot receiving it
+  const dl = (state.delays || []).filter(d => d.madis5 != null || d.synoptic != null);
+  if (dl.length) {
+    const med = xs => { const v = xs.filter(x => x != null).sort((a, b) => a - b); return v.length ? v[Math.floor(v.length / 2)] : null; };
+    const q = (xs, f) => { const v = xs.filter(x => x != null).sort((a, b) => a - b); return v.length ? v[Math.min(v.length - 1, Math.floor(v.length * f))] : null; };
+    const m5 = dl.map(d => d.madis5), sy = dl.map(d => d.synoptic);
+    L.push(``, `## Feed delays (last 7 days)`, ``, `Minutes between an airport reading and the bot receiving it (median across stations, per run).`, ``, `| Feed | Runs | Typical delay | Slow runs (90th percentile) |`, `|---|---|---|---|`);
+    if (med(m5) != null) L.push(`| MADIS 5-minute | ${m5.filter(x => x != null).length} | ${med(m5)} min | ${q(m5, 0.9)} min |`);
+    if (med(sy) != null) L.push(`| Synoptic (${dl.some(d => d.synMode === "1M") ? "1-minute" : "5-minute"}) | ${sy.filter(x => x != null).length} | ${med(sy)} min | ${q(sy, 0.9)} min |`);
+  }
   // Speed race: who spots measured rain first, and does Kalshi move before or after?
   const races = Object.values(state.race || {}).filter(r => r.mkt90 && r.firstSeen && r.mkt90 > r.firstSeen && (r.hourly || r.min5 || r.min1 || r.syn5));
   if (races.length) {

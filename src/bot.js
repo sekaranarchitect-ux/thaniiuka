@@ -35,6 +35,10 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
   const hf = hfLoad(CITIES.map(c => c.station), status);                 // MADIS 5-minute readings (server only)
   const syn = await synopticLoad(CITIES.map(c => c.station), status).catch(e => { status.synoptic = "failed: " + e.message; return null; });   // Synoptic 1-minute (trial)
   state.race ||= {};
+  // delay log: how many minutes after the reading each feed delivers it (median over stations, each run)
+  state.delays ||= [];
+  state.delays.push({ t: now.toISOString(), madis5: status.hf_delay_min ?? null, synoptic: status.syn_delay_min ?? null, synMode: null });
+  state.delays = state.delays.filter(d => now - new Date(d.t) < 7 * 86400e3);
   log("sources", JSON.stringify(status));
 
   /* 2. assess every open market for today / tomorrow (each city's own calendar) */
@@ -70,6 +74,7 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
       if (!r.hourly && hourlyOnly >= 0.01) r.hourly = at;
       if (!r.min5 && meas && meas.hf >= 0.01) r.min5 = at;
       const sk = synMode === "1M" ? "min1" : "syn5";
+      state.delays[state.delays.length - 1].synMode = synMode;
       if (!r[sk] && synTotal >= 0.01) r[sk] = at;
       if (!r.mkt90 && m.yesBid >= 90) r.mkt90 = at;
       if (!r.firstSeen) r.firstSeen = at;
