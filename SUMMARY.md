@@ -1,24 +1,20 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 9, 3:35 AM CT. Runs so far: 1944.
+Paper trading only: no real orders. Updated Dec 9, 3:41 AM CT. Runs so far: 1950.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
-| A_careful | 11 | 5 | 2 | 40% | $-3.70 | -7.4% | 6 ($60.61) | $-22.02 |
-| A_careful_exit | 11 | 10 | 7 | 70% | $21.40 | 21.3% | 1 ($10.23) | $-4.59 |
-| B_loose | 32 | 19 | 8 | 42% | $-58.30 | -31.0% | 13 ($118.83) | $-15.62 |
-| B_loose_exit | 21 | 16 | 8 | 50% | $-9.33 | -6.2% | 5 ($48.00) | $4.26 |
+| A_careful | 11 | 5 | 2 | 40% | $-3.70 | -7.4% | 6 ($60.61) | $-21.98 |
+| A_careful_exit | 11 | 10 | 7 | 70% | $21.40 | 21.3% | 1 ($10.23) | $-4.89 |
+| B_loose | 32 | 21 | 10 | 48% | $-55.73 | -26.8% | 11 ($99.40) | $-17.78 |
+| B_loose_exit | 21 | 17 | 9 | 53% | $-6.13 | -3.9% | 4 ($38.20) | $1.29 |
 | C_snipe | 7 | 0 | 0 | — | $0.00 | — | 0 ($0.00) | $0.00 |
-| D_all | 21 | 9 | 3 | 33% | $-4.36 | -59.2% | 12 ($10.68) | $-1.67 |
+| D_all | 21 | 11 | 5 | 45% | $-4.09 | -45.0% | 10 ($8.95) | $-1.94 |
 
 ## Open positions
 
 | Book | City | Day | Side | Price | Contracts | Why |
 |---|---|---|---|---|---|---|
-| B_loose | Miami | 2026-12-08 | NO | 89¢ | 11 | v2 1%, NWS 5%, ensemble 61%, amount 0.00 in; fair 99¢ vs ask 89¢ |
-| B_loose | West Palm Beach | 2026-12-08 | NO | 86¢ | 11 | v2 6%, NWS 16%, ensemble 50%, amount 0.01 in; fair 94¢ vs ask 86¢ |
-| D_all | West Palm Beach | 2026-12-08 | NO | 87¢ | 1 | 7 PM research bet: v2 10% vs market 13.5% |
-| B_loose_exit | West Palm Beach | 2026-12-08 | NO | 74¢ | 13 | v2 16%, NWS 26%, ensemble 50%, amount 0.00 in; fair 84¢ vs ask 74¢ |
 | A_careful | Austin | 2026-12-09 | YES | 56¢ | 17 | v2 69%, NWS 67%, ensemble 83%, amount 0.07 in; fair 67¢ vs ask 56¢ |
 | B_loose | Austin | 2026-12-09 | YES | 56¢ | 17 | v2 69%, NWS 67%, ensemble 83%, amount 0.07 in; fair 69¢ vs ask 56¢ |
 | B_loose | New Orleans | 2026-12-09 | YES | 70¢ | 14 | v2 79%, NWS 96%, ensemble 57%, amount 0.32 in; fair 79¢ vs ask 70¢ |
@@ -31,7 +27,6 @@ Paper trading only: no real orders. Updated Dec 9, 3:35 AM CT. Runs so far: 1944
 | B_loose | Minneapolis | 2026-12-09 | YES | 15¢ | 66 | v2 47%, NWS 51%, ensemble 48%, amount 0.00 in; fair 47¢ vs ask 15¢ |
 | B_loose | Houston | 2026-12-09 | NO | 83¢ | 12 | v2 9%, NWS 35%, ensemble 23%, amount 0.00 in; fair 91¢ vs ask 83¢ |
 | B_loose_exit | Houston | 2026-12-09 | NO | 83¢ | 12 | v2 9%, NWS 35%, ensemble 23%, amount 0.00 in; fair 91¢ vs ask 83¢ |
-| D_all | West Palm Beach | 2026-12-08 | NO | 84¢ | 1 | 9 AM research bet: v2 11% vs market 17% |
 | B_loose | Lexington | 2026-12-09 | NO | 91¢ | 10 | v2 1%, NWS 9%, ensemble 9%, amount 0.00 in; fair 99¢ vs ask 91¢ |
 | B_loose_exit | Lexington | 2026-12-09 | NO | 91¢ | 10 | v2 1%, NWS 9%, ensemble 9%, amount 0.00 in; fair 99¢ vs ask 91¢ |
 | B_loose | Orlando | 2026-12-09 | NO | 72.1¢ | 13 | v2 15%, NWS 30%, ensemble 90%, amount 0.03 in; fair 85¢ vs ask 73¢ |
@@ -57,6 +52,11 @@ Paper trading only: no real orders. Updated Dec 9, 3:35 AM CT. Runs so far: 1944
 
 | Book | City | Day | Side | Price | Official report | Result | Profit |
 |---|---|---|---|---|---|---|---|
+| B_loose | Miami | 2026-12-08 | NO | 89¢ | 0.00 in | won | $1.13 |
+| D_all | West Palm Beach | 2026-12-08 | NO | 84¢ | 0.00 in | won | $0.15 |
+| B_loose_exit | West Palm Beach | 2026-12-08 | NO | 74¢ | 0.00 in | won | $3.20 |
+| D_all | West Palm Beach | 2026-12-08 | NO | 87¢ | 0.00 in | won | $0.12 |
+| B_loose | West Palm Beach | 2026-12-08 | NO | 86¢ | 0.00 in | won | $1.44 |
 | A_careful | Tampa | 2026-12-08 | NO | 38¢ | T in | won | $15.69 |
 | D_all | Tampa | 2026-12-08 | NO | 78¢ | T in | won | $0.20 |
 | B_loose_exit | Tampa | 2026-12-08 | NO | 72¢ | T in | won | $3.45 |
@@ -77,11 +77,6 @@ Paper trading only: no real orders. Updated Dec 9, 3:35 AM CT. Runs so far: 1944
 | B_loose_exit | Orlando | 2026-12-09 | NO | 72.1¢ | sold early at 75¢ | sold | $0.01 |
 | A_careful | College Station | 2026-12-08 | NO | 57¢ | 0.08 in | lost | $-9.99 |
 | D_all | College Station | 2026-12-08 | NO | 66¢ | 0.08 in | lost | $-0.68 |
-| D_all | College Station | 2026-12-08 | NO | 78¢ | 0.08 in | lost | $-0.80 |
-| B_loose_exit | College Station | 2026-12-08 | NO | 76¢ | 0.08 in | lost | $-10.05 |
-| B_loose | College Station | 2026-12-08 | NO | 72¢ | 0.08 in | lost | $-9.55 |
-| D_all | Houston | 2026-12-08 | NO | 87¢ | T in | won | $0.12 |
-| B_loose_exit | Houston | 2026-12-08 | NO | 81¢ | T in | won | $2.15 |
 
 ## Scoreboard: our model vs NWS vs the market
 
@@ -93,15 +88,15 @@ No finished city-days yet. The first scores appear the morning after the first 7
 
 | Group | Bets | Won | Profit | Return |
 |---|---|---|---|---|
-| All | 9 | 3 | $-4.36 | -59.2% |
-| 7 PM evening before | 4 | 1 | $-2.32 | -69.9% |
-| 9 AM same day | 5 | 2 | $-2.04 | -50.5% |
+| All | 11 | 5 | $-4.09 | -45.0% |
+| 7 PM evening before | 5 | 2 | $-2.20 | -52.4% |
+| 9 AM same day | 6 | 3 | $-1.89 | -38.7% |
 | Bought YES | 0 | 0 | $0.00 | — |
-| Bought NO | 9 | 3 | $-4.36 | -59.2% |
-| Edge under 10 pts | 5 | 3 | $-1.35 | -31.0% |
+| Bought NO | 11 | 5 | $-4.09 | -45.0% |
+| Edge under 10 pts | 7 | 5 | $-1.08 | -17.8% |
 | Edge 10+ pts | 4 | 0 | $-3.01 | -100.0% |
 
-Best cities: Tampa $0.20, Houston $0.12, Orlando $0.05, San Antonio $-1.45, College Station $-1.48. Worst: Austin $-1.80, College Station $-1.48, San Antonio $-1.45, Orlando $0.05, Houston $0.12.
+Best cities: West Palm Beach $0.27, Tampa $0.20, Houston $0.12, Orlando $0.05, San Antonio $-1.45. Worst: Austin $-1.80, College Station $-1.48, San Antonio $-1.45, Orlando $0.05, Houston $0.12.
 
 ## Speed race: first 0.01 in vs Kalshi
 
