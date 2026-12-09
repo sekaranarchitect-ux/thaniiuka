@@ -1771,8 +1771,8 @@
    "qpf": 0,
    "hours_left": 24,
    "why": "v2 49%, NWS 61%, ensemble 65%, amount 0.00 in; fair 49¢ vs ask 33¢",
-   "mark_bidC": 12,
-   "mark_pnl": -6.92
+   "mark_bidC": 15,
+   "mark_pnl": -6.11
   },
   {
    "id": "A_careful_exit-KSAT-2026-12-09",
@@ -1835,8 +1835,8 @@
    "qpf": 0,
    "hours_left": 24,
    "why": "v2 49%, NWS 61%, ensemble 65%, amount 0.00 in; fair 49¢ vs ask 33¢",
-   "mark_bidC": 12,
-   "mark_pnl": -6.92
+   "mark_bidC": 15,
+   "mark_pnl": -6.11
   },
   {
    "id": "B_loose_exit-KSAT-2026-12-09",
@@ -1899,8 +1899,8 @@
    "qpf": 0.05,
    "hours_left": 24,
    "why": "v2 55%, NWS 60%, ensemble 68%, amount 0.05 in; fair 55¢ vs ask 45¢",
-   "mark_bidC": 43,
-   "mark_pnl": -0.83
+   "mark_bidC": 44,
+   "mark_pnl": -0.61
   },
   {
    "id": "A_careful_exit-KCLL-2026-12-09",
@@ -1963,8 +1963,8 @@
    "qpf": 0.05,
    "hours_left": 24,
    "why": "v2 55%, NWS 60%, ensemble 68%, amount 0.05 in; fair 55¢ vs ask 45¢",
-   "mark_bidC": 43,
-   "mark_pnl": -0.83
+   "mark_bidC": 44,
+   "mark_pnl": -0.61
   },
   {
    "id": "B_loose_exit-KCLL-2026-12-09",
@@ -2749,8 +2749,8 @@
    "qpf": 0,
    "hours_left": 24,
    "why": "7 PM research bet: v2 15% vs market 34.5%",
-   "mark_bidC": 87,
-   "mark_pnl": 0.19
+   "mark_bidC": 83,
+   "mark_pnl": 0.15
   },
   {
    "id": "D_all-KMCO-2026-12-09-eve",
@@ -2929,8 +2929,8 @@
    "qpf": 0,
    "hours_left": 24,
    "why": "7 PM research bet: v2 18% vs market 56.5%",
-   "mark_bidC": 55,
-   "mark_pnl": 0.06
+   "mark_bidC": 54,
+   "mark_pnl": 0.04
   },
   {
    "id": "D_all-KAUS-2026-12-09-eve",
@@ -2959,8 +2959,8 @@
    "qpf": 0.05,
    "hours_left": 24,
    "why": "7 PM research bet: v2 34% vs market 54.5%",
-   "mark_bidC": 60,
-   "mark_pnl": 0.22
+   "mark_bidC": 61,
+   "mark_pnl": 0.24
   },
   {
    "id": "D_all-KATL-2026-12-09-eve",
@@ -3112,8 +3112,8 @@
    "qpf": 0.05,
    "hours_left": 24,
    "why": "v2 16%, NWS 34%, ensemble 44%, amount 0.05 in; fair 84¢ vs ask 76¢",
-   "mark_bidC": 79,
-   "mark_pnl": 0.47
+   "mark_bidC": 77,
+   "mark_pnl": 0.21
   },
   {
    "id": "B_loose_exit-KDJT-2026-12-09",
@@ -3141,8 +3141,8 @@
    "qpf": 0.05,
    "hours_left": 24,
    "why": "v2 16%, NWS 34%, ensemble 44%, amount 0.05 in; fair 84¢ vs ask 76¢",
-   "mark_bidC": 79,
-   "mark_pnl": 0.47
+   "mark_bidC": 77,
+   "mark_pnl": 0.21
   },
   {
    "id": "A_careful-KMSY-2026-12-09",
@@ -3473,7 +3473,7 @@
   }
  },
  "lastSummary": "2026-12-08",
- "runs": 1828,
+ "runs": 1833,
  "lastSnapSlot": "2026-12-09T07:30",
  "metarSeen": {
   "KSFO": {
@@ -4253,11 +4253,6 @@
    }
   },
   "KPHL": {
-   "1796629440": {
-    "obsTime": 1796629440,
-    "rawOb": "SPECI KPHL 070744Z 18010KT 6SM -RA BR SCT014 BKN070 OVC100 17/16 A2962 RMK AO2 PRESFR P0006 T01670156 $",
-    "metarType": "SPECI"
-   },
    "1796630040": {
     "obsTime": 1796630040,
     "rawOb": "METAR KPHL 070754Z 18008KT 6SM -RA BR SCT014 BKN070 OVC100 17/16 A2961 RMK AO2 SLP026 P0007 T01670156 $",
@@ -15085,11 +15080,6 @@
    }
   },
   "KSTL": {
-   "1796629320": {
-    "obsTime": 1796629320,
-    "rawOb": "SPECI KSTL 070742Z COR 30013G23KT 10SM SCT023 03/M01 A3009 RMK A02 T00331006 $",
-    "metarType": "SPECI"
-   },
    "1796629860": {
     "obsTime": 1796629860,
     "rawOb": "METAR KSTL 070751Z COR 30012KT 10SM FEW022 03/M01 A3009 RMK A02 SLP192 T00281006 $",
@@ -19922,17 +19912,17 @@
   }
  },
  "lastTick": {
-  "West Palm Beach|2026-12-09": "19,21,0,0,0,6,16",
+  "West Palm Beach|2026-12-09": "21,23,0,0,0,6,16",
   "Tampa|2026-12-09": "3,4,0,0,0,4,14",
-  "San Antonio|2026-12-09": "12,13,0,0,0,4,32",
+  "San Antonio|2026-12-09": "15,17,0,0,0,4,32",
   "Orlando|2026-12-09": "25,26,0,,,48,55",
-  "New Orleans|2026-12-09": "79,80,0,0,0,62,46",
-  "Minneapolis|2026-12-09": "7,8,0,0,0,8,41",
-  "Lexington|2026-12-09": "19,20,0,0,0,15,29",
+  "New Orleans|2026-12-09": "79,80,0,0,0,61,46",
+  "Minneapolis|2026-12-09": "7,8,0,0,0,6,41",
+  "Lexington|2026-12-09": "19,20,0,0,0,18,29",
   "Indianapolis|2026-12-09": "2,3,0,0,0,2,14",
   "Houston|2026-12-09": "4,5,0,0,0,1,17",
-  "College Station|2026-12-09": "43,45,0,0,0,17,42",
-  "Austin|2026-12-09": "38,40,0,0,0,24,43",
+  "College Station|2026-12-09": "44,46,0,0,0,15,42",
+  "Austin|2026-12-09": "38,39,0,0,0,15,43",
   "Atlanta|2026-12-09": "91,92,0,0,0,81,90",
   "West Palm Beach|2026-12-08": "0,1,0,0,0,2,5",
   "Austin|2026-12-08": "99,100,0.27,0.01,0.27,1,13",
