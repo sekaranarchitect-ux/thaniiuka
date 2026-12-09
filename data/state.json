@@ -1597,8 +1597,8 @@
    "qpf": 0.07,
    "hours_left": 24,
    "why": "v2 69%, NWS 67%, ensemble 83%, amount 0.07 in; fair 67¢ vs ask 56¢",
-   "mark_bidC": 38,
-   "mark_pnl": -3.36
+   "mark_bidC": 37,
+   "mark_pnl": -3.53
   },
   {
    "id": "A_careful_exit-KAUS-2026-12-09",
@@ -1661,8 +1661,8 @@
    "qpf": 0.07,
    "hours_left": 24,
    "why": "v2 69%, NWS 67%, ensemble 83%, amount 0.07 in; fair 69¢ vs ask 56¢",
-   "mark_bidC": 38,
-   "mark_pnl": -3.36
+   "mark_bidC": 37,
+   "mark_pnl": -3.53
   },
   {
    "id": "B_loose-KMSY-2026-12-09",
@@ -1917,8 +1917,8 @@
    "qpf": 0.05,
    "hours_left": 24,
    "why": "v2 55%, NWS 60%, ensemble 68%, amount 0.05 in; fair 55¢ vs ask 45¢",
-   "mark_bidC": 37,
-   "mark_pnl": -2.15
+   "mark_bidC": 38,
+   "mark_pnl": -1.93
   },
   {
    "id": "A_careful_exit-KCLL-2026-12-09",
@@ -1981,8 +1981,8 @@
    "qpf": 0.05,
    "hours_left": 24,
    "why": "v2 55%, NWS 60%, ensemble 68%, amount 0.05 in; fair 55¢ vs ask 45¢",
-   "mark_bidC": 37,
-   "mark_pnl": -2.15
+   "mark_bidC": 38,
+   "mark_pnl": -1.93
   },
   {
    "id": "B_loose_exit-KCLL-2026-12-09",
@@ -2953,8 +2953,8 @@
    "qpf": 0,
    "hours_left": 24,
    "why": "7 PM research bet: v2 18% vs market 56.5%",
-   "mark_bidC": 62,
-   "mark_pnl": 0.2
+   "mark_bidC": 60,
+   "mark_pnl": 0.16
   },
   {
    "id": "D_all-KAUS-2026-12-09-eve",
@@ -3497,7 +3497,7 @@
   }
  },
  "lastSummary": "2026-12-08",
- "runs": 1932,
+ "runs": 1938,
  "lastSnapSlot": "2026-12-09T09:00",
  "metarSeen": {
   "KSFO": {
@@ -10819,6 +10819,11 @@
     "obsTime": 1796806440,
     "rawOb": "METAR KIND 090854Z 22004KT 10SM R05L/2600V6000FT CLR M01/M02 A3014 RMK AO2 SLP212 T10061017 56005",
     "metarType": "METAR"
+   },
+   "1796808360": {
+    "obsTime": 1796808360,
+    "rawOb": "SPECI KIND 090926Z 00000KT 8SM R05L/1600V2200FT CLR M01/M02 A3013 RMK AO2 I1000 T10111022",
+    "metarType": "SPECI"
    }
   },
   "KDSM": {
@@ -12677,6 +12682,11 @@
    "1796807820": {
     "obsTime": 1796807820,
     "rawOb": "SPECI KPIE 090917Z AUTO 00000KT 10SM FEW010 SCT019 21/19 A3007 RMK AO2 T02060194",
+    "metarType": "SPECI"
+   },
+   "1796808180": {
+    "obsTime": 1796808180,
+    "rawOb": "SPECI KPIE 090923Z AUTO 00000KT 10SM BKN010 BKN019 19/19 A3007 RMK AO2 T01940189",
     "metarType": "SPECI"
    }
   },
@@ -19821,11 +19831,11 @@
   "Orlando|2026-12-09": "46,47,0,,,46,53",
   "New Orleans|2026-12-09": "80,81,0,0,0,60,50",
   "Minneapolis|2026-12-09": "6,7,0,0,0,6,41",
-  "Lexington|2026-12-09": "18,20,0,0,0,18,31",
+  "Lexington|2026-12-09": "19,20,0,0,0,18,31",
   "Indianapolis|2026-12-09": "3,4,0,0,0,1,14",
   "Houston|2026-12-09": "3,4,0,0,0,1,16",
-  "College Station|2026-12-09": "37,38,0,0,0,14,36",
-  "Austin|2026-12-09": "38,39,0,0,0,17,36",
+  "College Station|2026-12-09": "38,40,0,0,0,14,36",
+  "Austin|2026-12-09": "37,39,0,0,0,17,36",
   "Atlanta|2026-12-09": "99,100,0.15,0.01,0.15,80,89",
   "West Palm Beach|2026-12-08": "0,1,0,0,0,2,5",
   "Austin|2026-12-08": "99,100,0.27,0.01,0.27,1,13",
