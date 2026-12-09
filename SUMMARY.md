@@ -1,15 +1,15 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 9, 5:20 AM CT. Runs so far: 2049.
+Paper trading only: no real orders. Updated Dec 9, 5:25 AM CT. Runs so far: 2054.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
-| A_careful | 15 | 5 | 2 | 40% | $-3.70 | -7.4% | 10 ($101.23) | $-29.41 |
-| A_careful_exit | 15 | 11 | 7 | 64% | $20.18 | 18.2% | 4 ($40.77) | $-13.40 |
-| B_loose | 44 | 21 | 10 | 48% | $-55.73 | -26.8% | 23 ($219.20) | $-38.20 |
-| B_loose_exit | 33 | 24 | 9 | 38% | $-37.06 | -16.2% | 9 ($88.98) | $-3.58 |
+| A_careful | 17 | 5 | 2 | 40% | $-3.70 | -7.4% | 12 ($117.16) | $-27.22 |
+| A_careful_exit | 17 | 11 | 7 | 64% | $20.18 | 18.2% | 6 ($56.70) | $-13.45 |
+| B_loose | 44 | 21 | 10 | 48% | $-55.73 | -26.8% | 23 ($219.20) | $-33.78 |
+| B_loose_exit | 33 | 24 | 9 | 38% | $-37.06 | -16.2% | 9 ($88.98) | $-1.80 |
 | C_snipe | 7 | 0 | 0 | — | $0.00 | — | 0 ($0.00) | $0.00 |
-| D_all | 21 | 11 | 5 | 45% | $-4.09 | -45.0% | 10 ($8.95) | $-2.43 |
+| D_all | 21 | 11 | 5 | 45% | $-4.09 | -45.0% | 10 ($8.95) | $-2.62 |
 
 ## Open positions
 
@@ -71,6 +71,10 @@ Paper trading only: no real orders. Updated Dec 9, 5:20 AM CT. Runs so far: 2049
 | B_loose_exit | Pittsburgh | 2026-12-10 | YES | 33¢ | 30 | v2 44%, NWS 66%, ensemble 72%, amount 0.00 in; fair 44¢ vs ask 35¢ |
 | A_careful | Pittsburgh | 2026-12-10 | YES | 32.9¢ | 30.02 | v2 44%, NWS 66%, ensemble 72%, amount 0.00 in; fair 44¢ vs ask 33¢ |
 | A_careful_exit | Pittsburgh | 2026-12-10 | YES | 32.9¢ | 30.02 | v2 44%, NWS 66%, ensemble 72%, amount 0.00 in; fair 44¢ vs ask 33¢ |
+| A_careful | Orlando | 2026-12-10 | YES | 70.3¢ | 14 | v2 81%, NWS 87%, ensemble 100%, amount 0.13 in; fair 81¢ vs ask 70¢ |
+| A_careful_exit | Orlando | 2026-12-10 | YES | 70.3¢ | 14 | v2 81%, NWS 87%, ensemble 100%, amount 0.13 in; fair 81¢ vs ask 70¢ |
+| A_careful | St. Louis | 2026-12-10 | YES | 57¢ | 10 | v2 67%, NWS 90%, ensemble 68%, amount 0.03 in; fair 67¢ vs ask 57¢ |
+| A_careful_exit | St. Louis | 2026-12-10 | YES | 57¢ | 10 | v2 67%, NWS 90%, ensemble 68%, amount 0.03 in; fair 67¢ vs ask 57¢ |
 
 ## Last settled trades
 
