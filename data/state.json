@@ -2677,8 +2677,8 @@
    "qpf": 0.025,
    "hours_left": 24,
    "why": "v2 15%, NWS 30%, ensemble 90%, amount 0.03 in; fair 85¢ vs ask 73¢",
-   "mark_bidC": 62,
-   "mark_pnl": -1.5
+   "mark_bidC": 66,
+   "mark_pnl": -0.98
   },
   {
    "id": "B_loose_exit-KMCO-2026-12-09",
@@ -2830,8 +2830,8 @@
    "qpf": 0.025,
    "hours_left": 24,
    "why": "7 PM research bet: v2 15% vs market 25%",
-   "mark_bidC": 62,
-   "mark_pnl": -0.16
+   "mark_bidC": 66,
+   "mark_pnl": -0.12
   },
   {
    "id": "D_all-KMSY-2026-12-09-eve",
@@ -3010,8 +3010,8 @@
    "qpf": 0.05,
    "hours_left": 24,
    "why": "7 PM research bet: v2 34% vs market 54.5%",
-   "mark_bidC": 97,
-   "mark_pnl": 0.96
+   "mark_bidC": 98,
+   "mark_pnl": 0.98
   },
   {
    "id": "D_all-KATL-2026-12-09-eve",
@@ -3395,8 +3395,8 @@
    "qpf": 0.017,
    "hours_left": 24,
    "why": "v2 45%, NWS 57%, ensemble 49%, amount 0.02 in; fair 45¢ vs ask 21¢",
-   "mark_bidC": 13,
-   "mark_pnl": -5.04
+   "mark_bidC": 14,
+   "mark_pnl": -4.63
   },
   {
    "id": "B_loose-KNYC-2026-12-10",
@@ -4525,8 +4525,8 @@
    "qpf": 0.027,
    "hours_left": 14,
    "why": "9 AM research bet: v2 31% vs market 40.5%",
-   "mark_bidC": 62,
-   "mark_pnl": 0.01
+   "mark_bidC": 66,
+   "mark_pnl": 0.05
   },
   {
    "id": "D_all-KLEX-2026-12-09-morn",
@@ -4675,8 +4675,8 @@
    "qpf": 0,
    "hours_left": 15,
    "why": "9 AM research bet: v2 1% vs market 5.5%",
-   "mark_bidC": 97,
-   "mark_pnl": 0
+   "mark_bidC": 98,
+   "mark_pnl": 0.01
   }
  ],
  "cache": {
@@ -4949,7 +4949,7 @@
   }
  },
  "lastSummary": "2026-12-09",
- "runs": 2459,
+ "runs": 2465,
  "lastSnapSlot": "2026-12-09T18:00",
  "metarSeen": {
   "KSFO": {
@@ -17177,11 +17177,6 @@
    }
   },
   "KPWM": {
-   "1796667060": {
-    "obsTime": 1796667060,
-    "rawOb": "SPECI KPWM 071811Z 18009KT 1/2SM -RA FG VV002 13/13 A2927 RMK AO2 RAB1759 P0001 T01280128",
-    "metarType": "SPECI"
-   },
    "1796667540": {
     "obsTime": 1796667540,
     "rawOb": "SPECI KPWM 071819Z 19006KT 1/4SM FG VV002 13/13 A2927 RMK AO2 RAB1759E16 P0001 T01280128",
@@ -18175,11 +18170,6 @@
    }
   },
   "KGNV": {
-   "1796667180": {
-    "obsTime": 1796667180,
-    "rawOb": "SPECI KGNV 071813Z 22013G20KT 10SM FEW021 BKN027 BKN039 28/22 A3000 RMK AO2 T02780222",
-    "metarType": "SPECI"
-   },
    "1796668140": {
     "obsTime": 1796668140,
     "rawOb": "SPECI KGNV 071829Z 22012G21KT 10SM FEW023 SCT029 BKN050 29/22 A3000 RMK AO2 T02890222",
@@ -21657,14 +21647,14 @@
   "West Palm Beach|2026-12-09": "2,3,0,0,0,1,5",
   "Tampa|2026-12-09": "5,6,0,0,0,1,8",
   "San Antonio|2026-12-09": "0,1,0,0,0,1,0",
-  "Orlando|2026-12-09": "37,38,0,,,26,41",
+  "Orlando|2026-12-09": "32,34,0,,,26,41",
   "New Orleans|2026-12-09": "99,100,6.41,0.18,6.41,31,38",
   "Minneapolis|2026-12-09": "1,2,0,0,0,1,17",
-  "Lexington|2026-12-09": "24,27,0,0,0,15,39",
+  "Lexington|2026-12-09": "26,27,0,0,0,15,39",
   "Indianapolis|2026-12-09": "2,3,0,0,0,1,16",
   "Houston|2026-12-09": "0,1,0,0,0,2,7",
   "College Station|2026-12-09": "1,2,0,0,0,1,3",
-  "Austin|2026-12-09": "1,3,0,0,0,1,0",
+  "Austin|2026-12-09": "1,2,0,0,0,1,0",
   "Atlanta|2026-12-09": "99,100,0.47,0.02,0.47,72,68",
   "West Palm Beach|2026-12-08": "0,1,0,0,0,2,5",
   "Austin|2026-12-08": "99,100,0.27,0.01,0.27,1,13",
@@ -21675,7 +21665,7 @@
   "West Palm Beach|2026-12-10": "35,36,,,,16,26",
   "Trenton|2026-12-10": "31,32,,,,33,63",
   "St. Louis|2026-12-10": "70,71,,,,51,61",
-  "Springfield, MO|2026-12-10": "47,48,,,,29,46",
+  "Springfield, MO|2026-12-10": "50,52,,,,29,46",
   "Louisville|2026-12-10": "80,82,,,,81,86",
   "Pittsburgh|2026-12-10": "36,38,,,,27,48",
   "Philadelphia|2026-12-10": "35,36,,,,25,52",
@@ -21686,16 +21676,16 @@
   "Washington DC|2026-12-10": "40,44,,,,68,73",
   "Columbus, OH|2026-12-10": "17,19,,,,25,71",
   "Chicago|2026-12-10": "38,42,,,,46,49",
-  "Atlanta|2026-12-10": "34,38,,,,30,23",
+  "Atlanta|2026-12-10": "34,37,,,,30,23",
   "San Francisco|2026-12-10": "22,25,,,,19,39",
-  "Newark|2026-12-10": "13,15,,,,18,57",
+  "Newark|2026-12-10": "14,15,,,,18,57",
   "Milwaukee|2026-12-10": "38,40,,,,45,71",
   "Cleveland|2026-12-10": "7,10,,,,2,17",
   "Orlando|2026-12-10": "73,74,,,,75,87",
   "Tampa|2026-12-10": "91,92,,,,71,77",
-  "Detroit|2026-12-10": "8,10,,,,4,26",
+  "Detroit|2026-12-10": "7,10,,,,4,26",
   "Providence|2026-12-10": "2,3,,,,1,6",
-  "Louisville|2026-12-09": "1,2,0,0,0,1,8"
+  "Louisville|2026-12-09": "2,3,0,0,0,1,8"
  },
  "delays": [
   {
@@ -23008,6 +22998,42 @@
   },
   {
    "t": "2026-12-09T18:10:28.123Z",
+   "madis5": 16,
+   "synoptic": 3,
+   "synMode": "1M"
+  },
+  {
+   "t": "2026-12-09T18:11:27.368Z",
+   "madis5": 16,
+   "synoptic": 3,
+   "synMode": "1M"
+  },
+  {
+   "t": "2026-12-09T18:12:27.341Z",
+   "madis5": 16,
+   "synoptic": 3,
+   "synMode": "1M"
+  },
+  {
+   "t": "2026-12-09T18:13:27.973Z",
+   "madis5": 16,
+   "synoptic": 3,
+   "synMode": "1M"
+  },
+  {
+   "t": "2026-12-09T18:14:27.492Z",
+   "madis5": 16,
+   "synoptic": 3,
+   "synMode": "1M"
+  },
+  {
+   "t": "2026-12-09T18:15:27.961Z",
+   "madis5": 16,
+   "synoptic": 3,
+   "synMode": "1M"
+  },
+  {
+   "t": "2026-12-09T18:16:27.953Z",
    "madis5": 16,
    "synoptic": 3,
    "synMode": "1M"
