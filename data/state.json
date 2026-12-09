@@ -1648,8 +1648,8 @@
    "qpf": 0.32,
    "hours_left": 24,
    "why": "v2 79%, NWS 96%, ensemble 57%, amount 0.32 in; fair 79¢ vs ask 70¢",
-   "mark_bidC": 62,
-   "mark_pnl": -1.33
+   "mark_bidC": 63,
+   "mark_pnl": -1.19
   },
   {
    "id": "B_loose_exit-KAUS-2026-12-09",
@@ -1875,8 +1875,8 @@
    "qpf": 0.05,
    "hours_left": 24,
    "why": "v2 55%, NWS 60%, ensemble 68%, amount 0.05 in; fair 55¢ vs ask 45¢",
-   "mark_bidC": 50,
-   "mark_pnl": 0.71
+   "mark_bidC": 53,
+   "mark_pnl": 1.37
   },
   {
    "id": "A_careful_exit-KCLL-2026-12-09",
@@ -1939,8 +1939,8 @@
    "qpf": 0.05,
    "hours_left": 24,
    "why": "v2 55%, NWS 60%, ensemble 68%, amount 0.05 in; fair 55¢ vs ask 45¢",
-   "mark_bidC": 50,
-   "mark_pnl": 0.71
+   "mark_bidC": 53,
+   "mark_pnl": 1.37
   },
   {
    "id": "B_loose_exit-KCLL-2026-12-09",
@@ -2755,8 +2755,8 @@
    "qpf": 0.32,
    "hours_left": 24,
    "why": "7 PM research bet: v2 33% vs market 56.5%",
-   "mark_bidC": 36,
-   "mark_pnl": -0.16
+   "mark_bidC": 35,
+   "mark_pnl": -0.18
   },
   {
    "id": "D_all-KLEX-2026-12-09-eve",
@@ -2875,8 +2875,8 @@
    "qpf": 0,
    "hours_left": 24,
    "why": "7 PM research bet: v2 18% vs market 56.5%",
-   "mark_bidC": 46,
-   "mark_pnl": -0.12
+   "mark_bidC": 44,
+   "mark_pnl": -0.16
   },
   {
    "id": "D_all-KAUS-2026-12-09-eve",
@@ -3355,7 +3355,7 @@
   }
  },
  "lastSummary": "2026-12-08",
- "runs": 1580,
+ "runs": 1586,
  "lastSnapSlot": "2026-12-09T03:30",
  "metarSeen": {
   "KSFO": {
@@ -10160,6 +10160,11 @@
     "obsTime": 1796784960,
     "rawOb": "METAR KJAX 090256Z 01005KT 2SM BR OVC003 16/16 A3015 RMK AO2 SLP211 T01610156 58001 $",
     "metarType": "METAR"
+   },
+   "1796787240": {
+    "obsTime": 1796787240,
+    "rawOb": "SPECI KJAX 090334Z 02005KT 4SM BR OVC003 16/16 A3015 RMK AO2 T01610156 $",
+    "metarType": "SPECI"
    }
   },
   "KIND": {
@@ -18938,12 +18943,12 @@
   "Tampa|2026-12-09": "4,5,,,,4,18",
   "San Antonio|2026-12-09": "25,29,,,,8,45",
   "Orlando|2026-12-09": "27,30,,,,15,30",
-  "New Orleans|2026-12-09": "62,64,,,,43,79",
+  "New Orleans|2026-12-09": "63,65,,,,43,79",
   "Minneapolis|2026-12-09": "20,21,,,,31,75",
   "Lexington|2026-12-09": "19,21,,,,14,10",
   "Indianapolis|2026-12-09": "6,7,,,,1,6",
   "Houston|2026-12-09": "4,5,,,,1,16",
-  "College Station|2026-12-09": "50,54,,,,21,60",
+  "College Station|2026-12-09": "53,56,,,,21,60",
   "Austin|2026-12-09": "51,52,,,,29,51",
   "Atlanta|2026-12-09": "77,78,,,,83,94",
   "West Palm Beach|2026-12-08": "1,2,0,0,0,3,5",
