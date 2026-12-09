@@ -1,15 +1,15 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 9, 8:59 AM CT. Runs so far: 2268.
+Paper trading only: no real orders. Updated Dec 9, 9:05 AM CT. Runs so far: 2274.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
-| A_careful | 18 | 5 | 2 | 40% | $-3.70 | -7.4% | 13 ($118.43) | $-52.25 |
-| A_careful_exit | 18 | 12 | 7 | 58% | $19.56 | 16.1% | 6 ($47.62) | $-14.43 |
-| B_loose | 44 | 21 | 10 | 48% | $-55.73 | -26.8% | 23 ($219.20) | $-51.99 |
-| B_loose_exit | 33 | 25 | 9 | 36% | $-37.71 | -15.8% | 8 ($78.61) | $-2.10 |
+| A_careful | 18 | 5 | 2 | 40% | $-3.70 | -7.4% | 13 ($118.43) | $-55.66 |
+| A_careful_exit | 18 | 12 | 7 | 58% | $19.56 | 16.1% | 6 ($47.62) | $-14.39 |
+| B_loose | 44 | 21 | 10 | 48% | $-55.73 | -26.8% | 23 ($219.20) | $-56.27 |
+| B_loose_exit | 33 | 25 | 9 | 36% | $-37.71 | -15.8% | 8 ($78.61) | $-2.40 |
 | C_snipe | 8 | 0 | 0 | — | $0.00 | — | 1 ($10.70) | $-10.70 |
-| D_all | 21 | 11 | 5 | 45% | $-4.09 | -45.0% | 10 ($8.95) | $-1.25 |
+| D_all | 28 | 11 | 5 | 45% | $-4.09 | -45.0% | 17 ($15.04) | $-1.76 |
 
 ## Open positions
 
@@ -76,6 +76,13 @@ Paper trading only: no real orders. Updated Dec 9, 8:59 AM CT. Runs so far: 2268
 | A_careful | Milwaukee | 2026-12-10 | YES | 24¢ | 5 | v2 34%, NWS 71%, ensemble 45%, amount 0.01 in; fair 34¢ vs ask 24¢ |
 | A_careful_exit | Milwaukee | 2026-12-10 | YES | 24¢ | 5 | v2 34%, NWS 71%, ensemble 45%, amount 0.01 in; fair 34¢ vs ask 24¢ |
 | C_snipe | Springfield, MO | 2026-12-09 | YES | 1¢ | 1000 | 0.02 in already measured at the airport |
+| D_all | Tampa | 2026-12-09 | NO | 95¢ | 1 | 9 AM research bet: v2 2% vs market 5.5% |
+| D_all | Orlando | 2026-12-09 | NO | 59¢ | 1 | 9 AM research bet: v2 31% vs market 40.5% |
+| D_all | Lexington | 2026-12-09 | NO | 69¢ | 1 | 9 AM research bet: v2 16% vs market 31.5% |
+| D_all | Indianapolis | 2026-12-09 | NO | 88¢ | 1 | 9 AM research bet: v2 1% vs market 15% |
+| D_all | Columbus, OH | 2026-12-09 | YES | 5¢ | 20 | 9 AM research bet: v2 8% vs market 4.5% |
+| D_all | College Station | 2026-12-09 | NO | 87¢ | 1 | 9 AM research bet: v2 1% vs market 13.5% |
+| D_all | Austin | 2026-12-09 | NO | 96¢ | 1 | 9 AM research bet: v2 1% vs market 5.5% |
 
 ## Last settled trades
 
@@ -111,7 +118,27 @@ Paper trading only: no real orders. Updated Dec 9, 8:59 AM CT. Runs so far: 2268
 
 Every city, recorded at 7 PM Central the evening before and 9 AM Central on the day, scored against the official result. Brier score: lower is better (0 = perfect). "Hit" = right side of 50%.
 
-No finished city-days yet. The first scores appear the morning after the first 7 PM recording.
+| When | City-days | Brier v2 | Brier NWS | Brier market | Hit v2 | Hit NWS | Hit market |
+|---|---|---|---|---|---|---|---|
+| 7 PM evening before | 38 | 0.066 | 0.051 | 0.055 | 92% | 92% | 92% |
+| 9 AM same day | 38 | 0.057 | 0.047 | 0.026 | 92% | 92% | 95% |
+| Both | 76 | 0.062 | 0.049 | 0.040 | 92% | 92% | 93% |
+
+**Where our model beats the market most** (positive = v2 better than the market price):
+
+| City | City-days | Brier v2 | Brier market | v2 better by |
+|---|---|---|---|---|
+| West Palm Beach | 2 | 0.011 | 0.024 | +0.013 |
+| Tampa | 2 | 0.018 | 0.027 | +0.009 |
+| Miami | 2 | 0.001 | 0.002 | +0.001 |
+| Orlando | 2 | 0.012 | 0.013 | +0.001 |
+| Houston | 2 | 0.012 | 0.012 | +0.000 |
+| … | | | | |
+| Albuquerque | 2 | 0.000 | 0.000 | -0.000 |
+| Seattle | 2 | 0.002 | 0.000 | -0.002 |
+| College Station | 2 | 0.757 | 0.512 | -0.245 |
+| Austin | 2 | 0.684 | 0.432 | -0.252 |
+| San Antonio | 2 | 0.838 | 0.516 | -0.322 |
 
 ## Research bets (D_all, $1 each)
 
@@ -133,8 +160,8 @@ Minutes between an airport reading and the bot receiving it (median across stati
 
 | Feed | Runs | Typical delay | Slow runs (90th percentile) |
 |---|---|---|---|
-| MADIS 5-minute | 28 | 9 min | 16 min |
-| Synoptic (1-minute) | 28 | 3 min | 3 min |
+| MADIS 5-minute | 34 | 9 min | 16 min |
+| Synoptic (1-minute) | 34 | 3 min | 3 min |
 
 ## Speed race: first 0.01 in vs Kalshi
 
