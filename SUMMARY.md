@@ -1,15 +1,15 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 8, 6:56 PM CT. Runs so far: 1425.
+Paper trading only: no real orders. Updated Dec 8, 7:02 PM CT. Runs so far: 1431.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
-| A_careful | 9 | 1 | 0 | 0% | $-9.67 | -100.0% | 8 ($80.79) | $25.97 |
+| A_careful | 9 | 1 | 0 | 0% | $-9.67 | -100.0% | 8 ($80.79) | $25.78 |
 | A_careful_exit | 9 | 8 | 6 | 75% | $18.96 | 23.5% | 1 ($10.49) | $10.63 |
-| B_loose | 31 | 13 | 5 | 38% | $-38.14 | -29.3% | 18 ($167.19) | $-1.18 |
-| B_loose_exit | 20 | 9 | 3 | 33% | $-0.71 | -0.9% | 11 ($107.48) | $1.50 |
+| B_loose | 31 | 13 | 5 | 38% | $-38.14 | -29.3% | 18 ($167.19) | $-0.71 |
+| B_loose_exit | 20 | 9 | 3 | 33% | $-0.71 | -0.9% | 11 ($107.48) | $1.70 |
 | C_snipe | 7 | 0 | 0 | — | $0.00 | — | 0 ($0.00) | $0.00 |
-| D_all | 11 | 0 | 0 | — | $0.00 | — | 11 ($9.09) | $-1.93 |
+| D_all | 20 | 0 | 0 | — | $0.00 | — | 20 ($17.18) | $-2.28 |
 
 ## Open positions
 
@@ -64,6 +64,15 @@ Paper trading only: no real orders. Updated Dec 8, 6:56 PM CT. Runs so far: 1425
 | B_loose_exit | Orlando | 2026-12-09 | NO | 72.1¢ | 13 | v2 15%, NWS 30%, ensemble 90%, amount 0.03 in; fair 85¢ vs ask 73¢ |
 | B_loose | Indianapolis | 2026-12-09 | NO | 91¢ | 10 | v2 1%, NWS 6%, ensemble 4%, amount 0.00 in; fair 99¢ vs ask 91¢ |
 | B_loose_exit | Indianapolis | 2026-12-09 | NO | 91¢ | 10 | v2 1%, NWS 6%, ensemble 4%, amount 0.00 in; fair 99¢ vs ask 91¢ |
+| D_all | San Antonio | 2026-12-09 | NO | 66¢ | 1 | 7 PM research bet: v2 15% vs market 34.5% |
+| D_all | Orlando | 2026-12-09 | NO | 76¢ | 1 | 7 PM research bet: v2 15% vs market 25% |
+| D_all | New Orleans | 2026-12-09 | NO | 42¢ | 2 | 7 PM research bet: v2 33% vs market 56.5% |
+| D_all | Lexington | 2026-12-09 | NO | 87¢ | 1 | 7 PM research bet: v2 7% vs market 13.5% |
+| D_all | Indianapolis | 2026-12-09 | NO | 89¢ | 1 | 7 PM research bet: v2 1% vs market 11.5% |
+| D_all | Houston | 2026-12-09 | NO | 90¢ | 1 | 7 PM research bet: v2 1% vs market 10.5% |
+| D_all | College Station | 2026-12-09 | NO | 50¢ | 2 | 7 PM research bet: v2 18% vs market 56.5% |
+| D_all | Austin | 2026-12-09 | NO | 47¢ | 2 | 7 PM research bet: v2 34% vs market 54.5% |
+| D_all | Atlanta | 2026-12-09 | NO | 14¢ | 7 | 7 PM research bet: v2 84% vs market 87% |
 
 ## Last settled trades
 
