@@ -1,15 +1,15 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 9, 8:30 AM CT. Runs so far: 2239.
+Paper trading only: no real orders. Updated Dec 9, 8:36 AM CT. Runs so far: 2245.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
-| A_careful | 18 | 5 | 2 | 40% | $-3.70 | -7.4% | 13 ($118.43) | $-45.00 |
-| A_careful_exit | 18 | 12 | 7 | 58% | $19.56 | 16.1% | 6 ($47.62) | $-13.03 |
-| B_loose | 44 | 21 | 10 | 48% | $-55.73 | -26.8% | 23 ($219.20) | $-46.58 |
-| B_loose_exit | 33 | 25 | 9 | 36% | $-37.71 | -15.8% | 8 ($78.61) | $-0.10 |
+| A_careful | 18 | 5 | 2 | 40% | $-3.70 | -7.4% | 13 ($118.43) | $-47.10 |
+| A_careful_exit | 18 | 12 | 7 | 58% | $19.56 | 16.1% | 6 ($47.62) | $-13.79 |
+| B_loose | 44 | 21 | 10 | 48% | $-55.73 | -26.8% | 23 ($219.20) | $-46.88 |
+| B_loose_exit | 33 | 25 | 9 | 36% | $-37.71 | -15.8% | 8 ($78.61) | $-0.58 |
 | C_snipe | 8 | 0 | 0 | — | $0.00 | — | 1 ($10.70) | $-10.70 |
-| D_all | 21 | 11 | 5 | 45% | $-4.09 | -45.0% | 10 ($8.95) | $-1.33 |
+| D_all | 21 | 11 | 5 | 45% | $-4.09 | -45.0% | 10 ($8.95) | $-1.35 |
 
 ## Open positions
 
@@ -126,6 +126,15 @@ No finished city-days yet. The first scores appear the morning after the first 7
 | Edge 10+ pts | 4 | 0 | $-3.01 | -100.0% |
 
 Best cities: West Palm Beach $0.27, Tampa $0.20, Houston $0.12, Orlando $0.05, San Antonio $-1.45. Worst: Austin $-1.80, College Station $-1.48, San Antonio $-1.45, Orlando $0.05, Houston $0.12.
+
+## Feed delays (last 7 days)
+
+Minutes between an airport reading and the bot receiving it (median across stations, per run).
+
+| Feed | Runs | Typical delay | Slow runs (90th percentile) |
+|---|---|---|---|
+| MADIS 5-minute | 5 | 2 min | 2 min |
+| Synoptic (1-minute) | 5 | 3 min | 3 min |
 
 ## Speed race: first 0.01 in vs Kalshi
 
