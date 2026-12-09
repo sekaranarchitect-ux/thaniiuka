@@ -3136,8 +3136,8 @@
    "qpf": 0.05,
    "hours_left": 24,
    "why": "v2 16%, NWS 34%, ensemble 44%, amount 0.05 in; fair 84¢ vs ask 76¢",
-   "mark_bidC": 78,
-   "mark_pnl": 0.34
+   "mark_bidC": 79,
+   "mark_pnl": 0.47
   },
   {
    "id": "B_loose_exit-KDJT-2026-12-09",
@@ -3165,8 +3165,8 @@
    "qpf": 0.05,
    "hours_left": 24,
    "why": "v2 16%, NWS 34%, ensemble 44%, amount 0.05 in; fair 84¢ vs ask 76¢",
-   "mark_bidC": 78,
-   "mark_pnl": 0.34
+   "mark_bidC": 79,
+   "mark_pnl": 0.47
   },
   {
    "id": "A_careful-KMSY-2026-12-09",
@@ -3497,7 +3497,7 @@
   }
  },
  "lastSummary": "2026-12-08",
- "runs": 1926,
+ "runs": 1932,
  "lastSnapSlot": "2026-12-09T09:00",
  "metarSeen": {
   "KSFO": {
@@ -12673,6 +12673,11 @@
     "obsTime": 1796806380,
     "rawOb": "METAR KPIE 090853Z AUTO 00000KT 10SM BKN019 21/19 A3008 RMK AO2 SLP184 T02110194 56008",
     "metarType": "METAR"
+   },
+   "1796807820": {
+    "obsTime": 1796807820,
+    "rawOb": "SPECI KPIE 090917Z AUTO 00000KT 10SM FEW010 SCT019 21/19 A3007 RMK AO2 T02060194",
+    "metarType": "SPECI"
    }
   },
   "KMSN": {
@@ -13407,11 +13412,6 @@
    }
   },
   "KPNS": {
-   "1796635080": {
-    "obsTime": 1796635080,
-    "rawOb": "SPECI KPNS 070918Z AUTO 28005KT 9SM -RA FEW008 FEW022 OVC030 22/21 A2992 RMK AO2 RAB0857 P0000 T02170206",
-    "metarType": "SPECI"
-   },
    "1796636700": {
     "obsTime": 1796636700,
     "rawOb": "SPECI KPNS 070945Z AUTO 29008KT 10SM FEW007 BKN015 BKN032 22/21 A2993 RMK AO2 RAB0857E29 P0001 T02170206",
@@ -15493,11 +15493,6 @@
    }
   },
   "KPVD": {
-   "1796635140": {
-    "obsTime": 1796635140,
-    "rawOb": "SPECI KPVD 070919Z 16017G24KT 2 1/2SM +RA BR OVC008 13/12 A2973 RMK AO2 PK WND 15033/0853 CIG 006V011 P0009 T01280122 $",
-    "metarType": "SPECI"
-   },
    "1796635920": {
     "obsTime": 1796635920,
     "rawOb": "SPECI KPVD 070932Z 17016G27KT 3SM RA BR OVC007 13/12 A2971 RMK AO2 PK WND 15033/0853 CIG 005V010 P0015 T01280122 $",
@@ -19820,7 +19815,7 @@
   }
  },
  "lastTick": {
-  "West Palm Beach|2026-12-09": "20,22,0,0,0,5,15",
+  "West Palm Beach|2026-12-09": "20,21,0,0,0,5,15",
   "Tampa|2026-12-09": "3,4,0,0,0,4,15",
   "San Antonio|2026-12-09": "13,15,0,0,0,5,26",
   "Orlando|2026-12-09": "46,47,0,,,46,53",
