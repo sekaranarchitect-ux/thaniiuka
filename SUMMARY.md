@@ -1,15 +1,15 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 9, 1:28 AM CT. Runs so far: 1817.
+Paper trading only: no real orders. Updated Dec 9, 1:34 AM CT. Runs so far: 1823.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
-| A_careful | 11 | 3 | 1 | 33% | $-9.59 | -32.4% | 8 ($80.72) | $-15.12 |
-| A_careful_exit | 11 | 9 | 7 | 78% | $21.56 | 23.7% | 2 ($19.85) | $-4.43 |
-| B_loose | 32 | 16 | 7 | 44% | $-43.39 | -27.2% | 16 ($147.74) | $-27.25 |
-| B_loose_exit | 21 | 14 | 7 | 50% | $-2.93 | -2.3% | 7 ($67.40) | $-2.78 |
+| A_careful | 11 | 3 | 1 | 33% | $-9.59 | -32.4% | 8 ($80.72) | $-15.90 |
+| A_careful_exit | 11 | 10 | 7 | 70% | $21.40 | 21.3% | 1 ($10.23) | $-4.29 |
+| B_loose | 32 | 16 | 7 | 44% | $-43.39 | -27.2% | 16 ($147.74) | $-27.73 |
+| B_loose_exit | 21 | 14 | 7 | 50% | $-2.93 | -2.3% | 7 ($67.40) | $-2.42 |
 | C_snipe | 7 | 0 | 0 | — | $0.00 | — | 0 ($0.00) | $0.00 |
-| D_all | 21 | 4 | 2 | 50% | $-1.31 | -39.6% | 17 ($14.73) | $-3.66 |
+| D_all | 21 | 4 | 2 | 50% | $-1.31 | -39.6% | 17 ($14.73) | $-3.89 |
 
 ## Open positions
 
@@ -60,7 +60,6 @@ Paper trading only: no real orders. Updated Dec 9, 1:28 AM CT. Runs so far: 1817
 | D_all | Atlanta | 2026-12-09 | NO | 14¢ | 7 | 7 PM research bet: v2 84% vs market 87% |
 | D_all | Minneapolis | 2026-12-09 | YES | 27¢ | 3 | 7 PM research bet: v2 30% vs market 26.5% |
 | A_careful | Lexington | 2026-12-09 | NO | 79¢ | 12 | v2 7%, NWS 10%, ensemble 28%, amount 0.00 in; fair 90¢ vs ask 79¢ |
-| A_careful_exit | Lexington | 2026-12-09 | NO | 79¢ | 12 | v2 7%, NWS 10%, ensemble 28%, amount 0.00 in; fair 90¢ vs ask 79¢ |
 | B_loose | West Palm Beach | 2026-12-09 | NO | 74¢ | 13 | v2 16%, NWS 34%, ensemble 44%, amount 0.05 in; fair 84¢ vs ask 76¢ |
 | B_loose_exit | West Palm Beach | 2026-12-09 | NO | 74¢ | 13 | v2 16%, NWS 34%, ensemble 44%, amount 0.05 in; fair 84¢ vs ask 76¢ |
 | A_careful | New Orleans | 2026-12-09 | NO | 32.9¢ | 29.71 | v2 24%, NWS 44%, ensemble 56%, amount 0.02 in; fair 56¢ vs ask 32¢ |
@@ -70,6 +69,7 @@ Paper trading only: no real orders. Updated Dec 9, 1:28 AM CT. Runs so far: 1817
 
 | Book | City | Day | Side | Price | Official report | Result | Profit |
 |---|---|---|---|---|---|---|---|
+| A_careful_exit | Lexington | 2026-12-09 | NO | 79¢ | sold early at 80¢ | sold | $-0.16 |
 | D_all | Orlando | 2026-12-08 | NO | 94¢ | 0.00 in | won | $0.05 |
 | A_careful | Orlando | 2026-12-08 | NO | 47.9¢ | 0.00 in | won | $10.07 |
 | B_loose_exit | Orlando | 2026-12-08 | NO | 75¢ | 0.00 in | won | $3.07 |
@@ -94,7 +94,6 @@ Paper trading only: no real orders. Updated Dec 9, 1:28 AM CT. Runs so far: 1817
 | B_loose_exit | Austin | 2026-12-09 | YES | 56¢ | sold early at 54¢ | sold | $-0.94 |
 | A_careful_exit | Austin | 2026-12-09 | YES | 56¢ | sold early at 54¢ | sold | $-0.94 |
 | B_loose_exit | Atlanta | 2026-12-09 | YES | 86¢ | sold early at 85¢ | sold | $-0.03 |
-| B_loose_exit | Austin | 2026-12-08 | NO | 77¢ | sold early at 73¢ | sold | $-0.80 |
 
 ## Scoreboard: our model vs NWS vs the market
 
