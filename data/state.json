@@ -3224,7 +3224,7 @@
   {
    "id": "B_loose-KDJT-2026-12-09",
    "book": "B_loose",
-   "status": "open",
+   "status": "won",
    "opened_utc": "2026-12-09T02:59:24.380Z",
    "opened_ct": "Dec 8, 8:59 PM CT",
    "opened_ct_date": "2026-12-08",
@@ -3248,12 +3248,15 @@
    "hours_left": 24,
    "why": "v2 16%, NWS 34%, ensemble 44%, amount 0.05 in; fair 84¢ vs ask 76¢",
    "mark_bidC": 99,
-   "mark_pnl": 3.07
+   "mark_pnl": 3.07,
+   "cli": "0.00",
+   "settled_utc": "2026-12-10T09:29:18.867Z",
+   "pnl": 3.2
   },
   {
    "id": "B_loose_exit-KDJT-2026-12-09",
    "book": "B_loose_exit",
-   "status": "open",
+   "status": "won",
    "opened_utc": "2026-12-09T02:59:24.380Z",
    "opened_ct": "Dec 8, 8:59 PM CT",
    "opened_ct_date": "2026-12-08",
@@ -3277,7 +3280,10 @@
    "hours_left": 24,
    "why": "v2 16%, NWS 34%, ensemble 44%, amount 0.05 in; fair 84¢ vs ask 76¢",
    "mark_bidC": 99,
-   "mark_pnl": 3.07
+   "mark_pnl": 3.07,
+   "cli": "0.00",
+   "settled_utc": "2026-12-10T09:29:18.867Z",
+   "pnl": 3.2
   },
   {
    "id": "A_careful-KMSY-2026-12-09",
@@ -6224,8 +6230,8 @@
   }
  },
  "lastSummary": "2026-12-09",
- "runs": 3373,
- "lastSnapSlot": "2026-12-10T09:00",
+ "runs": 3379,
+ "lastSnapSlot": "2026-12-10T09:30",
  "metarSeen": {
   "KSFO": {
    "1796723760": {
@@ -8418,6 +8424,11 @@
     "obsTime": 1796892780,
     "rawOb": "METAR KMCO 100853Z 18005KT 5SM BR BKN004 OVC080 22/22 A2995 RMK BKN V SCT",
     "metarType": "METAR"
+   },
+   "1796894640": {
+    "obsTime": 1796894640,
+    "rawOb": "SPECI KMCO 100924Z 21008KT 7SM SCT005 BKN080 BKN250 22/22 A2995",
+    "metarType": "SPECI"
    }
   },
   "KSEA": {
@@ -13999,6 +14010,11 @@
    "1796894220": {
     "obsTime": 1796894220,
     "rawOb": "SPECI KAPC 100917Z AUTO 10011G18KT 1 3/4SM BR OVC002 04/04 A3035 RMK AO2 T00440039",
+    "metarType": "SPECI"
+   },
+   "1796894640": {
+    "obsTime": 1796894640,
+    "rawOb": "SPECI KAPC 100924Z AUTO 10013KT 2 1/2SM BR OVC002 04/04 A3035 RMK AO2 T00440039",
     "metarType": "SPECI"
    }
   },
@@ -30780,6 +30796,42 @@
    "t": "2026-12-10T09:24:19.156Z",
    "madis5": 8,
    "synoptic": 3,
+   "synMode": "1M"
+  },
+  {
+   "t": "2026-12-10T09:25:18.403Z",
+   "madis5": 8,
+   "synoptic": 3,
+   "synMode": "1M"
+  },
+  {
+   "t": "2026-12-10T09:26:18.583Z",
+   "madis5": 8,
+   "synoptic": 2,
+   "synMode": "1M"
+  },
+  {
+   "t": "2026-12-10T09:27:18.921Z",
+   "madis5": 17,
+   "synoptic": 2,
+   "synMode": "1M"
+  },
+  {
+   "t": "2026-12-10T09:28:18.577Z",
+   "madis5": 17,
+   "synoptic": 2,
+   "synMode": "1M"
+  },
+  {
+   "t": "2026-12-10T09:29:18.867Z",
+   "madis5": 17,
+   "synoptic": 3,
+   "synMode": "1M"
+  },
+  {
+   "t": "2026-12-10T09:30:18.879Z",
+   "madis5": 17,
+   "synoptic": 2,
    "synMode": "1M"
   }
  ]
