@@ -1,15 +1,15 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 9, 6:59 PM CT. Runs so far: 2868.
+Paper trading only: no real orders. Updated Dec 9, 7:05 PM CT. Runs so far: 2874.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
-| A_careful | 22 | 5 | 2 | 40% | $-3.70 | -7.4% | 17 ($158.54) | $-57.67 |
-| A_careful_exit | 22 | 18 | 11 | 61% | $20.91 | 12.5% | 4 ($40.95) | $-17.27 |
-| B_loose | 44 | 21 | 10 | 48% | $-55.73 | -26.8% | 23 ($219.20) | $-60.85 |
+| A_careful | 22 | 5 | 2 | 40% | $-3.70 | -7.4% | 17 ($158.54) | $-58.27 |
+| A_careful_exit | 22 | 18 | 11 | 61% | $20.91 | 12.5% | 4 ($40.95) | $-17.73 |
+| B_loose | 44 | 21 | 10 | 48% | $-55.73 | -26.8% | 23 ($219.20) | $-64.17 |
 | B_loose_exit | 33 | 27 | 11 | 41% | $-36.78 | -14.2% | 6 ($58.83) | $-0.62 |
 | C_snipe | 8 | 0 | 0 | — | $0.00 | — | 1 ($10.70) | $-10.70 |
-| D_all | 28 | 11 | 5 | 45% | $-4.09 | -45.0% | 17 ($15.04) | $-0.29 |
+| D_all | 43 | 11 | 5 | 45% | $-4.09 | -45.0% | 32 ($27.02) | $-1.29 |
 
 ## Open positions
 
@@ -83,6 +83,21 @@ Paper trading only: no real orders. Updated Dec 9, 6:59 PM CT. Runs so far: 2868
 | A_careful_exit | West Palm Beach | 2026-12-10 | NO | 61.9¢ | 16 | v2 14%, NWS 24%, ensemble ?%, amount 0.00 in; fair 76¢ vs ask 61¢ |
 | A_careful | Springfield, MO | 2026-12-10 | NO | 42¢ | 23 | v2 14%, NWS 46%, ensemble ?%, amount 0.00 in; fair 54¢ vs ask 42¢ |
 | A_careful_exit | Springfield, MO | 2026-12-10 | NO | 42¢ | 23 | v2 14%, NWS 46%, ensemble ?%, amount 0.00 in; fair 54¢ vs ask 42¢ |
+| D_all | West Palm Beach | 2026-12-10 | NO | 63¢ | 1 | 7 PM research bet: v2 14% vs market 37.5% |
+| D_all | Trenton | 2026-12-10 | NO | 80¢ | 1 | 7 PM research bet: v2 17% vs market 20.5% |
+| D_all | Tampa | 2026-12-10 | NO | 7¢ | 14 | 7 PM research bet: v2 75% vs market 93.5% |
+| D_all | St. Louis | 2026-12-10 | NO | 28¢ | 3 | 7 PM research bet: v2 66% vs market 72.5% |
+| D_all | Springfield, MO | 2026-12-10 | NO | 42¢ | 2 | 7 PM research bet: v2 21% vs market 59% |
+| D_all | San Francisco | 2026-12-10 | NO | 78¢ | 1 | 7 PM research bet: v2 12% vs market 23% |
+| D_all | Pittsburgh | 2026-12-10 | NO | 81¢ | 1 | 7 PM research bet: v2 17% vs market 20.5% |
+| D_all | Philadelphia | 2026-12-10 | NO | 68¢ | 1 | 7 PM research bet: v2 19% vs market 32.5% |
+| D_all | Orlando | 2026-12-10 | NO | 36¢ | 2 | 7 PM research bet: v2 52% vs market 66% |
+| D_all | Milwaukee | 2026-12-10 | NO | 61¢ | 1 | 7 PM research bet: v2 31% vs market 39.5% |
+| D_all | Indianapolis | 2026-12-10 | NO | 23¢ | 4 | 7 PM research bet: v2 71% vs market 77.5% |
+| D_all | Washington DC | 2026-12-10 | NO | 61¢ | 1 | 7 PM research bet: v2 33% vs market 40.5% |
+| D_all | Chicago | 2026-12-10 | NO | 59¢ | 1 | 7 PM research bet: v2 33% vs market 41.5% |
+| D_all | Atlanta | 2026-12-10 | YES | 38¢ | 2 | 7 PM research bet: v2 46% vs market 38% |
+| D_all | Lexington | 2026-12-10 | NO | 18¢ | 5 | 7 PM research bet: v2 80% vs market 83.5% |
 
 ## Last settled trades
 
@@ -160,8 +175,8 @@ Minutes between an airport reading and the bot receiving it (median across stati
 
 | Feed | Runs | Typical delay | Slow runs (90th percentile) |
 |---|---|---|---|
-| MADIS 5-minute | 628 | 15 min | 18 min |
-| Synoptic (1-minute) | 628 | 3 min | 3 min |
+| MADIS 5-minute | 634 | 15 min | 18 min |
+| Synoptic (1-minute) | 634 | 3 min | 3 min |
 
 ## Speed race: first 0.01 in vs Kalshi
 
