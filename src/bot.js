@@ -124,6 +124,12 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
 
   for (const k of Object.keys(state.race)) if (now - new Date(state.race[k].date + "T12:00:00Z") > 12 * 86400e3) delete state.race[k];
   if (Object.keys(markets).length) state.alertsArmed = true;
+  // One-off test message (set "test_alert" in config.json to a new id to send another)
+  if (cfg.test_alert && state.testAlertSent !== cfg.test_alert && process.env.NTFY_TOPIC) {
+    state.testAlertSent = cfg.test_alert;
+    const t = new Date();
+    await notify(process.env.NTFY_TOPIC, "🔔 Test alert (timing check)", `Sent by the server at ${t.toLocaleTimeString("en-US", { timeZone: "America/Chicago", hour: "numeric", minute: "2-digit", second: "2-digit" })} CT. Compare with the time your phone shows for this message.`, "max");
+  }
   for (const k of Object.keys(state.alerts || {})) if (now - new Date(k.split("|")[1] + "T12:00:00Z") > 4 * 86400e3) delete state.alerts[k];
 
   /* 2b. order books (how many shares are really on offer at each price) for markets that are still in play */
