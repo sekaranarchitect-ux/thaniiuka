@@ -1,15 +1,15 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 10, 10:39 AM CT. Runs so far: 3808.
+Paper trading only: no real orders. Updated Dec 10, 10:44 AM CT. Runs so far: 3813.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
-| A_careful | 30 | 11 | 3 | 27% | $-52.31 | -47.4% | 19 ($169.84) | $-28.01 |
+| A_careful | 30 | 11 | 3 | 27% | $-52.31 | -47.4% | 19 ($169.84) | $-27.11 |
 | A_careful_exit | 30 | 23 | 14 | 61% | $11.84 | 5.4% | 7 ($61.96) | $-11.89 |
-| B_loose | 56 | 32 | 17 | 53% | $-82.13 | -26.7% | 24 ($229.27) | $-112.71 |
-| B_loose_exit | 45 | 37 | 18 | 49% | $-41.97 | -12.1% | 8 ($78.72) | $-43.24 |
+| B_loose | 56 | 32 | 17 | 53% | $-82.13 | -26.7% | 24 ($229.27) | $-114.86 |
+| B_loose_exit | 45 | 37 | 18 | 49% | $-41.97 | -12.1% | 8 ($78.72) | $-43.08 |
 | C_snipe | 9 | 2 | 1 | 50% | $-10.24 | -50.6% | 0 ($0.00) | $0.00 |
-| D_all | 59 | 28 | 18 | 64% | $-4.13 | -17.1% | 31 ($26.02) | $-2.97 |
+| D_all | 59 | 28 | 18 | 64% | $-4.13 | -17.1% | 31 ($26.02) | $-2.93 |
 
 ## Open positions
 
@@ -181,8 +181,8 @@ Minutes between an airport reading and the bot receiving it (median across stati
 
 | Feed | Runs | Typical delay | Slow runs (90th percentile) |
 |---|---|---|---|
-| MADIS 5-minute | 1568 | 15 min | 18 min |
-| Synoptic (1-minute) | 1568 | 3 min | 3 min |
+| MADIS 5-minute | 1573 | 15 min | 18 min |
+| Synoptic (1-minute) | 1573 | 3 min | 3 min |
 
 ## Speed race: first 0.01 in vs Kalshi
 
