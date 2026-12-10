@@ -1,19 +1,19 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 10, 11:54 AM CT. Runs so far: 3883.
+Paper trading only: no real orders. Updated Dec 10, 12:00 PM CT. Runs so far: 3889.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
-| A_careful | 32 | 11 | 3 | 27% | $-52.31 | -47.4% | 21 ($189.18) | $-44.01 |
-| A_careful_exit | 32 | 24 | 14 | 58% | $8.03 | 3.5% | 8 ($70.94) | $-11.03 |
-| B_loose | 56 | 32 | 17 | 53% | $-82.13 | -26.7% | 24 ($229.27) | $-128.42 |
-| B_loose_exit | 45 | 38 | 18 | 47% | $-47.25 | -13.2% | 7 ($68.73) | $-38.22 |
+| A_careful | 34 | 11 | 3 | 27% | $-52.31 | -47.4% | 23 ($200.97) | $-44.63 |
+| A_careful_exit | 34 | 24 | 14 | 58% | $8.03 | 3.5% | 10 ($82.73) | $-11.77 |
+| B_loose | 56 | 32 | 17 | 53% | $-82.13 | -26.7% | 24 ($229.27) | $-128.96 |
+| B_loose_exit | 45 | 38 | 18 | 47% | $-47.25 | -13.2% | 7 ($68.73) | $-38.54 |
 | C_snipe | 9 | 2 | 1 | 50% | $-10.24 | -50.6% | 0 ($0.00) | $0.00 |
-| D_all | 59 | 28 | 18 | 64% | $-4.13 | -17.1% | 31 ($26.02) | $-1.97 |
+| D_all | 59 | 28 | 18 | 64% | $-4.13 | -17.1% | 31 ($26.02) | $-1.72 |
 | E_rainstart | 1 | 0 | 0 | — | $0.00 | — | 1 ($10.63) | $-6.63 |
-| G_agree_eve | 1 | 0 | 0 | — | $0.00 | — | 1 ($9.74) | $-0.36 |
-| G_agree_eve_exit | 1 | 0 | 0 | — | $0.00 | — | 1 ($9.74) | $-0.36 |
-| H_radar_incoming | 2 | 0 | 0 | — | $0.00 | — | 2 ($20.80) | $2.62 |
+| G_agree_eve | 2 | 0 | 0 | — | $0.00 | — | 2 ($11.00) | $-0.57 |
+| G_agree_eve_exit | 2 | 0 | 0 | — | $0.00 | — | 2 ($11.00) | $-0.57 |
+| H_radar_incoming | 2 | 0 | 0 | — | $0.00 | — | 2 ($20.80) | $2.07 |
 
 ## Open positions
 
@@ -115,6 +115,12 @@ Paper trading only: no real orders. Updated Dec 10, 11:54 AM CT. Runs so far: 38
 | H_radar_incoming | Miami | 2026-12-10 | YES | 17.9¢ | 55.45 | rain 14 km away moving in at 87 km/h (about 10 min), up to 42 dBZ; if it arrives, 90% of such days reach 0.01 in; counted at 70% to arrive; fair 63¢ vs ask 17¢ |
 | A_careful | Washington DC | 2026-12-11 | YES | 67¢ | 14 | v2 80%, NWS 88%, ensemble 85%, amount 0.04 in; fair 80¢ vs ask 67¢ |
 | A_careful_exit | Washington DC | 2026-12-11 | YES | 67¢ | 14 | v2 80%, NWS 88%, ensemble 85%, amount 0.04 in; fair 80¢ vs ask 67¢ |
+| A_careful | Louisville | 2026-12-10 | NO | 25¢ | 40 | v2 60%, NWS 56%, ensemble 74%, amount 0.03 in; fair 40¢ vs ask 25¢ |
+| A_careful_exit | Louisville | 2026-12-10 | NO | 25¢ | 40 | v2 60%, NWS 56%, ensemble 74%, amount 0.03 in; fair 40¢ vs ask 25¢ |
+| A_careful | Cleveland | 2026-12-11 | NO | 17¢ | 7 | v2 73%, NWS 70%, ensemble 100%, amount 0.05 in; fair 27¢ vs ask 17¢ |
+| A_careful_exit | Cleveland | 2026-12-11 | NO | 17¢ | 7 | v2 73%, NWS 70%, ensemble 100%, amount 0.05 in; fair 27¢ vs ask 17¢ |
+| G_agree_eve | Cleveland | 2026-12-11 | NO | 17¢ | 7 | v2 73%, NWS 70%, NBM 68%, ensemble 100%, amount 0.05 in; fair 27¢ vs ask 17¢ |
+| G_agree_eve_exit | Cleveland | 2026-12-11 | NO | 17¢ | 7 | v2 73%, NWS 70%, NBM 68%, ensemble 100%, amount 0.05 in; fair 27¢ vs ask 17¢ |
 
 ## Last settled trades
 
@@ -192,8 +198,8 @@ Minutes between an airport reading and the bot receiving it (median across stati
 
 | Feed | Runs | Typical delay | Slow runs (90th percentile) |
 |---|---|---|---|
-| MADIS 5-minute | 1643 | 15 min | 18 min |
-| Synoptic (1-minute) | 1643 | 3 min | 3 min |
+| MADIS 5-minute | 1649 | 15 min | 18 min |
+| Synoptic (1-minute) | 1649 | 3 min | 3 min |
 
 ## Speed race: first 0.01 in vs Kalshi
 
@@ -208,14 +214,14 @@ For city-days where the bot was watching before Kalshi's YES bid reached 90¢. N
 | Synoptic 5-minute (0.01 in) | 1 | 27 | 0 of 1 |
 | Synoptic 1-minute (0.01 in) | 6 | 73 | 1 of 6 |
 
-## Data sources (last run, Dec 10, 11:54 AM CT)
+## Data sources (last run, Dec 10, 12:00 PM CT)
 
 - Kalshi: 79 city-day markets from 322 listed
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 14 min ago
-- Synoptic: 1-minute: 53 stations, 669 readings this run; precip fields: precip_accum metar_remark metar_weather_condition_code metar weather_summary_set_1d
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 15 min ago
+- Synoptic: 1-minute: 53 stations, 672 readings this run; precip fields: precip_accum metar_remark metar_weather_condition_code metar weather_summary_set_1d
 - Synoptic regular stations (no 1-minute): KCLE KDTW KMCO KNYC
-- Radar: cached: image 6 min old
+- Radar: cached: image 7 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
 - Order books: 46/46
 
