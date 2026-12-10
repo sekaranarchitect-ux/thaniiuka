@@ -1,15 +1,15 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 10, 8:59 AM CT. Runs so far: 3708.
+Paper trading only: no real orders. Updated Dec 10, 9:05 AM CT. Runs so far: 3714.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
-| A_careful | 29 | 11 | 3 | 27% | $-52.31 | -47.4% | 18 ($159.48) | $-31.63 |
-| A_careful_exit | 29 | 22 | 13 | 59% | $11.23 | 5.4% | 7 ($61.79) | $-10.90 |
-| B_loose | 56 | 32 | 17 | 53% | $-82.13 | -26.7% | 24 ($229.27) | $-115.26 |
-| B_loose_exit | 45 | 36 | 17 | 47% | $-42.26 | -12.5% | 9 ($88.86) | $-44.48 |
+| A_careful | 29 | 11 | 3 | 27% | $-52.31 | -47.4% | 18 ($159.48) | $-33.22 |
+| A_careful_exit | 29 | 22 | 13 | 59% | $11.23 | 5.4% | 7 ($61.79) | $-10.93 |
+| B_loose | 56 | 32 | 17 | 53% | $-82.13 | -26.7% | 24 ($229.27) | $-116.12 |
+| B_loose_exit | 45 | 36 | 17 | 47% | $-42.26 | -12.5% | 9 ($88.86) | $-43.93 |
 | C_snipe | 9 | 2 | 1 | 50% | $-10.24 | -50.6% | 0 ($0.00) | $0.00 |
-| D_all | 45 | 28 | 18 | 64% | $-4.13 | -17.1% | 17 ($13.83) | $-2.40 |
+| D_all | 56 | 28 | 18 | 64% | $-4.13 | -17.1% | 28 ($23.23) | $-2.71 |
 
 ## Open positions
 
@@ -90,6 +90,17 @@ Paper trading only: no real orders. Updated Dec 10, 8:59 AM CT. Runs so far: 370
 | A_careful_exit | San Antonio | 2026-12-11 | NO | 75¢ | 13 | v2 4%, NWS 14%, ensemble 46%, amount 0.00 in; fair 86¢ vs ask 75¢ |
 | A_careful | College Station | 2026-12-11 | NO | 60¢ | 2 | v2 19%, NWS 30%, ensemble 49%, amount 0.00 in; fair 70¢ vs ask 60¢ |
 | A_careful_exit | College Station | 2026-12-11 | NO | 60¢ | 2 | v2 19%, NWS 30%, ensemble 49%, amount 0.00 in; fair 70¢ vs ask 60¢ |
+| D_all | West Palm Beach | 2026-12-10 | NO | 72¢ | 1 | 9 AM research bet: v2 18% vs market 28.5% |
+| D_all | San Francisco | 2026-12-10 | NO | 85¢ | 1 | 9 AM research bet: v2 10% vs market 16% |
+| D_all | Louisville | 2026-12-10 | NO | 19¢ | 5 | 9 AM research bet: v2 77% vs market 82% |
+| D_all | Milwaukee | 2026-12-10 | NO | 68¢ | 1 | 9 AM research bet: v2 16% vs market 31.5% |
+| D_all | Miami | 2026-12-10 | NO | 86¢ | 1 | 9 AM research bet: v2 11% vs market 14.5% |
+| D_all | Lexington | 2026-12-10 | NO | 37¢ | 2 | 9 AM research bet: v2 54% vs market 63.5% |
+| D_all | Indianapolis | 2026-12-10 | NO | 50¢ | 2 | 9 AM research bet: v2 34% vs market 51% |
+| D_all | Washington DC | 2026-12-10 | NO | 74¢ | 1 | 9 AM research bet: v2 23% vs market 26.5% |
+| D_all | Chicago | 2026-12-10 | NO | 81¢ | 1 | 9 AM research bet: v2 16% vs market 19.5% |
+| D_all | Atlanta | 2026-12-10 | NO | 73¢ | 1 | 9 AM research bet: v2 22% vs market 27.5% |
+| D_all | Orlando | 2026-12-10 | NO | 3¢ | 33 | 9 AM research bet: v2 47% vs market 97.5% |
 
 ## Last settled trades
 
@@ -127,25 +138,25 @@ Every city, recorded at 7 PM Central the evening before and 9 AM Central on the 
 
 | When | City-days | Brier v2 | Brier NWS | Brier market | Hit v2 | Hit NWS | Hit market |
 |---|---|---|---|---|---|---|---|
-| 7 PM evening before | 38 | 0.066 | 0.051 | 0.055 | 92% | 92% | 92% |
-| 9 AM same day | 38 | 0.057 | 0.047 | 0.026 | 92% | 92% | 95% |
-| Both | 76 | 0.062 | 0.049 | 0.040 | 92% | 92% | 93% |
+| 7 PM evening before | 76 | 0.043 | 0.048 | 0.043 | 95% | 92% | 93% |
+| 9 AM same day | 76 | 0.034 | 0.032 | 0.017 | 96% | 96% | 97% |
+| Both | 152 | 0.039 | 0.040 | 0.030 | 95% | 94% | 95% |
 
 **Where our model beats the market most** (positive = v2 better than the market price):
 
 | City | City-days | Brier v2 | Brier market | v2 better by |
 |---|---|---|---|---|
-| West Palm Beach | 2 | 0.011 | 0.024 | +0.013 |
-| Tampa | 2 | 0.018 | 0.027 | +0.009 |
-| Miami | 2 | 0.001 | 0.002 | +0.001 |
-| Orlando | 2 | 0.012 | 0.013 | +0.001 |
-| Houston | 2 | 0.012 | 0.012 | +0.000 |
+| Orlando | 4 | 0.036 | 0.063 | +0.027 |
+| Lexington | 4 | 0.008 | 0.029 | +0.022 |
+| Indianapolis | 4 | 0.000 | 0.009 | +0.009 |
+| West Palm Beach | 4 | 0.010 | 0.017 | +0.007 |
+| Tampa | 4 | 0.010 | 0.014 | +0.005 |
 | … | | | | |
-| Albuquerque | 2 | 0.000 | 0.000 | -0.000 |
-| Seattle | 2 | 0.002 | 0.000 | -0.002 |
-| College Station | 2 | 0.757 | 0.512 | -0.245 |
-| Austin | 2 | 0.684 | 0.432 | -0.252 |
-| San Antonio | 2 | 0.838 | 0.516 | -0.322 |
+| Atlanta | 4 | 0.021 | 0.004 | -0.017 |
+| College Station | 4 | 0.387 | 0.340 | -0.046 |
+| Austin | 4 | 0.371 | 0.291 | -0.080 |
+| New Orleans | 4 | 0.168 | 0.047 | -0.120 |
+| San Antonio | 4 | 0.425 | 0.288 | -0.137 |
 
 ## Research bets (D_all, $1 each)
 
@@ -167,8 +178,8 @@ Minutes between an airport reading and the bot receiving it (median across stati
 
 | Feed | Runs | Typical delay | Slow runs (90th percentile) |
 |---|---|---|---|
-| MADIS 5-minute | 1468 | 15 min | 18 min |
-| Synoptic (1-minute) | 1468 | 3 min | 3 min |
+| MADIS 5-minute | 1474 | 15 min | 18 min |
+| Synoptic (1-minute) | 1474 | 3 min | 3 min |
 
 ## Speed race: first 0.01 in vs Kalshi
 
