@@ -75,4 +75,10 @@ d = decide(cfg.G_agree_eve, { ...m, yesAsk: 55, noAsk: 47 }, fe, null, false, {}
 assert.equal(decide(cfg.G_agree_eve, { ...m, yesAsk: 55, noAsk: 47 }, { ...fe, nbm: null }, null, false, {}), null);
 assert.equal(decide(cfg.G_agree_eve, { ...m, yesAsk: 55, noAsk: 47 }, { ...fe, nbm: 50 }, null, false, {}), null, "NBM disagrees: fair 50 < 55");
 assert.equal(decide(cfg.G_agree_eve, { ...m, yesAsk: 55, noAsk: 47 }, { ...fe, hoursLeft: 10 }, null, true, {}), null, "too close to the end of the day");
+// 8. fade the hype: YES 50c, nothing measured, our model 30% -> NO at 52c; not when rain is measured or our model agrees
+d = decide(cfg.I_fade_yes, { yesBid: 49, yesAsk: 51, noAsk: 52, noBid: 50 }, { v2: 30, nws: 40, nbm: 35, hoursLeft: 8 }, { total: 0 }, true, {});
+assert.equal(d.side, "NO"); assert.equal(d.priceC, 52);
+assert.equal(decide(cfg.I_fade_yes, { yesBid: 49, yesAsk: 51, noAsk: 52 }, { v2: 30, hoursLeft: 8 }, { total: 0.01 }, true, {}), null);
+assert.equal(decide(cfg.I_fade_yes, { yesBid: 49, yesAsk: 51, noAsk: 52 }, { v2: 48, hoursLeft: 8 }, { total: 0 }, true, {}), null);
+assert.equal(decide(cfg.I_fade_yes, { yesBid: 85, yesAsk: 87, noAsk: 15 }, { v2: 30, hoursLeft: 8 }, { total: 0 }, true, {}), null, "outside the band");
 console.log("RULE CHECKS PASSED");

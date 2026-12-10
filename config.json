@@ -149,6 +149,17 @@
         "margin_pts": 5,
         "midnight_risk_pct": 40
       }
+    },
+    "I_fade_yes": {
+      "_what": "Fade-the-hype book (Dec 10 analysis: before rain is measured, YES at 35-90c rained much less often than priced; 'NO when our model is below the market, YES 25-75c' won 15 of 20, +$38 on Dec 6-9). Buys NO once per city-day; holds to the official result.",
+      "enabled": true,
+      "type": "fade",
+      "min_edge": 0,
+      "min_mid": 25,
+      "max_mid": 75,
+      "min_gap": 5,
+      "min_ask": 20,
+      "max_ask": 75
     }
   },
   "test_alert": "dec10-4"

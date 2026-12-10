@@ -13,6 +13,7 @@ export function decide(book, m, f, meas, isToday, obs = {}) {
   if (book.type === "onset") return onsetRule(book, m, f, meas, isToday, obs);
   if (book.type === "radar_in") return radarIn(book, m, f, meas, isToday, obs);
   if (book.type === "radar_dry") return radarDry(book, m, f, meas, isToday, obs);
+  if (book.type === "fade") return fade(book, m, f, meas);
   if (f.v2 == null || m.yesAsk == null || m.noAsk == null) return null;
   if (isToday && meas && meas.total >= 0.01) return null;            // already measured: the snipe book's job
   if (f.hoursLeft < (book.min_hours_left ?? 0)) return null;
@@ -113,6 +114,19 @@ function radarDry(book, m, f, meas, isToday, obs) {
   if (edge < book.min_edge) return null;
   return { side: "NO", priceC: m.noAsk, fair: fairNo, edge, limit: Math.floor(fairNo - book.min_edge),
     why: `${f.hoursLeft.toFixed(1)} h left, nothing reported or measured, no rain on radar within ${book.min_clear_km ?? 100} km; past dry days rained later ${dp ? dp.pct : "?"}% (radar-clear counted ${rainLater}%); v2 ${f.v2}%, NWS ${f.nws}%; fair ${fairNo}¢ vs ask ${m.noAsk}¢` };
+}
+
+// Fade the hype (Dec 10 analysis): before any rain is measured, YES at 35-90c rained far less often than the price said.
+// Buy NO when YES is in the middle band and our model is below the market.
+function fade(book, m, f, meas) {
+  if (meas && (meas.total >= 0.005 || meas.trace)) return null;
+  if (m.yesBid == null || m.yesAsk == null || m.noAsk == null || f.v2 == null) return null;
+  const mid = (m.yesBid + m.yesAsk) / 2;
+  if (mid < (book.min_mid ?? 25) || mid > (book.max_mid ?? 75)) return null;
+  if (f.v2 > mid - (book.min_gap ?? 5)) return null;
+  if (m.noAsk > (book.max_ask ?? 75) || m.noAsk < (book.min_ask ?? 20)) return null;
+  return { side: "NO", priceC: m.noAsk, fair: 100 - f.v2, edge: 100 - f.v2 - m.noAsk, limit: m.noAsk,
+    why: `YES ${mid}¢ in the 25-75 band with nothing measured, our model ${f.v2}% (NWS ${f.nws ?? "?"}%, NBM ${f.nbm ?? "?"}%): the market has overpaid for YES in this band` };
 }
 
 // Did a position win, given the official report?
