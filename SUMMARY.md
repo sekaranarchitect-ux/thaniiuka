@@ -1,20 +1,20 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 10, 2:37 PM CT. Runs so far: 4046.
+Paper trading only: no real orders. Updated Dec 10, 2:43 PM CT. Runs so far: 4052.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
-| A_careful | 34 | 11 | 3 | 27% | $-52.31 | -47.4% | 23 ($200.97) | $-44.02 |
-| A_careful_exit | 34 | 26 | 15 | 58% | $8.46 | 3.5% | 8 ($71.62) | $-18.66 |
-| B_loose | 56 | 32 | 17 | 53% | $-82.13 | -26.7% | 24 ($229.27) | $-124.90 |
-| B_loose_exit | 45 | 38 | 18 | 47% | $-47.25 | -13.2% | 7 ($68.73) | $-40.02 |
+| A_careful | 34 | 11 | 3 | 27% | $-52.31 | -47.4% | 23 ($200.97) | $-43.96 |
+| A_careful_exit | 34 | 26 | 15 | 58% | $8.46 | 3.5% | 8 ($71.62) | $-19.05 |
+| B_loose | 56 | 32 | 17 | 53% | $-82.13 | -26.7% | 24 ($229.27) | $-125.48 |
+| B_loose_exit | 45 | 38 | 18 | 47% | $-47.25 | -13.2% | 7 ($68.73) | $-40.61 |
 | C_snipe | 9 | 2 | 1 | 50% | $-10.24 | -50.6% | 0 ($0.00) | $0.00 |
-| D_all | 59 | 28 | 18 | 64% | $-4.13 | -17.1% | 31 ($26.02) | $-0.92 |
-| E_rainstart | 2 | 0 | 0 | — | $0.00 | — | 2 ($20.85) | $-18.95 |
+| D_all | 59 | 28 | 18 | 64% | $-4.13 | -17.1% | 31 ($26.02) | $-1.17 |
+| E_rainstart | 2 | 0 | 0 | — | $0.00 | — | 2 ($20.85) | $-18.59 |
 | G_agree_eve | 3 | 0 | 0 | — | $0.00 | — | 3 ($20.98) | $-1.44 |
 | G_agree_eve_exit | 3 | 1 | 0 | 0% | $-0.19 | -15.1% | 2 ($19.72) | $-1.44 |
-| H_radar_incoming | 3 | 0 | 0 | — | $0.00 | — | 3 ($31.30) | $-24.13 |
-| I_fade_yes | 10 | 0 | 0 | — | $0.00 | — | 10 ($94.63) | $-4.14 |
+| H_radar_incoming | 3 | 0 | 0 | — | $0.00 | — | 3 ($31.30) | $-24.22 |
+| I_fade_yes | 11 | 0 | 0 | — | $0.00 | — | 11 ($104.56) | $-4.77 |
 
 ## Open positions
 
@@ -133,6 +133,7 @@ Paper trading only: no real orders. Updated Dec 10, 2:37 PM CT. Runs so far: 404
 | I_fade_yes | Seattle | 2026-12-11 | NO | 28¢ | 35 | YES 72.5¢ in the 25-75 band with nothing measured, our model 64% (NWS 66%, NBM 54%): the market has overpaid for YES in this band |
 | I_fade_yes | Lexington | 2026-12-10 | NO | 59¢ | 16 | YES 41.5¢ in the 25-75 band with nothing measured, our model 21% (NWS 63%, NBM 18%): the market has overpaid for YES in this band |
 | I_fade_yes | Washington DC | 2026-12-10 | NO | 75¢ | 13 | YES 26¢ in the 25-75 band with nothing measured, our model 21% (NWS 30%, NBM 20%): the market has overpaid for YES in this band |
+| I_fade_yes | San Francisco | 2026-12-10 | NO | 75¢ | 13 | YES 25.5¢ in the 25-75 band with nothing measured, our model 11% (NWS 34%, NBM 10%): the market has overpaid for YES in this band |
 
 ## Last settled trades
 
@@ -210,8 +211,8 @@ Minutes between an airport reading and the bot receiving it (median across stati
 
 | Feed | Runs | Typical delay | Slow runs (90th percentile) |
 |---|---|---|---|
-| MADIS 5-minute | 1806 | 15 min | 18 min |
-| Synoptic (1-minute) | 1806 | 3 min | 3 min |
+| MADIS 5-minute | 1812 | 15 min | 18 min |
+| Synoptic (1-minute) | 1812 | 3 min | 3 min |
 
 ## Speed race: first 0.01 in vs Kalshi
 
@@ -226,14 +227,14 @@ For city-days where the bot was watching before Kalshi's YES bid reached 90¢. N
 | Synoptic 5-minute (0.01 in) | 1 | 27 | 0 of 1 |
 | Synoptic 1-minute (0.01 in) | 6 | 73 | 1 of 6 |
 
-## Data sources (last run, Dec 10, 2:37 PM CT)
+## Data sources (last run, Dec 10, 2:43 PM CT)
 
 - Kalshi: 79 city-day markets from 322 listed
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 17 min ago
-- Synoptic: 1-minute: 53 stations, 664 readings this run; precip fields: precip_accum metar_remark
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 18 min ago
+- Synoptic: 1-minute: 53 stations, 685 readings this run; precip fields: precip_accum metar_remark
 - Synoptic regular stations (no 1-minute): KCLE KDTW KMCO KNYC
-- Radar: cached: image 4 min old
+- Radar: cached: image 5 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
 - Order books: 46/46
 
