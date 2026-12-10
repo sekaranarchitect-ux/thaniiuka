@@ -122,8 +122,11 @@ globalThis.WX_NOW = { KOKC: "-RA BR" };            // rain now reported at Oklah
 const before = trades.length; await run({ now: new Date(NOW.getTime() + 600e3), configPath: path.join(tmp, "config.json") });
 const okc = sent.filter(s => /Rain started: Oklahoma City/.test(s.title));
 assert.equal(okc.length, 1, "rain-start alert sent once"); assert.match(okc[0].body, /light rain reported at KOKC/); assert.match(okc[0].body, /Kalshi YES \d+¢/);
-const after = JSON.parse(fs.readFileSync(path.join(tmp, "data", "state.json"), "utf8")).trades.length;
-assert.equal(after, before, "no duplicate trades on the next run");
+const tr2 = JSON.parse(fs.readFileSync(path.join(tmp, "data", "state.json"), "utf8")).trades;
+const keys = tr2.map(t => t.book + "|" + t.city + "|" + t.market_date);
+console.log("new on run 2:", tr2.slice(before).map(t => `${t.book} ${t.city} ${t.side}`).join(", ") || "none");
+assert.equal(new Set(keys).size, keys.length, "no duplicate trades on the next run (one per book per city-day)");
+assert.ok(tr2.slice(before).every(t => ["I_fade_yes", "E_rainstart"].includes(t.book)), "only rain-start/fade can newly qualify on run 2 (Oklahoma City rain now reported)");
 const st2 = JSON.parse(fs.readFileSync(path.join(tmp, "data", "state.json"), "utf8")).trades;
 const dx = st2.find(t => t.book === "A_careful_exit" && t.city === "Dallas" && t.market_date === dk(0)), dp = st2.find(t => t.book === "A_careful" && t.city === "Dallas" && t.market_date === dk(0));
 console.log("exit:", dx.status, dx.sold_bidC, dx.pnl, dx.sell_why);
