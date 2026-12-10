@@ -117,7 +117,7 @@ assert.equal(pick("A_careful_exit", "Dallas")?.side, "YES", "exit twin buys the 
 // forecast turns dry and Dallas YES falls to 60c: the exit twin should sell, the plain book should hold
 S["Dallas"] = { pop: 3, qpf: 0, ens: 0.05, nbm: 3, yes: [60, 62], day: 0 };
 // second run in the same day must not duplicate positions
-assert.ok(!sent.some(s => /Rain started|0\.01 in measured/.test(s.title)), "no rain alerts on the first run (cities that already rained are not re-announced)");
+assert.ok(!sent.some(s => /Rain observed|Radar:|0\.01 in measured/.test(s.title)), "no rain alerts on the first run (cities that already rained are not re-announced)");
 globalThis.WX_NOW = { KOKC: "-RA BR" };            // rain now reported at Oklahoma City
 const before = trades.length; await run({ now: new Date(NOW.getTime() + 600e3), configPath: path.join(tmp, "config.json") });
 const okc = sent.filter(s => /Rain observed at airport: Oklahoma City/.test(s.title));
