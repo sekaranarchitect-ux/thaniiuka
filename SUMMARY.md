@@ -1,15 +1,15 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 10, 12:00 AM CT. Runs so far: 3169.
+Paper trading only: no real orders. Updated Dec 10, 12:06 AM CT. Runs so far: 3175.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
-| A_careful | 22 | 5 | 2 | 40% | $-3.70 | -7.4% | 17 ($158.54) | $-58.69 |
+| A_careful | 22 | 5 | 2 | 40% | $-3.70 | -7.4% | 17 ($158.54) | $-56.28 |
 | A_careful_exit | 22 | 20 | 13 | 65% | $25.38 | 13.5% | 2 ($20.72) | $-17.68 |
-| B_loose | 48 | 21 | 10 | 48% | $-55.73 | -26.8% | 27 ($259.98) | $-82.41 |
-| B_loose_exit | 37 | 27 | 11 | 41% | $-36.78 | -14.2% | 10 ($99.61) | $-5.59 |
+| B_loose | 49 | 21 | 10 | 48% | $-55.73 | -26.8% | 28 ($270.38) | $-82.05 |
+| B_loose_exit | 38 | 27 | 11 | 41% | $-36.78 | -14.2% | 11 ($110.01) | $-5.23 |
 | C_snipe | 9 | 0 | 0 | — | $0.00 | — | 2 ($20.24) | $-10.54 |
-| D_all | 45 | 12 | 5 | 42% | $-5.16 | -50.8% | 33 ($27.80) | $0.32 |
+| D_all | 45 | 12 | 5 | 42% | $-5.16 | -50.8% | 33 ($27.80) | $0.58 |
 
 ## Open positions
 
@@ -106,6 +106,8 @@ Paper trading only: no real orders. Updated Dec 10, 12:00 AM CT. Runs so far: 31
 | B_loose_exit | Springfield, MO | 2026-12-10 | NO | 55¢ | 18 | v2 28%, NWS 42%, ensemble 78%, amount 0.00 in; fair 72¢ vs ask 55¢ |
 | B_loose_exit | San Francisco | 2026-12-10 | NO | 73¢ | 13 | v2 18%, NWS 20%, ensemble 37%, amount 0.00 in; fair 82¢ vs ask 73¢ |
 | B_loose_exit | Orlando | 2026-12-10 | NO | 31¢ | 32 | v2 61%, NWS 68%, ensemble 100%, amount 0.07 in; fair 39¢ vs ask 31¢ |
+| B_loose | Milwaukee | 2026-12-10 | YES | 31¢ | 32 | v2 43%, NWS 56%, ensemble 61%, amount 0.00 in; fair 43¢ vs ask 31¢ |
+| B_loose_exit | Milwaukee | 2026-12-10 | YES | 31¢ | 32 | v2 43%, NWS 56%, ensemble 61%, amount 0.00 in; fair 43¢ vs ask 31¢ |
 
 ## Last settled trades
 
@@ -183,8 +185,8 @@ Minutes between an airport reading and the bot receiving it (median across stati
 
 | Feed | Runs | Typical delay | Slow runs (90th percentile) |
 |---|---|---|---|
-| MADIS 5-minute | 929 | 14 min | 18 min |
-| Synoptic (1-minute) | 929 | 3 min | 3 min |
+| MADIS 5-minute | 935 | 14 min | 18 min |
+| Synoptic (1-minute) | 935 | 3 min | 3 min |
 
 ## Speed race: first 0.01 in vs Kalshi
 
