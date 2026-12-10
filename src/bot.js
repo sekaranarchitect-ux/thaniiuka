@@ -97,10 +97,14 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
       // Phone alerts (the only messages now): rain started at the airport, then 0.01 in measured. Once each per city per market day.
       const topicNow = process.env.NTFY_TOPIC, al = state.alerts ||= {};
       const started = obs.rain && obs.rain.rainNow, hit = meas && meas.total >= 0.01;
-      const newStart = started && !al[k + "|start"], newHit = hit && !al[k + "|0.01"];
+      const onRadar = obs.radar && obs.radar.ageMin <= 15 && obs.radar.dbzAt >= 30;
+      const newStart = started && !al[k + "|start"], newHit = hit && !al[k + "|0.01"], newRadar = onRadar && !al[k + "|radar"];
       if (newStart) al[k + "|start"] = at;
       if (newHit) al[k + "|0.01"] = at;
-      if (topicNow && state.alertsArmed && (newStart || newHit) && !process.env.ALERTS_DISABLE) {
+      if (newRadar) al[k + "|radar"] = at;
+      const synTxt = synTotal != null ? `Synoptic gauge (${synMode === "1M" ? "1-minute" : "5-minute"}): ${synTotal.toFixed(2)} in so far today.` : "Synoptic gauge: no reading for this airport.";
+      // separate messages, in order: rain observed -> radar -> 0.01 in measured (several can go out in the same minute)
+      if (topicNow && state.alertsArmed && (newStart || newHit || newRadar) && !process.env.ALERTS_DISABLE) {
         const rn = obs.rain || {}, rd = obs.radar;
         const tLoc = t => t ? new Intl.DateTimeFormat("en-US", { timeZone: c.tz, hour: "numeric", minute: "2-digit" }).format(new Date(t)) : "?";
         const price = m.yesAsk != null ? `Kalshi YES ${m.yesAsk}¢ to buy (bid ${m.yesBid ?? "?"}¢), NO ${m.noAsk ?? "?"}¢ to buy.` : "Kalshi price not available.";
@@ -108,26 +112,34 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
         const srcs = [hourlyOnly >= 0.01 ? "hourly report" : null, meas && meas.hf >= 0.01 ? "MADIS 5-min" : null, synTotal >= 0.01 ? `Synoptic ${synMode === "1M" ? "1-min" : "5-min"}` : null].filter(Boolean);
         const left = `${f.hoursLeft.toFixed(1)} h left in the market day (ends 11:59 PM local).`;
         const models = `Forecasts: our model ${f.v2}%, NWS ${f.nws ?? "?"}%, NBM ${f.nbm ?? "?"}%.`;
-        if (newHit) {
-          await notify(topicNow, `✅ 0.01 in measured: ${c.city}`,
+        const hitMsg = async () => notify(topicNow, `✅ 0.01 in measured: ${c.city}`,
             `${meas.total.toFixed(2)} in at ${c.station} so far today, seen by ${srcs.join(" + ") || "our feeds"}${srcs.length === 1 && !srcs[0].startsWith("hourly") ? " (only one source so far; the hourly report confirms at :51–:56)" : ""}.` +
-            `${newStart ? ` Rain started ${tLoc(rn.firstPrecipT)} local.` : ""}\n${price}\nThe official report settles it; a reading of 0.01 in or more means YES.\n${left}`, "max");
-        } else {
+            `${newStart ? ` Rain started ${tLoc(rn.firstPrecipT)} local.` : ""}\n${synTxt}\n${price}\nThe official report settles it; a reading of 0.01 in or more means YES.\n${left}`, "max");
+        if (newStart) {
           const fc = Math.max(f.v2 ?? 0, f.nbm ?? 0), quiet = fc < 30 && !((f.hrrrAmt ?? 0) >= 0.01);
           const noEcho = rd && rd.ageMin <= 15 && !(rd.dbzAt >= 20 || (rd.nearestKm != null && rd.nearestKm <= 5));
           const oc = (obs.onset ? `\nEstimate: ${Math.round((obs.onset.pct + fc) / 2)}% to reach 0.01 in (past seasons ${obs.onset.pct}%, forecasts ${fc}%).` : "") +
             (quiet ? "\n⚠ Forecasts expect little or no more rain (our model and NBM under 30%, HRRR 0.00 in): often ends as a trace." : "") +
             (noEcho ? "\n⚠ Radar shows no rain over the airport: may be a brief sprinkle." : "");
-          await notify(topicNow, `🌧 Rain started: ${c.city}`,
-            `${rn.intensity || ""} ${rn.kind || "precipitation"} reported at ${c.station} at ${tLoc(rn.lastPrecipT)} local (${rn.src}). Nothing measured yet${meas && meas.trace ? " (trace only)" : ""}.${oc}\n${radarTxt}\n${price}\n${models}\n${left}\nRain starting does not guarantee 0.01 in: light drizzle often ends as a trace (settles NO).`, "max");
+          await notify(topicNow, `🌧 Rain observed at airport: ${c.city}`,
+            `${rn.intensity || ""} ${rn.kind || "precipitation"} reported at ${c.station} at ${tLoc(rn.lastPrecipT)} local (${rn.src}). Nothing measured yet${meas && meas.trace ? " (trace only)" : ""}.${oc}\n${radarTxt}\n${synTxt}\n${price}\n${models}\n${left}\nRain starting does not guarantee 0.01 in: light drizzle often ends as a trace (settles NO).`, "max");
         }
+        if (state.alertsArmedRadar && newRadar) {
+          const rd = obs.radar;
+          await notify(topicNow, `📡 Radar: rain over ${c.city} airport`,
+            `${rd.dbzAt} dBZ over ${c.station} on the ${new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", hour: "numeric", minute: "2-digit" }).format(new Date(Date.now() - rd.ageMin * 60e3))} CT radar image (${rd.dbzAt >= 45 ? "heavy" : rd.dbzAt >= 35 ? "moderate" : "light to moderate"}); rain covers ${rd.cover25}% of the area within 25 km.` +
+            `\n${obs.rain && obs.rain.lastPrecipT ? `Airport report: ${obs.rain.intensity} ${obs.rain.kind} ${obs.rain.minsSince} min ago (${obs.rain.src}).` : "No airport report of rain yet."}` +
+            `\n${synTxt}\nKalshi YES ${m.yesAsk ?? "?"}¢ to buy (bid ${m.yesBid ?? "?"}¢), NO ${m.noAsk ?? "?"}¢. Forecasts: our model ${f.v2}%, NWS ${f.nws ?? "?"}%, NBM ${f.nbm ?? "?"}%. ${f.hoursLeft.toFixed(1)} h left.` +
+            `\nRadar can show rain that evaporates before the ground or passes quickly; the gauge decides.`, "max");
+        }
+        if (newHit) await hitMsg();
       }
     }
     seen.push({ m, c, f, meas, isToday, obs });
   }
 
   for (const k of Object.keys(state.race)) if (now - new Date(state.race[k].date + "T12:00:00Z") > 12 * 86400e3) delete state.race[k];
-  if (Object.keys(markets).length) state.alertsArmed = true;
+  if (Object.keys(markets).length) { state.alertsArmed = true; state.alertsArmedRadar = true; }
   // One-off test message (set "test_alert" in config.json to a new id to send another)
   if (cfg.test_alert && state.testAlertSent !== cfg.test_alert && process.env.NTFY_TOPIC) {
     state.testAlertSent = cfg.test_alert;

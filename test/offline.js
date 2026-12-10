@@ -120,7 +120,7 @@ S["Dallas"] = { pop: 3, qpf: 0, ens: 0.05, nbm: 3, yes: [60, 62], day: 0 };
 assert.ok(!sent.some(s => /Rain started|0\.01 in measured/.test(s.title)), "no rain alerts on the first run (cities that already rained are not re-announced)");
 globalThis.WX_NOW = { KOKC: "-RA BR" };            // rain now reported at Oklahoma City
 const before = trades.length; await run({ now: new Date(NOW.getTime() + 600e3), configPath: path.join(tmp, "config.json") });
-const okc = sent.filter(s => /Rain started: Oklahoma City/.test(s.title));
+const okc = sent.filter(s => /Rain observed at airport: Oklahoma City/.test(s.title));
 assert.equal(okc.length, 1, "rain-start alert sent once"); assert.match(okc[0].body, /light rain reported at KOKC/); assert.match(okc[0].body, /Kalshi YES \d+¢/);
 const tr2 = JSON.parse(fs.readFileSync(path.join(tmp, "data", "state.json"), "utf8")).trades;
 const keys = tr2.map(t => t.book + "|" + t.city + "|" + t.market_date);
