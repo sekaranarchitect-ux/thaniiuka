@@ -1,15 +1,15 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 9, 5:57 PM CT. Runs so far: 2806.
+Paper trading only: no real orders. Updated Dec 9, 6:03 PM CT. Runs so far: 2812.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
-| A_careful | 22 | 5 | 2 | 40% | $-3.70 | -7.4% | 17 ($158.54) | $-57.48 |
-| A_careful_exit | 22 | 16 | 10 | 63% | $21.46 | 14.5% | 6 ($60.83) | $-16.88 |
-| B_loose | 44 | 21 | 10 | 48% | $-55.73 | -26.8% | 23 ($219.20) | $-62.07 |
+| A_careful | 22 | 5 | 2 | 40% | $-3.70 | -7.4% | 17 ($158.54) | $-56.92 |
+| A_careful_exit | 22 | 17 | 11 | 65% | $21.93 | 13.9% | 5 ($51.01) | $-17.21 |
+| B_loose | 44 | 21 | 10 | 48% | $-55.73 | -26.8% | 23 ($219.20) | $-63.19 |
 | B_loose_exit | 33 | 27 | 11 | 41% | $-36.78 | -14.2% | 6 ($58.83) | $-0.72 |
 | C_snipe | 8 | 0 | 0 | — | $0.00 | — | 1 ($10.70) | $-10.70 |
-| D_all | 28 | 11 | 5 | 45% | $-4.09 | -45.0% | 17 ($15.04) | $-0.41 |
+| D_all | 28 | 11 | 5 | 45% | $-4.09 | -45.0% | 17 ($15.04) | $-0.45 |
 
 ## Open positions
 
@@ -81,7 +81,6 @@ Paper trading only: no real orders. Updated Dec 9, 5:57 PM CT. Runs so far: 2806
 | A_careful_exit | Chicago | 2026-12-10 | YES | 42¢ | 23 | v2 54%, NWS 64%, ensemble 57%, amount 0.03 in; fair 54¢ vs ask 42¢ |
 | A_careful | Atlanta | 2026-12-10 | NO | 56¢ | 17 | v2 17%, NWS 23%, ensemble ?%, amount 0.00 in; fair 77¢ vs ask 56¢ |
 | A_careful | West Palm Beach | 2026-12-10 | NO | 61.9¢ | 16 | v2 14%, NWS 24%, ensemble ?%, amount 0.00 in; fair 76¢ vs ask 61¢ |
-| A_careful_exit | Atlanta | 2026-12-10 | NO | 56¢ | 17 | v2 17%, NWS 23%, ensemble ?%, amount 0.00 in; fair 77¢ vs ask 56¢ |
 | A_careful_exit | West Palm Beach | 2026-12-10 | NO | 61.9¢ | 16 | v2 14%, NWS 24%, ensemble ?%, amount 0.00 in; fair 76¢ vs ask 61¢ |
 | A_careful | Springfield, MO | 2026-12-10 | NO | 42¢ | 23 | v2 14%, NWS 46%, ensemble ?%, amount 0.00 in; fair 54¢ vs ask 42¢ |
 | A_careful_exit | Springfield, MO | 2026-12-10 | NO | 42¢ | 23 | v2 14%, NWS 46%, ensemble ?%, amount 0.00 in; fair 54¢ vs ask 42¢ |
@@ -90,6 +89,7 @@ Paper trading only: no real orders. Updated Dec 9, 5:57 PM CT. Runs so far: 2806
 
 | Book | City | Day | Side | Price | Official report | Result | Profit |
 |---|---|---|---|---|---|---|---|
+| A_careful_exit | Atlanta | 2026-12-10 | NO | 56¢ | sold early at 62.2¢ | sold | $0.47 |
 | B_loose_exit | Miami | 2026-12-10 | NO | 83¢ | sold early at 89¢ | sold | $0.51 |
 | A_careful_exit | Orlando | 2026-12-10 | YES | 70.3¢ | sold early at 73¢ | sold | $-0.03 |
 | A_careful_exit | St. Louis | 2026-12-10 | YES | 57¢ | sold early at 70¢ | sold | $0.97 |
@@ -114,7 +114,6 @@ Paper trading only: no real orders. Updated Dec 9, 5:57 PM CT. Runs so far: 2806
 | A_careful | Tampa | 2026-12-08 | NO | 38¢ | T in | won | $15.69 |
 | D_all | Tampa | 2026-12-08 | NO | 78¢ | T in | won | $0.20 |
 | B_loose_exit | Tampa | 2026-12-08 | NO | 72¢ | T in | won | $3.45 |
-| B_loose | Tampa | 2026-12-08 | NO | 70¢ | T in | won | $3.99 |
 
 ## Scoreboard: our model vs NWS vs the market
 
@@ -162,8 +161,8 @@ Minutes between an airport reading and the bot receiving it (median across stati
 
 | Feed | Runs | Typical delay | Slow runs (90th percentile) |
 |---|---|---|---|
-| MADIS 5-minute | 566 | 15 min | 18 min |
-| Synoptic (1-minute) | 566 | 3 min | 3 min |
+| MADIS 5-minute | 572 | 15 min | 18 min |
+| Synoptic (1-minute) | 572 | 3 min | 3 min |
 
 ## Speed race: first 0.01 in vs Kalshi
 
