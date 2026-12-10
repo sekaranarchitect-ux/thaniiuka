@@ -1,15 +1,15 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 10, 1:55 AM CT. Runs so far: 3284.
+Paper trading only: no real orders. Updated Dec 10, 2:00 AM CT. Runs so far: 3289.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
-| A_careful | 22 | 8 | 3 | 38% | $-22.10 | -27.6% | 14 ($128.14) | $-46.55 |
-| A_careful_exit | 22 | 20 | 13 | 65% | $25.38 | 13.5% | 2 ($20.72) | $-19.96 |
-| B_loose | 49 | 27 | 14 | 52% | $-69.47 | -26.1% | 22 ($211.64) | $-73.97 |
-| B_loose_exit | 38 | 31 | 15 | 48% | $-32.72 | -11.0% | 7 ($71.39) | $-10.02 |
+| A_careful | 22 | 8 | 3 | 38% | $-22.10 | -27.6% | 14 ($128.14) | $-48.30 |
+| A_careful_exit | 22 | 20 | 13 | 65% | $25.38 | 13.5% | 2 ($20.72) | $-20.72 |
+| B_loose | 50 | 27 | 14 | 52% | $-69.47 | -26.1% | 23 ($212.38) | $-74.36 |
+| B_loose_exit | 39 | 31 | 15 | 48% | $-32.72 | -11.0% | 8 ($72.13) | $-10.14 |
 | C_snipe | 9 | 2 | 1 | 50% | $-10.24 | -50.6% | 0 ($0.00) | $0.00 |
-| D_all | 45 | 22 | 14 | 64% | $-3.62 | -19.4% | 23 ($19.34) | $-1.72 |
+| D_all | 45 | 22 | 14 | 64% | $-3.62 | -19.4% | 23 ($19.34) | $-1.84 |
 
 ## Open positions
 
@@ -83,6 +83,8 @@ Paper trading only: no real orders. Updated Dec 10, 1:55 AM CT. Runs so far: 328
 | B_loose_exit | Orlando | 2026-12-10 | NO | 31¢ | 32 | v2 61%, NWS 68%, ensemble 100%, amount 0.07 in; fair 39¢ vs ask 31¢ |
 | B_loose | Milwaukee | 2026-12-10 | YES | 31¢ | 32 | v2 43%, NWS 56%, ensemble 61%, amount 0.00 in; fair 43¢ vs ask 31¢ |
 | B_loose_exit | Milwaukee | 2026-12-10 | YES | 31¢ | 32 | v2 43%, NWS 56%, ensemble 61%, amount 0.00 in; fair 43¢ vs ask 31¢ |
+| B_loose | Atlanta | 2026-12-10 | NO | 72¢ | 1 | v2 20%, NWS 32%, ensemble 83%, amount 0.00 in; fair 80¢ vs ask 72¢ |
+| B_loose_exit | Atlanta | 2026-12-10 | NO | 72¢ | 1 | v2 20%, NWS 32%, ensemble 83%, amount 0.00 in; fair 80¢ vs ask 72¢ |
 
 ## Last settled trades
 
@@ -160,8 +162,8 @@ Minutes between an airport reading and the bot receiving it (median across stati
 
 | Feed | Runs | Typical delay | Slow runs (90th percentile) |
 |---|---|---|---|
-| MADIS 5-minute | 1044 | 14 min | 18 min |
-| Synoptic (1-minute) | 1044 | 3 min | 3 min |
+| MADIS 5-minute | 1049 | 14 min | 18 min |
+| Synoptic (1-minute) | 1049 | 3 min | 3 min |
 
 ## Speed race: first 0.01 in vs Kalshi
 
