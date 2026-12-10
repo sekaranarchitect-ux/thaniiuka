@@ -1,15 +1,15 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 10, 5:45 AM CT. Runs so far: 3514.
+Paper trading only: no real orders. Updated Dec 10, 5:51 AM CT. Runs so far: 3520.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
-| A_careful | 26 | 11 | 3 | 27% | $-52.31 | -47.4% | 15 ($138.46) | $-23.21 |
-| A_careful_exit | 26 | 21 | 13 | 62% | $15.15 | 7.6% | 5 ($51.02) | $-16.17 |
-| B_loose | 56 | 32 | 17 | 53% | $-82.13 | -26.7% | 24 ($229.27) | $-101.07 |
-| B_loose_exit | 45 | 34 | 17 | 50% | $-33.58 | -10.6% | 11 ($108.74) | $-45.63 |
+| A_careful | 26 | 11 | 3 | 27% | $-52.31 | -47.4% | 15 ($138.46) | $-33.08 |
+| A_careful_exit | 26 | 21 | 13 | 62% | $15.15 | 7.6% | 5 ($51.02) | $-16.24 |
+| B_loose | 56 | 32 | 17 | 53% | $-82.13 | -26.7% | 24 ($229.27) | $-109.23 |
+| B_loose_exit | 45 | 34 | 17 | 50% | $-33.58 | -10.6% | 11 ($108.74) | $-45.61 |
 | C_snipe | 9 | 2 | 1 | 50% | $-10.24 | -50.6% | 0 ($0.00) | $0.00 |
-| D_all | 45 | 28 | 18 | 64% | $-4.13 | -17.1% | 17 ($13.83) | $-1.36 |
+| D_all | 45 | 28 | 18 | 64% | $-4.13 | -17.1% | 17 ($13.83) | $-2.00 |
 
 ## Open positions
 
@@ -164,8 +164,8 @@ Minutes between an airport reading and the bot receiving it (median across stati
 
 | Feed | Runs | Typical delay | Slow runs (90th percentile) |
 |---|---|---|---|
-| MADIS 5-minute | 1274 | 14 min | 18 min |
-| Synoptic (1-minute) | 1274 | 3 min | 3 min |
+| MADIS 5-minute | 1280 | 14 min | 18 min |
+| Synoptic (1-minute) | 1280 | 3 min | 3 min |
 
 ## Speed race: first 0.01 in vs Kalshi
 
@@ -176,6 +176,6 @@ For city-days where the bot was watching before Kalshi's YES bid reached 90¢. N
 | Hourly reports | 4 | 82 | 0 of 4 |
 | MADIS 5-minute | 4 | 82 | 0 of 4 |
 | Synoptic 5-minute | 1 | 27 | 0 of 1 |
-| Synoptic 1-minute | 4 | 147 | 0 of 4 |
+| Synoptic 1-minute | 5 | 68 | 1 of 5 |
 
 Full detail: data/trades.csv. Every Kalshi price the bot saw: data/prices/.
