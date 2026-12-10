@@ -10,7 +10,7 @@ import { decide, feeFor, contractsFor, wins, pnlOf, exitCheck, fillBuy, fillSell
 import { loadState, saveAll, bookStats } from "./ledger.js";
 import { researchSlot, recordCalls, researchTrades, fetchOutcomes } from "./research.js";
 import { synopticLoad, synMeasured, synMode } from "./synoptic.js";
-import { notify } from "./notify.js";
+import { notify, notifyLog } from "./notify.js";
 import { rainState } from "./wx.js";
 import { radarLoad } from "./radar.js";
 import { ensureOnsetTable, onsetChance, dryChance } from "./onset.js";
@@ -260,7 +260,8 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
     status.outcomes = n;
   }
 
-  state.lastStatus = { at: now.toISOString(), ...status };                 // shown in SUMMARY.md (data sources section)
+  state.lastStatus = { at: now.toISOString(), ...status };
+  if (notifyLog.length) state.notifyLog = [...(state.notifyLog || []), ...notifyLog.splice(0)].slice(-20);                 // shown in SUMMARY.md (data sources section)
 
   /* 6. save and tell the phone */
   // keep the price log to one snapshot per half hour (the first run after :00 and :30) so the files stay small
