@@ -1,28 +1,24 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 10, 2:39 AM CT. Runs so far: 3328.
+Paper trading only: no real orders. Updated Dec 10, 2:45 AM CT. Runs so far: 3334.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
-| A_careful | 22 | 10 | 3 | 30% | $-42.08 | -42.0% | 12 ($108.16) | $-37.27 |
-| A_careful_exit | 22 | 20 | 13 | 65% | $25.38 | 13.5% | 2 ($20.72) | $-20.72 |
-| B_loose | 50 | 29 | 14 | 48% | $-89.45 | -31.2% | 21 ($192.40) | $-67.70 |
-| B_loose_exit | 39 | 31 | 15 | 48% | $-32.72 | -11.0% | 8 ($72.13) | $-17.08 |
+| A_careful | 22 | 11 | 3 | 27% | $-52.31 | -47.4% | 11 ($97.93) | $-27.54 |
+| A_careful_exit | 22 | 21 | 13 | 62% | $15.15 | 7.6% | 1 ($10.49) | $-10.49 |
+| B_loose | 50 | 30 | 15 | 50% | $-85.46 | -28.8% | 20 ($182.39) | $-75.41 |
+| B_loose_exit | 39 | 31 | 15 | 48% | $-32.72 | -11.0% | 8 ($72.13) | $-20.28 |
 | C_snipe | 9 | 2 | 1 | 50% | $-10.24 | -50.6% | 0 ($0.00) | $0.00 |
-| D_all | 45 | 25 | 17 | 68% | $-2.25 | -10.6% | 20 ($16.71) | $-4.48 |
+| D_all | 45 | 26 | 17 | 65% | $-3.13 | -14.1% | 19 ($15.83) | $-3.60 |
 
 ## Open positions
 
 | Book | City | Day | Side | Price | Contracts | Why |
 |---|---|---|---|---|---|---|
-| B_loose | New Orleans | 2026-12-09 | YES | 70¢ | 14 | v2 79%, NWS 96%, ensemble 57%, amount 0.32 in; fair 79¢ vs ask 70¢ |
 | B_loose | Atlanta | 2026-12-09 | YES | 86¢ | 1 | v2 95%, NWS 95%, ensemble 93%, amount 0.12 in; fair 95¢ vs ask 86¢ |
-| D_all | New Orleans | 2026-12-09 | NO | 42¢ | 2 | 7 PM research bet: v2 33% vs market 56.5% |
 | D_all | Atlanta | 2026-12-09 | NO | 14¢ | 7 | 7 PM research bet: v2 84% vs market 87% |
 | B_loose | West Palm Beach | 2026-12-09 | NO | 74¢ | 13 | v2 16%, NWS 34%, ensemble 44%, amount 0.05 in; fair 84¢ vs ask 76¢ |
 | B_loose_exit | West Palm Beach | 2026-12-09 | NO | 74¢ | 13 | v2 16%, NWS 34%, ensemble 44%, amount 0.05 in; fair 84¢ vs ask 76¢ |
-| A_careful | New Orleans | 2026-12-09 | NO | 32.9¢ | 29.71 | v2 24%, NWS 44%, ensemble 56%, amount 0.02 in; fair 56¢ vs ask 32¢ |
-| A_careful_exit | New Orleans | 2026-12-09 | NO | 32.9¢ | 29.71 | v2 24%, NWS 44%, ensemble 56%, amount 0.02 in; fair 56¢ vs ask 32¢ |
 | A_careful | Tampa | 2026-12-10 | NO | 13¢ | 76 | v2 71%, NWS 77%, ensemble 100%, amount 0.23 in; fair 23¢ vs ask 13¢ |
 | A_careful_exit | Tampa | 2026-12-10 | NO | 13¢ | 76 | v2 71%, NWS 77%, ensemble 100%, amount 0.23 in; fair 23¢ vs ask 13¢ |
 | B_loose | Washington DC | 2026-12-10 | YES | 44¢ | 22 | v2 74%, NWS 73%, ensemble 74%, amount 0.13 in; fair 74¢ vs ask 44¢ |
@@ -83,6 +79,10 @@ Paper trading only: no real orders. Updated Dec 10, 2:39 AM CT. Runs so far: 332
 
 | Book | City | Day | Side | Price | Official report | Result | Profit |
 |---|---|---|---|---|---|---|---|
+| A_careful_exit | New Orleans | 2026-12-09 | NO | 32.9¢ | 0.20 in | lost | $-10.23 |
+| A_careful | New Orleans | 2026-12-09 | NO | 32.9¢ | 0.20 in | lost | $-10.23 |
+| D_all | New Orleans | 2026-12-09 | NO | 42¢ | 0.20 in | lost | $-0.88 |
+| B_loose | New Orleans | 2026-12-09 | YES | 70¢ | 0.20 in | won | $3.99 |
 | D_all | Austin | 2026-12-09 | NO | 96¢ | T in | won | $0.03 |
 | D_all | Austin | 2026-12-09 | NO | 47¢ | T in | won | $1.02 |
 | D_all | San Antonio | 2026-12-09 | NO | 66¢ | T in | won | $0.32 |
@@ -104,10 +104,6 @@ Paper trading only: no real orders. Updated Dec 10, 2:39 AM CT. Runs so far: 332
 | D_all | Lexington | 2026-12-09 | NO | 69¢ | 0.00 in | won | $0.29 |
 | A_careful | Lexington | 2026-12-09 | NO | 79¢ | 0.00 in | won | $2.38 |
 | D_all | Lexington | 2026-12-09 | NO | 87¢ | 0.00 in | won | $0.12 |
-| B_loose_exit | Lexington | 2026-12-09 | NO | 91¢ | 0.00 in | won | $0.84 |
-| B_loose | Lexington | 2026-12-09 | NO | 91¢ | 0.00 in | won | $0.84 |
-| B_loose_exit | Springfield, MO | 2026-12-10 | NO | 55¢ | sold early at 61¢ | sold | $0.46 |
-| D_all | Indianapolis | 2026-12-09 | NO | 88¢ | 0.00 in | won | $0.11 |
 
 ## Scoreboard: our model vs NWS vs the market
 
@@ -139,15 +135,15 @@ Every city, recorded at 7 PM Central the evening before and 9 AM Central on the 
 
 | Group | Bets | Won | Profit | Return |
 |---|---|---|---|---|
-| All | 25 | 17 | $-2.25 | -10.6% |
-| 7 PM evening before | 13 | 9 | $-0.23 | -2.0% |
+| All | 26 | 17 | $-3.13 | -14.1% |
+| 7 PM evening before | 14 | 9 | $-1.11 | -9.2% |
 | 9 AM same day | 12 | 8 | $-2.02 | -20.2% |
 | Bought YES | 2 | 0 | $-1.93 | -100.0% |
-| Bought NO | 23 | 17 | $-0.32 | -1.7% |
+| Bought NO | 24 | 17 | $-1.20 | -5.9% |
 | Edge under 10 pts | 13 | 9 | $-2.55 | -22.1% |
-| Edge 10+ pts | 12 | 8 | $0.30 | 3.1% |
+| Edge 10+ pts | 13 | 8 | $-0.58 | -5.5% |
 
-Best cities: Orlando $0.66, Lexington $0.41, West Palm Beach $0.27, Indianapolis $0.21, Houston $0.21. Worst: San Antonio $-1.13, Columbus, OH $-1.07, Minneapolis $-0.86, Austin $-0.75, College Station $-0.40.
+Best cities: Orlando $0.66, Lexington $0.41, West Palm Beach $0.27, Indianapolis $0.21, Houston $0.21. Worst: San Antonio $-1.13, Columbus, OH $-1.07, New Orleans $-0.88, Minneapolis $-0.86, Austin $-0.75.
 
 ## Feed delays (last 7 days)
 
@@ -155,8 +151,8 @@ Minutes between an airport reading and the bot receiving it (median across stati
 
 | Feed | Runs | Typical delay | Slow runs (90th percentile) |
 |---|---|---|---|
-| MADIS 5-minute | 1088 | 14 min | 18 min |
-| Synoptic (1-minute) | 1088 | 3 min | 3 min |
+| MADIS 5-minute | 1094 | 14 min | 18 min |
+| Synoptic (1-minute) | 1094 | 3 min | 3 min |
 
 ## Speed race: first 0.01 in vs Kalshi
 
