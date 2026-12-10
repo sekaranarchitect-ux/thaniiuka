@@ -1,0 +1,4362 @@
+{
+"built": "2026-12-10T16:48:37+00:00",
+"source": "Iowa State Mesonet: airport reports (METAR/SPECI) and NWS Daily Climate Reports",
+"seasons": [
+"2023-11-01..2024-03-31",
+"2024-11-01..2025-03-31",
+"2025-11-01..2026-03-31",
+"2026-11-01..2026-12-09"
+],
+"buckets_hours_left": [
+"0-1",
+"1-2",
+"2-4",
+"4-8",
+"8-14",
+"14-24.1"
+],
+"stations": {
+"KDJT": {
+"days": 490,
+"days_from_climate_report": 39,
+"reports": 12769,
+"has_amounts": true,
+"onset": {
+"2-4|light|rain": [
+9,
+3
+],
+"0-1|light|rain": [
+1,
+0
+],
+"14-24|light|rain": [
+40,
+31
+],
+"4-8|heavier|rain": [
+3,
+2
+],
+"1-2|light|rain": [
+4,
+3
+],
+"14-24|heavier|rain": [
+8,
+8
+],
+"8-14|light|rain": [
+21,
+12
+],
+"8-14|heavier|rain": [
+7,
+7
+],
+"1-2|heavier|rain": [
+1,
+1
+],
+"4-8|light|rain": [
+8,
+5
+],
+"1-2|light|drizzle": [
+1,
+0
+],
+"14-24|light|drizzle": [
+1,
+0
+]
+},
+"dry": {
+"14-24": [
+465,
+103
+],
+"8-14": [
+394,
+41
+],
+"4-8": [
+368,
+22
+],
+"2-4": [
+349,
+10
+],
+"1-2": [
+339,
+3
+],
+"0-1": [
+336,
+0
+]
+}
+},
+"KTTN": {
+"days": 493,
+"days_from_climate_report": 493,
+"reports": 14576,
+"has_amounts": true,
+"onset": {
+"2-4|light|rain": [
+9,
+4
+],
+"14-24|light|rain": [
+27,
+19
+],
+"8-14|light|rain": [
+18,
+11
+],
+"14-24|light|snow": [
+38,
+16
+],
+"8-14|light|snow": [
+17,
+9
+],
+"14-24|heavier|rain": [
+4,
+2
+],
+"8-14|heavier|snow": [
+2,
+1
+],
+"4-8|light|snow": [
+10,
+8
+],
+"2-4|light|snow": [
+7,
+5
+],
+"1-2|light|rain": [
+4,
+3
+],
+"4-8|light|rain": [
+7,
+5
+],
+"0-1|light|snow": [
+5,
+2
+],
+"8-14|heavier|rain": [
+2,
+1
+],
+"1-2|light|snow": [
+6,
+4
+],
+"1-2|heavier|rain": [
+1,
+1
+],
+"2-4|heavier|rain": [
+1,
+1
+],
+"0-1|light|rain": [
+2,
+1
+],
+"4-8|heavier|rain": [
+2,
+1
+],
+"14-24|heavier|snow": [
+1,
+0
+],
+"14-24|light|drizzle": [
+2,
+2
+]
+},
+"dry": {
+"14-24": [
+432,
+108
+],
+"8-14": [
+357,
+57
+],
+"4-8": [
+323,
+30
+],
+"2-4": [
+301,
+14
+],
+"1-2": [
+285,
+2
+],
+"0-1": [
+280,
+1
+]
+}
+},
+"KTPA": {
+"days": 493,
+"days_from_climate_report": 493,
+"reports": 13864,
+"has_amounts": true,
+"onset": {
+"8-14|light|rain": [
+13,
+10
+],
+"14-24|light|rain": [
+28,
+22
+],
+"1-2|light|drizzle": [
+1,
+0
+],
+"8-14|heavier|rain": [
+4,
+3
+],
+"2-4|light|rain": [
+4,
+3
+],
+"14-24|heavier|drizzle": [
+1,
+1
+],
+"4-8|light|rain": [
+4,
+4
+]
+},
+"dry": {
+"2-4": [
+373,
+4
+],
+"1-2": [
+369,
+2
+],
+"0-1": [
+368,
+1
+],
+"14-24": [
+472,
+94
+],
+"8-14": [
+416,
+45
+],
+"4-8": [
+389,
+22
+]
+}
+},
+"KSTL": {
+"days": 493,
+"days_from_climate_report": 493,
+"reports": 15054,
+"has_amounts": true,
+"onset": {
+"14-24|light|rain": [
+45,
+33
+],
+"14-24|light|drizzle": [
+18,
+8
+],
+"8-14|light|rain": [
+14,
+11
+],
+"4-8|light|rain": [
+19,
+16
+],
+"2-4|light|rain": [
+13,
+8
+],
+"14-24|heavier|rain": [
+11,
+10
+],
+"14-24|light|snow": [
+38,
+20
+],
+"4-8|light|snow": [
+13,
+6
+],
+"8-14|light|snow": [
+14,
+9
+],
+"2-4|light|snow": [
+12,
+4
+],
+"1-2|light|snow": [
+7,
+4
+],
+"8-14|light|drizzle": [
+5,
+3
+],
+"0-1|light|drizzle": [
+4,
+1
+],
+"1-2|light|rain": [
+7,
+4
+],
+"2-4|heavier|rain": [
+2,
+1
+],
+"0-1|heavier|rain": [
+1,
+0
+],
+"1-2|light|drizzle": [
+5,
+3
+],
+"0-1|light|snow": [
+5,
+2
+],
+"1-2|heavier|drizzle": [
+1,
+1
+],
+"0-1|light|rain": [
+4,
+2
+],
+"4-8|light|drizzle": [
+5,
+4
+],
+"8-14|heavier|rain": [
+1,
+1
+],
+"2-4|light|drizzle": [
+3,
+2
+],
+"14-24|heavier|drizzle": [
+2,
+2
+],
+"8-14|heavier|snow": [
+1,
+1
+],
+"1-2|heavier|rain": [
+1,
+1
+],
+"0-1|heavier|snow": [
+1,
+1
+],
+"4-8|heavier|rain": [
+1,
+1
+],
+"14-24|heavier|snow": [
+1,
+0
+]
+},
+"dry": {
+"4-8": [
+344,
+18
+],
+"2-4": [
+321,
+7
+],
+"1-2": [
+308,
+1
+],
+"0-1": [
+306,
+1
+],
+"14-24": [
+444,
+88
+],
+"8-14": [
+359,
+30
+]
+}
+},
+"KSGF": {
+"days": 492,
+"days_from_climate_report": 492,
+"reports": 14445,
+"has_amounts": true,
+"onset": {
+"4-8|light|rain": [
+6,
+4
+],
+"14-24|light|rain": [
+37,
+28
+],
+"8-14|light|rain": [
+19,
+9
+],
+"2-4|light|rain": [
+8,
+6
+],
+"14-24|heavier|rain": [
+15,
+8
+],
+"8-14|heavier|rain": [
+4,
+2
+],
+"0-1|light|snow": [
+1,
+0
+],
+"14-24|light|snow": [
+18,
+9
+],
+"4-8|light|snow": [
+4,
+2
+],
+"8-14|light|snow": [
+5,
+1
+],
+"0-1|heavier|rain": [
+1,
+0
+],
+"4-8|heavier|rain": [
+2,
+2
+],
+"2-4|light|snow": [
+2,
+1
+],
+"14-24|heavier|snow": [
+1,
+0
+],
+"1-2|light|rain": [
+4,
+3
+],
+"0-1|light|rain": [
+3,
+0
+],
+"2-4|heavier|snow": [
+1,
+1
+]
+},
+"dry": {
+"4-8": [
+370,
+21
+],
+"2-4": [
+353,
+9
+],
+"1-2": [
+345,
+5
+],
+"0-1": [
+341,
+3
+],
+"14-24": [
+446,
+75
+],
+"8-14": [
+391,
+36
+]
+}
+},
+"KSFO": {
+"days": 493,
+"days_from_climate_report": 493,
+"reports": 13432,
+"has_amounts": true,
+"onset": {
+"4-8|light|rain": [
+9,
+6
+],
+"14-24|light|rain": [
+56,
+52
+],
+"2-4|light|rain": [
+6,
+3
+],
+"14-24|light|drizzle": [
+3,
+3
+],
+"8-14|light|drizzle": [
+1,
+1
+],
+"8-14|light|rain": [
+15,
+13
+],
+"1-2|light|rain": [
+3,
+0
+],
+"0-1|light|rain": [
+2,
+0
+],
+"14-24|heavier|rain": [
+1,
+1
+]
+},
+"dry": {
+"4-8": [
+343,
+18
+],
+"2-4": [
+330,
+9
+],
+"1-2": [
+320,
+5
+],
+"0-1": [
+316,
+2
+],
+"14-24": [
+438,
+109
+],
+"8-14": [
+360,
+34
+]
+}
+},
+"KSEA": {
+"days": 493,
+"days_from_climate_report": 491,
+"reports": 15533,
+"has_amounts": true,
+"onset": {
+"14-24|light|rain": [
+121,
+106
+],
+"8-14|light|rain": [
+38,
+29
+],
+"14-24|light|drizzle": [
+8,
+6
+],
+"4-8|light|snow": [
+4,
+2
+],
+"2-4|light|snow": [
+1,
+0
+],
+"1-2|light|snow": [
+2,
+0
+],
+"0-1|light|snow": [
+1,
+0
+],
+"4-8|light|drizzle": [
+3,
+3
+],
+"2-4|light|drizzle": [
+1,
+1
+],
+"4-8|light|rain": [
+16,
+13
+],
+"2-4|light|rain": [
+8,
+3
+],
+"8-14|light|snow": [
+3,
+2
+],
+"0-1|light|rain": [
+6,
+1
+],
+"8-14|light|drizzle": [
+1,
+0
+],
+"14-24|light|snow": [
+8,
+7
+],
+"1-2|light|rain": [
+2,
+2
+]
+},
+"dry": {
+"4-8": [
+206,
+23
+],
+"2-4": [
+178,
+3
+],
+"1-2": [
+173,
+1
+],
+"0-1": [
+171,
+0
+],
+"14-24": [
+388,
+184
+],
+"8-14": [
+242,
+53
+]
+}
+},
+"KSDF": {
+"days": 493,
+"days_from_climate_report": 493,
+"reports": 15345,
+"has_amounts": true,
+"onset": {
+"8-14|light|rain": [
+24,
+18
+],
+"14-24|light|rain": [
+58,
+44
+],
+"14-24|light|drizzle": [
+17,
+6
+],
+"14-24|light|snow": [
+54,
+21
+],
+"8-14|light|snow": [
+26,
+7
+],
+"4-8|light|snow": [
+19,
+6
+],
+"2-4|light|snow": [
+11,
+4
+],
+"2-4|light|rain": [
+10,
+6
+],
+"1-2|light|snow": [
+4,
+0
+],
+"0-1|light|snow": [
+4,
+0
+],
+"14-24|heavier|drizzle": [
+1,
+1
+],
+"8-14|light|drizzle": [
+3,
+2
+],
+"14-24|heavier|rain": [
+8,
+7
+],
+"8-14|heavier|rain": [
+3,
+3
+],
+"1-2|heavier|rain": [
+2,
+2
+],
+"4-8|light|rain": [
+14,
+10
+],
+"0-1|light|rain": [
+4,
+1
+],
+"4-8|light|drizzle": [
+4,
+1
+],
+"1-2|light|rain": [
+5,
+4
+],
+"4-8|heavier|rain": [
+2,
+2
+],
+"1-2|light|drizzle": [
+1,
+0
+],
+"0-1|light|drizzle": [
+1,
+0
+],
+"14-24|heavier|snow": [
+1,
+1
+],
+"2-4|heavier|rain": [
+1,
+1
+],
+"8-14|heavier|snow": [
+1,
+1
+]
+},
+"dry": {
+"2-4": [
+264,
+14
+],
+"1-2": [
+251,
+3
+],
+"0-1": [
+248,
+2
+],
+"14-24": [
+406,
+110
+],
+"8-14": [
+313,
+46
+],
+"4-8": [
+280,
+25
+]
+}
+},
+"KSAT": {
+"days": 493,
+"days_from_climate_report": 493,
+"reports": 13970,
+"has_amounts": true,
+"onset": {
+"14-24|light|rain": [
+76,
+43
+],
+"8-14|light|rain": [
+32,
+14
+],
+"14-24|light|drizzle": [
+24,
+9
+],
+"8-14|light|drizzle": [
+14,
+5
+],
+"0-1|light|rain": [
+8,
+4
+],
+"2-4|light|rain": [
+7,
+3
+],
+"1-2|light|rain": [
+6,
+3
+],
+"4-8|light|drizzle": [
+5,
+3
+],
+"2-4|light|drizzle": [
+2,
+0
+],
+"1-2|light|drizzle": [
+1,
+0
+],
+"0-1|light|drizzle": [
+1,
+0
+],
+"14-24|heavier|rain": [
+4,
+3
+],
+"4-8|light|rain": [
+13,
+8
+],
+"8-14|light|snow": [
+1,
+1
+],
+"4-8|light|snow": [
+1,
+0
+],
+"2-4|light|snow": [
+1,
+0
+],
+"1-2|light|snow": [
+1,
+0
+],
+"0-1|light|snow": [
+1,
+0
+],
+"14-24|light|snow": [
+1,
+1
+],
+"8-14|heavier|rain": [
+1,
+1
+],
+"4-8|heavier|rain": [
+2,
+2
+]
+},
+"dry": {
+"4-8": [
+357,
+9
+],
+"2-4": [
+346,
+5
+],
+"1-2": [
+344,
+4
+],
+"0-1": [
+341,
+1
+],
+"14-24": [
+450,
+57
+],
+"8-14": [
+369,
+14
+]
+}
+},
+"KSAN": {
+"days": 493,
+"days_from_climate_report": 493,
+"reports": 15249,
+"has_amounts": true,
+"onset": {
+"8-14|heavier|rain": [
+2,
+2
+],
+"4-8|heavier|rain": [
+2,
+2
+],
+"14-24|light|rain": [
+43,
+33
+],
+"4-8|light|rain": [
+7,
+5
+],
+"1-2|light|rain": [
+1,
+0
+],
+"2-4|light|rain": [
+6,
+4
+],
+"1-2|heavier|rain": [
+1,
+1
+],
+"0-1|light|rain": [
+1,
+0
+],
+"8-14|light|rain": [
+5,
+5
+],
+"14-24|heavier|rain": [
+1,
+0
+],
+"14-24|light|drizzle": [
+1,
+0
+],
+"4-8|light|drizzle": [
+1,
+0
+]
+},
+"dry": {
+"4-8": [
+400,
+15
+],
+"2-4": [
+385,
+3
+],
+"1-2": [
+381,
+1
+],
+"0-1": [
+380,
+1
+],
+"14-24": [
+466,
+72
+],
+"8-14": [
+405,
+21
+]
+}
+},
+"KPVD": {
+"days": 493,
+"days_from_climate_report": 493,
+"reports": 14527,
+"has_amounts": true,
+"onset": {
+"8-14|light|rain": [
+13,
+12
+],
+"14-24|light|rain": [
+44,
+35
+],
+"2-4|light|rain": [
+12,
+8
+],
+"14-24|light|snow": [
+32,
+18
+],
+"8-14|light|snow": [
+23,
+9
+],
+"4-8|light|rain": [
+11,
+11
+],
+"4-8|light|snow": [
+12,
+6
+],
+"2-4|light|snow": [
+8,
+5
+],
+"1-2|light|snow": [
+5,
+4
+],
+"0-1|light|snow": [
+6,
+2
+],
+"14-24|heavier|rain": [
+4,
+2
+],
+"1-2|light|rain": [
+4,
+2
+],
+"8-14|light|drizzle": [
+2,
+1
+],
+"4-8|light|drizzle": [
+4,
+2
+],
+"2-4|light|drizzle": [
+3,
+1
+],
+"0-1|light|drizzle": [
+2,
+0
+],
+"14-24|light|drizzle": [
+5,
+5
+],
+"8-14|heavier|snow": [
+1,
+0
+],
+"0-1|light|rain": [
+3,
+1
+],
+"1-2|light|drizzle": [
+1,
+0
+]
+},
+"dry": {
+"2-4": [
+286,
+11
+],
+"1-2": [
+274,
+1
+],
+"0-1": [
+270,
+1
+],
+"14-24": [
+422,
+113
+],
+"8-14": [
+344,
+54
+],
+"4-8": [
+307,
+27
+]
+}
+},
+"KPIT": {
+"days": 493,
+"days_from_climate_report": 493,
+"reports": 14248,
+"has_amounts": true,
+"onset": {
+"2-4|light|snow": [
+23,
+9
+],
+"14-24|light|snow": [
+120,
+77
+],
+"14-24|light|rain": [
+71,
+60
+],
+"8-14|light|snow": [
+61,
+37
+],
+"4-8|light|snow": [
+29,
+14
+],
+"14-24|light|drizzle": [
+15,
+10
+],
+"8-14|heavier|snow": [
+7,
+7
+],
+"4-8|light|rain": [
+12,
+8
+],
+"2-4|light|rain": [
+8,
+5
+],
+"14-24|heavier|drizzle": [
+1,
+1
+],
+"1-2|light|rain": [
+5,
+3
+],
+"1-2|light|snow": [
+18,
+10
+],
+"0-1|light|snow": [
+14,
+5
+],
+"8-14|light|rain": [
+33,
+28
+],
+"14-24|heavier|snow": [
+4,
+3
+],
+"14-24|heavier|rain": [
+6,
+6
+],
+"8-14|heavier|rain": [
+4,
+4
+],
+"4-8|heavier|rain": [
+2,
+2
+],
+"0-1|light|rain": [
+6,
+2
+],
+"8-14|light|drizzle": [
+3,
+1
+],
+"4-8|light|drizzle": [
+1,
+1
+],
+"4-8|heavier|snow": [
+1,
+1
+],
+"2-4|heavier|rain": [
+1,
+1
+]
+},
+"dry": {
+"2-4": [
+193,
+7
+],
+"14-24": [
+379,
+140
+],
+"8-14": [
+251,
+46
+],
+"4-8": [
+210,
+18
+],
+"1-2": [
+187,
+2
+],
+"0-1": [
+180,
+0
+]
+}
+},
+"KPHL": {
+"days": 493,
+"days_from_climate_report": 493,
+"reports": 15043,
+"has_amounts": true,
+"onset": {
+"2-4|light|rain": [
+6,
+5
+],
+"8-14|light|rain": [
+23,
+18
+],
+"14-24|light|rain": [
+51,
+41
+],
+"0-1|light|rain": [
+8,
+1
+],
+"8-14|light|snow": [
+16,
+10
+],
+"14-24|light|snow": [
+24,
+18
+],
+"4-8|light|snow": [
+9,
+6
+],
+"2-4|light|snow": [
+5,
+2
+],
+"14-24|light|drizzle": [
+8,
+6
+],
+"1-2|light|rain": [
+7,
+3
+],
+"4-8|light|rain": [
+19,
+11
+],
+"8-14|light|drizzle": [
+1,
+1
+],
+"0-1|heavier|rain": [
+1,
+1
+],
+"2-4|light|drizzle": [
+2,
+1
+],
+"0-1|light|snow": [
+1,
+0
+],
+"1-2|light|snow": [
+3,
+1
+],
+"8-14|heavier|rain": [
+1,
+1
+],
+"4-8|light|drizzle": [
+1,
+0
+],
+"1-2|light|drizzle": [
+1,
+0
+],
+"0-1|light|drizzle": [
+1,
+0
+],
+"14-24|heavier|snow": [
+2,
+2
+]
+},
+"dry": {
+"14-24": [
+428,
+93
+],
+"8-14": [
+368,
+46
+],
+"4-8": [
+336,
+22
+],
+"2-4": [
+311,
+7
+],
+"1-2": [
+304,
+4
+],
+"0-1": [
+297,
+2
+]
+}
+},
+"KMCO": {
+"days": 493,
+"days_from_climate_report": 493,
+"reports": 13478,
+"has_amounts": true,
+"onset": {
+"4-8|light|rain": [
+29,
+18
+],
+"14-24|light|rain": [
+52,
+35
+],
+"8-14|light|rain": [
+38,
+25
+],
+"2-4|light|rain": [
+17,
+11
+],
+"1-2|light|rain": [
+11,
+9
+],
+"14-24|light|drizzle": [
+2,
+0
+],
+"14-24|heavier|rain": [
+9,
+9
+],
+"4-8|heavier|rain": [
+6,
+6
+],
+"8-14|heavier|rain": [
+5,
+4
+],
+"0-1|light|rain": [
+9,
+7
+],
+"8-14|light|drizzle": [
+1,
+1
+],
+"1-2|heavier|rain": [
+2,
+2
+],
+"2-4|heavier|rain": [
+1,
+1
+],
+"0-1|heavier|rain": [
+2,
+2
+]
+},
+"dry": {
+"2-4": [
+362,
+10
+],
+"1-2": [
+354,
+4
+],
+"0-1": [
+351,
+2
+],
+"14-24": [
+470,
+82
+],
+"8-14": [
+414,
+43
+],
+"4-8": [
+381,
+21
+]
+}
+},
+"KOKC": {
+"days": 493,
+"days_from_climate_report": 493,
+"reports": 13678,
+"has_amounts": true,
+"onset": {
+"14-24|light|rain": [
+23,
+17
+],
+"14-24|light|drizzle": [
+26,
+14
+],
+"8-14|light|drizzle": [
+9,
+6
+],
+"14-24|light|snow": [
+11,
+5
+],
+"8-14|light|rain": [
+11,
+8
+],
+"4-8|light|drizzle": [
+5,
+4
+],
+"1-2|light|rain": [
+2,
+1
+],
+"8-14|light|snow": [
+5,
+1
+],
+"4-8|light|rain": [
+6,
+4
+],
+"14-24|heavier|drizzle": [
+2,
+1
+],
+"14-24|heavier|rain": [
+2,
+1
+],
+"2-4|light|drizzle": [
+4,
+2
+],
+"2-4|light|rain": [
+1,
+1
+],
+"1-2|light|drizzle": [
+2,
+0
+],
+"4-8|light|snow": [
+4,
+1
+],
+"2-4|light|snow": [
+3,
+0
+],
+"1-2|light|snow": [
+1,
+0
+],
+"0-1|light|drizzle": [
+2,
+0
+],
+"14-24|heavier|snow": [
+3,
+2
+],
+"4-8|heavier|snow": [
+2,
+1
+],
+"8-14|heavier|snow": [
+1,
+1
+],
+"2-4|heavier|snow": [
+1,
+1
+],
+"1-2|heavier|snow": [
+1,
+1
+],
+"0-1|heavier|snow": [
+1,
+1
+],
+"2-4|heavier|rain": [
+2,
+1
+],
+"4-8|heavier|rain": [
+2,
+2
+],
+"0-1|light|rain": [
+2,
+0
+],
+"8-14|heavier|rain": [
+2,
+2
+]
+},
+"dry": {
+"4-8": [
+394,
+12
+],
+"2-4": [
+376,
+3
+],
+"1-2": [
+370,
+2
+],
+"0-1": [
+372,
+1
+],
+"14-24": [
+460,
+61
+],
+"8-14": [
+409,
+26
+]
+}
+},
+"KNYC": {
+"days": 493,
+"days_from_climate_report": 491,
+"reports": 14229,
+"has_amounts": true,
+"onset": {
+"14-24|light|rain": [
+37,
+32
+],
+"8-14|light|rain": [
+16,
+12
+],
+"8-14|light|snow": [
+8,
+7
+],
+"2-4|light|snow": [
+5,
+4
+],
+"14-24|light|snow": [
+11,
+9
+],
+"4-8|light|snow": [
+6,
+4
+],
+"2-4|heavier|rain": [
+1,
+0
+],
+"4-8|light|rain": [
+9,
+6
+],
+"2-4|light|rain": [
+2,
+1
+],
+"1-2|light|rain": [
+4,
+2
+],
+"0-1|light|rain": [
+1,
+1
+],
+"0-1|light|snow": [
+1,
+1
+],
+"14-24|heavier|rain": [
+1,
+1
+],
+"1-2|light|snow": [
+1,
+1
+],
+"8-14|heavier|snow": [
+1,
+1
+],
+"14-24|heavier|snow": [
+1,
+1
+]
+},
+"dry": {
+"2-4": [
+322,
+14
+],
+"1-2": [
+304,
+2
+],
+"0-1": [
+304,
+0
+],
+"14-24": [
+440,
+120
+],
+"8-14": [
+373,
+58
+],
+"4-8": [
+342,
+32
+]
+}
+},
+"KMSY": {
+"days": 493,
+"days_from_climate_report": 478,
+"reports": 14566,
+"has_amounts": true,
+"onset": {
+"8-14|light|rain": [
+28,
+20
+],
+"14-24|light|rain": [
+43,
+38
+],
+"14-24|light|drizzle": [
+3,
+0
+],
+"4-8|light|rain": [
+12,
+10
+],
+"2-4|light|rain": [
+4,
+1
+],
+"14-24|heavier|rain": [
+14,
+12
+],
+"8-14|heavier|rain": [
+6,
+6
+],
+"14-24|light|snow": [
+2,
+2
+],
+"1-2|light|rain": [
+3,
+2
+],
+"8-14|light|drizzle": [
+3,
+2
+],
+"4-8|heavier|rain": [
+3,
+3
+],
+"4-8|light|drizzle": [
+4,
+4
+],
+"1-2|light|drizzle": [
+1,
+1
+],
+"2-4|light|snow": [
+1,
+0
+],
+"1-2|light|snow": [
+1,
+0
+],
+"0-1|light|snow": [
+1,
+0
+],
+"0-1|light|rain": [
+4,
+1
+]
+},
+"dry": {
+"4-8": [
+354,
+22
+],
+"2-4": [
+338,
+11
+],
+"1-2": [
+328,
+4
+],
+"0-1": [
+323,
+1
+],
+"14-24": [
+458,
+111
+],
+"8-14": [
+391,
+54
+]
+}
+},
+"KMKE": {
+"days": 493,
+"days_from_climate_report": 493,
+"reports": 14852,
+"has_amounts": true,
+"onset": {
+"4-8|light|rain": [
+4,
+4
+],
+"0-1|light|rain": [
+5,
+2
+],
+"14-24|light|rain": [
+28,
+25
+],
+"14-24|light|snow": [
+84,
+47
+],
+"1-2|light|rain": [
+1,
+0
+],
+"8-14|light|rain": [
+14,
+13
+],
+"8-14|light|drizzle": [
+6,
+3
+],
+"14-24|light|drizzle": [
+17,
+13
+],
+"2-4|light|rain": [
+4,
+4
+],
+"1-2|light|drizzle": [
+5,
+2
+],
+"0-1|light|drizzle": [
+4,
+1
+],
+"8-14|light|snow": [
+32,
+21
+],
+"2-4|light|drizzle": [
+7,
+1
+],
+"0-1|light|snow": [
+7,
+2
+],
+"14-24|heavier|snow": [
+5,
+4
+],
+"2-4|light|snow": [
+13,
+8
+],
+"1-2|light|snow": [
+13,
+8
+],
+"4-8|light|snow": [
+18,
+10
+],
+"4-8|heavier|rain": [
+1,
+1
+],
+"4-8|light|drizzle": [
+5,
+4
+],
+"8-14|heavier|rain": [
+2,
+2
+],
+"8-14|heavier|snow": [
+2,
+1
+]
+},
+"dry": {
+"14-24": [
+409,
+113
+],
+"8-14": [
+325,
+56
+],
+"4-8": [
+295,
+32
+],
+"2-4": [
+272,
+17
+],
+"1-2": [
+252,
+6
+],
+"0-1": [
+245,
+3
+]
+}
+},
+"KMSP": {
+"days": 493,
+"days_from_climate_report": 488,
+"reports": 14898,
+"has_amounts": true,
+"onset": {
+"14-24|light|rain": [
+19,
+15
+],
+"2-4|light|rain": [
+2,
+2
+],
+"8-14|light|snow": [
+45,
+21
+],
+"4-8|light|snow": [
+29,
+10
+],
+"2-4|light|snow": [
+18,
+4
+],
+"14-24|light|snow": [
+74,
+38
+],
+"4-8|light|rain": [
+6,
+5
+],
+"14-24|light|drizzle": [
+17,
+7
+],
+"1-2|light|rain": [
+3,
+2
+],
+"0-1|light|rain": [
+3,
+0
+],
+"4-8|light|drizzle": [
+4,
+2
+],
+"1-2|light|snow": [
+14,
+2
+],
+"0-1|light|snow": [
+12,
+2
+],
+"4-8|heavier|snow": [
+1,
+0
+],
+"8-14|light|rain": [
+8,
+7
+],
+"8-14|heavier|rain": [
+1,
+1
+],
+"8-14|light|drizzle": [
+4,
+3
+],
+"1-2|light|drizzle": [
+7,
+1
+],
+"0-1|light|drizzle": [
+6,
+0
+],
+"8-14|heavier|snow": [
+3,
+1
+],
+"14-24|heavier|snow": [
+2,
+0
+],
+"2-4|light|drizzle": [
+2,
+1
+]
+},
+"dry": {
+"4-8": [
+321,
+14
+],
+"2-4": [
+308,
+10
+],
+"1-2": [
+294,
+4
+],
+"0-1": [
+290,
+3
+],
+"14-24": [
+433,
+75
+],
+"8-14": [
+352,
+34
+]
+}
+},
+"KMIA": {
+"days": 493,
+"days_from_climate_report": 493,
+"reports": 13033,
+"has_amounts": true,
+"onset": {
+"0-1|light|rain": [
+5,
+1
+],
+"4-8|light|rain": [
+12,
+7
+],
+"14-24|light|rain": [
+36,
+23
+],
+"8-14|light|rain": [
+24,
+17
+],
+"1-2|light|rain": [
+3,
+0
+],
+"2-4|light|rain": [
+10,
+4
+],
+"14-24|heavier|rain": [
+4,
+4
+],
+"14-24|light|drizzle": [
+4,
+2
+],
+"8-14|light|drizzle": [
+1,
+0
+],
+"8-14|heavier|rain": [
+3,
+3
+]
+},
+"dry": {
+"2-4": [
+358,
+8
+],
+"1-2": [
+349,
+4
+],
+"0-1": [
+344,
+1
+],
+"14-24": [
+463,
+86
+],
+"8-14": [
+402,
+41
+],
+"4-8": [
+368,
+14
+]
+}
+},
+"KLAS": {
+"days": 493,
+"days_from_climate_report": 493,
+"reports": 12096,
+"has_amounts": true,
+"onset": {
+"14-24|light|rain": [
+25,
+21
+],
+"4-8|light|rain": [
+7,
+5
+],
+"14-24|light|drizzle": [
+1,
+0
+],
+"8-14|light|rain": [
+10,
+6
+],
+"14-24|heavier|rain": [
+1,
+1
+],
+"2-4|light|rain": [
+3,
+1
+],
+"1-2|light|rain": [
+2,
+0
+],
+"8-14|heavier|rain": [
+1,
+1
+],
+"0-1|light|rain": [
+2,
+0
+]
+},
+"dry": {
+"4-8": [
+449,
+7
+],
+"2-4": [
+442,
+3
+],
+"1-2": [
+437,
+1
+],
+"0-1": [
+435,
+0
+],
+"14-24": [
+481,
+33
+],
+"8-14": [
+455,
+11
+]
+}
+},
+"KLEX": {
+"days": 490,
+"days_from_climate_report": 490,
+"reports": 15282,
+"has_amounts": true,
+"onset": {
+"0-1|light|rain": [
+5,
+2
+],
+"14-24|light|rain": [
+56,
+42
+],
+"8-14|light|rain": [
+16,
+14
+],
+"4-8|light|rain": [
+11,
+10
+],
+"4-8|heavier|rain": [
+1,
+1
+],
+"14-24|light|snow": [
+31,
+17
+],
+"14-24|heavier|rain": [
+13,
+11
+],
+"4-8|light|snow": [
+7,
+5
+],
+"2-4|light|snow": [
+4,
+4
+],
+"2-4|light|rain": [
+11,
+7
+],
+"1-2|light|rain": [
+6,
+4
+],
+"1-2|heavier|rain": [
+2,
+2
+],
+"8-14|light|snow": [
+9,
+6
+],
+"8-14|heavier|snow": [
+1,
+1
+],
+"8-14|heavier|rain": [
+2,
+2
+],
+"2-4|heavier|rain": [
+1,
+1
+],
+"0-1|heavier|rain": [
+1,
+1
+],
+"1-2|light|snow": [
+2,
+1
+],
+"14-24|heavier|snow": [
+1,
+0
+],
+"0-1|light|snow": [
+1,
+0
+]
+},
+"dry": {
+"2-4": [
+279,
+13
+],
+"1-2": [
+267,
+5
+],
+"0-1": [
+261,
+2
+],
+"14-24": [
+427,
+136
+],
+"8-14": [
+327,
+57
+],
+"4-8": [
+298,
+31
+]
+}
+},
+"KLAX": {
+"days": 493,
+"days_from_climate_report": 493,
+"reports": 14135,
+"has_amounts": true,
+"onset": {
+"8-14|light|rain": [
+13,
+10
+],
+"14-24|light|drizzle": [
+2,
+1
+],
+"2-4|light|rain": [
+6,
+2
+],
+"1-2|light|rain": [
+4,
+2
+],
+"0-1|light|rain": [
+1,
+0
+],
+"14-24|light|rain": [
+32,
+28
+],
+"4-8|light|rain": [
+3,
+2
+],
+"0-1|light|drizzle": [
+1,
+0
+],
+"14-24|heavier|rain": [
+2,
+2
+]
+},
+"dry": {
+"4-8": [
+408,
+12
+],
+"2-4": [
+401,
+7
+],
+"1-2": [
+394,
+4
+],
+"0-1": [
+391,
+1
+],
+"14-24": [
+459,
+59
+],
+"8-14": [
+420,
+25
+]
+}
+},
+"KIND": {
+"days": 493,
+"days_from_climate_report": 492,
+"reports": 15351,
+"has_amounts": true,
+"onset": {
+"14-24|light|rain": [
+59,
+51
+],
+"4-8|light|rain": [
+15,
+11
+],
+"2-4|light|rain": [
+10,
+8
+],
+"14-24|light|snow": [
+64,
+29
+],
+"8-14|light|snow": [
+38,
+13
+],
+"8-14|light|drizzle": [
+10,
+4
+],
+"8-14|light|rain": [
+24,
+20
+],
+"4-8|light|drizzle": [
+2,
+2
+],
+"4-8|light|snow": [
+20,
+8
+],
+"2-4|light|snow": [
+8,
+4
+],
+"14-24|light|drizzle": [
+27,
+13
+],
+"1-2|light|snow": [
+10,
+5
+],
+"0-1|light|snow": [
+3,
+0
+],
+"8-14|heavier|rain": [
+3,
+3
+],
+"14-24|heavier|rain": [
+5,
+5
+],
+"2-4|light|drizzle": [
+1,
+0
+],
+"4-8|heavier|rain": [
+1,
+1
+],
+"1-2|light|rain": [
+2,
+1
+],
+"0-1|light|rain": [
+2,
+0
+],
+"8-14|heavier|snow": [
+1,
+0
+],
+"14-24|heavier|snow": [
+2,
+1
+]
+},
+"dry": {
+"2-4": [
+261,
+10
+],
+"1-2": [
+250,
+2
+],
+"0-1": [
+248,
+1
+],
+"14-24": [
+420,
+116
+],
+"8-14": [
+306,
+43
+],
+"4-8": [
+273,
+19
+]
+}
+},
+"KHOU": {
+"days": 493,
+"days_from_climate_report": 492,
+"reports": 14544,
+"has_amounts": true,
+"onset": {
+"8-14|light|rain": [
+22,
+13
+],
+"14-24|light|drizzle": [
+6,
+5
+],
+"14-24|light|rain": [
+50,
+37
+],
+"4-8|light|rain": [
+7,
+5
+],
+"14-24|heavier|rain": [
+3,
+3
+],
+"4-8|heavier|rain": [
+2,
+1
+],
+"2-4|light|rain": [
+5,
+1
+],
+"1-2|light|rain": [
+3,
+1
+],
+"4-8|light|snow": [
+1,
+0
+],
+"2-4|light|snow": [
+1,
+0
+],
+"1-2|light|snow": [
+1,
+0
+],
+"0-1|light|rain": [
+1,
+0
+],
+"0-1|light|snow": [
+1,
+0
+],
+"14-24|light|snow": [
+1,
+1
+],
+"14-24|heavier|snow": [
+1,
+1
+],
+"1-2|light|drizzle": [
+3,
+0
+],
+"0-1|light|drizzle": [
+3,
+0
+],
+"8-14|heavier|rain": [
+1,
+1
+],
+"8-14|light|drizzle": [
+1,
+1
+],
+"4-8|light|drizzle": [
+1,
+1
+]
+},
+"dry": {
+"4-8": [
+363,
+15
+],
+"2-4": [
+350,
+7
+],
+"1-2": [
+342,
+3
+],
+"0-1": [
+341,
+3
+],
+"14-24": [
+459,
+93
+],
+"8-14": [
+384,
+30
+]
+}
+},
+"KEWR": {
+"days": 493,
+"days_from_climate_report": 493,
+"reports": 13346,
+"has_amounts": true,
+"onset": {
+"1-2|light|rain": [
+6,
+1
+],
+"14-24|light|rain": [
+49,
+33
+],
+"8-14|light|rain": [
+23,
+16
+],
+"8-14|light|snow": [
+15,
+7
+],
+"14-24|light|drizzle": [
+11,
+6
+],
+"2-4|light|snow": [
+9,
+5
+],
+"14-24|light|snow": [
+26,
+16
+],
+"8-14|light|drizzle": [
+3,
+3
+],
+"2-4|light|rain": [
+10,
+7
+],
+"0-1|light|snow": [
+5,
+1
+],
+"4-8|light|snow": [
+12,
+5
+],
+"1-2|light|snow": [
+7,
+2
+],
+"4-8|light|rain": [
+17,
+13
+],
+"1-2|light|drizzle": [
+3,
+0
+],
+"0-1|light|rain": [
+4,
+2
+],
+"4-8|light|drizzle": [
+3,
+2
+],
+"0-1|light|drizzle": [
+1,
+0
+],
+"4-8|heavier|rain": [
+1,
+1
+],
+"14-24|heavier|snow": [
+1,
+1
+],
+"2-4|light|drizzle": [
+2,
+1
+],
+"2-4|heavier|rain": [
+1,
+1
+]
+},
+"dry": {
+"2-4": [
+291,
+5
+],
+"14-24": [
+423,
+98
+],
+"8-14": [
+356,
+51
+],
+"4-8": [
+318,
+24
+],
+"1-2": [
+281,
+1
+],
+"0-1": [
+275,
+0
+]
+}
+},
+"KDTW": {
+"days": 493,
+"days_from_climate_report": 488,
+"reports": 16187,
+"has_amounts": true,
+"onset": {
+"2-4|light|snow": [
+38,
+13
+],
+"1-2|light|snow": [
+25,
+8
+],
+"0-1|light|snow": [
+18,
+2
+],
+"14-24|light|rain": [
+61,
+49
+],
+"8-14|light|rain": [
+30,
+20
+],
+"14-24|light|drizzle": [
+24,
+13
+],
+"1-2|light|rain": [
+8,
+1
+],
+"8-14|light|drizzle": [
+10,
+7
+],
+"4-8|light|drizzle": [
+6,
+4
+],
+"4-8|light|rain": [
+13,
+6
+],
+"8-14|light|snow": [
+75,
+31
+],
+"8-14|heavier|snow": [
+10,
+9
+],
+"4-8|light|snow": [
+49,
+16
+],
+"14-24|light|snow": [
+124,
+51
+],
+"2-4|light|rain": [
+10,
+4
+],
+"0-1|light|drizzle": [
+3,
+2
+],
+"14-24|heavier|drizzle": [
+2,
+2
+],
+"8-14|heavier|rain": [
+2,
+2
+],
+"0-1|light|rain": [
+9,
+0
+],
+"14-24|heavier|snow": [
+21,
+13
+],
+"0-1|heavier|rain": [
+1,
+0
+],
+"4-8|heavier|rain": [
+1,
+1
+],
+"14-24|heavier|rain": [
+8,
+8
+],
+"2-4|heavier|snow": [
+3,
+1
+],
+"1-2|heavier|snow": [
+3,
+2
+],
+"4-8|heavier|snow": [
+3,
+2
+],
+"0-1|heavier|snow": [
+1,
+0
+]
+},
+"dry": {
+"14-24": [
+390,
+116
+],
+"8-14": [
+254,
+35
+],
+"4-8": [
+212,
+11
+],
+"2-4": [
+195,
+6
+],
+"1-2": [
+185,
+1
+],
+"0-1": [
+182,
+0
+]
+}
+},
+"KDEN": {
+"days": 493,
+"days_from_climate_report": 493,
+"reports": 13616,
+"has_amounts": true,
+"onset": {
+"14-24|light|rain": [
+7,
+5
+],
+"8-14|light|rain": [
+6,
+2
+],
+"8-14|light|snow": [
+16,
+10
+],
+"4-8|light|snow": [
+19,
+14
+],
+"2-4|light|snow": [
+19,
+9
+],
+"14-24|light|snow": [
+60,
+40
+],
+"2-4|light|rain": [
+5,
+2
+],
+"1-2|light|snow": [
+13,
+3
+],
+"0-1|light|snow": [
+13,
+3
+],
+"14-24|heavier|snow": [
+4,
+3
+],
+"4-8|light|rain": [
+7,
+6
+],
+"4-8|heavier|rain": [
+1,
+1
+],
+"1-2|light|rain": [
+1,
+0
+],
+"0-1|light|rain": [
+1,
+1
+],
+"8-14|heavier|snow": [
+1,
+1
+],
+"8-14|heavier|rain": [
+1,
+0
+]
+},
+"dry": {
+"4-8": [
+402,
+19
+],
+"2-4": [
+377,
+5
+],
+"1-2": [
+369,
+3
+],
+"0-1": [
+367,
+1
+],
+"14-24": [
+450,
+55
+],
+"8-14": [
+410,
+27
+]
+}
+},
+"KDCA": {
+"days": 493,
+"days_from_climate_report": 492,
+"reports": 14303,
+"has_amounts": true,
+"onset": {
+"4-8|light|rain": [
+19,
+14
+],
+"14-24|light|rain": [
+50,
+40
+],
+"1-2|light|rain": [
+7,
+5
+],
+"8-14|light|drizzle": [
+7,
+5
+],
+"8-14|light|rain": [
+22,
+18
+],
+"2-4|light|rain": [
+4,
+4
+],
+"8-14|light|snow": [
+19,
+12
+],
+"14-24|heavier|rain": [
+2,
+2
+],
+"14-24|light|drizzle": [
+15,
+9
+],
+"14-24|light|snow": [
+27,
+20
+],
+"4-8|light|drizzle": [
+1,
+1
+],
+"0-1|light|rain": [
+6,
+3
+],
+"8-14|heavier|snow": [
+1,
+1
+],
+"1-2|light|snow": [
+2,
+0
+],
+"0-1|light|snow": [
+3,
+1
+],
+"4-8|light|snow": [
+2,
+1
+],
+"14-24|heavier|snow": [
+2,
+2
+],
+"8-14|heavier|rain": [
+1,
+1
+],
+"0-1|heavier|rain": [
+1,
+1
+],
+"4-8|heavier|rain": [
+2,
+2
+],
+"0-1|light|drizzle": [
+1,
+0
+],
+"14-24|heavier|drizzle": [
+1,
+0
+]
+},
+"dry": {
+"2-4": [
+324,
+12
+],
+"1-2": [
+311,
+3
+],
+"0-1": [
+304,
+0
+],
+"14-24": [
+443,
+106
+],
+"8-14": [
+365,
+46
+],
+"4-8": [
+337,
+25
+]
+}
+},
+"KDFW": {
+"days": 493,
+"days_from_climate_report": 493,
+"reports": 13527,
+"has_amounts": true,
+"onset": {
+"14-24|light|rain": [
+40,
+34
+],
+"14-24|light|drizzle": [
+26,
+15
+],
+"2-4|light|drizzle": [
+1,
+0
+],
+"1-2|light|drizzle": [
+2,
+0
+],
+"8-14|light|rain": [
+18,
+13
+],
+"4-8|light|rain": [
+11,
+9
+],
+"14-24|heavier|rain": [
+9,
+9
+],
+"8-14|light|drizzle": [
+5,
+4
+],
+"4-8|light|drizzle": [
+2,
+1
+],
+"2-4|light|rain": [
+5,
+5
+],
+"4-8|light|snow": [
+1,
+0
+],
+"2-4|light|snow": [
+1,
+0
+],
+"1-2|light|snow": [
+1,
+0
+],
+"0-1|light|snow": [
+1,
+0
+],
+"14-24|light|snow": [
+6,
+4
+],
+"8-14|heavier|rain": [
+4,
+3
+],
+"4-8|heavier|rain": [
+1,
+1
+],
+"0-1|light|rain": [
+2,
+1
+],
+"8-14|light|snow": [
+1,
+0
+]
+},
+"dry": {
+"4-8": [
+384,
+18
+],
+"2-4": [
+366,
+7
+],
+"1-2": [
+363,
+5
+],
+"0-1": [
+358,
+3
+],
+"14-24": [
+464,
+81
+],
+"8-14": [
+397,
+30
+]
+}
+},
+"KCMH": {
+"days": 493,
+"days_from_climate_report": 493,
+"reports": 14366,
+"has_amounts": true,
+"onset": {
+"14-24|light|rain": [
+41,
+34
+],
+"2-4|light|rain": [
+9,
+5
+],
+"8-14|light|drizzle": [
+6,
+4
+],
+"8-14|light|rain": [
+18,
+17
+],
+"8-14|light|snow": [
+35,
+10
+],
+"14-24|light|snow": [
+74,
+38
+],
+"1-2|light|snow": [
+10,
+3
+],
+"4-8|light|rain": [
+11,
+8
+],
+"2-4|light|drizzle": [
+2,
+0
+],
+"0-1|light|snow": [
+14,
+2
+],
+"14-24|light|drizzle": [
+15,
+11
+],
+"4-8|light|snow": [
+27,
+9
+],
+"0-1|light|rain": [
+6,
+0
+],
+"14-24|heavier|rain": [
+7,
+7
+],
+"8-14|heavier|rain": [
+3,
+3
+],
+"2-4|light|snow": [
+17,
+5
+],
+"1-2|light|rain": [
+3,
+1
+],
+"1-2|light|drizzle": [
+1,
+0
+],
+"8-14|heavier|snow": [
+1,
+0
+],
+"14-24|heavier|snow": [
+1,
+0
+],
+"2-4|heavier|rain": [
+2,
+2
+],
+"1-2|heavier|rain": [
+1,
+1
+]
+},
+"dry": {
+"2-4": [
+245,
+4
+],
+"1-2": [
+236,
+1
+],
+"0-1": [
+226,
+0
+],
+"14-24": [
+408,
+123
+],
+"8-14": [
+300,
+43
+],
+"4-8": [
+260,
+14
+]
+}
+},
+"KCLL": {
+"days": 493,
+"days_from_climate_report": 493,
+"reports": 15112,
+"has_amounts": true,
+"onset": {
+"8-14|light|rain": [
+24,
+11
+],
+"4-8|light|rain": [
+17,
+7
+],
+"14-24|light|rain": [
+58,
+38
+],
+"2-4|light|rain": [
+14,
+8
+],
+"1-2|light|rain": [
+4,
+0
+],
+"0-1|light|rain": [
+5,
+0
+],
+"14-24|light|snow": [
+4,
+0
+],
+"14-24|heavier|rain": [
+7,
+4
+],
+"8-14|light|snow": [
+1,
+0
+],
+"8-14|heavier|rain": [
+1,
+0
+],
+"2-4|heavier|rain": [
+3,
+1
+],
+"4-8|heavier|rain": [
+3,
+0
+],
+"2-4|light|snow": [
+1,
+0
+],
+"1-2|light|snow": [
+1,
+0
+],
+"0-1|light|snow": [
+1,
+0
+],
+"0-1|heavier|rain": [
+1,
+1
+]
+},
+"dry": {
+"4-8": [
+367,
+14
+],
+"2-4": [
+345,
+7
+],
+"1-2": [
+340,
+3
+],
+"0-1": [
+337,
+2
+],
+"14-24": [
+455,
+78
+],
+"8-14": [
+388,
+30
+]
+}
+},
+"KCLE": {
+"days": 493,
+"days_from_climate_report": 493,
+"reports": 15317,
+"has_amounts": true,
+"onset": {
+"2-4|light|snow": [
+16,
+6
+],
+"14-24|light|snow": [
+107,
+65
+],
+"14-24|heavier|snow": [
+10,
+9
+],
+"14-24|light|rain": [
+54,
+41
+],
+"8-14|light|rain": [
+19,
+15
+],
+"14-24|light|drizzle": [
+16,
+11
+],
+"8-14|light|snow": [
+50,
+23
+],
+"4-8|light|snow": [
+29,
+14
+],
+"1-2|light|snow": [
+14,
+3
+],
+"1-2|light|rain": [
+4,
+1
+],
+"2-4|light|rain": [
+8,
+5
+],
+"0-1|light|rain": [
+2,
+0
+],
+"2-4|light|drizzle": [
+3,
+2
+],
+"1-2|light|drizzle": [
+2,
+1
+],
+"4-8|light|drizzle": [
+4,
+3
+],
+"0-1|light|snow": [
+17,
+2
+],
+"4-8|light|rain": [
+9,
+7
+],
+"8-14|heavier|rain": [
+1,
+1
+],
+"8-14|heavier|snow": [
+8,
+6
+],
+"14-24|heavier|rain": [
+3,
+3
+],
+"8-14|light|drizzle": [
+5,
+2
+],
+"4-8|heavier|rain": [
+2,
+2
+],
+"4-8|heavier|snow": [
+2,
+2
+]
+},
+"dry": {
+"14-24": [
+381,
+141
+],
+"8-14": [
+258,
+48
+],
+"4-8": [
+215,
+16
+],
+"2-4": [
+201,
+7
+],
+"1-2": [
+190,
+3
+],
+"0-1": [
+182,
+0
+]
+}
+},
+"KORD": {
+"days": 493,
+"days_from_climate_report": 493,
+"reports": 15305,
+"has_amounts": true,
+"onset": {
+"4-8|light|snow": [
+19,
+12
+],
+"2-4|light|snow": [
+10,
+3
+],
+"4-8|light|rain": [
+15,
+10
+],
+"14-24|light|drizzle": [
+32,
+19
+],
+"14-24|light|rain": [
+38,
+32
+],
+"0-1|light|rain": [
+2,
+1
+],
+"4-8|light|drizzle": [
+10,
+5
+],
+"14-24|light|snow": [
+70,
+34
+],
+"14-24|heavier|snow": [
+7,
+4
+],
+"8-14|light|snow": [
+38,
+17
+],
+"1-2|light|drizzle": [
+4,
+2
+],
+"0-1|light|drizzle": [
+5,
+0
+],
+"0-1|light|snow": [
+13,
+3
+],
+"2-4|light|drizzle": [
+8,
+4
+],
+"1-2|heavier|drizzle": [
+1,
+0
+],
+"8-14|light|rain": [
+14,
+12
+],
+"8-14|light|drizzle": [
+7,
+4
+],
+"1-2|light|snow": [
+14,
+3
+],
+"2-4|heavier|snow": [
+1,
+1
+],
+"4-8|heavier|rain": [
+2,
+2
+],
+"14-24|heavier|drizzle": [
+1,
+1
+],
+"2-4|light|rain": [
+1,
+1
+],
+"14-24|heavier|rain": [
+3,
+3
+],
+"2-4|heavier|rain": [
+1,
+1
+]
+},
+"dry": {
+"14-24": [
+419,
+106
+],
+"8-14": [
+325,
+49
+],
+"4-8": [
+293,
+26
+],
+"2-4": [
+269,
+12
+],
+"1-2": [
+254,
+5
+],
+"0-1": [
+246,
+3
+]
+}
+},
+"KBOS": {
+"days": 493,
+"days_from_climate_report": 493,
+"reports": 14087,
+"has_amounts": true,
+"onset": {
+"14-24|light|snow": [
+43,
+26
+],
+"14-24|light|rain": [
+35,
+27
+],
+"0-1|light|rain": [
+4,
+2
+],
+"4-8|light|rain": [
+25,
+21
+],
+"8-14|light|drizzle": [
+2,
+2
+],
+"4-8|light|drizzle": [
+4,
+1
+],
+"14-24|light|drizzle": [
+9,
+8
+],
+"2-4|light|snow": [
+13,
+9
+],
+"8-14|light|snow": [
+15,
+9
+],
+"4-8|light|snow": [
+9,
+4
+],
+"1-2|light|snow": [
+11,
+7
+],
+"0-1|light|snow": [
+10,
+3
+],
+"2-4|light|rain": [
+9,
+8
+],
+"1-2|light|rain": [
+1,
+1
+],
+"8-14|light|rain": [
+13,
+9
+],
+"2-4|light|drizzle": [
+1,
+0
+],
+"1-2|light|drizzle": [
+1,
+0
+],
+"0-1|light|drizzle": [
+1,
+0
+],
+"14-24|heavier|snow": [
+1,
+0
+]
+},
+"dry": {
+"2-4": [
+284,
+13
+],
+"1-2": [
+268,
+2
+],
+"0-1": [
+260,
+1
+],
+"14-24": [
+411,
+108
+],
+"8-14": [
+338,
+57
+],
+"4-8": [
+315,
+38
+]
+}
+},
+"KAUS": {
+"days": 493,
+"days_from_climate_report": 493,
+"reports": 13617,
+"has_amounts": true,
+"onset": {
+"8-14|light|rain": [
+29,
+19
+],
+"14-24|light|rain": [
+42,
+24
+],
+"0-1|light|rain": [
+4,
+0
+],
+"8-14|light|drizzle": [
+11,
+7
+],
+"1-2|light|rain": [
+2,
+0
+],
+"14-24|light|drizzle": [
+30,
+11
+],
+"14-24|heavier|rain": [
+4,
+4
+],
+"4-8|light|rain": [
+11,
+6
+],
+"14-24|light|snow": [
+3,
+1
+],
+"2-4|light|snow": [
+2,
+0
+],
+"2-4|light|drizzle": [
+6,
+3
+],
+"1-2|light|drizzle": [
+2,
+0
+],
+"1-2|light|snow": [
+2,
+0
+],
+"0-1|light|drizzle": [
+2,
+0
+],
+"0-1|light|snow": [
+2,
+0
+],
+"2-4|light|rain": [
+3,
+3
+],
+"8-14|heavier|rain": [
+1,
+1
+],
+"4-8|light|drizzle": [
+2,
+1
+],
+"2-4|heavier|rain": [
+1,
+1
+],
+"4-8|heavier|rain": [
+1,
+1
+]
+},
+"dry": {
+"4-8": [
+363,
+13
+],
+"2-4": [
+348,
+5
+],
+"1-2": [
+343,
+2
+],
+"0-1": [
+342,
+2
+],
+"14-24": [
+461,
+74
+],
+"8-14": [
+380,
+26
+]
+}
+},
+"KATL": {
+"days": 493,
+"days_from_climate_report": 492,
+"reports": 13926,
+"has_amounts": true,
+"onset": {
+"8-14|light|rain": [
+26,
+16
+],
+"14-24|light|drizzle": [
+26,
+9
+],
+"14-24|light|rain": [
+42,
+34
+],
+"4-8|light|rain": [
+12,
+8
+],
+"0-1|light|drizzle": [
+1,
+0
+],
+"14-24|heavier|rain": [
+7,
+7
+],
+"4-8|light|drizzle": [
+4,
+1
+],
+"2-4|light|drizzle": [
+3,
+1
+],
+"1-2|light|drizzle": [
+2,
+0
+],
+"1-2|light|rain": [
+4,
+1
+],
+"0-1|light|rain": [
+5,
+0
+],
+"8-14|light|drizzle": [
+11,
+5
+],
+"2-4|light|rain": [
+8,
+5
+],
+"8-14|heavier|rain": [
+3,
+3
+],
+"8-14|light|snow": [
+2,
+2
+],
+"14-24|light|snow": [
+3,
+1
+],
+"0-1|heavier|rain": [
+1,
+1
+]
+},
+"dry": {
+"2-4": [
+329,
+7
+],
+"1-2": [
+320,
+1
+],
+"0-1": [
+317,
+1
+],
+"14-24": [
+447,
+96
+],
+"8-14": [
+360,
+29
+],
+"4-8": [
+338,
+14
+]
+}
+},
+"KABQ": {
+"days": 493,
+"days_from_climate_report": 493,
+"reports": 12360,
+"has_amounts": true,
+"onset": {
+"2-4|light|rain": [
+4,
+1
+],
+"14-24|light|rain": [
+20,
+13
+],
+"8-14|light|rain": [
+14,
+13
+],
+"8-14|heavier|rain": [
+1,
+1
+],
+"4-8|light|snow": [
+3,
+3
+],
+"2-4|light|snow": [
+2,
+1
+],
+"14-24|light|snow": [
+11,
+9
+],
+"8-14|light|snow": [
+4,
+3
+],
+"14-24|light|drizzle": [
+6,
+1
+],
+"4-8|light|rain": [
+11,
+10
+],
+"4-8|light|drizzle": [
+1,
+1
+],
+"0-1|light|rain": [
+3,
+0
+],
+"8-14|heavier|snow": [
+4,
+4
+],
+"14-24|heavier|snow": [
+1,
+1
+],
+"4-8|heavier|rain": [
+1,
+1
+]
+},
+"dry": {
+"4-8": [
+422,
+6
+],
+"2-4": [
+414,
+2
+],
+"1-2": [
+408,
+1
+],
+"0-1": [
+407,
+0
+],
+"14-24": [
+472,
+51
+],
+"8-14": [
+440,
+27
+]
+}
+},
+"KONT": {
+"days": 493,
+"days_from_climate_report": 490,
+"reports": 13123,
+"has_amounts": true,
+"onset": {
+"8-14|light|drizzle": [
+2,
+0
+],
+"8-14|light|rain": [
+22,
+17
+],
+"4-8|light|rain": [
+9,
+5
+],
+"14-24|light|rain": [
+29,
+23
+],
+"4-8|heavier|rain": [
+3,
+3
+],
+"1-2|light|rain": [
+3,
+0
+],
+"14-24|light|drizzle": [
+8,
+4
+],
+"14-24|heavier|rain": [
+1,
+1
+],
+"8-14|heavier|rain": [
+2,
+1
+],
+"0-1|light|rain": [
+3,
+1
+],
+"2-4|light|rain": [
+4,
+2
+],
+"14-24|heavier|drizzle": [
+1,
+0
+],
+"4-8|light|drizzle": [
+1,
+0
+]
+},
+"dry": {
+"4-8": [
+398,
+6
+],
+"2-4": [
+391,
+3
+],
+"1-2": [
+387,
+1
+],
+"0-1": [
+385,
+0
+],
+"14-24": [
+460,
+55
+],
+"8-14": [
+416,
+20
+]
+}
+}
+},
+"pooled": {
+"onset": {
+"2-4|light|rain": [
+275,
+164
+],
+"0-1|light|rain": [
+144,
+38
+],
+"14-24|light|rain": [
+1723,
+1338
+],
+"4-8|heavier|rain": [
+50,
+44
+],
+"1-2|light|rain": [
+139,
+65
+],
+"14-24|heavier|rain": [
+167,
+144
+],
+"8-14|light|rain": [
+770,
+553
+],
+"8-14|heavier|rain": [
+75,
+66
+],
+"1-2|heavier|rain": [
+11,
+11
+],
+"4-8|light|rain": [
+453,
+323
+],
+"1-2|light|drizzle": [
+46,
+10
+],
+"14-24|light|drizzle": [
+425,
+227
+],
+"14-24|light|snow": [
+1169,
+640
+],
+"8-14|light|snow": [
+574,
+278
+],
+"8-14|heavier|snow": [
+46,
+36
+],
+"4-8|light|snow": [
+356,
+166
+],
+"2-4|light|snow": [
+251,
+105
+],
+"0-1|light|snow": [
+161,
+33
+],
+"1-2|light|snow": [
+189,
+69
+],
+"2-4|heavier|rain": [
+18,
+13
+],
+"14-24|heavier|snow": [
+73,
+48
+],
+"14-24|heavier|drizzle": [
+12,
+9
+],
+"8-14|light|drizzle": [
+134,
+77
+],
+"0-1|light|drizzle": [
+39,
+4
+],
+"0-1|heavier|rain": [
+10,
+7
+],
+"1-2|heavier|drizzle": [
+2,
+1
+],
+"4-8|light|drizzle": [
+83,
+51
+],
+"2-4|light|drizzle": [
+51,
+20
+],
+"0-1|heavier|snow": [
+3,
+2
+],
+"2-4|heavier|snow": [
+6,
+4
+],
+"4-8|heavier|snow": [
+9,
+6
+],
+"1-2|heavier|snow": [
+4,
+3
+]
+},
+"dry": {
+"14-24": [
+17099,
+3719
+],
+"8-14": [
+14114,
+1519
+],
+"4-8": [
+13103,
+745
+],
+"2-4": [
+12438,
+311
+],
+"1-2": [
+12076,
+107
+],
+"0-1": [
+11927,
+46
+]
+}
+},
+"errors": {},
+"complete": true
+}
