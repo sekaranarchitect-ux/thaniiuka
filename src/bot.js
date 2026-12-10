@@ -134,6 +134,18 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
         }
         if (newHit) await hitMsg();
       }
+      // Rain ended without 0.01 in: after a rain-observed alert, no precipitation reported for 20+ minutes, no rain over or
+      // within 15 km of the airport on a fresh radar image and none moving in, and less than 0.01 in measured. Once per city-day.
+      if (topicNow && al[k + "|start"] && !al[k + "|ended"] && !hit && obs.rain && !obs.rain.rainNow && (obs.rain.minsSince ?? 0) >= 20 &&
+          obs.radar && obs.radar.ageMin <= 15 && obs.radar.dbzAt == null && (obs.radar.nearestKm == null || obs.radar.nearestKm >= 15) &&
+          !(obs.radar.etaMin != null && obs.radar.etaMin < f.hoursLeft * 60) && !process.env.ALERTS_DISABLE) {
+        al[k + "|ended"] = at;
+        const rd = obs.radar;
+        await notify(topicNow, `☀️ Rain ended without 0.01 in: ${c.city}`,
+          `No precipitation reported at ${c.station} for ${obs.rain.minsSince} min, and nothing measurable: ${(meas ? meas.total : 0).toFixed(2)} in so far${meas && meas.trace ? " (trace)" : ""} by every feed. ${synTxt}` +
+          `\nRadar: no rain over the airport; ${rd.nearestKm != null ? `nearest rain ${rd.nearestKm} km away` : "no rain within 150 km"}, nothing moving in.` +
+          `\nKalshi YES ${m.yesAsk ?? "?"}¢ to buy (bid ${m.yesBid ?? "?"}¢), NO ${m.noAsk ?? "?"}¢ to buy (bid ${m.noBid ?? "?"}¢). ${f.hoursLeft.toFixed(1)} h left: more rain later would still count.`, "max");
+      }
     }
     seen.push({ m, c, f, meas, isToday, obs });
   }
