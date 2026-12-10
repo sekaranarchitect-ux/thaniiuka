@@ -1,6 +1,6 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 10, 3:41 AM CT. Runs so far: 3390.
+Paper trading only: no real orders. Updated Dec 10, 3:47 AM CT. Runs so far: 3396.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
@@ -147,8 +147,8 @@ Minutes between an airport reading and the bot receiving it (median across stati
 
 | Feed | Runs | Typical delay | Slow runs (90th percentile) |
 |---|---|---|---|
-| MADIS 5-minute | 1150 | 14 min | 18 min |
-| Synoptic (1-minute) | 1150 | 3 min | 3 min |
+| MADIS 5-minute | 1156 | 14 min | 18 min |
+| Synoptic (1-minute) | 1156 | 3 min | 3 min |
 
 ## Speed race: first 0.01 in vs Kalshi
 
