@@ -1,15 +1,15 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 10, 7:31 AM CT. Runs so far: 3620.
+Paper trading only: no real orders. Updated Dec 10, 7:37 AM CT. Runs so far: 3626.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
-| A_careful | 26 | 11 | 3 | 27% | $-52.31 | -47.4% | 15 ($138.46) | $-31.27 |
-| A_careful_exit | 26 | 22 | 13 | 59% | $11.23 | 5.4% | 4 ($40.77) | $-11.59 |
-| B_loose | 56 | 32 | 17 | 53% | $-82.13 | -26.7% | 24 ($229.27) | $-116.27 |
-| B_loose_exit | 45 | 36 | 17 | 47% | $-42.26 | -12.5% | 9 ($88.86) | $-43.84 |
+| A_careful | 26 | 11 | 3 | 27% | $-52.31 | -47.4% | 15 ($138.46) | $-32.48 |
+| A_careful_exit | 26 | 22 | 13 | 59% | $11.23 | 5.4% | 4 ($40.77) | $-11.75 |
+| B_loose | 56 | 32 | 17 | 53% | $-82.13 | -26.7% | 24 ($229.27) | $-117.87 |
+| B_loose_exit | 45 | 36 | 17 | 47% | $-42.26 | -12.5% | 9 ($88.86) | $-44.44 |
 | C_snipe | 9 | 2 | 1 | 50% | $-10.24 | -50.6% | 0 ($0.00) | $0.00 |
-| D_all | 45 | 28 | 18 | 64% | $-4.13 | -17.1% | 17 ($13.83) | $-2.89 |
+| D_all | 45 | 28 | 18 | 64% | $-4.13 | -17.1% | 17 ($13.83) | $-2.74 |
 
 ## Open positions
 
@@ -161,8 +161,8 @@ Minutes between an airport reading and the bot receiving it (median across stati
 
 | Feed | Runs | Typical delay | Slow runs (90th percentile) |
 |---|---|---|---|
-| MADIS 5-minute | 1380 | 15 min | 18 min |
-| Synoptic (1-minute) | 1380 | 3 min | 3 min |
+| MADIS 5-minute | 1386 | 15 min | 18 min |
+| Synoptic (1-minute) | 1386 | 3 min | 3 min |
 
 ## Speed race: first 0.01 in vs Kalshi
 
@@ -173,6 +173,6 @@ For city-days where the bot was watching before Kalshi's YES bid reached 90¢. N
 | Hourly reports | 5 | 45 | 0 of 5 |
 | MADIS 5-minute | 5 | 38 | 0 of 5 |
 | Synoptic 5-minute | 1 | 27 | 0 of 1 |
-| Synoptic 1-minute | 5 | 68 | 1 of 5 |
+| Synoptic 1-minute | 6 | 73 | 1 of 6 |
 
 Full detail: data/trades.csv. Every Kalshi price the bot saw: data/prices/.
