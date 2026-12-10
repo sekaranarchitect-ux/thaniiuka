@@ -93,11 +93,38 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
       if (!r.wx && obs.rain && obs.rain.rainNow) r.wx = at;                          // first report of precipitation falling
       if (!r.radar && obs.radar && obs.radar.dbzAt >= 30) r.radar = at;              // first radar echo of 30+ dBZ over the airport
       if (!r.firstSeen) r.firstSeen = at;
+
+      // Phone alerts (the only messages now): rain started at the airport, then 0.01 in measured. Once each per city per market day.
+      const topicNow = process.env.NTFY_TOPIC, al = state.alerts ||= {};
+      const started = obs.rain && obs.rain.rainNow, hit = meas && meas.total >= 0.01;
+      const newStart = started && !al[k + "|start"], newHit = hit && !al[k + "|0.01"];
+      if (newStart) al[k + "|start"] = at;
+      if (newHit) al[k + "|0.01"] = at;
+      if (topicNow && state.alertsArmed && (newStart || newHit) && !process.env.ALERTS_DISABLE) {
+        const rn = obs.rain || {}, rd = obs.radar;
+        const tLoc = t => t ? new Intl.DateTimeFormat("en-US", { timeZone: c.tz, hour: "numeric", minute: "2-digit" }).format(new Date(t)) : "?";
+        const price = m.yesAsk != null ? `Kalshi YES ${m.yesAsk}¢ to buy (bid ${m.yesBid ?? "?"}¢), NO ${m.noAsk ?? "?"}¢ to buy.` : "Kalshi price not available.";
+        const radarTxt = rd ? (rd.dbzAt != null ? `Radar: ${rd.dbzAt} dBZ over the airport${rd.dbzAt >= 35 ? " (moderate or heavier)" : " (light)"}.` : rd.nearestKm != null ? `Radar: nearest rain ${rd.nearestKm} km away.` : "Radar: no rain nearby.") : "";
+        const srcs = [hourlyOnly >= 0.01 ? "hourly report" : null, meas && meas.hf >= 0.01 ? "MADIS 5-min" : null, synTotal >= 0.01 ? `Synoptic ${synMode === "1M" ? "1-min" : "5-min"}` : null].filter(Boolean);
+        const left = `${f.hoursLeft.toFixed(1)} h left in the market day (ends 11:59 PM local).`;
+        const models = `Forecasts: our model ${f.v2}%, NWS ${f.nws ?? "?"}%, NBM ${f.nbm ?? "?"}%.`;
+        if (newHit) {
+          await notify(topicNow, `✅ 0.01 in measured: ${c.city}`,
+            `${meas.total.toFixed(2)} in at ${c.station} so far today, seen by ${srcs.join(" + ") || "our feeds"}${srcs.length === 1 && !srcs[0].startsWith("hourly") ? " (only one source so far; the hourly report confirms at :51–:56)" : ""}.` +
+            `${newStart ? ` Rain started ${tLoc(rn.firstPrecipT)} local.` : ""}\n${price}\nThe official report settles it; a reading of 0.01 in or more means YES.\n${left}`, "max");
+        } else {
+          const oc = obs.onset ? ` In past seasons ${obs.onset.pct}% of days like this reached 0.01 in.` : "";
+          await notify(topicNow, `🌧 Rain started: ${c.city}`,
+            `${rn.intensity || ""} ${rn.kind || "precipitation"} reported at ${c.station} at ${tLoc(rn.lastPrecipT)} local (${rn.src}). Nothing measured yet${meas && meas.trace ? " (trace only)" : ""}.${oc}\n${radarTxt}\n${price}\n${models}\n${left}\nRain starting does not guarantee 0.01 in: light drizzle often ends as a trace (settles NO).`, "max");
+        }
+      }
     }
     seen.push({ m, c, f, meas, isToday, obs });
   }
 
   for (const k of Object.keys(state.race)) if (now - new Date(state.race[k].date + "T12:00:00Z") > 12 * 86400e3) delete state.race[k];
+  if (Object.keys(markets).length) state.alertsArmed = true;
+  for (const k of Object.keys(state.alerts || {})) if (now - new Date(k.split("|")[1] + "T12:00:00Z") > 4 * 86400e3) delete state.alerts[k];
 
   /* 2b. order books (how many shares are really on offer at each price) for markets that are still in play */
   const held = new Set(state.trades.filter(t => t.status === "open").map(t => t.city + "|" + t.market_date));
@@ -234,7 +261,8 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
   const snapSlot = now.toISOString().slice(0, 13) + (now.getUTCMinutes() < 30 ? ":00" : ":30");
   const keepSnap = state.lastSnapSlot !== snapSlot; if (keepSnap) state.lastSnapSlot = snapSlot;
   saveAll(state, keepSnap ? snap : [], now, ticks);
-  const topic = process.env.NTFY_TOPIC;
+  // Trading messages are off (Dec 10: user wants only the rain alerts). Set "phone_messages": "all" in config.json to turn them back on.
+  const topic = cfg.phone_messages === "all" ? process.env.NTFY_TOPIC : null;
   if (topic) {
     const research = state.trades.filter(t => t.opened_utc === now.toISOString() && cfg.books[t.book] && cfg.books[t.book].type === "research");
     if (research.length) await notify(topic, `🤖 Paper bot: ${research.length} research bets ($1 each)`,

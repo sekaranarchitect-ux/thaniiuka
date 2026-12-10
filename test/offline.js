@@ -73,7 +73,7 @@ globalThis.fetch = async (url, opts = {}) => {
     const out = [];
     u.searchParams.get("ids").split(",").forEach(id => { const c = CITIES.find(c => c.station === id), x = sc(c.city);
       for (let t = NOW.getTime() - 6 * H + 7 * 60e3; t < NOW.getTime(); t += H)
-        out.push({ icaoId: id, obsTime: t / 1000, metarType: "METAR", rawOb: `METAR ${id} RMK AO2${x.P && t > NOW.getTime() - 2 * H ? " P000" + x.P : ""}` }); });
+        out.push({ icaoId: id, obsTime: t / 1000, metarType: "METAR", rawOb: `METAR ${id}${globalThis.WX_NOW && globalThis.WX_NOW[id] && t > NOW.getTime() - H ? " " + globalThis.WX_NOW[id] : ""} RMK AO2${x.P && t > NOW.getTime() - 2 * H ? " P000" + x.P : ""}` }); });
     return j(out);
   }
   if ((m = /\/products\/types\/CLI\/locations\/(\w+)$/.exec(u.pathname))) return j({ "@graph": [{ id: "cli-" + m[1], issuanceTime: NOW.toISOString() }] });
@@ -90,6 +90,8 @@ fs.writeFileSync(path.join(tmp, "data", "state.json"), JSON.stringify({ runs: 3,
   { id: "A_careful-KAUS-x", book: "A_careful", status: "open", opened_utc: new Date(NOW - 20 * H).toISOString(), city: "Austin", station: "KAUS", market_date: dk(-1), side: "YES", priceC: 40, contracts: 25, cost: 10, fee: 0.42 }] }));
 
 const cwd = process.cwd(); process.chdir(tmp); fs.copyFileSync(path.join(cwd, "config.json"), path.join(tmp, "config.json"));
+const setMsgs = v => { const c = JSON.parse(fs.readFileSync(path.join(tmp, "config.json"), "utf8")); c.phone_messages = v; fs.writeFileSync(path.join(tmp, "config.json"), JSON.stringify(c)); };
+setMsgs("all");                                  // the trade-message checks below need every message type
 const { run } = await import("../src/bot.js");
 const r = await run({ now: NOW, configPath: path.join(tmp, "config.json") });
 const st = JSON.parse(fs.readFileSync(path.join(tmp, "data", "state.json"), "utf8"));
@@ -115,7 +117,11 @@ assert.equal(pick("A_careful_exit", "Dallas")?.side, "YES", "exit twin buys the 
 // forecast turns dry and Dallas YES falls to 60c: the exit twin should sell, the plain book should hold
 S["Dallas"] = { pop: 3, qpf: 0, ens: 0.05, nbm: 3, yes: [60, 62], day: 0 };
 // second run in the same day must not duplicate positions
+assert.ok(!sent.some(s => /Rain started|0\.01 in measured/.test(s.title)), "no rain alerts on the first run (cities that already rained are not re-announced)");
+globalThis.WX_NOW = { KOKC: "-RA BR" };            // rain now reported at Oklahoma City
 const before = trades.length; await run({ now: new Date(NOW.getTime() + 600e3), configPath: path.join(tmp, "config.json") });
+const okc = sent.filter(s => /Rain started: Oklahoma City/.test(s.title));
+assert.equal(okc.length, 1, "rain-start alert sent once"); assert.match(okc[0].body, /light rain reported at KOKC/); assert.match(okc[0].body, /Kalshi YES \d+¢/);
 const after = JSON.parse(fs.readFileSync(path.join(tmp, "data", "state.json"), "utf8")).trades.length;
 assert.equal(after, before, "no duplicate trades on the next run");
 const st2 = JSON.parse(fs.readFileSync(path.join(tmp, "data", "state.json"), "utf8")).trades;
@@ -125,7 +131,10 @@ assert.equal(dx.status, "sold"); assert.equal(dx.sold_bidC, 60); assert.equal(dp
 assert.ok(sent.some(s => /sold .* early/.test(s.title)), "sold message sent");
 console.log("\n" + fs.readFileSync(path.join(tmp, "SUMMARY.md"), "utf8").split("\n").slice(0, 12).join("\n"));
 // research account: 7:10 PM Central records every city for tomorrow and places $1 bets
+setMsgs("rain_alerts"); const nSent = sent.length;
 const rEve = await run({ now: new Date("2026-12-07T01:10:00Z"), configPath: path.join(tmp, "config.json") });
+assert.ok(!sent.slice(nSent).some(s => /Paper bot/.test(s.title)), "trading messages are off in rain_alerts mode");
+setMsgs("all");
 let st3 = JSON.parse(fs.readFileSync(path.join(tmp, "data", "state.json"), "utf8"));
 const dall = st3.trades.filter(t => t.book === "D_all");
 console.log("research:", rEve.status.D_all, "| calls recorded:", Object.values(st3.calls).filter(c => c.eve).length);

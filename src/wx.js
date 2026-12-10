@@ -55,7 +55,9 @@ export function rainState({ metarList, hfRecs, synRecs }, startMs, nowMs) {
   // raining now = the newest report from the fastest source that has reported in the last 25 minutes shows precipitation,
   // or any report in the last 15 minutes does
   const recent = ev.filter(e => nowMs - e.t <= 25 * 60e3);
-  const rainNow = recent.length ? (recent[recent.length - 1].p != null || recent.some(e => e.p && nowMs - e.t <= 15 * 60e3)) : false;
+  // (or, where only hourly reports exist, the newest report of all shows precipitation and is under 70 minutes old)
+  const rainNow = recent.length ? (recent[recent.length - 1].p != null || recent.some(e => e.p && nowMs - e.t <= 15 * 60e3))
+    : (last.p != null && nowMs - last.t <= 70 * 60e3);
   const win = wet.filter(e => nowMs - e.t <= 30 * 60e3);
   const top = win.reduce((a, e) => (!a || e.p.rank > a.p.rank ? e : a), null) || lastWet;
   return {

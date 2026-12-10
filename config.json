@@ -1,4 +1,6 @@
 {
+  "_phone_messages": "rain_alerts = only 'Rain started' and '0.01 in measured' alerts, once per city per market day; all = also trade, sale, settlement and daily-summary messages",
+  "phone_messages": "rain_alerts",
   "_note": "Paper trading only. Edit numbers here to change the rules; the bot reads this file on every run.",
   "stake_dollars": 10,
   "fee_rate": 0.07,
