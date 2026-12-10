@@ -1,0 +1,72 @@
+// Checks the rain-start signal, the history lookup and the new books' rules on made-up data (no internet).
+import assert from "node:assert/strict";
+import fs from "node:fs"; import os from "node:os"; import path from "node:path";
+process.env.BOT_DATA = fs.mkdtempSync(path.join(os.tmpdir(), "rules-"));
+const { precipOf, rainState } = await import("../src/wx.js");
+const { onsetChance, dryChance } = await import("../src/onset.js");
+const { decide } = await import("../src/strategy.js");
+const cfg = JSON.parse(fs.readFileSync("config.json", "utf8")).books;
+
+// 1. present weather
+assert.deepEqual([precipOf("METAR KSTL 101251Z 28012KT 9SM -RA SCT019 RMK AO2 RAB11 P0000").kind, precipOf("... -RA ...").intensity], ["rain", "light"]);
+assert.equal(precipOf("METAR KMCO 100053Z 08009KT 10SM VCSH FEW010 A3005"), null, "showers in the vicinity are not at the airport");
+assert.equal(precipOf("METAR X 1SM +TSRA BR OVC010 RMK AO2").kind, "storm");
+assert.equal(precipOf("METAR X 3SM -FZDZ BR").kind, "drizzle");
+assert.equal(precipOf("METAR X 2SM -SN BR").kind, "snow");
+assert.equal(precipOf("METAR X 10SM CLR RMK AO2 RAE1656 P0000"), null, "rain that ended (in the remarks) is not falling now");
+
+// 2. combining sources: MADIS 5-minute shows rain 10 minutes ago, the hourly report is older and dry
+const now = Date.UTC(2026, 11, 10, 12, 30), start = Date.UTC(2026, 11, 10, 6);
+const rs = rainState({ metarList: [{ obsTime: (now - 40 * 60e3) / 1000, rawOb: "METAR KXXX 101151Z 10SM BKN020 RMK AO2" }],
+  hfRecs: { a: [(now - 10 * 60e3) / 1000, 0, 0.2, "-RA BR", "V", 0] }, synRecs: null }, start, now);
+console.log(rs);
+assert.equal(rs.rainNow, true); assert.equal(rs.intensity, "light"); assert.equal(rs.src, "MADIS 5-min");
+const old = rainState({ metarList: [{ obsTime: (now - 50 * 60e3) / 1000, rawOb: "METAR X -RA" }, { obsTime: (now - 5 * 60e3) / 1000, rawOb: "SPECI X 10SM BKN030" }] }, start, now);
+assert.equal(old.rainNow, false, "a newer dry report means it stopped"); assert.equal(old.minsSince, 50);
+assert.equal(rainState({ synRecs: { 1: { t: (now - 3 * 60e3) / 1000, precip_accum_one_minute: 0.01 } } }, start, now).rainNow, true, "a 1-minute gauge tip counts as rain falling");
+
+// 3. history table lookup (blended with all airports)
+fs.writeFileSync(path.join(process.env.BOT_DATA, "onset_table.json"), JSON.stringify({ built: new Date().toISOString(), complete: true,
+  pooled: { onset: { "2-4|light|rain": [200, 120], "2-4|light|drizzle": [100, 30] }, dry: { "2-4": [1000, 30] } },
+  stations: { KXXX: { onset: { "2-4|light|rain": [20, 18] }, dry: { "2-4": [100, 1] } } } }));
+const oc = onsetChance("KXXX", 3, "rain", "light"); console.log(oc);
+assert.equal(oc.pct, 75, "(18 + 20 x 0.6) / (20 + 20) = 75%");
+assert.equal(onsetChance("KYYY", 3, "drizzle", "light").pct, 30, "airport without its own history uses all airports");
+assert.equal(dryChance("KXXX", 3).pct, Math.round(1000 * (1 + 20 * 0.03) / 120) / 10);
+const obsFor = (station, extra) => ({ station, onsetFn: (h, k, i) => onsetChance(station, h, k, i), dryFn: h => dryChance(station, h), ...extra });
+
+// 4. rain-start book: light rain now, 3 h left, nothing measured, YES at 60c -> fair 75 -> buy YES
+const f = { v2: 40, nws: 50, nbm: 45, hoursLeft: 3, now };
+const m = { yesAsk: 60, noAsk: 42, yesBid: 58, noBid: 40 };
+const rainObs = obsFor("KXXX", { rain: rs });
+let d = decide(cfg.E_rainstart, m, f, { total: 0 }, true, rainObs); console.log(d);
+assert.equal(d.side, "YES"); assert.equal(d.fair, 75);
+assert.equal(decide(cfg.E_rainstart, m, f, { total: 0.02 }, true, rainObs), null, "already measured: the snipe book's job");
+assert.equal(decide(cfg.E_rainstart, { ...m, yesAsk: 70, noAsk: 31 }, f, { total: 0 }, true, rainObs), null, "70c is too close to 75% (edge 5 < 8)");
+// drizzle at an airport where drizzle usually stays a trace, market pays 60c YES -> NO at 41c is worth 70c
+d = decide(cfg.E_rainstart, { ...m, noAsk: 41 }, f, { total: 0 }, true, obsFor("KYYY", { rain: { ...rs, kind: "drizzle" } }));
+assert.equal(d.side, "NO"); assert.equal(d.fair, 70);
+
+// 5. radar incoming: echo 25 km away, 30 min out, 45 dBZ, YES at 30c
+const rd = { dbzAt: null, nearestKm: 25, etaMin: 30, speedKmh: 50, max100: 45, ageMin: 3 };
+d = decide(cfg.H_radar_incoming, { ...m, yesAsk: 30 }, f, { total: 0 }, true, obsFor("KXXX", { radar: rd, rain: { rainNow: false } })); console.log(d);
+assert.equal(d.side, "YES"); assert.ok(d.fair >= 40 && d.fair <= 55);
+assert.equal(decide(cfg.H_radar_incoming, { ...m, yesAsk: 30 }, f, { total: 0 }, true, obsFor("KXXX", { radar: { ...rd, etaMin: 90 }, rain: { rainNow: false } })), null, "too far out");
+assert.equal(decide(cfg.H_radar_incoming, { ...m, yesAsk: 30 }, f, { total: 0 }, true, obsFor("KXXX", { radar: { ...rd, ageMin: 30 }, rain: { rainNow: false } })), null, "old radar image");
+
+// 6. radar dry: 3 h left, nothing anywhere, NO at 90c -> fair about 99c
+const clear = { dbzAt: null, nearestKm: null, etaMin: null, max100: null, ageMin: 4 };
+const fd = { ...f, v2: 8, nws: 15 };
+d = decide(cfg.F_radar_dry, { ...m, noAsk: 90 }, fd, { total: 0 }, true, obsFor("KXXX", { radar: clear, rain: { rainNow: false, lastPrecipT: null } })); console.log(d);
+assert.equal(d.side, "NO"); assert.ok(d.fair >= 98);
+assert.equal(decide(cfg.F_radar_dry, { ...m, noAsk: 90 }, fd, { total: 0 }, true, obsFor("KXXX", { radar: { ...clear, nearestKm: 60 }, rain: { rainNow: false } })), null, "rain within 100 km");
+assert.equal(decide(cfg.F_radar_dry, { ...m, noAsk: 90 }, fd, { total: 0, trace: true }, true, obsFor("KXXX", { radar: clear, rain: { rainNow: false } })), null, "a trace already");
+assert.equal(decide(cfg.F_radar_dry, { ...m, noAsk: 90 }, { ...fd, v2: 30 }, { total: 0 }, true, obsFor("KXXX", { radar: clear, rain: { rainNow: false } })), null, "our model not low enough");
+
+// 7. evening all-agree book: 20 h left, v2 70 / NWS 75 / NBM 72 vs YES 55c -> fair 70, edge 15 -> YES; NBM missing -> no bet; 10 h left -> no bet
+const fe = { v2: 70, nws: 75, nbm: 72, ens: 70, hoursLeft: 20, boundaryPop: 10 };
+d = decide(cfg.G_agree_eve, { ...m, yesAsk: 55, noAsk: 47 }, fe, null, false, {}); assert.equal(d.side, "YES"); assert.equal(d.fair, 70);
+assert.equal(decide(cfg.G_agree_eve, { ...m, yesAsk: 55, noAsk: 47 }, { ...fe, nbm: null }, null, false, {}), null);
+assert.equal(decide(cfg.G_agree_eve, { ...m, yesAsk: 55, noAsk: 47 }, { ...fe, nbm: 50 }, null, false, {}), null, "NBM disagrees: fair 50 < 55");
+assert.equal(decide(cfg.G_agree_eve, { ...m, yesAsk: 55, noAsk: 47 }, { ...fe, hoursLeft: 10 }, null, true, {}), null, "too close to the end of the day");
+console.log("RULE CHECKS PASSED");

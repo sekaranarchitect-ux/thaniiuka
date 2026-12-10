@@ -40,7 +40,7 @@ export async function synopticLoad(stations, status) {
         const id = String(st.STID || "").replace(/1M$/, ""); const ob = st.OBSERVATIONS || {};
         if (st.STID !== id && store.mode !== "1M") continue;
         const times = ob.date_time || [];
-        const pv = Object.keys(ob).filter(k => /^precip/.test(k));
+        const pv = Object.keys(ob).filter(k => /^precip/.test(k) || /metar|weather/.test(k));   // amounts + present weather (rain-start signal)
         pv.forEach(k => vars.add(k.replace(/_set_\d+$/, "")));
         const mem = store.stations[id] ||= {};
         times.forEach((t, n) => {
@@ -54,6 +54,34 @@ export async function synopticLoad(stations, status) {
       }
       if (needBack) chunk.forEach(id => { store.backfilled[id] = true; });
     } catch (e) { errs++; status.synoptic_msg = String(e.message).slice(0, 80); }
+  }
+  // Airports the 1-minute network does not carry (Orlando, Detroit, Cleveland, Central Park so far): ask for their regular
+  // station with 5-minute reports blended in, every 5 minutes. Their records go into the same memory.
+  if (store.mode === "1M") {
+    const missing = stations.filter(s => !store.stations[s] || !Object.keys(store.stations[s]).length || store.regular?.[s]);
+    if (missing.length && !(store.regAt && Date.now() - store.regAt < 5 * 60e3)) {
+      store.regAt = Date.now(); store.regular ||= {};
+      for (let i = 0; i < missing.length; i += 20) {
+        const chunk = missing.slice(i, i + 20), back = chunk.some(id => !store.backfilled["reg:" + id]);
+        try {
+          const j = await getJson(`${API}/stations/timeseries?token=${encodeURIComponent(token)}&stid=${chunk.join(",")}&recent=${back ? 1800 : 30}&units=english&obtimezone=utc&hfmetars=1`, { timeout: 60000, tries: 2 });
+          for (const st of j.STATION || []) {
+            const id = String(st.STID || ""); const ob = st.OBSERVATIONS || {}; if (!chunk.includes(id)) continue;
+            const pv = Object.keys(ob).filter(k => /^precip/.test(k) || /metar|weather/.test(k));
+            pv.forEach(k => vars.add(k.replace(/_set_\d+$/, "")));
+            const mem = store.stations[id] ||= {}; store.regular[id] = true;
+            (ob.date_time || []).forEach((t, n) => {
+              const sec = Math.floor(Date.parse(t) / 1000); if (!sec) return;
+              const rec = mem[sec] ||= { t: sec, seen: Math.floor(Date.now() / 1000) };
+              pv.forEach(k => { const v = ob[k][n]; if (v != null) rec[k.replace(/_set_\d+$/, "")] = v; });
+              got++;
+            });
+          }
+          chunk.forEach(id => { store.backfilled["reg:" + id] = true; });
+        } catch (e) { errs++; status.synoptic_msg = String(e.message).slice(0, 80); }
+      }
+    }
+    status.synoptic_regular = Object.keys(store.regular || {}).join(" ") || "none";
   }
   const cut = Date.now() / 1000 - KEEP_S;
   for (const id of Object.keys(store.stations)) for (const k of Object.keys(store.stations[id])) if (+k < cut) delete store.stations[id][k];

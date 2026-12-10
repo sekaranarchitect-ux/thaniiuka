@@ -77,6 +77,70 @@
       "type": "research",
       "stake_dollars": 1,
       "min_diff": 3
+    },
+    "E_rainstart": {
+      "_what": "Rain-start book. When the airport reports precipitation falling now and less than 0.01 in is measured, value YES at how often such days reached 0.01 in in past seasons (data/onset_table.json, same airport, same hours left and intensity). Buys YES when that beats the ask by min_edge, or NO when the market overpays by min_edge_no (light drizzle late in the day).",
+      "enabled": true,
+      "type": "onset",
+      "min_edge": 8,
+      "min_edge_no": 12,
+      "min_ask": 5,
+      "max_ask": 95,
+      "min_hours_left": 0.25
+    },
+    "H_radar_incoming": {
+      "_what": "Radar book. Rain on radar within max_km, moving toward the airport and arriving within max_eta_min, nothing measured or falling yet: buy YES before it arrives. Value = rain-start history x arrive_prob (not every band hits the airport).",
+      "enabled": true,
+      "type": "radar_in",
+      "min_edge": 10,
+      "max_km": 40,
+      "max_eta_min": 60,
+      "min_dbz": 30,
+      "arrive_prob": 0.7,
+      "min_ask": 3,
+      "max_ask": 90
+    },
+    "F_radar_dry": {
+      "_what": "Dry book. Late in the day (max_hours_left), nothing reported or measured, no rain on radar within min_clear_km and nothing approaching, our model and NWS low: buy NO. Rain-later chance = past dry days at this airport x clear_factor (radar is clear).",
+      "enabled": true,
+      "type": "radar_dry",
+      "min_edge": 3,
+      "max_hours_left": 10,
+      "min_hours_left": 0.5,
+      "min_clear_km": 100,
+      "max_v2": 15,
+      "max_nws": 30,
+      "clear_factor": 0.6,
+      "max_ask": 96
+    },
+    "G_agree_eve": {
+      "_what": "Evening-before book (Dec 10 analysis: the only rule that made money on Dec 6-9). Bets only 18+ hours before the market day ends, only when our model, NWS and NBM are all on the same side of the price by min_edge.",
+      "enabled": true,
+      "type": "forecast",
+      "require_all_agree": true,
+      "min_edge": 10,
+      "max_source_gap": 100,
+      "skip_boundary_risk": true,
+      "min_ask": 5,
+      "max_ask": 92,
+      "min_hours_left": 18
+    },
+    "G_agree_eve_exit": {
+      "_what": "Same buying rules as G_agree_eve, but also sells early (see exit).",
+      "enabled": true,
+      "type": "forecast",
+      "require_all_agree": true,
+      "min_edge": 10,
+      "max_source_gap": 100,
+      "skip_boundary_risk": true,
+      "min_ask": 5,
+      "max_ask": 92,
+      "min_hours_left": 18,
+      "exit": {
+        "_what": "Sell at the bid when: (1) the bid is 5+ points above what we think the position is worth (covers both stop-loss and take-profit); (2) rain is expected within 3 h of midnight (40%+) and nothing is measured yet; (3) a NO position after rain has been measured.",
+        "margin_pts": 5,
+        "midnight_risk_pct": 40
+      }
     }
   }
 }

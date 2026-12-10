@@ -8,8 +8,11 @@ export const contractsFor = (stake, priceC) => Math.max(1, Math.floor((stake * 1
  * m: market { yesAsk, noAsk, ... }; f: features from assess(); meas: measured today (or null); isToday
  * returns { side, priceC, fair, edge, why } or null
  */
-export function decide(book, m, f, meas, isToday) {
+export function decide(book, m, f, meas, isToday, obs = {}) {
   if (book.type === "snipe") return snipe(book, m, f, meas, isToday);
+  if (book.type === "onset") return onsetRule(book, m, f, meas, isToday, obs);
+  if (book.type === "radar_in") return radarIn(book, m, f, meas, isToday, obs);
+  if (book.type === "radar_dry") return radarDry(book, m, f, meas, isToday, obs);
   if (f.v2 == null || m.yesAsk == null || m.noAsk == null) return null;
   if (isToday && meas && meas.total >= 0.01) return null;            // already measured: the snipe book's job
   if (f.hoursLeft < (book.min_hours_left ?? 0)) return null;
@@ -17,8 +20,12 @@ export function decide(book, m, f, meas, isToday) {
   if (!book.use_v2_only && nws == null) return null;
   if (f.ens != null && nws != null && Math.abs(f.ens - nws) > (book.max_source_gap ?? 100)) return null;   // sources disagree
   if (book.skip_boundary_risk && (f.boundaryPop ?? 0) >= 40 && v2 > 8 && v2 < 92) return null;          // rain expected near midnight
-  const fairYes = book.use_v2_only ? v2 : Math.min(v2, nws);
-  const fairNo = 100 - (book.use_v2_only ? v2 : Math.max(v2, nws));
+  let fairYes = book.use_v2_only ? v2 : Math.min(v2, nws);
+  let fairNo = 100 - (book.use_v2_only ? v2 : Math.max(v2, nws));
+  if (book.require_all_agree) {                                         // our model, NWS and NBM must all be on the same side of the price
+    if (f.nbm == null || nws == null) return null;
+    fairYes = Math.min(v2, nws, f.nbm); fairNo = 100 - Math.max(v2, nws, f.nbm);
+  }
   const cands = [];
   if (m.yesAsk >= book.min_ask && m.yesAsk <= book.max_ask) cands.push({ side: "YES", priceC: m.yesAsk, fair: fairYes, edge: fairYes - m.yesAsk });
   // a trace already today makes NO riskier: the careful book stays out
@@ -26,7 +33,7 @@ export function decide(book, m, f, meas, isToday) {
   if (!traceRisk && m.noAsk >= book.min_ask && m.noAsk <= book.max_ask) cands.push({ side: "NO", priceC: m.noAsk, fair: fairNo, edge: fairNo - m.noAsk });
   const best = cands.filter(c => c.edge >= book.min_edge).sort((x, y) => y.edge - x.edge)[0];
   if (!best) return null;
-  best.why = `v2 ${v2}%, NWS ${nws ?? "?"}%, ensemble ${f.ens ?? "?"}%, amount ${f.qpf == null ? "?" : f.qpf.toFixed(2)} in; fair ${best.fair}¢ vs ask ${best.priceC}¢`;
+  best.why = `v2 ${v2}%, NWS ${nws ?? "?"}%${book.require_all_agree ? `, NBM ${f.nbm}%` : ""}, ensemble ${f.ens ?? "?"}%, amount ${f.qpf == null ? "?" : f.qpf.toFixed(2)} in; fair ${best.fair}¢ vs ask ${best.priceC}¢`;
   return best;
 }
 
@@ -41,6 +48,61 @@ function snipe(book, m, f, meas, isToday) {
       (f.nws ?? 0) <= book.late_no_max_chance && m.noAsk != null && m.noAsk <= book.max_no_ask && m.noAsk > 0)
     return { side: "NO", priceC: m.noAsk, fair: 100 - f.v2, edge: 100 - f.v2 - m.noAsk, why: `${f.hoursLeft.toFixed(1)} h left, nothing measured, v2 ${f.v2}%, NWS ${f.nws}%` };
   return null;
+}
+
+// Side picker shared by the observation books: YES if our fair value beats the YES ask, NO if it beats the NO ask.
+function pick(book, m, fairYes, why, minNo) {
+  const c = [];
+  if (m.yesAsk != null && m.yesAsk >= (book.min_ask ?? 2) && m.yesAsk <= (book.max_ask ?? 95)) c.push({ side: "YES", priceC: m.yesAsk, fair: fairYes, edge: fairYes - m.yesAsk, limit: Math.floor(fairYes - book.min_edge) });
+  const nm = minNo ?? book.min_edge_no;
+  if (nm != null && m.noAsk != null && m.noAsk >= (book.min_ask ?? 2) && m.noAsk <= (book.max_no_ask ?? book.max_ask ?? 95))
+    c.push({ side: "NO", priceC: m.noAsk, fair: 100 - fairYes, edge: 100 - fairYes - m.noAsk, limit: Math.floor(100 - fairYes - nm), minEdge: nm });
+  const best = c.filter(x => x.edge >= (x.minEdge ?? book.min_edge)).sort((a, b) => b.edge - a.edge)[0];
+  if (!best) return null;
+  best.why = `${why}; fair ${best.fair}¢ vs ask ${best.priceC}¢`;
+  return best;
+}
+
+// Rain is falling at the airport now and less than 0.01 in is measured: how often do such days reach 0.01 in? (history table)
+function onsetRule(book, m, f, meas, isToday, obs) {
+  const r = obs.rain;
+  if (!isToday || !r || !r.rainNow || (meas && meas.total >= 0.01)) return null;
+  if (f.hoursLeft < (book.min_hours_left ?? 0.25)) return null;
+  let intensity = r.intensity;
+  if (obs.radar && obs.radar.dbzAt >= 40 && intensity === "light") intensity = "moderate";       // radar says it's heavier than reported
+  const oc = obs.onsetFn && obs.onsetFn(f.hoursLeft, r.kind, intensity);
+  if (!oc) return null;
+  return pick(book, m, oc.pct, `${intensity} ${r.kind} falling now (${r.src}, ${r.minsSince ?? 0} min ago${obs.radar ? `, radar ${obs.radar.dbzAt ?? 0} dBZ` : ""}); in past seasons ${oc.pct}% of such days reached 0.01 in (${oc.key}, ${oc.n} days at this airport)`);
+}
+
+// Rain on radar heading for the airport, not there yet, and nothing measured: buy YES before it arrives
+function radarIn(book, m, f, meas, isToday, obs) {
+  const rd = obs.radar, r = obs.rain;
+  if (!isToday || !rd || rd.ageMin > 15 || (meas && meas.total >= 0.005) || (r && r.rainNow)) return null;
+  if (rd.nearestKm == null || rd.nearestKm > (book.max_km ?? 40) || rd.etaMin == null || rd.etaMin > (book.max_eta_min ?? 60)) return null;
+  if ((rd.max100 ?? 0) < (book.min_dbz ?? 30) || f.hoursLeft * 60 < rd.etaMin + 60) return null;
+  const oc = obs.onsetFn && obs.onsetFn(f.hoursLeft - rd.etaMin / 60, "rain", rd.max100 >= 40 ? "moderate" : "light");
+  if (!oc) return null;
+  const fair = Math.round(oc.pct * (book.arrive_prob ?? 0.7));
+  return pick(book, m, fair, `rain ${rd.nearestKm} km away moving in at ${rd.speedKmh} km/h (about ${rd.etaMin} min), up to ${rd.max100} dBZ; if it arrives, ${oc.pct}% of such days reach 0.01 in; counted at ${Math.round(100 * (book.arrive_prob ?? 0.7))}% to arrive`, null);
+}
+
+// Late in the day, nothing reported, nothing measured and no rain on radar nearby: NO is very likely
+function radarDry(book, m, f, meas, isToday, obs) {
+  const rd = obs.radar, r = obs.rain;
+  if (!isToday || !rd || rd.ageMin > 15 || !meas || meas.total >= 0.005 || meas.trace) return null;
+  if (f.hoursLeft > (book.max_hours_left ?? 10) || f.hoursLeft < (book.min_hours_left ?? 0.5)) return null;
+  if (r && (r.rainNow || (r.lastPrecipT && (f.now ?? Date.now()) - r.lastPrecipT < 3 * 3600e3))) return null;
+  if (rd.nearestKm != null && rd.nearestKm <= (book.min_clear_km ?? 100)) return null;
+  if (rd.etaMin != null && rd.etaMin < f.hoursLeft * 60) return null;
+  if (f.v2 == null || f.v2 > (book.max_v2 ?? 15) || (f.nws ?? 0) > (book.max_nws ?? 30)) return null;
+  const dp = obs.dryFn && obs.dryFn(f.hoursLeft);
+  const rainLater = Math.max(1, Math.round((dp ? dp.pct : 5) * (book.clear_factor ?? 0.6)));
+  if (m.noAsk == null || m.noAsk > (book.max_ask ?? 96) || m.noAsk < 50) return null;
+  const fairNo = 100 - rainLater, edge = fairNo - m.noAsk;
+  if (edge < book.min_edge) return null;
+  return { side: "NO", priceC: m.noAsk, fair: fairNo, edge, limit: Math.floor(fairNo - book.min_edge),
+    why: `${f.hoursLeft.toFixed(1)} h left, nothing reported or measured, no rain on radar within ${book.min_clear_km ?? 100} km; past dry days rained later ${dp ? dp.pct : "?"}% (radar-clear counted ${rainLater}%); v2 ${f.v2}%, NWS ${f.nws}%; fair ${fairNo}¢ vs ask ${m.noAsk}¢` };
 }
 
 // Did a position win, given the official report?

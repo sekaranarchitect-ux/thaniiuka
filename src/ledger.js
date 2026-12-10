@@ -21,15 +21,18 @@ export function saveAll(state, snapRows, now, ticks = []) {
   fs.mkdirSync(f("prices"), { recursive: true });
   if (ticks.length) {                                        // minute-by-minute changes for markets still in play
     fs.mkdirSync(f("ticks"), { recursive: true });
-    const tc = ["run_utc", "city", "market_date", "today", "yesBid", "yesAsk", "measured", "measured5", "measured1", "v2", "nws"];
-    const tf = f(`ticks/${now.toISOString().slice(0, 10)}.csv`);
+    const tc = ["run_utc", "city", "market_date", "today", "yesBid", "yesAsk", "measured", "measured5", "measured1", "v2", "nws", "rainNow", "radarDbz", "radarKm"];
+    const tb = f(`ticks/${now.toISOString().slice(0, 10)}`);
+    let tf = tb + ".csv";
+    for (let n = 2; fs.existsSync(tf) && fs.readFileSync(tf, "utf8").split("\n", 1)[0] !== tc.join(","); n++) tf = `${tb}-v${n}.csv`;
     const ex = fs.existsSync(tf);
     fs.appendFileSync(tf, (ex ? "" : tc.join(",") + "\n") + ticks.map(r => tc.map(c => csvCell(r[c])).join(",")).join("\n") + "\n");
   }
   fs.writeFileSync(f("state.json"), JSON.stringify(state, null, 1));
   fs.writeFileSync(f("trades.csv"), toCsv(TRADE_COLS, state.trades));
   if (snapRows.length) {
-    const cols = ["run_utc", "city", "market_date", "hours_left", "yesBid", "yesAsk", "noBid", "noAsk", "last", "volume", "v2", "v1", "nws", "nbm", "nbmAmt", "hrrrAmt", "ens", "ensN", "qpf", "boundaryPop", "measured", "measured5", "measured1", "trace", "yesAskQty", "noAskQty", "yesDepth5", "noDepth5", "book", "ticker"];
+    const cols = ["run_utc", "city", "market_date", "hours_left", "yesBid", "yesAsk", "noBid", "noAsk", "last", "volume", "v2", "v1", "nws", "nbm", "nbmAmt", "hrrrAmt", "ens", "ensN", "qpf", "boundaryPop", "measured", "measured5", "measured1", "trace", "yesAskQty", "noAskQty", "yesDepth5", "noDepth5", "book", "ticker",
+      "rainNow", "wx", "radarDbz", "radarKm", "radarEta", "radarMax100", "onsetPct", "dryPct"];
     // If the columns changed (new bot version), use the next file (-v2, -v3, ...) whose header matches, so layouts never mix
     const base = f(`prices/${now.toISOString().slice(0, 10)}`);
     let file = base + ".csv";
@@ -111,16 +114,23 @@ export function summaryMd(state, now) {
     if (med(sy) != null) L.push(`| Synoptic (${dl.some(d => d.synMode === "1M") ? "1-minute" : "5-minute"}) | ${sy.filter(x => x != null).length} | ${med(sy)} min | ${q(sy, 0.9)} min |`);
   }
   // Speed race: who spots measured rain first, and does Kalshi move before or after?
-  const races = Object.values(state.race || {}).filter(r => r.mkt90 && r.firstSeen && r.mkt90 > r.firstSeen && (r.hourly || r.min5 || r.min1 || r.syn5));
+  const races = Object.values(state.race || {}).filter(r => r.mkt90 && r.firstSeen && r.mkt90 > r.firstSeen && (r.hourly || r.min5 || r.min1 || r.syn5 || r.wx || r.radar));
   if (races.length) {
     const mins = (a, b) => (new Date(a) - new Date(b)) / 60000;
     const med = xs => { const v = xs.slice().sort((a, b) => a - b); return v.length ? v[Math.floor(v.length / 2)] : null; };
     L.push(``, `## Speed race: first 0.01 in vs Kalshi`, ``, `For city-days where the bot was watching before Kalshi's YES bid reached 90¢. Negative = our source saw the rain before the market moved.`, ``,
       `| Source | City-days | Median minutes vs market | Saw it first |`, `|---|---|---|---|`);
-    for (const [k, lab] of [["hourly", "Hourly reports"], ["min5", "MADIS 5-minute"], ["syn5", "Synoptic 5-minute"], ["min1", "Synoptic 1-minute"]]) {
+    for (const [k, lab] of [["wx", "Rain-start report (any feed)"], ["radar", "Radar 30+ dBZ over the airport"], ["hourly", "Hourly reports (0.01 in)"], ["min5", "MADIS 5-minute (0.01 in)"], ["syn5", "Synoptic 5-minute (0.01 in)"], ["min1", "Synoptic 1-minute (0.01 in)"]]) {
       const d = races.filter(r => r[k]).map(r => mins(r[k], r.mkt90));
       if (d.length) L.push(`| ${lab} | ${d.length} | ${med(d).toFixed(0)} | ${d.filter(x => x < 0).length} of ${d.length} |`);
     }
+  }
+  // Data sources on the last run (so problems can be seen from GitHub)
+  const ls = state.lastStatus;
+  if (ls) {
+    L.push(``, `## Data sources (last run, ${fmtCT(ls.at)})`, ``);
+    for (const [k, lab] of [["kalshi", "Kalshi"], ["metar", "Airport reports"], ["hf", "MADIS 5-minute"], ["synoptic", "Synoptic"], ["synoptic_regular", "Synoptic regular stations (no 1-minute)"], ["synoptic_msg", "Synoptic message"], ["radar", "Radar"], ["onset", "Rain-start history"], ["orderbooks", "Order books"]])
+      if (ls[k] != null) L.push(`- ${lab}: ${String(ls[k]).replace(/\|/g, "/")}`);
   }
   L.push(``, `Full detail: data/trades.csv. Every Kalshi price the bot saw: data/prices/.`);
   return L.join("\n") + "\n";

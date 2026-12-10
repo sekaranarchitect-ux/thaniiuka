@@ -45,7 +45,9 @@ def main():
         if "precipAccumDD" in ds.variables:                     # QC summary letter per record (e.g. V = verified, Z = no QC, X/B = failed)
             dd = [(c.decode("latin-1") if isinstance(c, bytes) else str(c)).strip() for c in np.ma.filled(ds.variables["precipAccumDD"][:], b"")]
         for i, sid in enumerate(ids):
-            if want and sid not in want: continue
+            if want and sid not in want:
+                if ("K" + sid) in want: sid = "K" + sid          # some files list airports without the leading K
+                else: continue
             if np.isnan(obs[i]): continue
             a = None if np.ma.is_masked(acc[i]) or not np.isfinite(float(acc[i])) else round(float(acc[i]), 3)
             recs = store["stations"].setdefault(sid, {})
@@ -63,6 +65,8 @@ def main():
     json.dump(store, open(OUT, "w")); json.dump(meta, open(META, "w"))
     newest = max((r[0] for s in store["stations"].values() for r in s.values()), default=0)
     missing = len([x for x in window if meta.get(x[0]) != x[1]])
+    gone = sorted(want - set(store["stations"])) if want else []
+    print(f"hf: no data for {' '.join(gone)}; " if gone else "", end="")
     print(f"hf: files fetched {fetched} (still to backfill {missing}), stations {len(store['stations'])}, newest obs {int((time.time()-newest)/60) if newest else '?'} min ago")
 
 if __name__ == "__main__":

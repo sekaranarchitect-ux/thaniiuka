@@ -11,6 +11,9 @@ import { loadState, saveAll, bookStats } from "./ledger.js";
 import { researchSlot, recordCalls, researchTrades, fetchOutcomes } from "./research.js";
 import { synopticLoad, synMeasured, synMode } from "./synoptic.js";
 import { notify } from "./notify.js";
+import { rainState } from "./wx.js";
+import { radarLoad } from "./radar.js";
+import { ensureOnsetTable, onsetChance, dryChance } from "./onset.js";
 
 export async function run({ now = new Date(), configPath = path.resolve("config.json") } = {}) {
   const cfg = JSON.parse(fs.readFileSync(configPath, "utf8"));
@@ -34,6 +37,10 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
   const mets = Object.fromEntries(Object.entries(state.metarSeen).map(([st, m]) => [st, Object.values(m)]));
   const hf = hfLoad(CITIES.map(c => c.station), status);                 // MADIS 5-minute readings (server only)
   const syn = await synopticLoad(CITIES.map(c => c.station), status).catch(e => { status.synoptic = "failed: " + e.message; return null; });   // Synoptic 1-minute (trial)
+  // radar near every airport (positions from the NWS lookup kept in state.cache.grid)
+  const radar = await radarLoad(Object.fromEntries(CITIES.map(c => [c.station, state.cache.grid[c.station]])), status).catch(e => { status.radar = "failed: " + e.message; return null; });
+  const marketCities = [...new Set(Object.values(markets).map(m => m.city))].map(cityByName).filter(Boolean);
+  if (marketCities.length) ensureOnsetTable(marketCities, status);
   state.race ||= {};
   // delay log: how many minutes after the reading each feed delivers it (median over stations, each run)
   state.delays ||= [];
@@ -67,6 +74,12 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
       const y = synMeasured(syn[c.station], s, now.getTime());
       if (y) { synTotal = y.total; meas.syn = y.total; if (y.total > meas.total) { meas.total = y.total; meas.src = "1-min"; } }
     }
+    // Rain-start signal (present weather from every report) and radar over the airport
+    const obs = { radar: radar ? radar[c.station] || null : null, station: c.station,
+      onsetFn: (h, kind, intensity) => onsetChance(c.station, h, kind, intensity), dryFn: h => dryChance(c.station, h) };
+    if (isToday) obs.rain = rainState({ metarList: mets[c.station], hfRecs: hf ? hf[c.station] : null, synRecs: syn ? syn[c.station] : null }, s, now.getTime());
+    if (obs.rain && obs.rain.rainNow) obs.onset = onsetChance(c.station, f.hoursLeft, obs.rain.kind, obs.rain.intensity);
+    if (isToday) obs.dry = dryChance(c.station, f.hoursLeft);
     // Speed race: when did each source first show 0.01 in, and when did Kalshi's YES bid reach 90¢?
     if (isToday) {
       const k = c.city + "|" + m.date, r = state.race[k] ||= { city: c.city, date: m.date };
@@ -77,9 +90,11 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
       state.delays[state.delays.length - 1].synMode = synMode;
       if (!r[sk] && synTotal >= 0.01) r[sk] = at;
       if (!r.mkt90 && m.yesBid >= 90) r.mkt90 = at;
+      if (!r.wx && obs.rain && obs.rain.rainNow) r.wx = at;                          // first report of precipitation falling
+      if (!r.radar && obs.radar && obs.radar.dbzAt >= 30) r.radar = at;              // first radar echo of 30+ dBZ over the airport
       if (!r.firstSeen) r.firstSeen = at;
     }
-    seen.push({ m, c, f, meas, isToday });
+    seen.push({ m, c, f, meas, isToday, obs });
   }
 
   for (const k of Object.keys(state.race)) if (now - new Date(state.race[k].date + "T12:00:00Z") > 12 * 86400e3) delete state.race[k];
@@ -92,27 +107,33 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
   status.orderbooks = `${books}/${live.length}`;
   const top = (lv, k = 3) => (lv || []).slice(0, k).map(([p, q]) => `${p}x${q}`).join(" ");
   const within = (lv, c) => (lv || []).filter(([p]) => lv.length && p <= lv[0][0] + c).reduce((t, [, q]) => t + q, 0);
-  for (const { m, c, f, meas, book } of seen) {
+  for (const { m, c, f, meas, book, obs } of seen) {
+    const rn = obs.rain, rd = obs.radar;
     snap.push({ run_utc: now.toISOString(), city: c.city, market_date: m.date, hours_left: f.hoursLeft.toFixed(1), yesBid: m.yesBid, yesAsk: m.yesAsk,
       noBid: m.noBid, noAsk: m.noAsk, last: m.last, volume: m.volume, v2: f.v2, v1: f.v1, nws: f.nws, nbm: f.nbm, nbmAmt: f.nbmAmt == null ? null : f.nbmAmt.toFixed(3),
       hrrrAmt: f.hrrrAmt == null ? null : f.hrrrAmt.toFixed(3), ens: f.ens, ensN: f.ensN,
       qpf: f.qpf == null ? null : f.qpf.toFixed(3), boundaryPop: f.boundaryPop, measured: meas ? meas.total : null, measured5: meas && meas.hf != null ? meas.hf : null, measured1: meas && meas.syn != null ? meas.syn : null, trace: meas ? meas.trace : null,
       yesAskQty: book && book.yesAsks[0] ? book.yesAsks[0][1] : null, noAskQty: book && book.noAsks[0] ? book.noAsks[0][1] : null,
       yesDepth5: book ? within(book.yesAsks, 5) : null, noDepth5: book ? within(book.noAsks, 5) : null,
-      book: book ? `Ybid ${top(book.yesBids)} | Nbid ${top(book.noBids)}` : null, ticker: m.ticker });
+      book: book ? `Ybid ${top(book.yesBids)} | Nbid ${top(book.noBids)}` : null, ticker: m.ticker,
+      rainNow: rn ? (rn.rainNow ? 1 : 0) : null, wx: rn && rn.lastPrecipT ? `${rn.intensity} ${rn.kind} ${rn.minsSince}m ago (${rn.src})` : null,
+      radarDbz: rd ? rd.dbzAt : null, radarKm: rd ? rd.nearestKm : null, radarEta: rd ? rd.etaMin ?? null : null, radarMax100: rd ? rd.max100 : null,
+      onsetPct: obs.onset ? obs.onset.pct : null, dryPct: obs.dry ? obs.dry.pct : null });
   }
 
   /* 2c. tick log: every minute, record any market still in play whose price or measured rain changed (shows who moves first) */
   state.lastTick ||= {};
   const ticks = [];
-  for (const { m, c, f, meas, isToday } of seen) {
+  for (const { m, c, f, meas, isToday, obs } of seen) {
     if (m.yesAsk == null || m.yesBid == null) continue;
-    const k = c.city + "|" + m.date, cur = [m.yesBid, m.yesAsk, meas ? meas.total : null, meas && meas.hf != null ? meas.hf : null, meas && meas.syn != null ? meas.syn : null, f.v2, f.nws].join(",");
+    const rainNow = obs.rain ? (obs.rain.rainNow ? 1 : 0) : null, rdz = obs.radar ? obs.radar.dbzAt : null, rkm = obs.radar ? obs.radar.nearestKm : null;
+    const k = c.city + "|" + m.date, cur = [m.yesBid, m.yesAsk, meas ? meas.total : null, meas && meas.hf != null ? meas.hf : null, meas && meas.syn != null ? meas.syn : null, f.v2, f.nws, rainNow, rdz, rkm].join(",");
     const inPlay = (m.yesBid > 2 && m.yesAsk < 98) || (state.lastTick[k] && state.lastTick[k] !== cur);
     if (!inPlay || state.lastTick[k] === cur) continue;
     state.lastTick[k] = cur;
     ticks.push({ run_utc: now.toISOString(), city: c.city, market_date: m.date, yesBid: m.yesBid, yesAsk: m.yesAsk, measured: meas ? meas.total : null,
-      measured5: meas && meas.hf != null ? meas.hf : null, measured1: meas && meas.syn != null ? meas.syn : null, v2: f.v2, nws: f.nws, today: isToday ? 1 : 0 });
+      measured5: meas && meas.hf != null ? meas.hf : null, measured1: meas && meas.syn != null ? meas.syn : null, v2: f.v2, nws: f.nws, today: isToday ? 1 : 0,
+      rainNow, radarDbz: rdz, radarKm: rkm });
   }
   for (const k of Object.keys(state.lastTick)) { const d = k.split("|")[1]; if (now - new Date(d + "T12:00:00Z") > 3 * 86400e3) delete state.lastTick[k]; }
 
@@ -132,7 +153,7 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
     const cands = [];
     for (const x of seen) {
       if (already.has(x.c.city + "|" + x.m.date)) continue;                 // one position per city-day per book
-      const d = decide(rules, x.m, x.f, x.meas, x.isToday);
+      const d = decide(rules, x.m, x.f, x.meas, x.isToday, x.obs);
       if (d) cands.push({ x, d });
     }
     cands.sort((p, q) => q.d.edge - p.d.edge);
@@ -142,7 +163,7 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
       // Fill against the real order book: only shares actually offered, at prices no worse than our limit
       let contracts, priceC = d.priceC, fill = "top of book (no order book)";
       if (x.book) {
-        const limit = rules.type === "snipe" ? (d.side === "YES" ? rules.max_yes_ask : rules.max_no_ask) : Math.floor(d.fair - rules.min_edge);
+        const limit = rules.type === "snipe" ? (d.side === "YES" ? rules.max_yes_ask : rules.max_no_ask) : d.limit ?? Math.floor(d.fair - rules.min_edge);
         const fb = fillBuy(d.side === "YES" ? x.book.yesAsks : x.book.noAsks, limit, cfg.stake_dollars);
         if (!fb) { status.no_fill = (status.no_fill || 0) + 1; continue; }
         contracts = fb.contracts; priceC = fb.avgC; fill = fb.levels.map(([p, q]) => `${q}@${p}`).join(" ");
@@ -205,6 +226,8 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
     if (n >= 0) state.lastOutcomes = todayCT;
     status.outcomes = n;
   }
+
+  state.lastStatus = { at: now.toISOString(), ...status };                 // shown in SUMMARY.md (data sources section)
 
   /* 6. save and tell the phone */
   // keep the price log to one snapshot per half hour (the first run after :00 and :30) so the files stay small
