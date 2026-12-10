@@ -1,6 +1,6 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 10, 3:47 AM CT. Runs so far: 3396.
+Paper trading only: no real orders. Updated Dec 10, 3:53 AM CT. Runs so far: 3402.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
@@ -9,7 +9,7 @@ Paper trading only: no real orders. Updated Dec 10, 3:47 AM CT. Runs so far: 339
 | B_loose | 50 | 32 | 17 | 53% | $-82.13 | -26.7% | 18 ($171.72) | $-79.07 |
 | B_loose_exit | 39 | 32 | 16 | 50% | $-29.52 | -9.6% | 7 ($62.33) | $-23.35 |
 | C_snipe | 9 | 2 | 1 | 50% | $-10.24 | -50.6% | 0 ($0.00) | $0.00 |
-| D_all | 45 | 27 | 17 | 63% | $-4.17 | -18.0% | 18 ($14.79) | $-2.67 |
+| D_all | 45 | 28 | 18 | 64% | $-4.13 | -17.1% | 17 ($13.83) | $-2.70 |
 
 ## Open positions
 
@@ -37,7 +37,6 @@ Paper trading only: no real orders. Updated Dec 10, 3:47 AM CT. Runs so far: 339
 | A_careful | Orlando | 2026-12-10 | YES | 70.3¢ | 14 | v2 81%, NWS 87%, ensemble 100%, amount 0.13 in; fair 81¢ vs ask 70¢ |
 | A_careful | St. Louis | 2026-12-10 | YES | 57¢ | 10 | v2 67%, NWS 90%, ensemble 68%, amount 0.03 in; fair 67¢ vs ask 57¢ |
 | A_careful | Milwaukee | 2026-12-10 | YES | 24¢ | 5 | v2 34%, NWS 71%, ensemble 45%, amount 0.01 in; fair 34¢ vs ask 24¢ |
-| D_all | Tampa | 2026-12-09 | NO | 95¢ | 1 | 9 AM research bet: v2 2% vs market 5.5% |
 | A_careful | Chicago | 2026-12-10 | YES | 42¢ | 23 | v2 54%, NWS 64%, ensemble 57%, amount 0.03 in; fair 54¢ vs ask 42¢ |
 | A_careful | Atlanta | 2026-12-10 | NO | 56¢ | 17 | v2 17%, NWS 23%, ensemble ?%, amount 0.00 in; fair 77¢ vs ask 56¢ |
 | A_careful | West Palm Beach | 2026-12-10 | NO | 61.9¢ | 16 | v2 14%, NWS 24%, ensemble ?%, amount 0.00 in; fair 76¢ vs ask 61¢ |
@@ -75,6 +74,7 @@ Paper trading only: no real orders. Updated Dec 10, 3:47 AM CT. Runs so far: 339
 
 | Book | City | Day | Side | Price | Official report | Result | Profit |
 |---|---|---|---|---|---|---|---|
+| D_all | Tampa | 2026-12-09 | NO | 95¢ | 0.00 in | won | $0.04 |
 | B_loose_exit | West Palm Beach | 2026-12-09 | NO | 74¢ | 0.00 in | won | $3.20 |
 | B_loose | West Palm Beach | 2026-12-09 | NO | 74¢ | 0.00 in | won | $3.20 |
 | D_all | Atlanta | 2026-12-09 | NO | 14¢ | 0.03 in | lost | $-1.04 |
@@ -99,7 +99,6 @@ Paper trading only: no real orders. Updated Dec 10, 3:47 AM CT. Runs so far: 339
 | B_loose | Houston | 2026-12-09 | NO | 83¢ | 0.00 in | won | $1.92 |
 | D_all | College Station | 2026-12-09 | NO | 87¢ | T in | won | $0.12 |
 | D_all | College Station | 2026-12-09 | NO | 50¢ | T in | won | $0.96 |
-| B_loose | College Station | 2026-12-09 | YES | 45¢ | T in | lost | $-10.29 |
 
 ## Scoreboard: our model vs NWS vs the market
 
@@ -131,15 +130,15 @@ Every city, recorded at 7 PM Central the evening before and 9 AM Central on the 
 
 | Group | Bets | Won | Profit | Return |
 |---|---|---|---|---|
-| All | 27 | 17 | $-4.17 | -18.0% |
+| All | 28 | 18 | $-4.13 | -17.1% |
 | 7 PM evening before | 15 | 9 | $-2.15 | -16.3% |
-| 9 AM same day | 12 | 8 | $-2.02 | -20.2% |
+| 9 AM same day | 13 | 9 | $-1.98 | -18.0% |
 | Bought YES | 2 | 0 | $-1.93 | -100.0% |
-| Bought NO | 25 | 17 | $-2.24 | -10.5% |
-| Edge under 10 pts | 14 | 9 | $-3.59 | -28.5% |
+| Bought NO | 26 | 18 | $-2.20 | -9.9% |
+| Edge under 10 pts | 15 | 10 | $-3.55 | -26.2% |
 | Edge 10+ pts | 13 | 8 | $-0.58 | -5.5% |
 
-Best cities: Orlando $0.66, Lexington $0.41, West Palm Beach $0.27, Indianapolis $0.21, Houston $0.21. Worst: San Antonio $-1.13, Columbus, OH $-1.07, Atlanta $-1.04, New Orleans $-0.88, Minneapolis $-0.86.
+Best cities: Orlando $0.66, Lexington $0.41, West Palm Beach $0.27, Tampa $0.24, Indianapolis $0.21. Worst: San Antonio $-1.13, Columbus, OH $-1.07, Atlanta $-1.04, New Orleans $-0.88, Minneapolis $-0.86.
 
 ## Feed delays (last 7 days)
 
@@ -147,8 +146,8 @@ Minutes between an airport reading and the bot receiving it (median across stati
 
 | Feed | Runs | Typical delay | Slow runs (90th percentile) |
 |---|---|---|---|
-| MADIS 5-minute | 1156 | 14 min | 18 min |
-| Synoptic (1-minute) | 1156 | 3 min | 3 min |
+| MADIS 5-minute | 1162 | 14 min | 18 min |
+| Synoptic (1-minute) | 1162 | 3 min | 3 min |
 
 ## Speed race: first 0.01 in vs Kalshi
 
