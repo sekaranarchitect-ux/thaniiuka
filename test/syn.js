@@ -29,4 +29,22 @@ const s1 = {}; await synopticLoad(["KMSP", "KDFW"], s1); const s2 = {}; const st
 const mod = await import("../src/synoptic.js");
 console.log(s1.synoptic, "|", s2.synoptic);
 assert.equal(mod.synMode, "5min"); assert.ok(urls.some(u => /hfmetars=1/.test(u) && /stid=KMSP,KDFW/.test(u))); assert.ok(st2.KMSP);
+
+// Dec 9-10 bug: rolling 5-minute windows repeated every minute must not be added up
+{
+  const b0 = t0 - 20 * 3600, R = (fn) => { const o = {}; for (let m = 0; m < 400; m++) { const t = b0 + m * 60; o[t] = { t, ...fn(m) }; } return o; };
+  const one = synMeasured(R(m => ({ precip_accum_one_minute: m === 300 ? 0.01 : 0, precip_accum_five_minute: m >= 300 && m < 305 ? 0.01 : 0,
+    precip_accum_one_hour: m >= 300 && m < 360 ? 0.01 : 0 })), b0 * 1000, (b0 + 86400) * 1000);
+  assert.equal(one.total, 0.01, "one 0.01 in tip counts once (was 0.05)");
+  assert.equal(one.first01T, (b0 + 300 * 60) * 1000, "seen at the tip minute, no delay");
+  const drizzle = synMeasured(R(m => ({ precip_accum_five_minute: m >= 100 && m < 160 ? 0.002 : 0, precip_accum_one_hour: m >= 100 && m < 160 ? 0.002 : 0 })), b0 * 1000, (b0 + 86400) * 1000);
+  assert.ok(drizzle.total < 0.01 && !drizzle.first01T, "trace drizzle stays under 0.01 in (was about 0.12)");
+  const spike = synMeasured(R(m => ({ precip_accum_one_minute: m === 50 ? 0.04 : 0, precip_accum_one_hour: 0 })), b0 * 1000, (b0 + 86400) * 1000);
+  assert.ok(spike.total < 0.01 && !spike.first01T, "a lone bad field is outvoted by the hourly total in the same report");
+  const real = synMeasured(R(m => ({ precip_accum_one_minute: [70, 80, 90, 130, 140].includes(m) ? 0.01 : 0,
+    precip_accum_one_hour: m < 60 ? 0 : m < 120 ? (m >= 90 ? 0.03 : m >= 80 ? 0.02 : m >= 70 ? 0.01 : 0) : m < 180 ? (m >= 140 ? 0.02 : m >= 130 ? 0.01 : 0) : 0 })), b0 * 1000, (b0 + 86400) * 1000);
+  assert.equal(real.total, 0.05, "real rain over two hours adds up across the hourly reset");
+  assert.equal(real.first01T, (b0 + 70 * 60) * 1000, "first tip time kept");
+  console.log("ROLLING-WINDOW CHECKS PASSED");
+}
 console.log("SYNOPTIC CHECKS PASSED");

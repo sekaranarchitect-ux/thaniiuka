@@ -67,6 +67,14 @@ export async function synopticLoad(stations, status) {
 }
 
 // Rain since local midnight (inches) from whichever precipitation fields the 1-minute stations carry
+/* Rain since the market day started, from Synoptic records. Each field is counted the way Synoptic reports it:
+   - since_local_midnight: running total for the day -> take the highest value
+   - one_hour / plain precip_accum: running totals that reset -> add the rises, restart after each reset
+   - one_minute / _increment: rain in that report only -> add them up
+   - five_minute / fifteen_minute: ROLLING windows repeated every minute -> only add windows that do not overlap
+   (Dec 9-10 bug: rolling 5-minute windows were added every minute, so one 0.01 in tip became 0.05 in.)
+   The answer is the most reliable field. When two reliable fields disagree, the lower one is used, so a single bad
+   field cannot create "measured rain"; both come in the same report, so this adds no delay. */
 export function synMeasured(recsObj, startMs, endMs) {
   if (!recsObj) return null;
   const s = startMs / 1000, e = endMs / 1000 + 60;
@@ -74,25 +82,44 @@ export function synMeasured(recsObj, startMs, endMs) {
   const today = recs.filter(r => r.t > s && r.t <= e), before = recs.filter(r => r.t <= s);
   if (!today.length) return null;
   const fields = [...new Set(today.flatMap(r => Object.keys(r).filter(k => /^precip/.test(k))))];
-  let best = 0, firstT = null;
+  const per = {};                                             // field -> { total, t01, kind }
+  const mark = (tot, t, st) => { if (!st.t01 && tot >= 0.005) st.t01 = t; };
   for (const k of fields) {
-    let total = 0, t01 = null;
+    const st = { total: 0, t01: null, kind: null };
     if (/since_local_midnight/.test(k)) {
-      for (const r of today) if (r[k] != null) { total = Math.max(total, r[k]); if (!t01 && total >= 0.005) t01 = r.t; }
-    } else if (/one_minute|five_minute|fifteen_minute|^precip_accum$|_increment/.test(k) && !/one_hour|three_hour|six_hour|24_hour/.test(k)) {
-      for (const r of today) if (r[k] != null) { total += r[k]; if (!t01 && total >= 0.005) t01 = r.t; }
-    } else if (/one_hour/.test(k)) {                          // running hourly accumulation that resets
+      st.kind = "midnight";
+      for (const r of today) if (r[k] != null) { st.total = Math.max(st.total, r[k]); mark(st.total, r.t, st); }
+    } else if (/one_hour/.test(k) || /^precip_accum$/.test(k)) {   // running total that resets
+      st.kind = /one_hour/.test(k) ? "hour" : "accum";
       const b = before.filter(r => r[k] != null).pop();
       let start = b ? b[k] : 0, peak = start, acc = 0;
       for (const r of today) {
         const a = r[k]; if (a == null) continue;
         if (a < peak - 0.002) { acc += peak - start; start = 0; peak = a; } else peak = Math.max(peak, a);
-        if (!t01 && acc + peak - start >= 0.005) t01 = r.t;
+        mark(acc + peak - start, r.t, st);
       }
-      total = acc + Math.max(0, peak - start);
+      st.total = acc + Math.max(0, peak - start);
+    } else if (/one_minute|_increment/.test(k)) {
+      st.kind = "minute";
+      for (const r of today) if (r[k] != null) { st.total += r[k]; mark(st.total, r.t, st); }
+    } else if (/five_minute|fifteen_minute/.test(k)) {
+      st.kind = "window";
+      const w = (/five_minute/.test(k) ? 5 : 15) * 60;
+      let last = -Infinity;
+      for (const r of today) if (r[k] != null && r.t >= last + w - 30) { last = r.t; st.total += r[k]; mark(st.total, r.t, st); }
     } else continue;
-    if (total > best) best = total;
-    if (t01 && (!firstT || t01 < firstT)) firstT = t01;
+    per[k] = st;
   }
-  return { total: Math.round(best * 100) / 100, first01T: firstT ? firstT * 1000 : null, reports: today.length, fields };
+  const order = ["midnight", "hour", "minute", "accum", "window"];
+  const reliable = Object.values(per).filter(x => x.kind === "midnight" || x.kind === "hour" || x.kind === "minute");
+  let pick;
+  if (reliable.length >= 2) {                                 // cross-check inside the same report: use the lower one
+    pick = reliable.reduce((a, b) => (b.total < a.total ? b : a));
+    const agreeT = reliable.every(x => x.t01) ? Math.max(...reliable.map(x => x.t01)) : null;
+    pick = { ...pick, t01: pick.total >= 0.005 ? agreeT || pick.t01 : null };
+  } else {
+    pick = Object.values(per).sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind))[0] || { total: 0, t01: null };
+  }
+  const totals = Object.fromEntries(Object.entries(per).map(([k, v]) => [k, Math.round(v.total * 1000) / 1000]));
+  return { total: Math.round(pick.total * 100) / 100, first01T: pick.t01 ? pick.t01 * 1000 : null, reports: today.length, fields, totals };
 }

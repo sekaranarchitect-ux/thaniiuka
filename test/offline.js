@@ -9,6 +9,8 @@ fs.mkdirSync(path.join(tmp, "data"));
 process.env.BOT_DATA = path.join(tmp, "data");
 process.env.NTFY_TOPIC = "test-topic";
 process.env.HF_DISABLE = "1";
+process.env.GRID_MAX_AGE_MIN = "0.0001";                          // the test moves time forward, so never reuse a cached forecast grid
+process.env.OM_CACHE = path.join(tmp, "om");
 
 const NOW = new Date("2026-12-06T18:00:00Z");                  // noon Central
 const H = 3600e3;
