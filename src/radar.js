@@ -77,7 +77,9 @@ export function approach(hist, now) {
   const a = h[0], b = h[h.length - 1], mins = (b.t - a.t) / 60e3;
   if (mins < 8) return null;
   const speed = (a.nearestKm - b.nearestKm) / mins;            // km per minute, positive = closing in
-  return { speedKmh: Math.round(speed * 60), etaMin: speed > 0.1 ? Math.round(b.nearestKm / speed) : null };
+  // steady = 3+ images, each no farther than the one before (by 2 km); jumps mean a different shower became the nearest
+  const steady = h.length >= 3 && h.every((x, i) => !i || x.nearestKm <= h[i - 1].nearestKm + 2);
+  return { speedKmh: Math.round(speed * 60), etaMin: speed > 0.1 ? Math.round(b.nearestKm / speed) : null, steady, scans: h.length };
 }
 
 /** Fetch the newest image (at most every 4 minutes), summarise every airport, keep 90 minutes of history. */

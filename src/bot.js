@@ -113,7 +113,11 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
             `${meas.total.toFixed(2)} in at ${c.station} so far today, seen by ${srcs.join(" + ") || "our feeds"}${srcs.length === 1 && !srcs[0].startsWith("hourly") ? " (only one source so far; the hourly report confirms at :51–:56)" : ""}.` +
             `${newStart ? ` Rain started ${tLoc(rn.firstPrecipT)} local.` : ""}\n${price}\nThe official report settles it; a reading of 0.01 in or more means YES.\n${left}`, "max");
         } else {
-          const oc = obs.onset ? ` In past seasons ${obs.onset.pct}% of days like this reached 0.01 in.` : "";
+          const fc = Math.max(f.v2 ?? 0, f.nbm ?? 0), quiet = fc < 30 && !((f.hrrrAmt ?? 0) >= 0.01);
+          const noEcho = rd && rd.ageMin <= 15 && !(rd.dbzAt >= 20 || (rd.nearestKm != null && rd.nearestKm <= 5));
+          const oc = (obs.onset ? `\nEstimate: ${Math.round((obs.onset.pct + fc) / 2)}% to reach 0.01 in (past seasons ${obs.onset.pct}%, forecasts ${fc}%).` : "") +
+            (quiet ? "\n⚠ Forecasts expect little or no more rain (our model and NBM under 30%, HRRR 0.00 in): often ends as a trace." : "") +
+            (noEcho ? "\n⚠ Radar shows no rain over the airport: may be a brief sprinkle." : "");
           await notify(topicNow, `🌧 Rain started: ${c.city}`,
             `${rn.intensity || ""} ${rn.kind || "precipitation"} reported at ${c.station} at ${tLoc(rn.lastPrecipT)} local (${rn.src}). Nothing measured yet${meas && meas.trace ? " (trace only)" : ""}.${oc}\n${radarTxt}\n${price}\n${models}\n${left}\nRain starting does not guarantee 0.01 in: light drizzle often ends as a trace (settles NO).`, "max");
         }

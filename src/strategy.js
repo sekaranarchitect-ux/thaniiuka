@@ -72,7 +72,13 @@ function onsetRule(book, m, f, meas, isToday, obs) {
   if (obs.radar && obs.radar.dbzAt >= 40 && intensity === "light") intensity = "moderate";       // radar says it's heavier than reported
   const oc = obs.onsetFn && obs.onsetFn(f.hoursLeft, r.kind, intensity);
   if (!oc) return null;
-  return pick(book, m, oc.pct, `${intensity} ${r.kind} falling now (${r.src}, ${r.minsSince ?? 0} min ago${obs.radar ? `, radar ${obs.radar.dbzAt ?? 0} dBZ` : ""}); in past seasons ${oc.pct}% of such days reached 0.01 in (${oc.key}, ${oc.n} days at this airport)`);
+  // Dec 10 lessons (Milwaukee light rain, YES 10c -> 3c): radar must show the rain, and the forecasts must expect more of it
+  const rd = obs.radar;
+  if (book.need_radar !== false && rd && rd.ageMin <= 15 && !(rd.dbzAt >= 20 || (rd.nearestKm != null && rd.nearestKm <= 5))) return null;
+  const fc = Math.max(f.v2 ?? 0, f.nbm ?? 0);
+  if (fc < (book.min_forecast ?? 30) && !((f.hrrrAmt ?? 0) >= 0.01)) return null;
+  const fair = book.blend_forecast === false ? oc.pct : Math.round((oc.pct + fc) / 2);
+  return pick(book, m, fair, `forecasts ${fc}%, history ${oc.pct}% -> ${fair}%; ${intensity} ${r.kind} falling now (${r.src}, ${r.minsSince ?? 0} min ago${obs.radar ? `, radar ${obs.radar.dbzAt ?? 0} dBZ` : ""}); in past seasons ${oc.pct}% of such days reached 0.01 in (${oc.key}, ${oc.n} days at this airport)`);
 }
 
 // Rain on radar heading for the airport, not there yet, and nothing measured: buy YES before it arrives
@@ -81,9 +87,13 @@ function radarIn(book, m, f, meas, isToday, obs) {
   if (!isToday || !rd || rd.ageMin > 15 || (meas && meas.total >= 0.005) || (r && r.rainNow)) return null;
   if (rd.nearestKm == null || rd.nearestKm > (book.max_km ?? 40) || rd.etaMin == null || rd.etaMin > (book.max_eta_min ?? 60)) return null;
   if ((rd.max100 ?? 0) < (book.min_dbz ?? 30) || f.hoursLeft * 60 < rd.etaMin + 60) return null;
+  if (book.need_steady !== false && !rd.steady) return null;                       // Dec 10: 87-127 km/h "approaches" were cell jumps
+  if (rd.speedKmh > (book.max_speed_kmh ?? 80)) return null;
   const oc = obs.onsetFn && obs.onsetFn(f.hoursLeft - rd.etaMin / 60, "rain", rd.max100 >= 40 ? "moderate" : "light");
   if (!oc) return null;
-  const fair = Math.round(oc.pct * (book.arrive_prob ?? 0.7));
+  const fc = Math.max(f.v2 ?? 0, f.nbm ?? 0);
+  if (fc < (book.min_forecast ?? 30) && !((f.hrrrAmt ?? 0) >= 0.01)) return null;
+  const fair = Math.round((oc.pct * (book.arrive_prob ?? 0.5) + fc) / 2);
   return pick(book, m, fair, `rain ${rd.nearestKm} km away moving in at ${rd.speedKmh} km/h (about ${rd.etaMin} min), up to ${rd.max100} dBZ; if it arrives, ${oc.pct}% of such days reach 0.01 in; counted at ${Math.round(100 * (book.arrive_prob ?? 0.7))}% to arrive`, null);
 }
 

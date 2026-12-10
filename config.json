@@ -81,26 +81,32 @@
       "min_diff": 3
     },
     "E_rainstart": {
-      "_what": "Rain-start book. When the airport reports precipitation falling now and less than 0.01 in is measured, value YES at how often such days reached 0.01 in in past seasons (data/onset_table.json, same airport, same hours left and intensity). Buys YES when that beats the ask by min_edge, or NO when the market overpays by min_edge_no (light drizzle late in the day).",
+      "_what": "Rain-start book. When the airport reports precipitation falling now and less than 0.01 in is measured, value YES at how often such days reached 0.01 in in past seasons (data/onset_table.json, same airport, same hours left and intensity). Buys YES when that beats the ask by min_edge, or NO when the market overpays by min_edge_no (light drizzle late in the day). Dec 10 update: radar must show 20+ dBZ over the airport, our model or NBM must be 30%+ (or HRRR 0.01 in+), and the value is the average of history and the higher forecast.",
       "enabled": true,
       "type": "onset",
       "min_edge": 8,
       "min_edge_no": 12,
       "min_ask": 5,
       "max_ask": 95,
-      "min_hours_left": 0.25
+      "min_hours_left": 0.25,
+      "need_radar": true,
+      "min_forecast": 30,
+      "blend_forecast": true
     },
     "H_radar_incoming": {
-      "_what": "Radar book. Rain on radar within max_km, moving toward the airport and arriving within max_eta_min, nothing measured or falling yet: buy YES before it arrives. Value = rain-start history x arrive_prob (not every band hits the airport).",
+      "_what": "Radar book. Rain on radar within max_km, moving toward the airport and arriving within max_eta_min, nothing measured or falling yet: buy YES before it arrives. Value = rain-start history x arrive_prob (not every band hits the airport). Dec 10 update: the rain must close in steadily over 3+ images at 80 km/h or less, arrive_prob 0.5, forecasts 30%+, value averaged with the higher forecast.",
       "enabled": true,
       "type": "radar_in",
       "min_edge": 10,
       "max_km": 40,
       "max_eta_min": 60,
       "min_dbz": 30,
-      "arrive_prob": 0.7,
+      "arrive_prob": 0.5,
       "min_ask": 3,
-      "max_ask": 90
+      "max_ask": 90,
+      "need_steady": true,
+      "max_speed_kmh": 80,
+      "min_forecast": 30
     },
     "F_radar_dry": {
       "_what": "Dry book. Late in the day (max_hours_left), nothing reported or measured, no rain on radar within min_clear_km and nothing approaching, our model and NWS low: buy NO. Rain-later chance = past dry days at this airport x clear_factor (radar is clear).",

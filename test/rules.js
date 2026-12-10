@@ -39,18 +39,24 @@ const obsFor = (station, extra) => ({ station, onsetFn: (h, k, i) => onsetChance
 const f = { v2: 40, nws: 50, nbm: 45, hoursLeft: 3, now };
 const m = { yesAsk: 60, noAsk: 42, yesBid: 58, noBid: 40 };
 const rainObs = obsFor("KXXX", { rain: rs });
-let d = decide(cfg.E_rainstart, m, f, { total: 0 }, true, rainObs); console.log(d);
-assert.equal(d.side, "YES"); assert.equal(d.fair, 75);
+const wetRadar = { dbzAt: 28, nearestKm: 0, ageMin: 3 };
+rainObs.radar = wetRadar;
+let d = decide(cfg.E_rainstart, { ...m, yesAsk: 50, noAsk: 52 }, f, { total: 0 }, true, rainObs); console.log(d);
+assert.equal(d.side, "YES"); assert.equal(d.fair, 60, "average of history 75% and the higher forecast 45%");
+assert.equal(decide(cfg.E_rainstart, { ...m, yesAsk: 10, noAsk: 91 }, { ...f, v2: 17, nbm: 12, hrrrAmt: 0 }, { total: 0 }, true, rainObs), null, "Milwaukee Dec 10: forecasts expect nothing more");
+assert.equal(decide(cfg.E_rainstart, { ...m, yesAsk: 40 }, f, { total: 0 }, true, { ...rainObs, radar: { dbzAt: null, nearestKm: 30, ageMin: 3 } }), null, "radar shows no rain over the airport");
 assert.equal(decide(cfg.E_rainstart, m, f, { total: 0.02 }, true, rainObs), null, "already measured: the snipe book's job");
-assert.equal(decide(cfg.E_rainstart, { ...m, yesAsk: 70, noAsk: 31 }, f, { total: 0 }, true, rainObs), null, "70c is too close to 75% (edge 5 < 8)");
+assert.equal(decide(cfg.E_rainstart, { ...m, yesAsk: 55, noAsk: 46 }, f, { total: 0 }, true, rainObs), null, "55c is too close to 60% (edge 5 < 8)");
 // drizzle at an airport where drizzle usually stays a trace, market pays 60c YES -> NO at 41c is worth 70c
-d = decide(cfg.E_rainstart, { ...m, noAsk: 41 }, f, { total: 0 }, true, obsFor("KYYY", { rain: { ...rs, kind: "drizzle" } }));
-assert.equal(d.side, "NO"); assert.equal(d.fair, 70);
+d = decide(cfg.E_rainstart, { ...m, noAsk: 41 }, f, { total: 0 }, true, obsFor("KYYY", { rain: { ...rs, kind: "drizzle" }, radar: wetRadar }));
+assert.equal(d.side, "NO"); assert.equal(d.fair, 62, "drizzle history 30% averaged with forecast 45% -> 38% rain -> NO worth 62c");
 
 // 5. radar incoming: echo 25 km away, 30 min out, 45 dBZ, YES at 30c
-const rd = { dbzAt: null, nearestKm: 25, etaMin: 30, speedKmh: 50, max100: 45, ageMin: 3 };
+const rd = { dbzAt: null, nearestKm: 25, etaMin: 30, speedKmh: 50, max100: 45, ageMin: 3, steady: true };
 d = decide(cfg.H_radar_incoming, { ...m, yesAsk: 30 }, f, { total: 0 }, true, obsFor("KXXX", { radar: rd, rain: { rainNow: false } })); console.log(d);
-assert.equal(d.side, "YES"); assert.ok(d.fair >= 40 && d.fair <= 55);
+assert.equal(d.side, "YES"); assert.equal(d.fair, 41, "(75% x 0.5 arrive + forecast 45%) / 2");
+assert.equal(decide(cfg.H_radar_incoming, { ...m, yesAsk: 30 }, f, { total: 0 }, true, obsFor("KXXX", { radar: { ...rd, steady: false }, rain: { rainNow: false } })), null, "nearest shower jumped around");
+assert.equal(decide(cfg.H_radar_incoming, { ...m, yesAsk: 30 }, f, { total: 0 }, true, obsFor("KXXX", { radar: { ...rd, speedKmh: 127 }, rain: { rainNow: false } })), null, "127 km/h is a cell jump, not rain moving in");
 assert.equal(decide(cfg.H_radar_incoming, { ...m, yesAsk: 30 }, f, { total: 0 }, true, obsFor("KXXX", { radar: { ...rd, etaMin: 90 }, rain: { rainNow: false } })), null, "too far out");
 assert.equal(decide(cfg.H_radar_incoming, { ...m, yesAsk: 30 }, f, { total: 0 }, true, obsFor("KXXX", { radar: { ...rd, ageMin: 30 }, rain: { rainNow: false } })), null, "old radar image");
 
