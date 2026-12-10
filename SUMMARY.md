@@ -1,15 +1,15 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 9, 11:44 PM CT. Runs so far: 3153.
+Paper trading only: no real orders. Updated Dec 9, 11:50 PM CT. Runs so far: 3159.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
-| A_careful | 22 | 5 | 2 | 40% | $-3.70 | -7.4% | 17 ($158.54) | $-59.40 |
+| A_careful | 22 | 5 | 2 | 40% | $-3.70 | -7.4% | 17 ($158.54) | $-59.34 |
 | A_careful_exit | 22 | 19 | 12 | 63% | $23.93 | 13.4% | 3 ($30.89) | $-16.17 |
-| B_loose | 44 | 21 | 10 | 48% | $-55.73 | -26.8% | 23 ($219.20) | $-75.82 |
+| B_loose | 44 | 21 | 10 | 48% | $-55.73 | -26.8% | 23 ($219.20) | $-76.81 |
 | B_loose_exit | 33 | 27 | 11 | 41% | $-36.78 | -14.2% | 6 ($58.83) | $-0.29 |
 | C_snipe | 9 | 0 | 0 | — | $0.00 | — | 2 ($20.24) | $-10.54 |
-| D_all | 45 | 11 | 5 | 45% | $-4.09 | -45.0% | 34 ($28.87) | $-0.59 |
+| D_all | 45 | 12 | 5 | 42% | $-5.16 | -50.8% | 33 ($27.80) | $0.41 |
 
 ## Open positions
 
@@ -74,7 +74,6 @@ Paper trading only: no real orders. Updated Dec 9, 11:44 PM CT. Runs so far: 315
 | D_all | Orlando | 2026-12-09 | NO | 59¢ | 1 | 9 AM research bet: v2 31% vs market 40.5% |
 | D_all | Lexington | 2026-12-09 | NO | 69¢ | 1 | 9 AM research bet: v2 16% vs market 31.5% |
 | D_all | Indianapolis | 2026-12-09 | NO | 88¢ | 1 | 9 AM research bet: v2 1% vs market 15% |
-| D_all | Columbus, OH | 2026-12-09 | YES | 5¢ | 20 | 9 AM research bet: v2 8% vs market 4.5% |
 | D_all | College Station | 2026-12-09 | NO | 87¢ | 1 | 9 AM research bet: v2 1% vs market 13.5% |
 | D_all | Austin | 2026-12-09 | NO | 96¢ | 1 | 9 AM research bet: v2 1% vs market 5.5% |
 | A_careful | Chicago | 2026-12-10 | YES | 42¢ | 23 | v2 54%, NWS 64%, ensemble 57%, amount 0.03 in; fair 54¢ vs ask 42¢ |
@@ -105,6 +104,7 @@ Paper trading only: no real orders. Updated Dec 9, 11:44 PM CT. Runs so far: 315
 
 | Book | City | Day | Side | Price | Official report | Result | Profit |
 |---|---|---|---|---|---|---|---|
+| D_all | Columbus, OH | 2026-12-09 | YES | 5¢ | 0.00 in | lost | $-1.07 |
 | A_careful_exit | Springfield, MO | 2026-12-10 | NO | 42¢ | sold early at 58.6¢ | sold | $3.02 |
 | A_careful_exit | Chicago | 2026-12-10 | YES | 42¢ | sold early at 41¢ | sold | $-1.02 |
 | A_careful_exit | Atlanta | 2026-12-10 | NO | 56¢ | sold early at 62.2¢ | sold | $0.47 |
@@ -129,7 +129,6 @@ Paper trading only: no real orders. Updated Dec 9, 11:44 PM CT. Runs so far: 315
 | B_loose_exit | West Palm Beach | 2026-12-08 | NO | 74¢ | 0.00 in | won | $3.20 |
 | D_all | West Palm Beach | 2026-12-08 | NO | 87¢ | 0.00 in | won | $0.12 |
 | B_loose | West Palm Beach | 2026-12-08 | NO | 86¢ | 0.00 in | won | $1.44 |
-| A_careful | Tampa | 2026-12-08 | NO | 38¢ | T in | won | $15.69 |
 
 ## Scoreboard: our model vs NWS vs the market
 
@@ -161,15 +160,15 @@ Every city, recorded at 7 PM Central the evening before and 9 AM Central on the 
 
 | Group | Bets | Won | Profit | Return |
 |---|---|---|---|---|
-| All | 11 | 5 | $-4.09 | -45.0% |
+| All | 12 | 5 | $-5.16 | -50.8% |
 | 7 PM evening before | 5 | 2 | $-2.20 | -52.4% |
-| 9 AM same day | 6 | 3 | $-1.89 | -38.7% |
-| Bought YES | 0 | 0 | $0.00 | — |
+| 9 AM same day | 7 | 3 | $-2.96 | -49.7% |
+| Bought YES | 1 | 0 | $-1.07 | -100.0% |
 | Bought NO | 11 | 5 | $-4.09 | -45.0% |
-| Edge under 10 pts | 7 | 5 | $-1.08 | -17.8% |
+| Edge under 10 pts | 8 | 5 | $-2.15 | -30.1% |
 | Edge 10+ pts | 4 | 0 | $-3.01 | -100.0% |
 
-Best cities: West Palm Beach $0.27, Tampa $0.20, Houston $0.12, Orlando $0.05, San Antonio $-1.45. Worst: Austin $-1.80, College Station $-1.48, San Antonio $-1.45, Orlando $0.05, Houston $0.12.
+Best cities: West Palm Beach $0.27, Tampa $0.20, Houston $0.12, Orlando $0.05, Columbus, OH $-1.07. Worst: Austin $-1.80, College Station $-1.48, San Antonio $-1.45, Columbus, OH $-1.07, Orlando $0.05.
 
 ## Feed delays (last 7 days)
 
@@ -177,8 +176,8 @@ Minutes between an airport reading and the bot receiving it (median across stati
 
 | Feed | Runs | Typical delay | Slow runs (90th percentile) |
 |---|---|---|---|
-| MADIS 5-minute | 913 | 14 min | 18 min |
-| Synoptic (1-minute) | 913 | 3 min | 3 min |
+| MADIS 5-minute | 919 | 14 min | 18 min |
+| Synoptic (1-minute) | 919 | 3 min | 3 min |
 
 ## Speed race: first 0.01 in vs Kalshi
 
