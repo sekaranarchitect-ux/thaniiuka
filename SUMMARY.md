@@ -1,15 +1,15 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 9, 7:17 PM CT. Runs so far: 2886.
+Paper trading only: no real orders. Updated Dec 9, 7:22 PM CT. Runs so far: 2891.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
-| A_careful | 22 | 5 | 2 | 40% | $-3.70 | -7.4% | 17 ($158.54) | $-57.91 |
-| A_careful_exit | 22 | 18 | 11 | 61% | $20.91 | 12.5% | 4 ($40.95) | $-18.19 |
-| B_loose | 44 | 21 | 10 | 48% | $-55.73 | -26.8% | 23 ($219.20) | $-64.32 |
-| B_loose_exit | 33 | 27 | 11 | 41% | $-36.78 | -14.2% | 6 ($58.83) | $-0.62 |
+| A_careful | 22 | 5 | 2 | 40% | $-3.70 | -7.4% | 17 ($158.54) | $-59.37 |
+| A_careful_exit | 22 | 18 | 11 | 61% | $20.91 | 12.5% | 4 ($40.95) | $-19.89 |
+| B_loose | 44 | 21 | 10 | 48% | $-55.73 | -26.8% | 23 ($219.20) | $-66.60 |
+| B_loose_exit | 33 | 27 | 11 | 41% | $-36.78 | -14.2% | 6 ($58.83) | $-0.92 |
 | C_snipe | 8 | 0 | 0 | — | $0.00 | — | 1 ($10.70) | $-10.70 |
-| D_all | 43 | 11 | 5 | 45% | $-4.09 | -45.0% | 32 ($27.02) | $-1.56 |
+| D_all | 45 | 11 | 5 | 45% | $-4.09 | -45.0% | 34 ($28.87) | $-2.16 |
 
 ## Open positions
 
@@ -98,6 +98,8 @@ Paper trading only: no real orders. Updated Dec 9, 7:17 PM CT. Runs so far: 2886
 | D_all | Chicago | 2026-12-10 | NO | 59¢ | 1 | 7 PM research bet: v2 33% vs market 41.5% |
 | D_all | Atlanta | 2026-12-10 | YES | 38¢ | 2 | 7 PM research bet: v2 46% vs market 38% |
 | D_all | Lexington | 2026-12-10 | NO | 18¢ | 5 | 7 PM research bet: v2 80% vs market 83.5% |
+| D_all | New York City | 2026-12-10 | YES | 9¢ | 11 | 7 PM research bet: v2 11% vs market 8% |
+| D_all | Miami | 2026-12-10 | NO | 77¢ | 1 | 7 PM research bet: v2 17% vs market 24% |
 
 ## Last settled trades
 
@@ -175,8 +177,8 @@ Minutes between an airport reading and the bot receiving it (median across stati
 
 | Feed | Runs | Typical delay | Slow runs (90th percentile) |
 |---|---|---|---|
-| MADIS 5-minute | 646 | 14 min | 18 min |
-| Synoptic (1-minute) | 646 | 3 min | 3 min |
+| MADIS 5-minute | 651 | 14 min | 18 min |
+| Synoptic (1-minute) | 651 | 3 min | 3 min |
 
 ## Speed race: first 0.01 in vs Kalshi
 
