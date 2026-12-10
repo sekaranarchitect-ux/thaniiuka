@@ -1,15 +1,15 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 10, 10:56 AM CT. Runs so far: 3825.
+Paper trading only: no real orders. Updated Dec 10, 11:01 AM CT. Runs so far: 3830.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
-| A_careful | 30 | 11 | 3 | 27% | $-52.31 | -47.4% | 19 ($169.84) | $-32.80 |
-| A_careful_exit | 30 | 23 | 14 | 61% | $11.84 | 5.4% | 7 ($61.96) | $-11.55 |
-| B_loose | 56 | 32 | 17 | 53% | $-82.13 | -26.7% | 24 ($229.27) | $-123.69 |
+| A_careful | 30 | 11 | 3 | 27% | $-52.31 | -47.4% | 19 ($169.84) | $-35.62 |
+| A_careful_exit | 30 | 24 | 14 | 58% | $8.03 | 3.5% | 6 ($51.60) | $-10.03 |
+| B_loose | 56 | 32 | 17 | 53% | $-82.13 | -26.7% | 24 ($229.27) | $-121.99 |
 | B_loose_exit | 45 | 37 | 18 | 49% | $-41.97 | -12.1% | 8 ($78.72) | $-42.92 |
 | C_snipe | 9 | 2 | 1 | 50% | $-10.24 | -50.6% | 0 ($0.00) | $0.00 |
-| D_all | 59 | 28 | 18 | 64% | $-4.13 | -17.1% | 31 ($26.02) | $-2.25 |
+| D_all | 59 | 28 | 18 | 64% | $-4.13 | -17.1% | 31 ($26.02) | $-2.20 |
 
 ## Open positions
 
@@ -100,7 +100,6 @@ Paper trading only: no real orders. Updated Dec 10, 10:56 AM CT. Runs so far: 38
 | D_all | Atlanta | 2026-12-10 | NO | 73¢ | 1 | 9 AM research bet: v2 22% vs market 27.5% |
 | D_all | Orlando | 2026-12-10 | NO | 3¢ | 33 | 9 AM research bet: v2 47% vs market 97.5% |
 | A_careful | Washington DC | 2026-12-10 | YES | 29¢ | 34 | v2 43%, NWS 57%, ensemble 67%, amount 0.01 in; fair 43¢ vs ask 29¢ |
-| A_careful_exit | Washington DC | 2026-12-10 | YES | 29¢ | 34 | v2 43%, NWS 57%, ensemble 67%, amount 0.01 in; fair 43¢ vs ask 29¢ |
 | D_all | Trenton | 2026-12-10 | NO | 93¢ | 1 | 9 AM research bet: v2 4% vs market 7.5% |
 | D_all | Philadelphia | 2026-12-10 | NO | 88¢ | 1 | 9 AM research bet: v2 9% vs market 13% |
 | D_all | Pittsburgh | 2026-12-10 | NO | 95¢ | 1 | 9 AM research bet: v2 1% vs market 5.5% |
@@ -109,6 +108,7 @@ Paper trading only: no real orders. Updated Dec 10, 10:56 AM CT. Runs so far: 38
 
 | Book | City | Day | Side | Price | Official report | Result | Profit |
 |---|---|---|---|---|---|---|---|
+| A_careful_exit | Washington DC | 2026-12-10 | YES | 29¢ | sold early at 20.4¢ | sold | $-3.81 |
 | A_careful_exit | Pittsburgh | 2026-12-11 | YES | 62¢ | sold early at 69¢ | sold | $0.61 |
 | B_loose_exit | West Palm Beach | 2026-12-10 | NO | 66¢ | sold early at 71¢ | sold | $0.29 |
 | A_careful_exit | Trenton | 2026-12-11 | YES | 41¢ | sold early at 27.8¢ | sold | $-3.92 |
@@ -133,7 +133,6 @@ Paper trading only: no real orders. Updated Dec 10, 10:56 AM CT. Runs so far: 38
 | B_loose | Austin | 2026-12-09 | YES | 56¢ | T in | lost | $-9.82 |
 | A_careful | Austin | 2026-12-09 | YES | 56¢ | T in | lost | $-9.82 |
 | C_snipe | Orlando | 2026-12-09 | NO | 95¢ | 0.00 in | won | $0.46 |
-| D_all | Orlando | 2026-12-09 | NO | 59¢ | 0.00 in | won | $0.39 |
 
 ## Scoreboard: our model vs NWS vs the market
 
@@ -181,8 +180,8 @@ Minutes between an airport reading and the bot receiving it (median across stati
 
 | Feed | Runs | Typical delay | Slow runs (90th percentile) |
 |---|---|---|---|
-| MADIS 5-minute | 1585 | 15 min | 18 min |
-| Synoptic (1-minute) | 1585 | 3 min | 3 min |
+| MADIS 5-minute | 1590 | 15 min | 18 min |
+| Synoptic (1-minute) | 1590 | 3 min | 3 min |
 
 ## Speed race: first 0.01 in vs Kalshi
 
@@ -197,12 +196,12 @@ For city-days where the bot was watching before Kalshi's YES bid reached 90¢. N
 | Synoptic 5-minute (0.01 in) | 1 | 27 | 0 of 1 |
 | Synoptic 1-minute (0.01 in) | 6 | 73 | 1 of 6 |
 
-## Data sources (last run, Dec 10, 10:56 AM CT)
+## Data sources (last run, Dec 10, 11:01 AM CT)
 
 - Kalshi: 79 city-day markets from 322 listed
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 16 min ago
-- Synoptic: 1-minute: 53 stations, 668 readings this run; precip fields: precip_accum metar_remark metar_weather_condition_code
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 11 min ago
+- Synoptic: 1-minute: 53 stations, 666 readings this run; precip fields: precip_accum metar_remark metar_weather_condition_code
 - Synoptic regular stations (no 1-minute): KCLE KDTW KMCO KNYC
 - Radar: cached: image 8 min old
 - Rain-start history: building
