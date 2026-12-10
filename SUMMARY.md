@@ -1,15 +1,15 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 10, 7:43 AM CT. Runs so far: 3632.
+Paper trading only: no real orders. Updated Dec 10, 7:48 AM CT. Runs so far: 3637.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
-| A_careful | 27 | 11 | 3 | 27% | $-52.31 | -47.4% | 16 ($148.31) | $-31.75 |
-| A_careful_exit | 27 | 22 | 13 | 59% | $11.23 | 5.4% | 5 ($50.62) | $-12.36 |
-| B_loose | 56 | 32 | 17 | 53% | $-82.13 | -26.7% | 24 ($229.27) | $-116.48 |
-| B_loose_exit | 45 | 36 | 17 | 47% | $-42.26 | -12.5% | 9 ($88.86) | $-44.72 |
+| A_careful | 27 | 11 | 3 | 27% | $-52.31 | -47.4% | 16 ($148.31) | $-30.71 |
+| A_careful_exit | 27 | 22 | 13 | 59% | $11.23 | 5.4% | 5 ($50.62) | $-11.96 |
+| B_loose | 56 | 32 | 17 | 53% | $-82.13 | -26.7% | 24 ($229.27) | $-115.45 |
+| B_loose_exit | 45 | 36 | 17 | 47% | $-42.26 | -12.5% | 9 ($88.86) | $-43.81 |
 | C_snipe | 9 | 2 | 1 | 50% | $-10.24 | -50.6% | 0 ($0.00) | $0.00 |
-| D_all | 45 | 28 | 18 | 64% | $-4.13 | -17.1% | 17 ($13.83) | $-3.26 |
+| D_all | 45 | 28 | 18 | 64% | $-4.13 | -17.1% | 17 ($13.83) | $-3.06 |
 
 ## Open positions
 
@@ -163,8 +163,8 @@ Minutes between an airport reading and the bot receiving it (median across stati
 
 | Feed | Runs | Typical delay | Slow runs (90th percentile) |
 |---|---|---|---|
-| MADIS 5-minute | 1392 | 15 min | 18 min |
-| Synoptic (1-minute) | 1392 | 3 min | 3 min |
+| MADIS 5-minute | 1397 | 15 min | 18 min |
+| Synoptic (1-minute) | 1397 | 3 min | 3 min |
 
 ## Speed race: first 0.01 in vs Kalshi
 
@@ -173,7 +173,7 @@ For city-days where the bot was watching before Kalshi's YES bid reached 90¢. N
 | Source | City-days | Median minutes vs market | Saw it first |
 |---|---|---|---|
 | Hourly reports | 5 | 45 | 0 of 5 |
-| MADIS 5-minute | 5 | 38 | 0 of 5 |
+| MADIS 5-minute | 6 | 82 | 0 of 6 |
 | Synoptic 5-minute | 1 | 27 | 0 of 1 |
 | Synoptic 1-minute | 6 | 73 | 1 of 6 |
 
