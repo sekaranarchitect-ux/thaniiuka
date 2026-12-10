@@ -6218,7 +6218,7 @@
   }
  },
  "lastSummary": "2026-12-09",
- "runs": 3351,
+ "runs": 3356,
  "lastSnapSlot": "2026-12-10T09:00",
  "metarSeen": {
   "KSFO": {
@@ -9266,11 +9266,6 @@
    }
   },
   "KMSY": {
-   "1796720760": {
-    "obsTime": 1796720760,
-    "rawOb": "SPECI KMSY 080906Z 01006KT 10SM BKN019 12/09 A3020 RMK AO2 T01170089 $",
-    "metarType": "SPECI"
-   },
    "1796723580": {
     "obsTime": 1796723580,
     "rawOb": "METAR KMSY 080953Z 01006KT 10SM SCT015 11/08 A3020 RMK AO2 SLP228 T01110083 $",
@@ -16612,6 +16607,11 @@
     "obsTime": 1796892780,
     "rawOb": "METAR KPNS 100853Z AUTO 33008KT 10SM BKN007 10/09 A3002 RMK AO2 SLP170 T01000094 58001",
     "metarType": "METAR"
+   },
+   "1796893320": {
+    "obsTime": 1796893320,
+    "rawOb": "SPECI KPNS 100902Z AUTO 33008KT 10SM SCT007 10/09 A3002 RMK AO2 T01000094",
+    "metarType": "SPECI"
    }
   },
   "KTPA": {
@@ -30630,6 +30630,36 @@
   },
   {
    "t": "2026-12-10T09:02:19.037Z",
+   "madis5": 15,
+   "synoptic": 2,
+   "synMode": "1M"
+  },
+  {
+   "t": "2026-12-10T09:03:18.691Z",
+   "madis5": 15,
+   "synoptic": 3,
+   "synMode": "1M"
+  },
+  {
+   "t": "2026-12-10T09:04:19.008Z",
+   "madis5": 15,
+   "synoptic": 3,
+   "synMode": "1M"
+  },
+  {
+   "t": "2026-12-10T09:05:18.921Z",
+   "madis5": 15,
+   "synoptic": 3,
+   "synMode": "1M"
+  },
+  {
+   "t": "2026-12-10T09:06:19.161Z",
+   "madis5": 15,
+   "synoptic": 3,
+   "synMode": "1M"
+  },
+  {
+   "t": "2026-12-10T09:07:18.457Z",
    "madis5": 15,
    "synoptic": 2,
    "synMode": "1M"
