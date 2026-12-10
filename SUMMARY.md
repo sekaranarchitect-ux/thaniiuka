@@ -1,19 +1,19 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 10, 12:42 PM CT. Runs so far: 3931.
+Paper trading only: no real orders. Updated Dec 10, 12:47 PM CT. Runs so far: 3936.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
-| A_careful | 34 | 11 | 3 | 27% | $-52.31 | -47.4% | 23 ($200.97) | $-51.47 |
-| A_careful_exit | 34 | 24 | 14 | 58% | $8.03 | 3.5% | 10 ($82.73) | $-13.51 |
-| B_loose | 56 | 32 | 17 | 53% | $-82.13 | -26.7% | 24 ($229.27) | $-134.86 |
-| B_loose_exit | 45 | 38 | 18 | 47% | $-47.25 | -13.2% | 7 ($68.73) | $-39.28 |
+| A_careful | 34 | 11 | 3 | 27% | $-52.31 | -47.4% | 23 ($200.97) | $-51.67 |
+| A_careful_exit | 34 | 24 | 14 | 58% | $8.03 | 3.5% | 10 ($82.73) | $-13.29 |
+| B_loose | 56 | 32 | 17 | 53% | $-82.13 | -26.7% | 24 ($229.27) | $-135.60 |
+| B_loose_exit | 45 | 38 | 18 | 47% | $-47.25 | -13.2% | 7 ($68.73) | $-39.60 |
 | C_snipe | 9 | 2 | 1 | 50% | $-10.24 | -50.6% | 0 ($0.00) | $0.00 |
-| D_all | 59 | 28 | 18 | 64% | $-4.13 | -17.1% | 31 ($26.02) | $-1.07 |
+| D_all | 59 | 28 | 18 | 64% | $-4.13 | -17.1% | 31 ($26.02) | $-1.19 |
 | E_rainstart | 1 | 0 | 0 | — | $0.00 | — | 1 ($10.63) | $-8.63 |
 | G_agree_eve | 2 | 0 | 0 | — | $0.00 | — | 2 ($11.00) | $-0.71 |
 | G_agree_eve_exit | 2 | 0 | 0 | — | $0.00 | — | 2 ($11.00) | $-0.71 |
-| H_radar_incoming | 3 | 0 | 0 | — | $0.00 | — | 3 ($31.30) | $-0.17 |
+| H_radar_incoming | 3 | 0 | 0 | — | $0.00 | — | 3 ($31.30) | $0.06 |
 
 ## Open positions
 
@@ -199,8 +199,8 @@ Minutes between an airport reading and the bot receiving it (median across stati
 
 | Feed | Runs | Typical delay | Slow runs (90th percentile) |
 |---|---|---|---|
-| MADIS 5-minute | 1691 | 15 min | 18 min |
-| Synoptic (1-minute) | 1691 | 3 min | 3 min |
+| MADIS 5-minute | 1696 | 15 min | 18 min |
+| Synoptic (1-minute) | 1696 | 3 min | 3 min |
 
 ## Speed race: first 0.01 in vs Kalshi
 
@@ -215,7 +215,7 @@ For city-days where the bot was watching before Kalshi's YES bid reached 90¢. N
 | Synoptic 5-minute (0.01 in) | 1 | 27 | 0 of 1 |
 | Synoptic 1-minute (0.01 in) | 6 | 73 | 1 of 6 |
 
-## Data sources (last run, Dec 10, 12:42 PM CT)
+## Data sources (last run, Dec 10, 12:47 PM CT)
 
 - Kalshi: 79 city-day markets from 322 listed
 - Airport reports: 53/53
