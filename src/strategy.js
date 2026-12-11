@@ -20,6 +20,7 @@ export function decide(book, m, f, meas, isToday, obs = {}) {
   if (f.v2 == null || m.yesAsk == null || m.noAsk == null) return null;
   if (isToday && meas && meas.total >= 0.01) return null;            // already measured: the snipe book's job
   if (f.hoursLeft < (book.min_hours_left ?? 0)) return null;
+  if (book.min_hours_to_end != null && (f.hoursToEnd ?? 0) < book.min_hours_to_end) return null;     // e.g. M_open: only right after Kalshi lists the day
   const v2 = f.v2, nws = f.nws;
   if (!book.use_v2_only && nws == null) return null;
   if (f.ens != null && nws != null && Math.abs(f.ens - nws) > (book.max_source_gap ?? 100)) return null;   // sources disagree
@@ -190,7 +191,8 @@ export function exitCheck(book, t, m, f, meas, isToday, obs = {}) {
   if (ex.kind === "swing") {                       // trade the price move: take profit, cut losses, or get out when the rain goes away
     if (isToday && meas && meas.total >= 0.01) return null;                       // measured: YES will settle at 100, hold
     if (bid >= t.priceC + (ex.take_profit_c ?? 10)) return { bidC: bid, why: `take profit: bid ${bid}¢ vs bought ${t.priceC}¢` };
-    if (bid <= t.priceC - (ex.stop_loss_c ?? 10)) return { bidC: bid, why: `stop loss: bid ${bid}¢ vs bought ${t.priceC}¢` };
+    const sl = Math.min(ex.stop_loss_c ?? 10, Math.max(2, Math.round(t.priceC * (ex.stop_loss_frac ?? 0.5))));   // cheap entries: half the price (Dec 11: 7c and 14c buys rode to 1c)
+    if (bid <= t.priceC - sl) return { bidC: bid, why: `stop loss: bid ${bid}¢ vs bought ${t.priceC}¢` };
     const r = obs.rain, rd = obs.radar;
     if (r && !r.rainNow && (r.minsSince ?? 0) >= 20 && rd && rd.ageMin <= 15 && rd.dbzAt == null && (rd.nearestKm == null || rd.nearestKm >= 15) && rd.etaMin == null)
       return { bidC: bid, why: `rain ended without 0.01 in and radar is clear nearby` };

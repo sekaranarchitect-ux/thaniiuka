@@ -58,6 +58,7 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
     if (e <= a) continue;
     const f = assess({ city: c.city, a, b: e, isToday, grid: grids[c.station], om, st: c.station });
     f.now = now.getTime();
+    f.hoursToEnd = (e - now.getTime()) / 3600e3;           // hours until this market day ends (hoursLeft = hours left inside the day: 24 before it starts)
     const meas = isToday ? measuredSince(mets[c.station], s, now.getTime()) : null;
     const hourlyOnly = meas ? meas.total : null;
     if (meas && hf) {                                                      // the 5-minute readings usually see rain sooner than the hourly reports
@@ -155,8 +156,11 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
     // moment, and the price 2 hours later. Scored against the official result in SUMMARY.md.
     if (m.yesBid != null && m.yesAsk != null) {
       const ok = c.city + "|" + m.date, op = (state.opens ||= {})[ok];
-      const snapNow = { t: now.toISOString(), hoursLeft: +f.hoursLeft.toFixed(1), yesBid: m.yesBid, yesAsk: m.yesAsk, v2: f.v2, nws: f.nws ?? null, nbm: f.nbm ?? null, ens: f.ens ?? null };
-      if (!op) state.opens[ok] = { city: c.city, date: m.date, open: snapNow, late: f.hoursLeft < 40 };       // late = bot first saw it well after the open
+      const snapNow = { t: now.toISOString(), hoursToEnd: +f.hoursToEnd.toFixed(1), yesBid: m.yesBid, yesAsk: m.yesAsk, v2: f.v2, nws: f.nws ?? null, nbm: f.nbm ?? null, ens: f.ens ?? null };
+      if (!op) state.opens[ok] = { city: c.city, date: m.date, open: snapNow, late: f.hoursToEnd < 36 };      // late = bot first saw it well after the open (listing is ~42-50 h before the end)
+      else if (op.late && !op.fixed) {                     // Dec 11 fix: records made with "hours left inside the day" (always 24 before the day starts)
+        const [, e0] = dayWindow(m.date, c.tz); op.late = (e0 - new Date(op.open.t).getTime()) / 3600e3 < 36; op.fixed = true;
+      }
       else if (!op.h2 && now - new Date(op.open.t) >= 2 * 3600e3) op.h2 = snapNow;
     }
     seen.push({ m, c, f, meas, isToday, obs });

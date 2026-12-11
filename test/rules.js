@@ -105,4 +105,5 @@ assert.equal(exitCheck(cfg.K_radar_swing, pos, mk(37, 39), {}, { total: 0.02 }, 
 assert.equal(exitCheck(cfg.K_radar_swing, pos, mk(55, 57), {}, { total: 0 }, true, { radar: band }), null);
 assert.match(exitCheck(cfg.K_radar_swing, pos, mk(52, 54), {}, { total: 0 }, true, { radar: { ...band, nearestKm: 90, etaMin: null } }).why, /band passed/);
 assert.match(exitCheck(cfg.K_radar_swing, pos, mk(52, 54), {}, { total: 0 }, true, { radar: { ...band, nearestKm: 30, etaMin: null }, rain: { rainNow: false, minsSince: 25 } }).why, /rain ended/);
+assert.match(exitCheck(cfg.K_radar_swing, { side: "YES", priceC: 14, contracts: 70 }, mk(6, 8), {}, { total: 0 }, true, { radar: band }).why, /stop loss/, "14c entry stops at 7c, not 2c");
 console.log("RULE CHECKS PASSED");
