@@ -1,24 +1,24 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 11, 12:59 AM CT. Runs so far: 4668.
+Paper trading only: no real orders. Updated Dec 11, 1:04 AM CT. Runs so far: 4673.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
-| A_careful | 35 | 17 | 4 | 24% | $-98.09 | -57.3% | 18 ($150.01) | $7.12 |
-| A_careful_exit | 35 | 32 | 18 | 56% | $6.50 | 2.2% | 3 ($30.18) | $-9.26 |
-| B_loose | 63 | 41 | 19 | 46% | $-146.38 | -36.9% | 22 ($210.19) | $-40.48 |
-| B_loose_exit | 52 | 42 | 20 | 48% | $-52.14 | -13.2% | 10 ($101.11) | $-26.72 |
+| A_careful | 36 | 17 | 4 | 24% | $-98.09 | -57.3% | 19 ($159.46) | $8.00 |
+| A_careful_exit | 36 | 32 | 18 | 56% | $6.50 | 2.2% | 4 ($39.63) | $-10.43 |
+| B_loose | 63 | 41 | 19 | 46% | $-146.38 | -36.9% | 22 ($210.19) | $-42.60 |
+| B_loose_exit | 52 | 43 | 20 | 47% | $-52.62 | -13.0% | 9 ($90.97) | $-30.71 |
 | C_snipe | 11 | 3 | 2 | 67% | $-9.21 | -30.5% | 1 ($10.08) | $1.80 |
-| D_all | 79 | 43 | 28 | 65% | $-2.41 | -6.4% | 36 ($29.25) | $-2.40 |
-| E_rainstart | 5 | 1 | 0 | 0% | $-10.65 | -100.0% | 4 ($33.17) | $1.11 |
-| G_agree_eve | 7 | 0 | 0 | — | $0.00 | — | 7 ($61.95) | $4.75 |
-| G_agree_eve_exit | 7 | 5 | 1 | 20% | $-4.35 | -10.5% | 2 ($20.62) | $2.58 |
-| H_radar_incoming | 4 | 1 | 0 | 0% | $-10.50 | -100.0% | 3 ($31.34) | $-22.82 |
-| I_fade_yes | 12 | 2 | 1 | 50% | $1.15 | 7.7% | 10 ($100.07) | $10.56 |
-| K_momentum | 2 | 2 | 0 | 0% | $-10.56 | -51.5% | 0 ($0.00) | $0.00 |
+| D_all | 79 | 43 | 28 | 65% | $-2.41 | -6.4% | 36 ($29.25) | $-2.51 |
+| E_rainstart | 5 | 1 | 0 | 0% | $-10.65 | -100.0% | 4 ($33.17) | $-0.67 |
+| G_agree_eve | 7 | 0 | 0 | — | $0.00 | — | 7 ($61.95) | $0.87 |
+| G_agree_eve_exit | 7 | 5 | 1 | 20% | $-4.35 | -10.5% | 2 ($20.62) | $-1.65 |
+| H_radar_incoming | 4 | 1 | 0 | 0% | $-10.50 | -100.0% | 3 ($31.34) | $-23.53 |
+| I_fade_yes | 12 | 2 | 1 | 50% | $1.15 | 7.7% | 10 ($100.07) | $13.74 |
+| K_momentum | 3 | 2 | 0 | 0% | $-10.56 | -51.5% | 1 ($7.47) | $-0.48 |
 | K_momentum_2m | 1 | 1 | 0 | 0% | $-1.83 | -18.7% | 0 ($0.00) | $0.00 |
-| K_radar_swing | 5 | 3 | 1 | 33% | $-4.87 | -21.5% | 2 ($20.39) | $-2.27 |
-| K_radar_swing_2m | 5 | 2 | 1 | 50% | $-0.38 | -1.9% | 3 ($30.42) | $-3.02 |
+| K_radar_swing | 5 | 3 | 1 | 33% | $-4.87 | -21.5% | 2 ($20.39) | $-2.68 |
+| K_radar_swing_2m | 5 | 2 | 1 | 50% | $-0.38 | -1.9% | 3 ($30.42) | $-3.11 |
 
 ## Open positions
 
@@ -134,7 +134,6 @@ Paper trading only: no real orders. Updated Dec 11, 12:59 AM CT. Runs so far: 46
 | B_loose | San Francisco | 2026-12-11 | NO | 90¢ | 11 | v2 1%, NWS 4%, ensemble 11%, amount 0.00 in; fair 99¢ vs ask 90¢ |
 | B_loose | Philadelphia | 2026-12-11 | NO | 21.4¢ | 46 | v2 70%, NWS 64%, ensemble 99%, amount 0.01 in; fair 30¢ vs ask 21¢ |
 | B_loose_exit | Austin | 2026-12-11 | YES | 20¢ | 50 | v2 46%, NWS 25%, ensemble 82%, amount 0.00 in; fair 46¢ vs ask 20¢ |
-| B_loose_exit | College Station | 2026-12-11 | NO | 66¢ | 15 | v2 18%, NWS 33%, ensemble 62%, amount 0.00 in; fair 82¢ vs ask 65¢ |
 | B_loose_exit | Detroit | 2026-12-11 | NO | 85¢ | 11 | v2 5%, NWS 19%, ensemble 34%, amount 0.00 in; fair 95¢ vs ask 85¢ |
 | B_loose_exit | San Francisco | 2026-12-11 | NO | 90¢ | 11 | v2 1%, NWS 4%, ensemble 11%, amount 0.00 in; fair 99¢ vs ask 90¢ |
 | B_loose_exit | Philadelphia | 2026-12-11 | NO | 21.4¢ | 46 | v2 70%, NWS 64%, ensemble 99%, amount 0.01 in; fair 30¢ vs ask 21¢ |
@@ -145,11 +144,15 @@ Paper trading only: no real orders. Updated Dec 11, 12:59 AM CT. Runs so far: 46
 | K_radar_swing_2m | Cleveland | 2026-12-11 | YES | 64¢ | 15 | rain band 12 km away, closing steadily at 10 km/h (about 70 min), up to 34 dBZ; YES 64¢ before the market prices it in |
 | B_loose | Lexington | 2026-12-11 | NO | 85¢ | 11 | v2 6%, NWS 18%, ensemble 21%, amount 0.01 in; fair 94¢ vs ask 85¢ |
 | B_loose_exit | Lexington | 2026-12-11 | NO | 85¢ | 11 | v2 6%, NWS 18%, ensemble 21%, amount 0.01 in; fair 94¢ vs ask 85¢ |
+| A_careful | San Francisco | 2026-12-11 | NO | 85¢ | 11 | v2 1%, NWS 4%, ensemble 7%, amount 0.00 in; fair 96¢ vs ask 85¢ |
+| A_careful_exit | San Francisco | 2026-12-11 | NO | 85¢ | 11 | v2 1%, NWS 4%, ensemble 7%, amount 0.00 in; fair 96¢ vs ask 85¢ |
+| K_momentum | Philadelphia | 2026-12-11 | YES | 80¢ | 9.2 | YES up 10.0¢ in 13 min with rain 5 km away; following the move at 80¢ |
 
 ## Last settled trades
 
 | Book | City | Day | Side | Price | Official report | Result | Profit |
 |---|---|---|---|---|---|---|---|
+| B_loose_exit | College Station | 2026-12-11 | NO | 66¢ | sold early at 66¢ | sold | $-0.48 |
 | K_radar_swing | Trenton | 2026-12-11 | YES | 65¢ | sold early at 53¢ | sold | $-2.31 |
 | D_all | Pittsburgh | 2026-12-10 | NO | 95¢ | 0.00 in | won | $0.04 |
 | D_all | Pittsburgh | 2026-12-10 | NO | 81¢ | 0.00 in | won | $0.17 |
@@ -174,7 +177,6 @@ Paper trading only: no real orders. Updated Dec 11, 12:59 AM CT. Runs so far: 46
 | D_all | Lexington | 2026-12-10 | NO | 18¢ | 0.00 in | won | $4.04 |
 | B_loose | Lexington | 2026-12-10 | YES | 83¢ | 0.00 in | lost | $-10.08 |
 | A_careful | Lexington | 2026-12-10 | YES | 83¢ | 0.00 in | lost | $-10.08 |
-| B_loose | Newark | 2026-12-10 | YES | 24¢ | 0.00 in | lost | $-10.37 |
 
 ## Scoreboard: our model vs NWS vs the market
 
@@ -222,8 +224,8 @@ Minutes between an airport reading and the bot receiving it (median across stati
 
 | Feed | Runs | Typical delay | Slow runs (90th percentile) |
 |---|---|---|---|
-| MADIS 5-minute | 2428 | 15 min | 18 min |
-| Synoptic (1-minute) | 2428 | 3 min | 3 min |
+| MADIS 5-minute | 2433 | 15 min | 18 min |
+| Synoptic (1-minute) | 2433 | 3 min | 3 min |
 
 ## Speed race: first 0.01 in vs Kalshi
 
@@ -242,12 +244,12 @@ For city-days where the bot was watching before Kalshi's YES bid reached 90¢. N
 
 No settled city-days yet (tracking started Dec 10; Dec 12 markets are the first full set).
 
-## Data sources (last run, Dec 11, 12:59 AM CT)
+## Data sources (last run, Dec 11, 1:04 AM CT)
 
-- Kalshi: 48 city-day markets from 291 listed
+- Kalshi: 46 city-day markets from 289 listed
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 14 min ago
-- Synoptic: 5-minute (no 1-minute access): 53 stations, 142 readings this run; precip fields: metar weather_summary_set_1d weather_cond_code precip_accum_one_hour weather_condition_set_1d
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 19 min ago
+- Synoptic: 5-minute (no 1-minute access): 53 stations, 94 readings this run; precip fields: metar weather_summary_set_1d weather_cond_code precip_accum_one_hour weather_condition_set_1d
 - Radar: cached: image 6 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
 - Order books: 24/24
