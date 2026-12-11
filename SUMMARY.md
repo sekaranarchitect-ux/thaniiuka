@@ -1,20 +1,20 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 11, 2:21 AM CT. Runs so far: 4750.
+Paper trading only: no real orders. Updated Dec 11, 2:27 AM CT. Runs so far: 4756.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
-| A_careful | 36 | 20 | 5 | 25% | $-105.77 | -54.9% | 16 ($137.78) | $10.67 |
+| A_careful | 36 | 20 | 5 | 25% | $-105.77 | -54.9% | 16 ($137.78) | $7.60 |
 | A_careful_exit | 36 | 33 | 19 | 58% | $6.73 | 2.2% | 3 ($29.81) | $-18.92 |
-| B_loose | 64 | 44 | 19 | 43% | $-177.24 | -41.5% | 20 ($189.73) | $-29.46 |
-| B_loose_exit | 53 | 44 | 20 | 45% | $-63.02 | -15.1% | 9 ($90.97) | $-35.04 |
+| B_loose | 64 | 44 | 19 | 43% | $-177.24 | -41.5% | 20 ($189.73) | $-29.47 |
+| B_loose_exit | 53 | 44 | 20 | 45% | $-63.02 | -15.1% | 9 ($90.97) | $-35.35 |
 | C_snipe | 11 | 3 | 2 | 67% | $-9.21 | -30.5% | 1 ($10.08) | $1.80 |
-| D_all | 79 | 49 | 32 | 65% | $-2.95 | -7.0% | 30 ($24.71) | $-4.80 |
-| E_rainstart | 5 | 2 | 0 | 0% | $-21.28 | -100.0% | 3 ($22.54) | $7.36 |
-| G_agree_eve | 8 | 0 | 0 | — | $0.00 | — | 8 ($71.69) | $-13.88 |
-| G_agree_eve_exit | 8 | 5 | 1 | 20% | $-4.35 | -10.5% | 3 ($30.36) | $-16.19 |
+| D_all | 79 | 49 | 32 | 65% | $-2.95 | -7.0% | 30 ($24.71) | $-4.94 |
+| E_rainstart | 5 | 2 | 0 | 0% | $-21.28 | -100.0% | 3 ($22.54) | $9.40 |
+| G_agree_eve | 8 | 0 | 0 | — | $0.00 | — | 8 ($71.69) | $-12.65 |
+| G_agree_eve_exit | 8 | 5 | 1 | 20% | $-4.35 | -10.5% | 3 ($30.36) | $-15.04 |
 | H_radar_incoming | 4 | 1 | 0 | 0% | $-10.50 | -100.0% | 3 ($31.34) | $-29.92 |
-| I_fade_yes | 14 | 3 | 2 | 67% | $4.22 | 17.0% | 11 ($101.29) | $0.85 |
+| I_fade_yes | 14 | 3 | 2 | 67% | $4.22 | 17.0% | 11 ($101.29) | $3.32 |
 | K_momentum | 4 | 4 | 1 | 25% | $-15.38 | -39.9% | 0 ($0.00) | $0.00 |
 | K_momentum_2m | 3 | 3 | 1 | 33% | $-8.51 | -28.4% | 0 ($0.00) | $0.00 |
 | K_radar_swing | 8 | 6 | 1 | 17% | $-18.52 | -39.0% | 2 ($20.36) | $0.19 |
@@ -214,8 +214,8 @@ Minutes between an airport reading and the bot receiving it (median across stati
 
 | Feed | Runs | Typical delay | Slow runs (90th percentile) |
 |---|---|---|---|
-| MADIS 5-minute | 2510 | 15 min | 18 min |
-| Synoptic (1-minute) | 2510 | 3 min | 3 min |
+| MADIS 5-minute | 2516 | 15 min | 18 min |
+| Synoptic (1-minute) | 2516 | 3 min | 3 min |
 
 ## Speed race: first 0.01 in vs Kalshi
 
@@ -226,7 +226,7 @@ For city-days where the bot was watching before Kalshi's YES bid reached 90¢. N
 | Rain-start report (any feed) | 5 | 9 | 1 of 5 |
 | Radar 30+ dBZ over the airport | 4 | 265 | 1 of 4 |
 | Hourly reports (0.01 in) | 10 | 65 | 0 of 10 |
-| MADIS 5-minute (0.01 in) | 9 | 66 | 0 of 9 |
+| MADIS 5-minute (0.01 in) | 10 | 66 | 0 of 10 |
 | Synoptic 5-minute (0.01 in) | 5 | 27 | 0 of 5 |
 | Synoptic 1-minute (0.01 in) | 8 | 73 | 1 of 8 |
 
@@ -234,13 +234,13 @@ For city-days where the bot was watching before Kalshi's YES bid reached 90¢. N
 
 No settled city-days yet (tracking started Dec 10; Dec 12 markets are the first full set).
 
-## Data sources (last run, Dec 11, 2:21 AM CT)
+## Data sources (last run, Dec 11, 2:27 AM CT)
 
 - Kalshi: 41 city-day markets from 284 listed
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 21 min ago
-- Synoptic: 5-minute (no 1-minute access): 53 stations, 20 readings this run; precip fields: metar weather_summary_set_1d weather_cond_code precip_accum_one_hour weather_condition_set_1d
-- Radar: cached: image 3 min old
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 17 min ago
+- Synoptic: 5-minute (no 1-minute access): 53 stations, 39 readings this run; precip fields: metar weather_summary_set_1d precip_accum_one_hour weather_cond_code weather_condition_set_1d
+- Radar: cached: image 4 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
 - Order books: 23/23
 
