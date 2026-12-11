@@ -43,7 +43,8 @@ export function rainState({ metarList, hfRecs, synRecs }, startMs, nowMs) {
   for (const r of Object.values(synRecs || {})) {
     const t = r.t * 1000; if (t <= startMs || t > nowMs + 120e3) continue;
     let p = null;
-    for (const k of Object.keys(r)) if (/metar|weather|wx/i.test(k) && typeof r[k] === "string") { const q = precipOf(r[k]); if (q && (!p || q.rank > p.rank)) p = q; }
+    // skip remarks fields: "SHRA DSNT" (distant showers) or "VCSH" there is not rain at the airport (Dec 11 San Antonio false alarm)
+    for (const k of Object.keys(r)) if (/metar|weather|wx/i.test(k) && !/remark|rmk/i.test(k) && typeof r[k] === "string") { const q = precipOf(r[k]); if (q && (!p || q.rank > p.rank)) p = q; }
     if (!p && r.precip_accum_one_minute > 0) p = { kind: "rain", intensity: r.precip_accum_one_minute >= 0.01 ? "moderate" : "light", rank: 2, token: "gauge tip" };
     const hasWx = p || Object.keys(r).some(k => /metar|weather|wx/i.test(k)) || "precip_accum_one_minute" in r;
     if (hasWx) ev.push({ t, p, src: "Synoptic" });

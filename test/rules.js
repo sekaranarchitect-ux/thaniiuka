@@ -112,4 +112,5 @@ assert.equal(decide({ ...cfg.G_agree_eve, min_edge: 1 }, { yesBid: 96, yesAsk: 9
 d = decide(cfg.N_consensus, { yesBid: 82, yesAsk: 84, noAsk: 18 }, wetF, null, false, {}); assert.equal(d.side, "YES");
 assert.equal(decide(cfg.N_consensus, { yesBid: 94, yesAsk: 96, noAsk: 6 }, wetF, null, false, {}), null, "already priced in");
 d = decide(cfg.N_consensus, { yesBid: 11, yesAsk: 13, noAsk: 88 }, { v2: 2, nws: 5, nbm: 3, ens: 0, nbmAmt: 0, hrrrAmt: 0, hoursLeft: 24 }, null, false, {}); assert.equal(d.side, "NO");
+assert.equal(rainState({ synRecs: { 1: { t: (now - 3 * 60e3) / 1000, metar_remark: "AO2 SLP172 SHRA DSNT SE-S 60000" } } }, start, now).rainNow, false, "distant showers in the remarks are not rain at the airport");
 console.log("RULE CHECKS PASSED");
