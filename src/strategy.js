@@ -10,6 +10,13 @@ export const contractsFor = (stake, priceC) => Math.max(1, Math.floor((stake * 1
  */
 export function decide(book, m, f, meas, isToday, obs = {}) {
   if (book.type === "snipe") return snipe(book, m, f, meas, isToday);
+  if (book.type === "consensus") return consensusBook(book, m, f, meas, isToday);
+  // Guard for every other book: never bet against a full consensus (e.g. Houston Dec 12: every model wet, 0.36-1.74 in)
+  const r0 = decideInner(book, m, f, meas, isToday, obs), k = consensus(f);
+  if (r0 && ((k === "wet" && r0.side === "NO") || (k === "dry" && r0.side === "YES"))) return null;
+  return r0;
+}
+function decideInner(book, m, f, meas, isToday, obs) {
   if (book.type === "onset") return onsetRule(book, m, f, meas, isToday, obs);
   if (book.type === "radar_in") return radarIn(book, m, f, meas, isToday, obs);
   if (book.type === "radar_dry") return radarDry(book, m, f, meas, isToday, obs);
@@ -131,6 +138,25 @@ function fade(book, m, f, meas) {
   if (m.noAsk > (book.max_ask ?? 75) || m.noAsk < (book.min_ask ?? 20)) return null;
   return { side: "NO", priceC: m.noAsk, fair: 100 - f.v2, edge: 100 - f.v2 - m.noAsk, limit: m.noAsk,
     why: `YES ${mid}¢ in the 25-75 band with nothing measured, our model ${f.v2}% (NWS ${f.nws ?? "?"}%, NBM ${f.nbm ?? "?"}%): the market has overpaid for YES in this band` };
+}
+
+// ---- Consensus (Dec 11): every forecast agrees, with amounts to match. Dry consensus came true 98% (41 city-days),
+// wet consensus 3 of 4. The market usually knows it already, so it is a guard for the other books and a small paper book.
+export function consensus(f, c = {}) {
+  if (!f || f.v2 == null || f.nws == null || f.nbm == null || f.ens == null) return null;
+  const amt = Math.max(f.nbmAmt ?? 0, f.hrrrAmt ?? 0);
+  if (f.v2 >= (c.wet_v2 ?? 80) && f.nws >= (c.wet_nws ?? 85) && f.nbm >= (c.wet_nbm ?? 70) && f.ens >= (c.wet_ens ?? 90) && amt >= (c.wet_amt ?? 0.10)) return "wet";
+  if (f.v2 <= (c.dry_v2 ?? 5) && f.nws <= (c.dry_nws ?? 10) && f.nbm <= (c.dry_nbm ?? 10) && f.ens <= (c.dry_ens ?? 10) && amt < 0.005) return "dry";
+  return null;
+}
+function consensusBook(book, m, f, meas, isToday) {
+  if (isToday && meas && (meas.total >= 0.005 || meas.trace)) return null;
+  const k = consensus(f, book);
+  if (k === "wet" && m.yesAsk != null && m.yesAsk >= 50 && m.yesAsk <= (book.max_yes_ask ?? 85))
+    return { side: "YES", priceC: m.yesAsk, fair: 97, edge: 97 - m.yesAsk, limit: m.yesAsk, why: `wet consensus: our model ${f.v2}%, NWS ${f.nws}%, NBM ${f.nbm}%, ensemble ${f.ens}%, up to ${Math.max(f.nbmAmt ?? 0, f.hrrrAmt ?? 0).toFixed(2)} in; YES only ${m.yesAsk}¢` };
+  if (k === "dry" && m.noAsk != null && m.noAsk >= 50 && m.noAsk <= (book.max_no_ask ?? 90))
+    return { side: "NO", priceC: m.noAsk, fair: 98, edge: 98 - m.noAsk, limit: m.noAsk, why: `dry consensus: our model ${f.v2}%, NWS ${f.nws}%, NBM ${f.nbm}%, ensemble ${f.ens}%, 0.00 in; NO only ${m.noAsk}¢` };
+  return null;
 }
 
 // ---- Trading like the market's bots (Dec 10): they trade the price swing on radar, not the final result ----

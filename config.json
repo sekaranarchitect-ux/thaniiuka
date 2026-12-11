@@ -257,6 +257,14 @@
         "midnight_risk_pct": 40
       },
       "min_hours_to_end": 36
+    },
+    "N_consensus": {
+      "_what": "Consensus book (Dec 11): when every forecast agrees (wet: our model 80%+, NWS 85%+, NBM 70%+, ensemble 90%+, 0.10 in+; dry: all 10% or less (ours 5%), 0.00 in), buy that side only when Kalshi still offers it cheaply (YES 85c or less, NO 90c or less). Dec 7-10: dry consensus came true 98% of 41 city-days. Every other book is also blocked from betting against a consensus.",
+      "enabled": true,
+      "type": "consensus",
+      "min_edge": 0,
+      "max_yes_ask": 85,
+      "max_no_ask": 90
     }
   },
   "test_alert": "dec10-4"

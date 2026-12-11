@@ -106,4 +106,10 @@ assert.equal(exitCheck(cfg.K_radar_swing, pos, mk(55, 57), {}, { total: 0 }, tru
 assert.match(exitCheck(cfg.K_radar_swing, pos, mk(52, 54), {}, { total: 0 }, true, { radar: { ...band, nearestKm: 90, etaMin: null } }).why, /band passed/);
 assert.match(exitCheck(cfg.K_radar_swing, pos, mk(52, 54), {}, { total: 0 }, true, { radar: { ...band, nearestKm: 30, etaMin: null }, rain: { rainNow: false, minsSince: 25 } }).why, /rain ended/);
 assert.match(exitCheck(cfg.K_radar_swing, { side: "YES", priceC: 14, contracts: 70 }, mk(6, 8), {}, { total: 0 }, true, { radar: band }).why, /stop loss/, "14c entry stops at 7c, not 2c");
+// 10. consensus: guard and book
+const wetF = { v2: 88, nws: 96, nbm: 78, ens: 100, nbmAmt: 0.36, hrrrAmt: 1.74, hoursLeft: 24 };
+assert.equal(decide({ ...cfg.G_agree_eve, min_edge: 1 }, { yesBid: 96, yesAsk: 97, noAsk: 2 }, wetF, null, false, {}), null, "guard: no NO against a wet consensus");
+d = decide(cfg.N_consensus, { yesBid: 82, yesAsk: 84, noAsk: 18 }, wetF, null, false, {}); assert.equal(d.side, "YES");
+assert.equal(decide(cfg.N_consensus, { yesBid: 94, yesAsk: 96, noAsk: 6 }, wetF, null, false, {}), null, "already priced in");
+d = decide(cfg.N_consensus, { yesBid: 11, yesAsk: 13, noAsk: 88 }, { v2: 2, nws: 5, nbm: 3, ens: 0, nbmAmt: 0, hrrrAmt: 0, hoursLeft: 24 }, null, false, {}); assert.equal(d.side, "NO");
 console.log("RULE CHECKS PASSED");
