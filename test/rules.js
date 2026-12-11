@@ -4,7 +4,7 @@ import fs from "node:fs"; import os from "node:os"; import path from "node:path"
 process.env.BOT_DATA = fs.mkdtempSync(path.join(os.tmpdir(), "rules-"));
 const { precipOf, rainState } = await import("../src/wx.js");
 const { onsetChance, dryChance } = await import("../src/onset.js");
-const { decide } = await import("../src/strategy.js");
+const { decide, exitCheck } = await import("../src/strategy.js");
 const cfg = JSON.parse(fs.readFileSync("config.json", "utf8")).books;
 
 // 1. present weather
@@ -81,4 +81,28 @@ assert.equal(d.side, "NO"); assert.equal(d.priceC, 52);
 assert.equal(decide(cfg.I_fade_yes, { yesBid: 49, yesAsk: 51, noAsk: 52 }, { v2: 30, hoursLeft: 8 }, { total: 0.01 }, true, {}), null);
 assert.equal(decide(cfg.I_fade_yes, { yesBid: 49, yesAsk: 51, noAsk: 52 }, { v2: 48, hoursLeft: 8 }, { total: 0 }, true, {}), null);
 assert.equal(decide(cfg.I_fade_yes, { yesBid: 85, yesAsk: 87, noAsk: 15 }, { v2: 30, hoursLeft: 8 }, { total: 0 }, true, {}), null, "outside the band");
+// 9. trading like the bots
+const T0 = Date.now(), band = { dbzAt: null, nearestKm: 20, etaMin: 25, speedKmh: 48, max100: 38, ageMin: 3, steady: true };
+const mk = (b, a) => ({ yesBid: b, yesAsk: a, noAsk: 100 - b, noBid: 100 - a });
+d = decide(cfg.K_radar_swing, mk(48, 50), { v2: 20, hoursLeft: 4 }, { total: 0 }, true, { radar: band });
+assert.equal(d.side, "YES"); assert.equal(d.priceC, 50);
+assert.equal(decide(cfg.K_radar_swing, mk(78, 80), { v2: 20, hoursLeft: 4 }, { total: 0 }, true, { radar: band }), null, "already priced in (over 70c)");
+assert.equal(decide(cfg.K_radar_swing, mk(48, 50), { v2: 20, hoursLeft: 4 }, { total: 0 }, true, { radar: { ...band, steady: false } }), null);
+const px = [[T0 - 10 * 60e3, 50, 52], [T0 - 5 * 60e3, 55, 57], [T0, 64, 66]];
+d = decide(cfg.K_momentum, mk(64, 66), { v2: 20, hoursLeft: 4 }, { total: 0 }, true, { radar: band, px });
+assert.equal(d.side, "YES"); assert.equal(d.edge, 14);
+assert.equal(decide(cfg.K_momentum, mk(64, 66), { v2: 20, hoursLeft: 4 }, { total: 0 }, true, { radar: { ...band, nearestKm: 90 }, px }), null, "no rain nearby: not a weather move");
+assert.equal(decide(cfg.K_momentum, mk(56, 58), { v2: 20, hoursLeft: 4 }, { total: 0 }, true, { radar: band, px: [[T0 - 10 * 60e3, 50, 52], [T0, 56, 58]] }), null, "rise under 10c");
+d = decide(cfg.L_fade_high, mk(87, 89), { v2: 8, nbm: 34, hoursLeft: 2 }, { total: 0 }, true, { radar: { ...band, dbzAt: 24 } });
+assert.equal(d.side, "NO"); assert.equal(d.priceC, 13);
+assert.equal(decide(cfg.L_fade_high, mk(87, 89), { v2: 8, nbm: 34, hoursLeft: 2 }, { total: 0 }, true, { radar: { ...band, dbzAt: 42 } }), null, "heavy rain over the airport");
+assert.equal(decide(cfg.L_fade_high, mk(87, 89), { v2: 50, nbm: 34, hoursLeft: 2 }, { total: 0 }, true, { radar: band }), null, "our model agrees with the market");
+// swing exits
+const pos = { side: "YES", priceC: 50, contracts: 20 };
+assert.match(exitCheck(cfg.K_radar_swing, pos, mk(63, 65), {}, { total: 0 }, true, { radar: band }).why, /take profit/);
+assert.match(exitCheck(cfg.K_radar_swing, pos, mk(37, 39), {}, { total: 0 }, true, { radar: band }).why, /stop loss/);
+assert.equal(exitCheck(cfg.K_radar_swing, pos, mk(37, 39), {}, { total: 0.02 }, true, { radar: band }), null, "0.01 in measured: hold to 100");
+assert.equal(exitCheck(cfg.K_radar_swing, pos, mk(55, 57), {}, { total: 0 }, true, { radar: band }), null);
+assert.match(exitCheck(cfg.K_radar_swing, pos, mk(52, 54), {}, { total: 0 }, true, { radar: { ...band, nearestKm: 90, etaMin: null } }).why, /band passed/);
+assert.match(exitCheck(cfg.K_radar_swing, pos, mk(52, 54), {}, { total: 0 }, true, { radar: { ...band, nearestKm: 30, etaMin: null }, rain: { rainNow: false, minsSince: 25 } }).why, /rain ended/);
 console.log("RULE CHECKS PASSED");

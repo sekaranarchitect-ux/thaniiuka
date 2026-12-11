@@ -14,6 +14,9 @@ export function decide(book, m, f, meas, isToday, obs = {}) {
   if (book.type === "radar_in") return radarIn(book, m, f, meas, isToday, obs);
   if (book.type === "radar_dry") return radarDry(book, m, f, meas, isToday, obs);
   if (book.type === "fade") return fade(book, m, f, meas);
+  if (book.type === "radar_swing") return radarSwing(book, m, f, meas, isToday, obs);
+  if (book.type === "momentum") return momentum(book, m, f, meas, isToday, obs);
+  if (book.type === "fade_high") return fadeHigh(book, m, f, meas, isToday, obs);
   if (f.v2 == null || m.yesAsk == null || m.noAsk == null) return null;
   if (isToday && meas && meas.total >= 0.01) return null;            // already measured: the snipe book's job
   if (f.hoursLeft < (book.min_hours_left ?? 0)) return null;
@@ -129,6 +132,45 @@ function fade(book, m, f, meas) {
     why: `YES ${mid}¢ in the 25-75 band with nothing measured, our model ${f.v2}% (NWS ${f.nws ?? "?"}%, NBM ${f.nbm ?? "?"}%): the market has overpaid for YES in this band` };
 }
 
+// ---- Trading like the market's bots (Dec 10): they trade the price swing on radar, not the final result ----
+const midOf = m => (m.yesBid + m.yesAsk) / 2;
+// K_radar_swing: rain band closing in steadily, nothing measured, YES still cheap -> buy YES, sell into the rise (see swing exit)
+function radarSwing(book, m, f, meas, isToday, obs) {
+  const rd = obs.radar;
+  if (!isToday || !rd || rd.ageMin > 15 || (meas && meas.total >= 0.005) || m.yesAsk == null || m.yesBid == null) return null;
+  if (!rd.steady || rd.nearestKm == null || rd.nearestKm > (book.max_km ?? 40) || rd.speedKmh > (book.max_speed_kmh ?? 80) || rd.etaMin == null) return null;
+  if (f.hoursLeft * 60 < rd.etaMin + 30) return null;
+  if (m.yesAsk < (book.min_ask ?? 5) || m.yesAsk > (book.max_ask ?? 70)) return null;
+  return { side: "YES", priceC: m.yesAsk, fair: m.yesAsk, edge: 0, limit: m.yesAsk,
+    why: `rain band ${rd.nearestKm} km away, closing steadily at ${rd.speedKmh} km/h (about ${rd.etaMin} min), up to ${rd.max100} dBZ; YES ${m.yesAsk}¢ before the market prices it in` };
+}
+// K_momentum: YES jumped 10+ cents in the last ~10 minutes with rain on radar nearby and nothing measured -> follow the move
+function momentum(book, m, f, meas, isToday, obs) {
+  const rd = obs.radar, px = obs.px;
+  if (!isToday || !px || px.length < 2 || (meas && meas.total >= 0.005) || m.yesAsk == null || m.yesBid == null) return null;
+  const now = px[px.length - 1][0], win = (book.window_min ?? 10) * 60e3;
+  const old = px.filter(([t]) => now - t >= win - 3 * 60e3 && now - t <= win + 3 * 60e3)[0];
+  if (!old) return null;
+  const rise = midOf(m) - (old[1] + old[2]) / 2;
+  if (rise < (book.min_rise ?? 10)) return null;
+  if (!rd || rd.ageMin > 15 || !(rd.dbzAt >= 20 || (rd.nearestKm != null && rd.nearestKm <= (book.max_km ?? 40)))) return null;
+  if (m.yesAsk > (book.max_ask ?? 90)) return null;
+  return { side: "YES", priceC: m.yesAsk, fair: m.yesAsk, edge: rise, limit: m.yesAsk,
+    why: `YES up ${rise.toFixed(1)}¢ in ${Math.round((now - old[0]) / 60e3)} min with rain ${rd.dbzAt != null ? `over the airport (${rd.dbzAt} dBZ)` : `${rd.nearestKm} km away`}; following the move at ${m.yesAsk}¢` };
+}
+// L_fade_high: the bots have bid YES to 75-95c on light or unproven rain while our model and NBM stay low -> cheap NO
+function fadeHigh(book, m, f, meas, isToday, obs) {
+  const rd = obs.radar;
+  if (!isToday || !meas || meas.total >= 0.005 || m.yesBid == null || m.yesAsk == null || m.noAsk == null) return null;
+  const mid = midOf(m);
+  if (mid < (book.min_mid ?? 75) || mid > (book.max_mid ?? 95)) return null;
+  if (rd && rd.dbzAt != null && rd.dbzAt >= (book.max_dbz ?? 35)) return null;
+  if (f.v2 == null || f.v2 > (book.max_v2 ?? 35) || (f.nbm != null && f.nbm > (book.max_nbm ?? 40))) return null;
+  if (m.noAsk < (book.min_ask ?? 4) || m.noAsk > (book.max_ask ?? 25)) return null;
+  return { side: "NO", priceC: m.noAsk, fair: 100 - f.v2, edge: 100 - f.v2 - m.noAsk, limit: m.noAsk,
+    why: `YES ${mid}¢ with nothing measured, radar ${rd && rd.dbzAt != null ? rd.dbzAt + " dBZ" : "no rain"} over the airport, our model ${f.v2}%, NBM ${f.nbm ?? "?"}%: NO at ${m.noAsk}¢ pays if it ends as a trace` };
+}
+
 // Did a position win, given the official report?
 export const wins = (side, cliVal) => side === "YES" ? cliVal > 0.0005 : cliVal <= 0.0005;
 export function pnlOf(t, won) {
@@ -141,10 +183,21 @@ export function pnlOf(t, won) {
  * Holding is worth our fair value; selling gets the bid. Sell when the bid beats our value by a margin,
  * when rain is expected near midnight (timing could go either way), or when a NO is already beaten by measured rain.
  */
-export function exitCheck(book, t, m, f, meas, isToday) {
+export function exitCheck(book, t, m, f, meas, isToday, obs = {}) {
   const ex = book.exit; if (!ex || !m) return null;
   const bid = t.side === "YES" ? m.yesBid : m.noBid;
   if (bid == null || bid <= 0) return null;
+  if (ex.kind === "swing") {                       // trade the price move: take profit, cut losses, or get out when the rain goes away
+    if (isToday && meas && meas.total >= 0.01) return null;                       // measured: YES will settle at 100, hold
+    if (bid >= t.priceC + (ex.take_profit_c ?? 10)) return { bidC: bid, why: `take profit: bid ${bid}¢ vs bought ${t.priceC}¢` };
+    if (bid <= t.priceC - (ex.stop_loss_c ?? 10)) return { bidC: bid, why: `stop loss: bid ${bid}¢ vs bought ${t.priceC}¢` };
+    const r = obs.rain, rd = obs.radar;
+    if (r && !r.rainNow && (r.minsSince ?? 0) >= 20 && rd && rd.ageMin <= 15 && rd.dbzAt == null && (rd.nearestKm == null || rd.nearestKm >= 15) && rd.etaMin == null)
+      return { bidC: bid, why: `rain ended without 0.01 in and radar is clear nearby` };
+    if (ex.band_gone && rd && rd.ageMin <= 15 && !(r && r.rainNow) && rd.dbzAt == null && (rd.nearestKm == null || rd.nearestKm > (ex.band_gone_km ?? 60)))
+      return { bidC: bid, why: `the rain band passed or faded (nearest rain ${rd.nearestKm ?? "over 150"} km)` };
+    return null;
+  }
   if (isToday && meas && meas.total >= 0.01) {
     return t.side === "NO" ? { bidC: bid, why: `${meas.total.toFixed(2)} in already measured: NO is beaten, sell what's left` } : null;
   }

@@ -80,6 +80,10 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
     if (isToday) obs.rain = rainState({ metarList: mets[c.station], hfRecs: hf ? hf[c.station] : null, synRecs: syn ? syn[c.station] : null }, s, now.getTime());
     if (obs.rain && obs.rain.rainNow) obs.onset = onsetChance(c.station, f.hoursLeft, obs.rain.kind, obs.rain.intensity);
     if (isToday) obs.dry = dryChance(c.station, f.hoursLeft);
+    if (isToday && m.yesBid != null && m.yesAsk != null) {                   // 40 minutes of prices, for the momentum book
+      const pk = c.city + "|" + m.date, h = (state.px ||= {})[pk] ||= [];
+      h.push([now.getTime(), m.yesBid, m.yesAsk]); state.px[pk] = h.filter(x => now - x[0] <= 40 * 60e3); obs.px = state.px[pk];
+    }
     // Speed race: when did each source first show 0.01 in, and when did Kalshi's YES bid reach 90¢?
     if (isToday) {
       const k = c.city + "|" + m.date, r = state.race[k] ||= { city: c.city, date: m.date };
@@ -158,6 +162,8 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
     const t = new Date();
     await notify(process.env.NTFY_TOPIC, "🔔 Test alert (timing check)", `Sent by the server at ${t.toLocaleTimeString("en-US", { timeZone: "America/Chicago", hour: "numeric", minute: "2-digit", second: "2-digit" })} CT. Compare with the time your phone shows for this message.`, "max");
   }
+  for (const k of Object.keys(state.px || {})) if (now - new Date(k.split("|")[1] + "T12:00:00Z") > 2 * 86400e3) delete state.px[k];
+  for (const k of Object.keys(state.sig || {})) if (now - new Date(k.split("|")[2] + "T12:00:00Z") > 2 * 86400e3) delete state.sig[k];
   for (const k of Object.keys(state.alerts || {})) if (now - new Date(k.split("|")[1] + "T12:00:00Z") > 4 * 86400e3) delete state.alerts[k];
 
   /* 2b. order books (how many shares are really on offer at each price) for markets that are still in play */
@@ -215,6 +221,12 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
     for (const x of seen) {
       if (already.has(x.c.city + "|" + x.m.date)) continue;                 // one position per city-day per book
       const d = decide(rules, x.m, x.f, x.meas, x.isToday, x.obs);
+      if (rules.delay_min) {                     // "+N minutes" books: the signal must still hold N minutes later (a person buying by hand)
+        const sk = book + "|" + x.c.city + "|" + x.m.date; state.sig ||= {};
+        if (!d) { delete state.sig[sk]; continue; }
+        state.sig[sk] ||= now.getTime();
+        if (now - state.sig[sk] < rules.delay_min * 60e3) continue;
+      }
       if (d) cands.push({ x, d });
     }
     cands.sort((p, q) => q.d.edge - p.d.edge);
@@ -225,10 +237,10 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
       let contracts, priceC = d.priceC, fill = "top of book (no order book)";
       if (x.book) {
         const limit = rules.type === "snipe" ? (d.side === "YES" ? rules.max_yes_ask : rules.max_no_ask) : d.limit ?? Math.floor(d.fair - rules.min_edge);
-        const fb = fillBuy(d.side === "YES" ? x.book.yesAsks : x.book.noAsks, limit, cfg.stake_dollars);
+        const fb = fillBuy(d.side === "YES" ? x.book.yesAsks : x.book.noAsks, limit, rules.stake ?? cfg.stake_dollars);
         if (!fb) { status.no_fill = (status.no_fill || 0) + 1; continue; }
         contracts = fb.contracts; priceC = fb.avgC; fill = fb.levels.map(([p, q]) => `${q}@${p}`).join(" ");
-      } else contracts = contractsFor(cfg.stake_dollars, d.priceC);
+      } else contracts = contractsFor(rules.stake ?? cfg.stake_dollars, d.priceC);
       const fee = feeFor(contracts, priceC, cfg.fee_rate);
       const t = { id: `${book}-${x.c.station}-${x.m.date}`, book, status: "open", opened_utc: now.toISOString(), opened_ct: fmtCT(now), opened_ct_date: todayCT,
         city: x.c.city, station: x.c.station, market_date: x.m.date, ticker: x.m.ticker, side: d.side, priceC, contracts, fill,
@@ -245,7 +257,7 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
     const rules = cfg.books[t.book]; if (!rules || !rules.exit) continue;
     if (t.opened_utc === now.toISOString()) continue;                         // never sell in the same run it was bought
     const x = seenBy[t.city + "|" + t.market_date]; if (!x) continue;
-    const e = exitCheck(rules, t, x.m, x.f, x.meas, x.isToday);
+    const e = exitCheck(rules, t, x.m, x.f, x.meas, x.isToday, x.obs);
     if (process.env.BOT_DEBUG) console.log("exitcheck", t.book, t.city, x.m.yesBid, x.f.v2, x.f.nws, x.f.boundaryPop, !!e);
     if (!e) continue;
     if (x.book) {                                                           // sell into the real bids; wait if they can't take the whole position

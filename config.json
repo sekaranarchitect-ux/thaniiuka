@@ -160,6 +160,86 @@
       "min_gap": 5,
       "min_ask": 20,
       "max_ask": 75
+    },
+    "K_radar_swing": {
+      "_what": "Trades like the market's bots (Dec 10): rain band on radar closing in steadily within max_km, nothing measured, YES still under max_ask -> buy YES at the ask; sell at +take_profit or -stop_loss cents, when the band passes/fades, or when the rain ends without 0.01 in; hold to the result if 0.01 in is measured.",
+      "enabled": true,
+      "type": "radar_swing",
+      "min_edge": 0,
+      "max_km": 40,
+      "max_speed_kmh": 80,
+      "min_ask": 5,
+      "max_ask": 70,
+      "exit": {
+        "kind": "swing",
+        "take_profit_c": 12,
+        "stop_loss_c": 12,
+        "band_gone": true,
+        "band_gone_km": 60
+      }
+    },
+    "K_radar_swing_2m": {
+      "_what": "Same as K_radar_swing, but the signal must still hold 2 minutes later (what buying by hand from a phone alert would get).",
+      "enabled": true,
+      "type": "radar_swing",
+      "min_edge": 0,
+      "max_km": 40,
+      "max_speed_kmh": 80,
+      "min_ask": 5,
+      "max_ask": 70,
+      "exit": {
+        "kind": "swing",
+        "take_profit_c": 12,
+        "stop_loss_c": 12,
+        "band_gone": true,
+        "band_gone_km": 60
+      },
+      "delay_min": 2
+    },
+    "K_momentum": {
+      "_what": "Follows the bots: YES up min_rise+ cents in about window_min minutes, rain on radar over or near the airport, nothing measured -> buy YES at the ask (up to max_ask); sell at +/-10 cents or when the rain ends; hold if 0.01 in is measured.",
+      "enabled": true,
+      "type": "momentum",
+      "min_edge": 0,
+      "window_min": 10,
+      "min_rise": 10,
+      "max_km": 40,
+      "max_ask": 90,
+      "exit": {
+        "kind": "swing",
+        "take_profit_c": 10,
+        "stop_loss_c": 10
+      }
+    },
+    "K_momentum_2m": {
+      "_what": "Same as K_momentum, signal must still hold 2 minutes later (buying by hand).",
+      "enabled": true,
+      "type": "momentum",
+      "min_edge": 0,
+      "window_min": 10,
+      "min_rise": 10,
+      "max_km": 40,
+      "max_ask": 90,
+      "exit": {
+        "kind": "swing",
+        "take_profit_c": 10,
+        "stop_loss_c": 10
+      },
+      "delay_min": 2
+    },
+    "L_fade_high": {
+      "_what": "Bets against the bots' overreaction: YES at 75-95c with nothing measured, radar under max_dbz over the airport, our model and NBM low -> buy NO at 4-25c, $5 stake, hold to the official result.",
+      "enabled": true,
+      "type": "fade_high",
+      "min_edge": 0,
+      "stake": 5,
+      "min_mid": 75,
+      "max_mid": 95,
+      "max_dbz": 35,
+      "max_v2": 35,
+      "max_nbm": 40,
+      "min_ask": 4,
+      "max_ask": 25
     }
   },
   "test_alert": "dec10-4"
