@@ -1,24 +1,24 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 11, 12:14 AM CT. Runs so far: 4623.
+Paper trading only: no real orders. Updated Dec 11, 12:20 AM CT. Runs so far: 4629.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
-| A_careful | 35 | 11 | 3 | 27% | $-52.31 | -47.4% | 24 ($210.79) | $-37.92 |
-| A_careful_exit | 35 | 31 | 17 | 55% | $6.44 | 2.2% | 4 ($31.42) | $-9.16 |
-| B_loose | 62 | 34 | 18 | 53% | $-90.16 | -27.7% | 28 ($271.96) | $-103.33 |
-| B_loose_exit | 51 | 41 | 20 | 49% | $-51.44 | -13.3% | 10 ($101.87) | $-33.82 |
+| A_careful | 35 | 11 | 3 | 27% | $-52.31 | -47.4% | 24 ($210.79) | $-36.73 |
+| A_careful_exit | 35 | 31 | 17 | 55% | $6.44 | 2.2% | 4 ($31.42) | $-9.50 |
+| B_loose | 62 | 35 | 18 | 51% | $-100.22 | -29.9% | 27 ($261.90) | $-91.84 |
+| B_loose_exit | 51 | 41 | 20 | 49% | $-51.44 | -13.3% | 10 ($101.87) | $-30.40 |
 | C_snipe | 11 | 2 | 1 | 50% | $-10.24 | -50.6% | 2 ($20.05) | $2.72 |
-| D_all | 79 | 28 | 18 | 64% | $-4.13 | -17.1% | 51 ($42.53) | $1.01 |
-| E_rainstart | 5 | 0 | 0 | — | $0.00 | — | 5 ($43.82) | $-13.68 |
-| G_agree_eve | 7 | 0 | 0 | — | $0.00 | — | 7 ($61.95) | $1.41 |
-| G_agree_eve_exit | 7 | 4 | 1 | 25% | $-4.14 | -13.2% | 3 ($30.60) | $-0.35 |
-| H_radar_incoming | 4 | 0 | 0 | — | $0.00 | — | 4 ($41.84) | $-27.16 |
-| I_fade_yes | 12 | 0 | 0 | — | $0.00 | — | 12 ($114.92) | $11.19 |
+| D_all | 79 | 32 | 22 | 69% | $-3.48 | -12.7% | 47 ($39.18) | $0.56 |
+| E_rainstart | 5 | 0 | 0 | — | $0.00 | — | 5 ($43.82) | $-17.06 |
+| G_agree_eve | 7 | 0 | 0 | — | $0.00 | — | 7 ($61.95) | $3.73 |
+| G_agree_eve_exit | 7 | 4 | 1 | 25% | $-4.14 | -13.2% | 3 ($30.60) | $1.34 |
+| H_radar_incoming | 4 | 1 | 0 | 0% | $-10.50 | -100.0% | 3 ($31.34) | $-21.40 |
+| I_fade_yes | 12 | 0 | 0 | — | $0.00 | — | 12 ($114.92) | $14.22 |
 | K_momentum | 2 | 2 | 0 | 0% | $-10.56 | -51.5% | 0 ($0.00) | $0.00 |
 | K_momentum_2m | 1 | 1 | 0 | 0% | $-1.83 | -18.7% | 0 ($0.00) | $0.00 |
-| K_radar_swing | 4 | 2 | 1 | 50% | $-2.56 | -20.2% | 2 ($20.53) | $1.10 |
-| K_radar_swing_2m | 4 | 2 | 1 | 50% | $-0.38 | -1.9% | 2 ($20.57) | $1.65 |
+| K_radar_swing | 4 | 2 | 1 | 50% | $-2.56 | -20.2% | 2 ($20.53) | $-2.19 |
+| K_radar_swing_2m | 4 | 2 | 1 | 50% | $-0.38 | -1.9% | 2 ($20.57) | $-1.67 |
 
 ## Open positions
 
@@ -37,7 +37,6 @@ Paper trading only: no real orders. Updated Dec 11, 12:14 AM CT. Runs so far: 46
 | B_loose | Lexington | 2026-12-10 | YES | 83¢ | 12 | v2 95%, NWS 95%, ensemble 93%, amount 0.07 in; fair 95¢ vs ask 83¢ |
 | B_loose | Indianapolis | 2026-12-10 | YES | 63¢ | 15 | v2 75%, NWS 86%, ensemble 71%, amount 0.05 in; fair 75¢ vs ask 63¢ |
 | B_loose | Miami | 2026-12-10 | NO | 83¢ | 12 | v2 8%, NWS 18%, ensemble 61%, amount 0.00 in; fair 92¢ vs ask 83¢ |
-| B_loose | Trenton | 2026-12-10 | YES | 42¢ | 23 | v2 51%, NWS 63%, ensemble 55%, amount 0.03 in; fair 51¢ vs ask 42¢ |
 | B_loose | Pittsburgh | 2026-12-10 | YES | 33¢ | 30 | v2 44%, NWS 66%, ensemble 72%, amount 0.00 in; fair 44¢ vs ask 35¢ |
 | A_careful | Pittsburgh | 2026-12-10 | YES | 32.9¢ | 30.02 | v2 44%, NWS 66%, ensemble 72%, amount 0.00 in; fair 44¢ vs ask 33¢ |
 | A_careful | Orlando | 2026-12-10 | YES | 70.3¢ | 14 | v2 81%, NWS 87%, ensemble 100%, amount 0.13 in; fair 81¢ vs ask 70¢ |
@@ -48,13 +47,11 @@ Paper trading only: no real orders. Updated Dec 11, 12:14 AM CT. Runs so far: 46
 | A_careful | West Palm Beach | 2026-12-10 | NO | 61.9¢ | 16 | v2 14%, NWS 24%, ensemble ?%, amount 0.00 in; fair 76¢ vs ask 61¢ |
 | A_careful | Springfield, MO | 2026-12-10 | NO | 42¢ | 23 | v2 14%, NWS 46%, ensemble ?%, amount 0.00 in; fair 54¢ vs ask 42¢ |
 | D_all | West Palm Beach | 2026-12-10 | NO | 63¢ | 1 | 7 PM research bet: v2 14% vs market 37.5% |
-| D_all | Trenton | 2026-12-10 | NO | 80¢ | 1 | 7 PM research bet: v2 17% vs market 20.5% |
 | D_all | Tampa | 2026-12-10 | NO | 7¢ | 14 | 7 PM research bet: v2 75% vs market 93.5% |
 | D_all | St. Louis | 2026-12-10 | NO | 28¢ | 3 | 7 PM research bet: v2 66% vs market 72.5% |
 | D_all | Springfield, MO | 2026-12-10 | NO | 42¢ | 2 | 7 PM research bet: v2 21% vs market 59% |
 | D_all | San Francisco | 2026-12-10 | NO | 78¢ | 1 | 7 PM research bet: v2 12% vs market 23% |
 | D_all | Pittsburgh | 2026-12-10 | NO | 81¢ | 1 | 7 PM research bet: v2 17% vs market 20.5% |
-| D_all | Philadelphia | 2026-12-10 | NO | 68¢ | 1 | 7 PM research bet: v2 19% vs market 32.5% |
 | D_all | Orlando | 2026-12-10 | NO | 36¢ | 2 | 7 PM research bet: v2 52% vs market 66% |
 | D_all | Milwaukee | 2026-12-10 | NO | 61¢ | 1 | 7 PM research bet: v2 31% vs market 39.5% |
 | D_all | Indianapolis | 2026-12-10 | NO | 23¢ | 4 | 7 PM research bet: v2 71% vs market 77.5% |
@@ -100,8 +97,6 @@ Paper trading only: no real orders. Updated Dec 11, 12:14 AM CT. Runs so far: 46
 | D_all | Atlanta | 2026-12-10 | NO | 73¢ | 1 | 9 AM research bet: v2 22% vs market 27.5% |
 | D_all | Orlando | 2026-12-10 | NO | 3¢ | 33 | 9 AM research bet: v2 47% vs market 97.5% |
 | A_careful | Washington DC | 2026-12-10 | YES | 29¢ | 34 | v2 43%, NWS 57%, ensemble 67%, amount 0.01 in; fair 43¢ vs ask 29¢ |
-| D_all | Trenton | 2026-12-10 | NO | 93¢ | 1 | 9 AM research bet: v2 4% vs market 7.5% |
-| D_all | Philadelphia | 2026-12-10 | NO | 88¢ | 1 | 9 AM research bet: v2 9% vs market 13% |
 | D_all | Pittsburgh | 2026-12-10 | NO | 95¢ | 1 | 9 AM research bet: v2 1% vs market 5.5% |
 | E_rainstart | Milwaukee | 2026-12-10 | YES | 10¢ | 100 | light rain falling now (Synoptic, 6 min ago, radar 0 dBZ); in past seasons 80% of such days reached 0.01 in (8-14|light|rain, 14 days at this airport); fair 80¢ vs ask 12¢ |
 | H_radar_incoming | West Palm Beach | 2026-12-10 | YES | 43¢ | 23 | rain 34 km away moving in at 36 km/h (about 57 min), up to 53 dBZ; if it arrives, 91% of such days reach 0.01 in; counted at 70% to arrive; fair 64¢ vs ask 43¢ |
@@ -112,7 +107,6 @@ Paper trading only: no real orders. Updated Dec 11, 12:14 AM CT. Runs so far: 46
 | A_careful | Louisville | 2026-12-10 | NO | 25¢ | 40 | v2 60%, NWS 56%, ensemble 74%, amount 0.03 in; fair 40¢ vs ask 25¢ |
 | A_careful | Cleveland | 2026-12-11 | NO | 17¢ | 7 | v2 73%, NWS 70%, ensemble 100%, amount 0.05 in; fair 27¢ vs ask 17¢ |
 | G_agree_eve | Cleveland | 2026-12-11 | NO | 17¢ | 7 | v2 73%, NWS 70%, NBM 68%, ensemble 100%, amount 0.05 in; fair 27¢ vs ask 17¢ |
-| H_radar_incoming | Trenton | 2026-12-10 | YES | 10.4¢ | 95 | rain 14 km away moving in at 127 km/h (about 7 min), up to 33.5 dBZ; if it arrives, 67% of such days reach 0.01 in; counted at 70% to arrive; fair 47¢ vs ask 10¢ |
 | G_agree_eve | College Station | 2026-12-11 | NO | 64.9¢ | 15 | v2 14%, NWS 24%, NBM 22%, ensemble 49%, amount 0.00 in; fair 76¢ vs ask 64¢ |
 | G_agree_eve_exit | College Station | 2026-12-11 | NO | 64.9¢ | 15 | v2 14%, NWS 24%, NBM 22%, ensemble 49%, amount 0.00 in; fair 76¢ vs ask 64¢ |
 | E_rainstart | West Palm Beach | 2026-12-10 | YES | 55¢ | 18 | light rain falling now (Synoptic, 3 min ago, radar 34 dBZ); in past seasons 64% of such days reached 0.01 in (8-14|light|rain, 21 days at this airport); fair 64¢ vs ask 54¢ |
@@ -183,6 +177,12 @@ Paper trading only: no real orders. Updated Dec 11, 12:14 AM CT. Runs so far: 46
 
 | Book | City | Day | Side | Price | Official report | Result | Profit |
 |---|---|---|---|---|---|---|---|
+| H_radar_incoming | Trenton | 2026-12-10 | YES | 10.4¢ | 0.00 in | lost | $-10.50 |
+| D_all | Trenton | 2026-12-10 | NO | 93¢ | 0.00 in | won | $0.06 |
+| D_all | Trenton | 2026-12-10 | NO | 80¢ | 0.00 in | won | $0.18 |
+| B_loose | Trenton | 2026-12-10 | YES | 42¢ | 0.00 in | lost | $-10.06 |
+| D_all | Philadelphia | 2026-12-10 | NO | 88¢ | T in | won | $0.11 |
+| D_all | Philadelphia | 2026-12-10 | NO | 68¢ | T in | won | $0.30 |
 | B_loose | Cleveland | 2026-12-10 | NO | 75¢ | 0.00 in | won | $2.36 |
 | K_momentum | Washington DC | 2026-12-11 | YES | 65¢ | sold early at 55¢ | sold | $-2.00 |
 | B_loose | Columbus, OH | 2026-12-10 | YES | 30¢ | 0.00 in | lost | $-10.39 |
@@ -202,12 +202,6 @@ Paper trading only: no real orders. Updated Dec 11, 12:14 AM CT. Runs so far: 46
 | A_careful_exit | Lexington | 2026-12-11 | NO | 68¢ | sold early at 61¢ | sold | $-1.44 |
 | B_loose_exit | Denver | 2026-12-11 | YES | 14¢ | sold early at 2¢ | sold | $-6.76 |
 | A_careful_exit | Washington DC | 2026-12-11 | YES | 67¢ | sold early at 63¢ | sold | $-1.01 |
-| B_loose_exit | Pittsburgh | 2026-12-11 | YES | 62¢ | sold early at 71¢ | sold | $0.93 |
-| G_agree_eve_exit | Cleveland | 2026-12-11 | NO | 17¢ | sold early at 16.3¢ | sold | $-0.19 |
-| A_careful_exit | Cleveland | 2026-12-11 | NO | 17¢ | sold early at 16.3¢ | sold | $-0.19 |
-| A_careful_exit | Detroit | 2026-12-11 | NO | 81¢ | sold early at 88¢ | sold | $0.62 |
-| B_loose_exit | Washington DC | 2026-12-11 | NO | 65¢ | sold early at 33¢ | sold | $-5.28 |
-| A_careful_exit | Washington DC | 2026-12-10 | YES | 29¢ | sold early at 20.4¢ | sold | $-3.81 |
 
 ## Scoreboard: our model vs NWS vs the market
 
@@ -239,15 +233,15 @@ Every city, recorded at 7 PM Central the evening before and 9 AM Central on the 
 
 | Group | Bets | Won | Profit | Return |
 |---|---|---|---|---|
-| All | 28 | 18 | $-4.13 | -17.1% |
-| 7 PM evening before | 15 | 9 | $-2.15 | -16.3% |
-| 9 AM same day | 13 | 9 | $-1.98 | -18.0% |
+| All | 32 | 22 | $-3.48 | -12.7% |
+| 7 PM evening before | 17 | 11 | $-1.67 | -11.4% |
+| 9 AM same day | 15 | 11 | $-1.81 | -14.1% |
 | Bought YES | 2 | 0 | $-1.93 | -100.0% |
-| Bought NO | 26 | 18 | $-2.20 | -9.9% |
-| Edge under 10 pts | 15 | 10 | $-3.55 | -26.2% |
-| Edge 10+ pts | 13 | 8 | $-0.58 | -5.5% |
+| Bought NO | 30 | 22 | $-1.55 | -6.1% |
+| Edge under 10 pts | 18 | 13 | $-3.20 | -19.8% |
+| Edge 10+ pts | 14 | 9 | $-0.28 | -2.5% |
 
-Best cities: Orlando $0.66, Lexington $0.41, West Palm Beach $0.27, Tampa $0.24, Indianapolis $0.21. Worst: San Antonio $-1.13, Columbus, OH $-1.07, Atlanta $-1.04, New Orleans $-0.88, Minneapolis $-0.86.
+Best cities: Orlando $0.66, Lexington $0.41, Philadelphia $0.41, West Palm Beach $0.27, Tampa $0.24. Worst: San Antonio $-1.13, Columbus, OH $-1.07, Atlanta $-1.04, New Orleans $-0.88, Minneapolis $-0.86.
 
 ## Feed delays (last 7 days)
 
@@ -255,8 +249,8 @@ Minutes between an airport reading and the bot receiving it (median across stati
 
 | Feed | Runs | Typical delay | Slow runs (90th percentile) |
 |---|---|---|---|
-| MADIS 5-minute | 2383 | 15 min | 18 min |
-| Synoptic (1-minute) | 2383 | 3 min | 3 min |
+| MADIS 5-minute | 2389 | 15 min | 18 min |
+| Synoptic (1-minute) | 2389 | 3 min | 3 min |
 
 ## Speed race: first 0.01 in vs Kalshi
 
@@ -275,13 +269,13 @@ For city-days where the bot was watching before Kalshi's YES bid reached 90¢. N
 
 No settled city-days yet (tracking started Dec 10; Dec 12 markets are the first full set).
 
-## Data sources (last run, Dec 11, 12:14 AM CT)
+## Data sources (last run, Dec 11, 12:20 AM CT)
 
 - Kalshi: 48 city-day markets from 291 listed
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 9 min ago
-- Synoptic: 5-minute (no 1-minute access): 53 stations, 22 readings this run; precip fields: metar weather_summary_set_1d weather_cond_code weather_condition_set_1d precip_accum_one_hour
-- Radar: cached: image 6 min old
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 10 min ago
+- Synoptic: 5-minute (no 1-minute access): 53 stations, 64 readings this run; precip fields: metar weather_summary_set_1d weather_cond_code precip_accum_one_hour weather_condition_set_1d
+- Radar: cached: image 7 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
 - Order books: 24/24
 
