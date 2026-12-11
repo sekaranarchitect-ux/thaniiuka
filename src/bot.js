@@ -151,6 +151,14 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
           `\nKalshi YES ${m.yesAsk ?? "?"}¢ to buy (bid ${m.yesBid ?? "?"}¢), NO ${m.noAsk ?? "?"}¢ to buy (bid ${m.noBid ?? "?"}¢). ${f.hoursLeft.toFixed(1)} h left: more rain later would still count.`, "max");
       }
     }
+    // Opening prices: Kalshi's first price for each city-day (lists the next day about 4:10 AM CT), our forecasts at that
+    // moment, and the price 2 hours later. Scored against the official result in SUMMARY.md.
+    if (m.yesBid != null && m.yesAsk != null) {
+      const ok = c.city + "|" + m.date, op = (state.opens ||= {})[ok];
+      const snapNow = { t: now.toISOString(), hoursLeft: +f.hoursLeft.toFixed(1), yesBid: m.yesBid, yesAsk: m.yesAsk, v2: f.v2, nws: f.nws ?? null, nbm: f.nbm ?? null, ens: f.ens ?? null };
+      if (!op) state.opens[ok] = { city: c.city, date: m.date, open: snapNow, late: f.hoursLeft < 40 };       // late = bot first saw it well after the open
+      else if (!op.h2 && now - new Date(op.open.t) >= 2 * 3600e3) op.h2 = snapNow;
+    }
     seen.push({ m, c, f, meas, isToday, obs });
   }
 
@@ -162,6 +170,7 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
     const t = new Date();
     await notify(process.env.NTFY_TOPIC, "🔔 Test alert (timing check)", `Sent by the server at ${t.toLocaleTimeString("en-US", { timeZone: "America/Chicago", hour: "numeric", minute: "2-digit", second: "2-digit" })} CT. Compare with the time your phone shows for this message.`, "max");
   }
+  for (const k of Object.keys(state.opens || {})) if (now - new Date(k.split("|")[1] + "T12:00:00Z") > 30 * 86400e3) delete state.opens[k];
   for (const k of Object.keys(state.px || {})) if (now - new Date(k.split("|")[1] + "T12:00:00Z") > 2 * 86400e3) delete state.px[k];
   for (const k of Object.keys(state.sig || {})) if (now - new Date(k.split("|")[2] + "T12:00:00Z") > 2 * 86400e3) delete state.sig[k];
   for (const k of Object.keys(state.alerts || {})) if (now - new Date(k.split("|")[1] + "T12:00:00Z") > 4 * 86400e3) delete state.alerts[k];

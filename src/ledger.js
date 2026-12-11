@@ -125,6 +125,29 @@ export function summaryMd(state, now) {
       if (d.length) L.push(`| ${lab} | ${d.length} | ${med(d).toFixed(0)} | ${d.filter(x => x < 0).length} of ${d.length} |`);
     }
   }
+  // Opening prices: how good is Kalshi's first price (about 4:10 AM CT the day before) compared with our forecasts then?
+  const opened = Object.values(state.opens || {}).filter(o => !o.late && state.outcomes && state.outcomes[o.city + "|" + o.date] != null);
+  L.push(``, `## Opening prices (first price after Kalshi lists the day, about 4:10 AM CT the day before)`, ``);
+  if (!opened.length) L.push(`No settled city-days yet (tracking started Dec 10; Dec 12 markets are the first full set).`);
+  else {
+    const Y = o => (state.outcomes[o.city + "|" + o.date] >= 0.005 ? 1 : 0);
+    const mid = s => (s.yesBid + s.yesAsk) / 2;
+    const rows = [["Kalshi opening price", o => mid(o.open)], ["Kalshi 2 hours later", o => (o.h2 ? mid(o.h2) : null)],
+      ["Our model (v2) at the open", o => o.open.v2], ["NWS at the open", o => o.open.nws], ["NBM at the open", o => o.open.nbm], ["Ensemble at the open", o => o.open.ens]];
+    L.push(`| Source | City-days | Right (50% line) | Brier (lower = better) |`, `|---|---|---|---|`);
+    for (const [lab, fn] of rows) {
+      const xs = opened.map(o => [fn(o), Y(o)]).filter(([p]) => p != null);
+      if (!xs.length) continue;
+      const right = xs.filter(([p, y]) => (p >= 50) === (y === 1)).length, brier = xs.reduce((s, [p, y]) => s + (p / 100 - y) ** 2, 0) / xs.length;
+      L.push(`| ${lab} | ${xs.length} | ${Math.round(100 * right / xs.length)}% | ${brier.toFixed(3)} |`);
+    }
+    const dis = opened.filter(o => o.open.v2 != null && Math.abs(o.open.v2 - mid(o.open)) >= 10);
+    if (dis.length) {
+      const ours = dis.filter(o => (o.open.v2 >= 50) === (Y(o) === 1)).length, mk = dis.filter(o => (mid(o.open) >= 50) === (Y(o) === 1)).length;
+      L.push(``, `When our model and the opening price differed by 10+ points (${dis.length} city-days): our model right ${ours}, opening price right ${mk}.`);
+    }
+  }
+
   // Data sources on the last run (so problems can be seen from GitHub)
   const ls = state.lastStatus;
   if (ls) {

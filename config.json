@@ -240,6 +240,23 @@
       "max_nbm": 40,
       "min_ask": 4,
       "max_ask": 25
+    },
+    "M_open": {
+      "_what": "Market-open book (Dec 10): Kalshi lists each day about 4:10 AM CT the day before, with thin, jumpy prices. Buys only in the first hours (40+ hours before the day ends) when our model, NWS and NBM all agree against the price by min_edge; sells early like the exit books.",
+      "enabled": true,
+      "type": "forecast",
+      "require_all_agree": true,
+      "min_edge": 10,
+      "max_source_gap": 100,
+      "skip_boundary_risk": true,
+      "min_ask": 5,
+      "max_ask": 92,
+      "min_hours_left": 40,
+      "exit": {
+        "_what": "Sell at the bid when: (1) the bid is 5+ points above what we think the position is worth (covers both stop-loss and take-profit); (2) rain is expected within 3 h of midnight (40%+) and nothing is measured yet; (3) a NO position after rain has been measured.",
+        "margin_pts": 5,
+        "midnight_risk_pct": 40
+      }
     }
   },
   "test_alert": "dec10-4"
