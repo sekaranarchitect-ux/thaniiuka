@@ -1,24 +1,24 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 11, 3:12 AM CT. Runs so far: 4801.
+Paper trading only: no real orders. Updated Dec 11, 3:17 AM CT. Runs so far: 4806.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
-| A_careful | 36 | 21 | 6 | 29% | $-101.65 | -51.2% | 15 ($131.90) | $1.74 |
+| A_careful | 36 | 21 | 6 | 29% | $-101.65 | -51.2% | 15 ($131.90) | $1.43 |
 | A_careful_exit | 36 | 33 | 19 | 58% | $6.73 | 2.2% | 3 ($29.81) | $-18.92 |
-| B_loose | 65 | 46 | 20 | 43% | $-184.40 | -41.2% | 19 ($180.18) | $-22.43 |
+| B_loose | 65 | 46 | 20 | 43% | $-184.40 | -41.2% | 19 ($180.18) | $-22.72 |
 | B_loose_exit | 54 | 46 | 21 | 46% | $-73.39 | -16.8% | 8 ($80.53) | $-31.29 |
 | C_snipe | 11 | 3 | 2 | 67% | $-9.21 | -30.5% | 1 ($10.08) | $1.80 |
-| D_all | 79 | 52 | 34 | 65% | $-3.50 | -7.9% | 27 ($22.16) | $-4.25 |
+| D_all | 79 | 52 | 34 | 65% | $-3.50 | -7.9% | 27 ($22.16) | $-3.72 |
 | E_rainstart | 5 | 2 | 0 | 0% | $-21.28 | -100.0% | 3 ($22.54) | $11.44 |
-| G_agree_eve | 8 | 0 | 0 | — | $0.00 | — | 8 ($71.69) | $-12.69 |
-| G_agree_eve_exit | 8 | 5 | 1 | 20% | $-4.35 | -10.5% | 3 ($30.36) | $-14.81 |
+| G_agree_eve | 8 | 0 | 0 | — | $0.00 | — | 8 ($71.69) | $-12.23 |
+| G_agree_eve_exit | 8 | 5 | 1 | 20% | $-4.35 | -10.5% | 3 ($30.36) | $-14.35 |
 | H_radar_incoming | 4 | 1 | 0 | 0% | $-10.50 | -100.0% | 3 ($31.34) | $-29.21 |
-| I_fade_yes | 14 | 4 | 3 | 75% | $7.29 | 21.0% | 10 ($91.36) | $3.42 |
+| I_fade_yes | 14 | 4 | 3 | 75% | $7.29 | 21.0% | 10 ($91.36) | $4.07 |
 | K_momentum | 5 | 4 | 1 | 25% | $-15.38 | -39.9% | 1 ($9.97) | $-0.51 |
 | K_momentum_2m | 4 | 3 | 1 | 33% | $-8.51 | -28.4% | 1 ($9.97) | $-0.51 |
-| K_radar_swing | 10 | 7 | 2 | 29% | $-17.01 | -29.7% | 3 ($31.63) | $-5.85 |
-| K_radar_swing_2m | 9 | 6 | 3 | 50% | $-9.84 | -16.0% | 3 ($31.47) | $-5.46 |
+| K_radar_swing | 10 | 8 | 2 | 25% | $-19.03 | -28.1% | 2 ($21.10) | $-4.52 |
+| K_radar_swing_2m | 9 | 7 | 3 | 43% | $-11.49 | -16.0% | 2 ($21.10) | $-4.52 |
 | L_fade_high | 1 | 0 | 0 | — | $0.00 | — | 1 ($5.35) | $-5.35 |
 
 ## Open positions
@@ -128,8 +128,6 @@ Paper trading only: no real orders. Updated Dec 11, 3:12 AM CT. Runs so far: 480
 | L_fade_high | San Francisco | 2026-12-11 | NO | 1¢ | 500 | YES 90.5¢ with nothing measured, radar no rain over the airport, our model 1%, NBM 6%: NO at 13¢ pays if it ends as a trace |
 | K_momentum | Cleveland | 2026-12-11 | YES | 90¢ | 11 | YES up 13.5¢ in 13 min with rain 13 km away; following the move at 90¢ |
 | K_momentum_2m | Cleveland | 2026-12-11 | YES | 90¢ | 11 | YES up 13.5¢ in 12 min with rain 12 km away; following the move at 90¢ |
-| K_radar_swing | Austin | 2026-12-11 | YES | 25¢ | 40 | rain band 26 km away, closing steadily at 74 km/h (about 21 min), up to 54 dBZ; YES 25¢ before the market prices it in |
-| K_radar_swing_2m | Austin | 2026-12-11 | YES | 24¢ | 41 | rain band 26 km away, closing steadily at 74 km/h (about 21 min), up to 54 dBZ; YES 24¢ before the market prices it in |
 | B_loose | Columbus, OH | 2026-12-11 | YES | 8.9¢ | 112 | v2 17%, NWS 37%, ensemble 57%, amount 0.00 in; fair 17¢ vs ask 8¢ |
 | B_loose_exit | Columbus, OH | 2026-12-11 | YES | 8.9¢ | 112 | v2 17%, NWS 37%, ensemble 57%, amount 0.00 in; fair 17¢ vs ask 8¢ |
 | K_radar_swing | New York City | 2026-12-11 | YES | 7¢ | 142 | rain band 24 km away, closing steadily at 24 km/h (about 60 min), up to 29.5 dBZ; YES 7¢ before the market prices it in |
@@ -139,6 +137,8 @@ Paper trading only: no real orders. Updated Dec 11, 3:12 AM CT. Runs so far: 480
 
 | Book | City | Day | Side | Price | Official report | Result | Profit |
 |---|---|---|---|---|---|---|---|
+| K_radar_swing_2m | Austin | 2026-12-11 | YES | 24¢ | sold early at 22.5¢ | sold | $-1.65 |
+| K_radar_swing | Austin | 2026-12-11 | YES | 25¢ | sold early at 22.5¢ | sold | $-2.02 |
 | B_loose_exit | Austin | 2026-12-11 | YES | 20¢ | sold early at 22.6¢ | sold | $0.12 |
 | I_fade_yes | San Francisco | 2026-12-10 | NO | 75¢ | T in | won | $3.07 |
 | D_all | San Francisco | 2026-12-10 | NO | 85¢ | T in | won | $0.14 |
@@ -162,8 +162,6 @@ Paper trading only: no real orders. Updated Dec 11, 3:12 AM CT. Runs so far: 480
 | D_all | Milwaukee | 2026-12-10 | NO | 61¢ | T in | won | $0.37 |
 | A_careful | Milwaukee | 2026-12-10 | YES | 24¢ | T in | lost | $-1.27 |
 | K_radar_swing_2m | Boston | 2026-12-11 | YES | 6¢ | sold early at 5¢ | sold | $-2.88 |
-| K_radar_swing | Boston | 2026-12-11 | YES | 6¢ | sold early at 5¢ | sold | $-2.88 |
-| A_careful_exit | Seattle | 2026-12-11 | YES | 56¢ | sold early at 60.8¢ | sold | $0.23 |
 
 ## Scoreboard: our model vs NWS vs the market
 
@@ -211,8 +209,8 @@ Minutes between an airport reading and the bot receiving it (median across stati
 
 | Feed | Runs | Typical delay | Slow runs (90th percentile) |
 |---|---|---|---|
-| MADIS 5-minute | 2561 | 15 min | 18 min |
-| Synoptic (1-minute) | 2561 | 3 min | 3 min |
+| MADIS 5-minute | 2566 | 15 min | 18 min |
+| Synoptic (1-minute) | 2566 | 3 min | 4 min |
 
 ## Speed race: first 0.01 in vs Kalshi
 
@@ -231,12 +229,12 @@ For city-days where the bot was watching before Kalshi's YES bid reached 90¢. N
 
 No settled city-days yet (tracking started Dec 10; Dec 12 markets are the first full set).
 
-## Data sources (last run, Dec 11, 3:12 AM CT)
+## Data sources (last run, Dec 11, 3:17 AM CT)
 
 - Kalshi: 41 city-day markets from 284 listed
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 7 min ago
-- Synoptic: 5-minute (no 1-minute access): 53 stations, 19 readings this run; precip fields: metar
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 12 min ago
+- Synoptic: 5-minute (no 1-minute access): 53 stations, 62 readings this run; precip fields: metar weather_summary_set_1d weather_cond_code weather_condition_set_1d
 - Radar: cached: image 4 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
 - Order books: 23/23
