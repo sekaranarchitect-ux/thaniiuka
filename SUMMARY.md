@@ -1,20 +1,20 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 10, 6:10 PM CT. Runs so far: 4259.
+Paper trading only: no real orders. Updated Dec 10, 6:15 PM CT. Runs so far: 4264.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
-| A_careful | 34 | 11 | 3 | 27% | $-52.31 | -47.4% | 23 ($200.97) | $-30.98 |
-| A_careful_exit | 34 | 27 | 15 | 56% | $7.45 | 3.0% | 7 ($62.02) | $-13.05 |
-| B_loose | 56 | 32 | 17 | 53% | $-82.13 | -26.7% | 24 ($229.27) | $-113.85 |
-| B_loose_exit | 45 | 40 | 19 | 48% | $-53.08 | -14.1% | 5 ($50.82) | $-33.33 |
+| A_careful | 34 | 11 | 3 | 27% | $-52.31 | -47.4% | 23 ($200.97) | $-32.66 |
+| A_careful_exit | 34 | 28 | 15 | 54% | $6.01 | 2.3% | 6 ($52.28) | $-10.80 |
+| B_loose | 56 | 32 | 17 | 53% | $-82.13 | -26.7% | 24 ($229.27) | $-116.27 |
+| B_loose_exit | 45 | 40 | 19 | 48% | $-53.08 | -14.1% | 5 ($50.82) | $-33.22 |
 | C_snipe | 9 | 2 | 1 | 50% | $-10.24 | -50.6% | 0 ($0.00) | $0.00 |
-| D_all | 59 | 28 | 18 | 64% | $-4.13 | -17.1% | 31 ($26.02) | $-3.05 |
+| D_all | 59 | 28 | 18 | 64% | $-4.13 | -17.1% | 31 ($26.02) | $-2.07 |
 | E_rainstart | 2 | 0 | 0 | — | $0.00 | — | 2 ($20.85) | $-19.85 |
-| G_agree_eve | 4 | 0 | 0 | — | $0.00 | — | 4 ($31.38) | $-1.21 |
-| G_agree_eve_exit | 4 | 1 | 0 | 0% | $-0.19 | -15.1% | 3 ($30.12) | $-1.00 |
+| G_agree_eve | 4 | 0 | 0 | — | $0.00 | — | 4 ($31.38) | $-1.49 |
+| G_agree_eve_exit | 4 | 2 | 0 | 0% | $-1.63 | -14.8% | 2 ($20.38) | $-0.08 |
 | H_radar_incoming | 3 | 0 | 0 | — | $0.00 | — | 3 ($31.30) | $-29.79 |
-| I_fade_yes | 12 | 0 | 0 | — | $0.00 | — | 12 ($114.92) | $-3.98 |
+| I_fade_yes | 12 | 0 | 0 | — | $0.00 | — | 12 ($114.92) | $-1.54 |
 
 ## Open positions
 
@@ -107,9 +107,7 @@ Paper trading only: no real orders. Updated Dec 10, 6:10 PM CT. Runs so far: 425
 | E_rainstart | Milwaukee | 2026-12-10 | YES | 10¢ | 100 | light rain falling now (Synoptic, 6 min ago, radar 0 dBZ); in past seasons 80% of such days reached 0.01 in (8-14|light|rain, 14 days at this airport); fair 80¢ vs ask 12¢ |
 | H_radar_incoming | West Palm Beach | 2026-12-10 | YES | 43¢ | 23 | rain 34 km away moving in at 36 km/h (about 57 min), up to 53 dBZ; if it arrives, 91% of such days reach 0.01 in; counted at 70% to arrive; fair 64¢ vs ask 43¢ |
 | A_careful | Lexington | 2026-12-11 | NO | 68¢ | 14 | v2 6%, NWS 18%, ensemble 33%, amount 0.01 in; fair 82¢ vs ask 68¢ |
-| A_careful_exit | Lexington | 2026-12-11 | NO | 68¢ | 14 | v2 6%, NWS 18%, ensemble 33%, amount 0.01 in; fair 82¢ vs ask 68¢ |
 | G_agree_eve | Lexington | 2026-12-11 | NO | 68¢ | 14 | v2 6%, NWS 18%, NBM 11%, ensemble 33%, amount 0.01 in; fair 82¢ vs ask 68¢ |
-| G_agree_eve_exit | Lexington | 2026-12-11 | NO | 68¢ | 14 | v2 6%, NWS 18%, NBM 11%, ensemble 33%, amount 0.01 in; fair 82¢ vs ask 68¢ |
 | H_radar_incoming | Miami | 2026-12-10 | YES | 17.9¢ | 55.45 | rain 14 km away moving in at 87 km/h (about 10 min), up to 42 dBZ; if it arrives, 90% of such days reach 0.01 in; counted at 70% to arrive; fair 63¢ vs ask 17¢ |
 | A_careful | Washington DC | 2026-12-11 | YES | 67¢ | 14 | v2 80%, NWS 88%, ensemble 85%, amount 0.04 in; fair 80¢ vs ask 67¢ |
 | A_careful | Louisville | 2026-12-10 | NO | 25¢ | 40 | v2 60%, NWS 56%, ensemble 74%, amount 0.03 in; fair 40¢ vs ask 25¢ |
@@ -139,6 +137,8 @@ Paper trading only: no real orders. Updated Dec 10, 6:10 PM CT. Runs so far: 425
 
 | Book | City | Day | Side | Price | Official report | Result | Profit |
 |---|---|---|---|---|---|---|---|
+| G_agree_eve_exit | Lexington | 2026-12-11 | NO | 68¢ | sold early at 61¢ | sold | $-1.44 |
+| A_careful_exit | Lexington | 2026-12-11 | NO | 68¢ | sold early at 61¢ | sold | $-1.44 |
 | B_loose_exit | Denver | 2026-12-11 | YES | 14¢ | sold early at 2¢ | sold | $-6.76 |
 | A_careful_exit | Washington DC | 2026-12-11 | YES | 67¢ | sold early at 63¢ | sold | $-1.01 |
 | B_loose_exit | Pittsburgh | 2026-12-11 | YES | 62¢ | sold early at 71¢ | sold | $0.93 |
@@ -162,8 +162,6 @@ Paper trading only: no real orders. Updated Dec 10, 6:10 PM CT. Runs so far: 425
 | A_careful_exit | New Orleans | 2026-12-09 | NO | 32.9¢ | 0.20 in | lost | $-10.23 |
 | A_careful | New Orleans | 2026-12-09 | NO | 32.9¢ | 0.20 in | lost | $-10.23 |
 | D_all | New Orleans | 2026-12-09 | NO | 42¢ | 0.20 in | lost | $-0.88 |
-| B_loose | New Orleans | 2026-12-09 | YES | 70¢ | 0.20 in | won | $3.99 |
-| D_all | Austin | 2026-12-09 | NO | 96¢ | T in | won | $0.03 |
 
 ## Scoreboard: our model vs NWS vs the market
 
@@ -211,8 +209,8 @@ Minutes between an airport reading and the bot receiving it (median across stati
 
 | Feed | Runs | Typical delay | Slow runs (90th percentile) |
 |---|---|---|---|
-| MADIS 5-minute | 2019 | 15 min | 18 min |
-| Synoptic (1-minute) | 2019 | 3 min | 3 min |
+| MADIS 5-minute | 2024 | 15 min | 18 min |
+| Synoptic (1-minute) | 2024 | 3 min | 3 min |
 
 ## Speed race: first 0.01 in vs Kalshi
 
@@ -227,12 +225,12 @@ For city-days where the bot was watching before Kalshi's YES bid reached 90¢. N
 | Synoptic 5-minute (0.01 in) | 1 | 27 | 0 of 1 |
 | Synoptic 1-minute (0.01 in) | 7 | 68 | 1 of 7 |
 
-## Data sources (last run, Dec 10, 6:10 PM CT)
+## Data sources (last run, Dec 10, 6:15 PM CT)
 
 - Kalshi: 79 city-day markets from 322 listed
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 15 min ago
-- Synoptic: 1-minute: 53 stations, 689 readings this run; precip fields: precip_accum metar_weather_condition_code metar_remark metar weather_summary_set_1d
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 10 min ago
+- Synoptic: 1-minute: 53 stations, 687 readings this run; precip fields: precip_accum metar_remark metar_weather_condition_code metar weather_summary_set_1d
 - Synoptic regular stations (no 1-minute): KCLE KDTW KMCO KNYC
 - Radar: cached: image 2 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
