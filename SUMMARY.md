@@ -1,21 +1,23 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 10, 10:59 PM CT. Runs so far: 4548.
+Paper trading only: no real orders. Updated Dec 10, 11:05 PM CT. Runs so far: 4554.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
-| A_careful | 34 | 11 | 3 | 27% | $-52.31 | -47.4% | 23 ($200.97) | $-33.44 |
-| A_careful_exit | 34 | 30 | 16 | 53% | $6.26 | 2.2% | 4 ($31.53) | $-9.22 |
-| B_loose | 56 | 32 | 17 | 53% | $-82.13 | -26.7% | 24 ($229.27) | $-116.44 |
-| B_loose_exit | 45 | 40 | 19 | 48% | $-53.08 | -14.1% | 5 ($50.82) | $-32.10 |
+| A_careful | 34 | 11 | 3 | 27% | $-52.31 | -47.4% | 23 ($200.97) | $-33.74 |
+| A_careful_exit | 34 | 30 | 16 | 53% | $6.26 | 2.2% | 4 ($31.53) | $-9.28 |
+| B_loose | 56 | 32 | 17 | 53% | $-82.13 | -26.7% | 24 ($229.27) | $-117.05 |
+| B_loose_exit | 45 | 40 | 19 | 48% | $-53.08 | -14.1% | 5 ($50.82) | $-31.71 |
 | C_snipe | 11 | 2 | 1 | 50% | $-10.24 | -50.6% | 2 ($20.05) | $2.72 |
-| D_all | 79 | 28 | 18 | 64% | $-4.13 | -17.1% | 51 ($42.53) | $-0.04 |
+| D_all | 79 | 28 | 18 | 64% | $-4.13 | -17.1% | 51 ($42.53) | $0.44 |
 | E_rainstart | 3 | 0 | 0 | — | $0.00 | — | 3 ($31.50) | $-31.50 |
-| G_agree_eve | 7 | 0 | 0 | — | $0.00 | — | 7 ($61.95) | $-12.27 |
-| G_agree_eve_exit | 7 | 2 | 0 | 0% | $-1.63 | -14.8% | 5 ($50.95) | $-12.47 |
-| H_radar_incoming | 3 | 0 | 0 | — | $0.00 | — | 3 ($31.30) | $-29.40 |
-| I_fade_yes | 12 | 0 | 0 | — | $0.00 | — | 12 ($114.92) | $5.98 |
+| G_agree_eve | 7 | 0 | 0 | — | $0.00 | — | 7 ($61.95) | $-8.94 |
+| G_agree_eve_exit | 7 | 2 | 0 | 0% | $-1.63 | -14.8% | 5 ($50.95) | $-9.84 |
+| H_radar_incoming | 4 | 0 | 0 | — | $0.00 | — | 4 ($41.84) | $-30.71 |
+| I_fade_yes | 12 | 0 | 0 | — | $0.00 | — | 12 ($114.92) | $5.77 |
 | K_momentum | 1 | 1 | 0 | 0% | $-8.56 | -81.3% | 0 ($0.00) | $0.00 |
+| K_radar_swing | 3 | 0 | 0 | — | $0.00 | — | 3 ($23.24) | $-2.66 |
+| K_radar_swing_2m | 3 | 0 | 0 | — | $0.00 | — | 3 ($30.83) | $-1.78 |
 
 ## Open positions
 
@@ -160,6 +162,13 @@ Paper trading only: no real orders. Updated Dec 10, 10:59 PM CT. Runs so far: 45
 | G_agree_eve_exit | Philadelphia | 2026-12-11 | NO | 20¢ | 50 | v2 70%, NWS 69%, NBM 59%, ensemble 99%, amount 0.01 in; fair 30¢ vs ask 20¢ |
 | G_agree_eve | Trenton | 2026-12-11 | NO | 42¢ | 23 | v2 26%, NWS 42%, NBM 48%, ensemble 73%, amount 0.00 in; fair 52¢ vs ask 42¢ |
 | G_agree_eve_exit | Trenton | 2026-12-11 | NO | 42¢ | 23 | v2 26%, NWS 42%, NBM 48%, ensemble 73%, amount 0.00 in; fair 52¢ vs ask 42¢ |
+| H_radar_incoming | Newark | 2026-12-11 | YES | 14¢ | 71 | rain 31 km away moving in at 39 km/h (about 47 min), up to 41 dBZ; if it arrives, 86% of such days reach 0.01 in; counted at 50% to arrive; fair 39¢ vs ask 14¢ |
+| K_radar_swing | Lexington | 2026-12-11 | YES | 30¢ | 33 | rain band 36 km away, closing steadily at 57 km/h (about 38 min), up to 35.5 dBZ; YES 31¢ before the market prices it in |
+| K_radar_swing | Newark | 2026-12-11 | YES | 14¢ | 71 | rain band 31 km away, closing steadily at 39 km/h (about 47 min), up to 41 dBZ; YES 14¢ before the market prices it in |
+| K_radar_swing | Washington DC | 2026-12-11 | YES | 56¢ | 4 | rain band 2 km away, closing steadily at 10 km/h (about 12 min), up to 41 dBZ; YES 56¢ before the market prices it in |
+| K_radar_swing_2m | Newark | 2026-12-11 | YES | 14¢ | 71 | rain band 31 km away, closing steadily at 39 km/h (about 47 min), up to 41 dBZ; YES 14¢ before the market prices it in |
+| K_radar_swing_2m | Washington DC | 2026-12-11 | YES | 57¢ | 17 | rain band 2 km away, closing steadily at 10 km/h (about 12 min), up to 41 dBZ; YES 57¢ before the market prices it in |
+| K_radar_swing_2m | Lexington | 2026-12-11 | YES | 28¢ | 35 | rain band 36 km away, closing steadily at 66 km/h (about 33 min), up to 35.5 dBZ; YES 28¢ before the market prices it in |
 
 ## Last settled trades
 
@@ -237,8 +246,8 @@ Minutes between an airport reading and the bot receiving it (median across stati
 
 | Feed | Runs | Typical delay | Slow runs (90th percentile) |
 |---|---|---|---|
-| MADIS 5-minute | 2308 | 15 min | 18 min |
-| Synoptic (1-minute) | 2308 | 3 min | 3 min |
+| MADIS 5-minute | 2314 | 15 min | 18 min |
+| Synoptic (1-minute) | 2314 | 3 min | 3 min |
 
 ## Speed race: first 0.01 in vs Kalshi
 
@@ -250,22 +259,21 @@ For city-days where the bot was watching before Kalshi's YES bid reached 90¢. N
 | Radar 30+ dBZ over the airport | 3 | 265 | 0 of 3 |
 | Hourly reports (0.01 in) | 8 | 82 | 0 of 8 |
 | MADIS 5-minute (0.01 in) | 8 | 82 | 0 of 8 |
-| Synoptic 5-minute (0.01 in) | 1 | 27 | 0 of 1 |
+| Synoptic 5-minute (0.01 in) | 3 | 998 | 0 of 3 |
 | Synoptic 1-minute (0.01 in) | 8 | 73 | 1 of 8 |
 
 ## Opening prices (first price after Kalshi lists the day, about 4:10 AM CT the day before)
 
 No settled city-days yet (tracking started Dec 10; Dec 12 markets are the first full set).
 
-## Data sources (last run, Dec 10, 10:59 PM CT)
+## Data sources (last run, Dec 10, 11:05 PM CT)
 
-- Kalshi: 79 city-day markets from 322 listed
+- Kalshi: 60 city-day markets from 303 listed
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 9 min ago
-- Synoptic: 1-minute: 53 stations, 726 readings this run; precip fields: precip_accum metar_weather_condition_code metar_remark metar weather_summary_set_1d
-- Synoptic regular stations (no 1-minute): KCLE KDTW KMCO KNYC
-- Radar: ok: 51 airports, image 1 min old
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 15 min ago
+- Synoptic: 5-minute (no 1-minute access): 53 stations, 143 readings this run; precip fields: metar weather_summary_set_1d precip_accum_one_hour weather_cond_code weather_condition_set_1d
+- Radar: cached: image 7 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
-- Order books: 44/44
+- Order books: 28/28
 
 Full detail: data/trades.csv. Every Kalshi price the bot saw: data/prices/.
