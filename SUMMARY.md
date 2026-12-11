@@ -1,22 +1,22 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 11, 3:17 AM CT. Runs so far: 4806.
+Paper trading only: no real orders. Updated Dec 11, 3:23 AM CT. Runs so far: 4812.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
-| A_careful | 36 | 21 | 6 | 29% | $-101.65 | -51.2% | 15 ($131.90) | $1.43 |
+| A_careful | 36 | 21 | 6 | 29% | $-101.65 | -51.2% | 15 ($131.90) | $1.23 |
 | A_careful_exit | 36 | 33 | 19 | 58% | $6.73 | 2.2% | 3 ($29.81) | $-18.92 |
-| B_loose | 65 | 46 | 20 | 43% | $-184.40 | -41.2% | 19 ($180.18) | $-22.72 |
-| B_loose_exit | 54 | 46 | 21 | 46% | $-73.39 | -16.8% | 8 ($80.53) | $-31.29 |
+| B_loose | 65 | 46 | 20 | 43% | $-184.40 | -41.2% | 19 ($180.18) | $-24.15 |
+| B_loose_exit | 54 | 46 | 21 | 46% | $-73.39 | -16.8% | 8 ($80.53) | $-32.38 |
 | C_snipe | 11 | 3 | 2 | 67% | $-9.21 | -30.5% | 1 ($10.08) | $1.80 |
-| D_all | 79 | 52 | 34 | 65% | $-3.50 | -7.9% | 27 ($22.16) | $-3.72 |
-| E_rainstart | 5 | 2 | 0 | 0% | $-21.28 | -100.0% | 3 ($22.54) | $11.44 |
-| G_agree_eve | 8 | 0 | 0 | — | $0.00 | — | 8 ($71.69) | $-12.23 |
-| G_agree_eve_exit | 8 | 5 | 1 | 20% | $-4.35 | -10.5% | 3 ($30.36) | $-14.35 |
+| D_all | 79 | 52 | 34 | 65% | $-3.50 | -7.9% | 27 ($22.16) | $-4.26 |
+| E_rainstart | 5 | 2 | 0 | 0% | $-21.28 | -100.0% | 3 ($22.54) | $11.62 |
+| G_agree_eve | 8 | 0 | 0 | — | $0.00 | — | 8 ($71.69) | $-12.08 |
+| G_agree_eve_exit | 8 | 5 | 1 | 20% | $-4.35 | -10.5% | 3 ($30.36) | $-13.85 |
 | H_radar_incoming | 4 | 1 | 0 | 0% | $-10.50 | -100.0% | 3 ($31.34) | $-29.21 |
-| I_fade_yes | 14 | 4 | 3 | 75% | $7.29 | 21.0% | 10 ($91.36) | $4.07 |
-| K_momentum | 5 | 4 | 1 | 25% | $-15.38 | -39.9% | 1 ($9.97) | $-0.51 |
-| K_momentum_2m | 4 | 3 | 1 | 33% | $-8.51 | -28.4% | 1 ($9.97) | $-0.51 |
+| I_fade_yes | 14 | 4 | 3 | 75% | $7.29 | 21.0% | 10 ($91.36) | $1.82 |
+| K_momentum | 5 | 4 | 1 | 25% | $-15.38 | -39.9% | 1 ($9.97) | $-0.07 |
+| K_momentum_2m | 4 | 3 | 1 | 33% | $-8.51 | -28.4% | 1 ($9.97) | $-0.07 |
 | K_radar_swing | 10 | 8 | 2 | 25% | $-19.03 | -28.1% | 2 ($21.10) | $-4.52 |
 | K_radar_swing_2m | 9 | 7 | 3 | 43% | $-11.49 | -16.0% | 2 ($21.10) | $-4.52 |
 | L_fade_high | 1 | 0 | 0 | — | $0.00 | — | 1 ($5.35) | $-5.35 |
@@ -209,8 +209,8 @@ Minutes between an airport reading and the bot receiving it (median across stati
 
 | Feed | Runs | Typical delay | Slow runs (90th percentile) |
 |---|---|---|---|
-| MADIS 5-minute | 2566 | 15 min | 18 min |
-| Synoptic (1-minute) | 2566 | 3 min | 4 min |
+| MADIS 5-minute | 2572 | 15 min | 18 min |
+| Synoptic (1-minute) | 2572 | 3 min | 4 min |
 
 ## Speed race: first 0.01 in vs Kalshi
 
@@ -229,13 +229,13 @@ For city-days where the bot was watching before Kalshi's YES bid reached 90¢. N
 
 No settled city-days yet (tracking started Dec 10; Dec 12 markets are the first full set).
 
-## Data sources (last run, Dec 11, 3:17 AM CT)
+## Data sources (last run, Dec 11, 3:23 AM CT)
 
 - Kalshi: 41 city-day markets from 284 listed
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 12 min ago
-- Synoptic: 5-minute (no 1-minute access): 53 stations, 62 readings this run; precip fields: metar weather_summary_set_1d weather_cond_code weather_condition_set_1d
-- Radar: cached: image 4 min old
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 13 min ago
+- Synoptic: 5-minute (no 1-minute access): 53 stations, 53 readings this run; precip fields: metar weather_summary_set_1d weather_cond_code weather_condition_set_1d
+- Radar: cached: image 5 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
 - Order books: 23/23
 
