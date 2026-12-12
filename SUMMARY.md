@@ -1,27 +1,27 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 12, 8:57 AM CT. Runs so far: 6583.
+Paper trading only: no real orders. Updated Dec 12, 9:03 AM CT. Runs so far: 6589.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
-| A_careful | 44 | 38 | 16 | 42% | $-85.39 | -24.3% | 6 ($60.05) | $-13.44 |
+| A_careful | 44 | 38 | 16 | 42% | $-85.39 | -24.3% | 6 ($60.05) | $-13.21 |
 | A_careful_exit | 44 | 43 | 23 | 53% | $-24.02 | -6.0% | 1 ($9.66) | $-0.86 |
-| B_loose | 80 | 65 | 32 | 49% | $-176.57 | -28.1% | 15 ($130.42) | $-31.75 |
+| B_loose | 80 | 65 | 32 | 49% | $-176.57 | -28.1% | 15 ($130.42) | $-31.64 |
 | B_loose_exit | 69 | 65 | 26 | 40% | $-120.09 | -19.7% | 4 ($39.40) | $-5.85 |
 | C_snipe | 12 | 5 | 4 | 80% | $-6.64 | -13.4% | 0 ($0.00) | $0.00 |
-| D_all | 101 | 87 | 54 | 62% | $-12.53 | -17.1% | 14 ($12.00) | $-2.71 |
+| D_all | 107 | 87 | 54 | 62% | $-12.53 | -17.1% | 20 ($17.06) | $-2.81 |
 | E_rainstart | 8 | 7 | 1 | 14% | $-30.92 | -47.6% | 1 ($10.54) | $-10.54 |
-| G_agree_eve | 13 | 8 | 3 | 38% | $-19.69 | -27.5% | 5 ($41.74) | $-22.24 |
+| G_agree_eve | 13 | 8 | 3 | 38% | $-19.69 | -27.5% | 5 ($41.74) | $-22.50 |
 | G_agree_eve_exit | 13 | 11 | 3 | 27% | $-9.42 | -9.2% | 2 ($11.02) | $-2.22 |
 | H_radar_incoming | 6 | 6 | 1 | 17% | $-21.88 | -34.8% | 0 ($0.00) | $0.00 |
-| I_fade_yes | 31 | 16 | 11 | 69% | $32.71 | 22.5% | 15 ($131.66) | $-30.05 |
+| I_fade_yes | 31 | 16 | 11 | 69% | $32.71 | 22.5% | 15 ($131.66) | $-29.37 |
 | K_momentum | 12 | 12 | 3 | 25% | $-23.54 | -21.0% | 0 ($0.00) | $0.00 |
 | K_momentum_2m | 10 | 10 | 3 | 30% | $-17.41 | -19.7% | 0 ($0.00) | $0.00 |
 | K_radar_swing | 19 | 19 | 3 | 16% | $-39.72 | -27.9% | 0 ($0.00) | $0.00 |
 | K_radar_swing_2m | 18 | 18 | 4 | 22% | $-42.70 | -27.7% | 0 ($0.00) | $0.00 |
 | L_fade_high | 1 | 1 | 0 | 0% | $-5.35 | -100.0% | 0 ($0.00) | $0.00 |
 | M_open | 3 | 1 | 0 | 0% | $-7.28 | -71.0% | 2 ($11.87) | $-2.27 |
-| N_consensus | 4 | 1 | 1 | 100% | $1.03 | 10.3% | 3 ($28.25) | $0.46 |
+| N_consensus | 4 | 1 | 1 | 100% | $1.03 | 10.3% | 3 ($28.25) | $0.35 |
 | O_fade_dry | 3 | 3 | 3 | 100% | $4.13 | 41.8% | 0 ($0.00) | $0.00 |
 
 ## Open positions
@@ -96,6 +96,12 @@ Paper trading only: no real orders. Updated Dec 12, 8:57 AM CT. Runs so far: 658
 | I_fade_yes | Washington DC | 2026-12-13 | NO | 73¢ | 1 | YES 36.5¢ in the 25-75 band with nothing measured, our model 12% (NWS 30%, NBM 32%): the market has overpaid for YES in this band |
 | N_consensus | Atlanta | 2026-12-13 | YES | 85¢ | 11 | wet consensus: our model 86%, NWS 88%, NBM 85%, ensemble 93%, up to 0.19 in; YES only 85¢ |
 | E_rainstart | Houston | 2026-12-12 | NO | 8.8¢ | 112.51 | forecasts 79%, history 75% -> 77%; light rain falling now (MADIS 5-min, 11 min ago, radar 0 dBZ); in past seasons 75% of such days reached 0.01 in (14-24|light|rain, 50 days at this airport); fair 23¢ vs ask 8¢ |
+| D_all | St. Louis | 2026-12-12 | NO | 25¢ | 4 | 9 AM research bet: v2 70% vs market 76% |
+| D_all | Louisville | 2026-12-12 | NO | 34.5¢ | 2 | 9 AM research bet: v2 53% vs market 66.5% |
+| D_all | Milwaukee | 2026-12-12 | YES | 70¢ | 1 | 9 AM research bet: v2 75% vs market 69.5% |
+| D_all | Lexington | 2026-12-12 | NO | 82¢ | 1 | 9 AM research bet: v2 9% vs market 19% |
+| D_all | Indianapolis | 2026-12-12 | NO | 44¢ | 2 | 9 AM research bet: v2 49% vs market 56.5% |
+| D_all | Detroit | 2026-12-12 | NO | 77¢ | 1 | 9 AM research bet: v2 16% vs market 24% |
 
 ## Last settled trades
 
@@ -133,25 +139,25 @@ Every city, recorded at 7 PM Central the evening before and 9 AM Central on the 
 
 | When | City-days | Brier v2 | Brier NWS | Brier market | Hit v2 | Hit NWS | Hit market |
 |---|---|---|---|---|---|---|---|
-| 7 PM evening before | 114 | 0.051 | 0.061 | 0.048 | 95% | 90% | 95% |
-| 9 AM same day | 114 | 0.050 | 0.051 | 0.021 | 93% | 92% | 97% |
-| Both | 228 | 0.051 | 0.056 | 0.035 | 94% | 91% | 96% |
+| 7 PM evening before | 152 | 0.064 | 0.083 | 0.062 | 93% | 89% | 93% |
+| 9 AM same day | 152 | 0.067 | 0.071 | 0.022 | 91% | 89% | 97% |
+| Both | 304 | 0.065 | 0.077 | 0.042 | 92% | 89% | 95% |
 
 **Where our model beats the market most** (positive = v2 better than the market price):
 
 | City | City-days | Brier v2 | Brier market | v2 better by |
 |---|---|---|---|---|
-| Lexington | 6 | 0.160 | 0.200 | +0.040 |
-| West Palm Beach | 6 | 0.016 | 0.049 | +0.033 |
-| Milwaukee | 6 | 0.020 | 0.043 | +0.022 |
-| Chicago | 6 | 0.022 | 0.035 | +0.013 |
-| Washington DC | 6 | 0.027 | 0.039 | +0.012 |
+| Lexington | 8 | 0.122 | 0.168 | +0.046 |
+| West Palm Beach | 8 | 0.012 | 0.036 | +0.025 |
+| Milwaukee | 8 | 0.015 | 0.032 | +0.017 |
+| Seattle | 8 | 0.055 | 0.069 | +0.014 |
+| Trenton | 8 | 0.014 | 0.027 | +0.013 |
 | … | | | | |
-| Austin | 6 | 0.247 | 0.194 | -0.053 |
-| New Orleans | 6 | 0.112 | 0.032 | -0.080 |
-| San Antonio | 6 | 0.283 | 0.192 | -0.091 |
-| Tampa | 6 | 0.134 | 0.010 | -0.124 |
-| Springfield, MO | 6 | 0.267 | 0.028 | -0.239 |
+| Cleveland | 8 | 0.093 | 0.003 | -0.090 |
+| Tampa | 8 | 0.101 | 0.008 | -0.093 |
+| Atlanta | 8 | 0.288 | 0.147 | -0.141 |
+| San Francisco | 8 | 0.248 | 0.099 | -0.149 |
+| Springfield, MO | 8 | 0.201 | 0.021 | -0.180 |
 
 ## Research bets (D_all, $1 each)
 
@@ -173,8 +179,8 @@ Minutes between an airport reading and the bot receiving it (median across stati
 
 | Feed | Runs | Typical delay | Slow runs (90th percentile) |
 |---|---|---|---|
-| MADIS 5-minute | 4343 | 15 min | 18 min |
-| Synoptic (1-minute) | 4343 | 3 min | 12 min |
+| MADIS 5-minute | 4349 | 15 min | 18 min |
+| Synoptic (1-minute) | 4349 | 3 min | 12 min |
 
 ## Speed race: first 0.01 in vs Kalshi
 
@@ -193,15 +199,15 @@ For city-days where the bot was watching before Kalshi's YES bid reached 90¢. N
 
 No settled city-days yet (tracking started Dec 10; Dec 12 markets are the first full set).
 
-## Data sources (last run, Dec 12, 8:57 AM CT)
+## Data sources (last run, Dec 12, 9:03 AM CT)
 
 - Kalshi: 79 city-day markets from 322 listed
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 17 min ago
-- Synoptic: 5-minute (no 1-minute access): 53 stations, 90 readings this run; precip fields: metar weather_summary_set_1d weather_cond_code weather_condition_set_1d precip_accum_one_hour precip_accum_three_hour
-- Synoptic weather phrases (last hour): clear / thin scattered / overcast / broken / scattered / mist / light rain / light rain/thunderstorm,mist / light rain,mist / heavy rain,mist / heavy rain/thunderstorm,mist / rain,mist / thunderstorm,mist
-- Radar: cached: image 4 min old
-- MRMS rain rate: cached: grid 4 min old
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 19 min ago
+- Synoptic: 5-minute (no 1-minute access): 53 stations, 103 readings this run; precip fields: metar weather_summary_set_1d weather_cond_code weather_condition_set_1d precip_accum_one_hour precip_accum_three_hour
+- Synoptic weather phrases (last hour): clear / thin scattered / scattered / overcast / broken / mist / light rain / light rain/thunderstorm,mist / light rain,mist / heavy rain,mist / heavy rain/thunderstorm,mist / rain,mist / thunderstorm,mist
+- Radar: cached: image 6 min old
+- MRMS rain rate: ok: 51 airports, grid 4 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
 - Order books: 43/43
 
