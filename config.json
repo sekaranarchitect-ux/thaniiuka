@@ -265,6 +265,19 @@
       "min_edge": 0,
       "max_yes_ask": 85,
       "max_no_ask": 90
+    },
+    "O_fade_dry": {
+      "_what": "Dry-air fade (Dec 11, College Station/Austin): today, nothing measured, YES 25-90c, our model 10+ points below the market, air too dry for light rain to reach the gauge (8+ C between temperature and dew point, no cloud below 5,000 ft), radar under 35 dBZ over the airport: buy NO, $5, hold to the result.",
+      "enabled": true,
+      "type": "fade_dry",
+      "min_edge": 0,
+      "stake": 5,
+      "min_mid": 25,
+      "max_mid": 90,
+      "min_gap": 10,
+      "max_dbz": 35,
+      "min_ask": 10,
+      "max_ask": 75
     }
   },
   "test_alert": "dec10-4"

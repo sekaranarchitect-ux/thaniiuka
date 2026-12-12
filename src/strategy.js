@@ -21,6 +21,7 @@ function decideInner(book, m, f, meas, isToday, obs) {
   if (book.type === "radar_in") return radarIn(book, m, f, meas, isToday, obs);
   if (book.type === "radar_dry") return radarDry(book, m, f, meas, isToday, obs);
   if (book.type === "fade") return fade(book, m, f, meas);
+  if (book.type === "fade_dry") return fadeDry(book, m, f, meas, isToday, obs);
   if (book.type === "radar_swing") return radarSwing(book, m, f, meas, isToday, obs);
   if (book.type === "momentum") return momentum(book, m, f, meas, isToday, obs);
   if (book.type === "fade_high") return fadeHigh(book, m, f, meas, isToday, obs);
@@ -196,6 +197,20 @@ function fadeHigh(book, m, f, meas, isToday, obs) {
   if (m.noAsk < (book.min_ask ?? 4) || m.noAsk > (book.max_ask ?? 25)) return null;
   return { side: "NO", priceC: m.noAsk, fair: 100 - f.v2, edge: 100 - f.v2 - m.noAsk, limit: m.noAsk,
     why: `YES ${mid}¢ with nothing measured, radar ${rd && rd.dbzAt != null ? rd.dbzAt + " dBZ" : "no rain"} over the airport, our model ${f.v2}%, NBM ${f.nbm ?? "?"}%: NO at ${m.noAsk}¢ pays if it ends as a trace` };
+}
+
+// O_fade_dry (Dec 11): the market bids YES on light echoes overhead while the air is too dry for rain to reach the gauge
+function fadeDry(book, m, f, meas, isToday, obs) {
+  if (!isToday || !obs.dryAir || (meas && (meas.total >= 0.005 || meas.trace))) return null;
+  if (m.yesBid == null || m.yesAsk == null || m.noAsk == null || f.v2 == null) return null;
+  const mid = (m.yesBid + m.yesAsk) / 2, rd = obs.radar;
+  if (mid < (book.min_mid ?? 25) || mid > (book.max_mid ?? 90) || f.v2 > mid - (book.min_gap ?? 10)) return null;
+  if (rd && rd.dbzAt != null && rd.dbzAt >= (book.max_dbz ?? 35)) return null;
+  if (obs.rain && obs.rain.rainNow && obs.rain.intensity !== "light") return null;
+  if (m.noAsk < (book.min_ask ?? 10) || m.noAsk > (book.max_ask ?? 75)) return null;
+  const a = obs.air;
+  return { side: "NO", priceC: m.noAsk, fair: 100 - f.v2, edge: 100 - f.v2 - m.noAsk, limit: m.noAsk,
+    why: `YES ${mid}¢, nothing measured, dry air ${a.tempC}°C / dew point ${a.dewC}°C${a.cloudBaseFt ? `, clouds from ${a.cloudBaseFt} ft` : ""}, radar ${rd && rd.dbzAt != null ? rd.dbzAt + " dBZ" : "no rain"} over the airport, our model ${f.v2}%: light rain likely evaporates` };
 }
 
 // Did a position win, given the official report?

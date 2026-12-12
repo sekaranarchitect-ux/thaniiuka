@@ -11,7 +11,11 @@ import { loadState, saveAll, bookStats } from "./ledger.js";
 import { researchSlot, recordCalls, researchTrades, fetchOutcomes } from "./research.js";
 import { synopticLoad, synMeasured, synMode } from "./synoptic.js";
 import { notify, notifyLog } from "./notify.js";
-import { rainState } from "./wx.js";
+import { rainState, airOf, isDryAir } from "./wx.js";
+import { consensus } from "./strategy.js";
+import fsLive from "node:fs";
+import pathLive from "node:path";
+import { DATA as DATA_DIR } from "./ledger.js";
 import { radarLoad } from "./radar.js";
 import { ensureOnsetTable, onsetChance, dryChance } from "./onset.js";
 
@@ -81,6 +85,10 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
     if (isToday) obs.rain = rainState({ metarList: mets[c.station], hfRecs: hf ? hf[c.station] : null, synRecs: syn ? syn[c.station] : null }, s, now.getTime());
     if (obs.rain && obs.rain.rainNow) obs.onset = onsetChance(c.station, f.hoursLeft, obs.rain.kind, obs.rain.intensity);
     if (isToday) obs.dry = dryChance(c.station, f.hoursLeft);
+    {                                                      // dry air and cloud height from the newest airport report (last 2 h)
+      const lastMet = (mets[c.station] || []).filter(r => now.getTime() / 1000 - r.obsTime <= 7200).sort((a, b) => b.obsTime - a.obsTime)[0];
+      obs.air = lastMet ? airOf(lastMet.rawOb) : null; obs.dryAir = isDryAir(obs.air);
+    }
     if (isToday && m.yesBid != null && m.yesAsk != null) {                   // 40 minutes of prices, for the momentum book
       const pk = c.city + "|" + m.date, h = (state.px ||= {})[pk] ||= [];
       h.push([now.getTime(), m.yesBid, m.yesAsk]); state.px[pk] = h.filter(x => now - x[0] <= 40 * 60e3); obs.px = state.px[pk];
@@ -125,7 +133,8 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
           const noEcho = rd && rd.ageMin <= 15 && !(rd.dbzAt >= 20 || (rd.nearestKm != null && rd.nearestKm <= 5));
           const oc = (obs.onset ? `\nEstimate: ${Math.round((obs.onset.pct + fc) / 2)}% to reach 0.01 in (past seasons ${obs.onset.pct}%, forecasts ${fc}%).` : "") +
             (quiet ? "\n⚠ Forecasts expect little or no more rain (our model and NBM under 30%, HRRR 0.00 in): often ends as a trace." : "") +
-            (noEcho ? "\n⚠ Radar shows no rain over the airport: may be a brief sprinkle." : "");
+            (noEcho ? "\n⚠ Radar shows no rain over the airport: may be a brief sprinkle." : "") +
+            (obs.dryAir ? `\n💨 Dry air: ${obs.air.tempC}°C with dew point ${obs.air.dewC}°C${obs.air.cloudBaseFt ? `, clouds from ${obs.air.cloudBaseFt.toLocaleString()} ft` : ""}: light rain often evaporates before reaching the gauge.` : "");
           await notify(topicNow, `🌧 Rain observed at airport: ${c.city}`,
             `${rn.intensity || ""} ${rn.kind || "precipitation"} reported at ${c.station} at ${tLoc(rn.lastPrecipT)} local (${rn.src}). Nothing measured yet${meas && meas.trace ? " (trace only)" : ""}.${oc}\n${radarTxt}\n${synTxt}\n${price}\n${models}\n${left}\nRain starting does not guarantee 0.01 in: light drizzle often ends as a trace (settles NO).`, "max");
         }
@@ -135,7 +144,8 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
             `${rd.dbzAt} dBZ over ${c.station} on the ${new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", hour: "numeric", minute: "2-digit" }).format(new Date(Date.now() - rd.ageMin * 60e3))} CT radar image (${rd.dbzAt >= 45 ? "heavy" : rd.dbzAt >= 35 ? "moderate" : "light to moderate"}); rain covers ${rd.cover25}% of the area within 25 km.` +
             `\n${obs.rain && obs.rain.lastPrecipT ? `Airport report: ${obs.rain.intensity} ${obs.rain.kind} ${obs.rain.minsSince} min ago (${obs.rain.src}).` : "No airport report of rain yet."}` +
             `\n${synTxt}\nKalshi YES ${m.yesAsk ?? "?"}¢ to buy (bid ${m.yesBid ?? "?"}¢), NO ${m.noAsk ?? "?"}¢. Forecasts: our model ${f.v2}%, NWS ${f.nws ?? "?"}%, NBM ${f.nbm ?? "?"}%. ${f.hoursLeft.toFixed(1)} h left.` +
-            `\nRadar can show rain that evaporates before the ground or passes quickly; the gauge decides.`, "max");
+            (obs.dryAir ? `\n💨 Dry air: ${obs.air.tempC}°C with dew point ${obs.air.dewC}°C${obs.air.cloudBaseFt ? `, clouds from ${obs.air.cloudBaseFt.toLocaleString()} ft` : ""}: light echoes like this often evaporate before reaching the ground.` : "") +
+          `\nRadar can show rain that evaporates before the ground or passes quickly; the gauge decides.`, "max");
         }
         if (newHit) await hitMsg();
       }
@@ -198,7 +208,9 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
       book: book ? `Ybid ${top(book.yesBids)} | Nbid ${top(book.noBids)}` : null, ticker: m.ticker,
       rainNow: rn ? (rn.rainNow ? 1 : 0) : null, wx: rn && rn.lastPrecipT ? `${rn.intensity} ${rn.kind} ${rn.minsSince}m ago (${rn.src})` : null,
       radarDbz: rd ? rd.dbzAt : null, radarKm: rd ? rd.nearestKm : null, radarEta: rd ? rd.etaMin ?? null : null, radarMax100: rd ? rd.max100 : null,
-      onsetPct: obs.onset ? obs.onset.pct : null, dryPct: obs.dry ? obs.dry.pct : null });
+      onsetPct: obs.onset ? obs.onset.pct : null, dryPct: obs.dry ? obs.dry.pct : null,
+      tempC: obs.air ? obs.air.tempC : null, dewC: obs.air ? obs.air.dewC : null, dewDep: obs.air ? obs.air.dewDep : null,
+      cloudBaseFt: obs.air ? obs.air.cloudBaseFt : null, dryAir: obs.air ? (obs.dryAir ? 1 : 0) : null });
   }
 
   /* 2c. tick log: every minute, record any market still in play whose price or measured rain changed (shows who moves first) */
@@ -313,6 +325,26 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
     status.outcomes = n;
   }
 
+  // Live signals for the dashboard (data/live.json, pushed to GitHub every 5 minutes; derived values only)
+  try {
+    const live = { at: now.toISOString(), markets: {} };
+    for (const { m, c, f, meas, isToday, obs } of seen) {
+      if (m.yesBid == null || m.yesAsk == null) continue;
+      const mid = (m.yesBid + m.yesAsk) / 2, k = consensus(f), measured = meas ? meas.total : null;
+      const fc = Math.max(f.v2 ?? 0, f.nbm ?? 0);
+      const fade = !(measured >= 0.005) && !(meas && meas.trace) && mid >= 25 && mid <= 75 && f.v2 != null && f.v2 <= mid - 5 && k !== "wet";
+      live.markets[c.city + "|" + m.date] = { city: c.city, date: m.date, station: c.station, today: isToday ? 1 : 0, hoursToEnd: +f.hoursToEnd.toFixed(1),
+        yesBid: m.yesBid, yesAsk: m.yesAsk, noAsk: m.noAsk, mid, v2: f.v2, nws: f.nws ?? null, nbm: f.nbm ?? null, ens: f.ens ?? null,
+        nbmAmt: f.nbmAmt == null ? null : +f.nbmAmt.toFixed(3), hrrrAmt: f.hrrrAmt == null ? null : +f.hrrrAmt.toFixed(3),
+        measured, trace: meas ? !!meas.trace : null, rainNow: obs.rain ? (obs.rain.rainNow ? 1 : 0) : null,
+        wx: obs.rain && obs.rain.lastPrecipT ? `${obs.rain.intensity} ${obs.rain.kind} ${obs.rain.minsSince} min ago (${obs.rain.src})` : null,
+        radarDbz: obs.radar ? obs.radar.dbzAt : null, radarKm: obs.radar ? obs.radar.nearestKm : null, radarEta: obs.radar ? obs.radar.etaMin ?? null : null,
+        estimate: obs.onset ? Math.round((obs.onset.pct + fc) / 2) : null, consensus: k, fade,
+        dryAir: obs.air ? !!obs.dryAir : null, tempC: obs.air ? obs.air.tempC : null, dewC: obs.air ? obs.air.dewC : null, cloudBaseFt: obs.air ? obs.air.cloudBaseFt : null };
+    }
+    fsLive.mkdirSync(DATA_DIR, { recursive: true });
+    fsLive.writeFileSync(pathLive.join(DATA_DIR, "live.json"), JSON.stringify(live));
+  } catch (e) { status.live = "live.json failed: " + e.message; }
   state.lastStatus = { at: now.toISOString(), ...status };
   if (notifyLog.length) state.notifyLog = [...(state.notifyLog || []), ...notifyLog.splice(0)].slice(-20);                 // shown in SUMMARY.md (data sources section)
 

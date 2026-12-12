@@ -67,3 +67,26 @@ export function rainState({ metarList, hfRecs, synRecs }, startMs, nowMs) {
     minsSince: lastWet ? Math.round((nowMs - lastWet.t) / 60e3) : null, reports: ev.length
   };
 }
+
+/**
+ * Temperature, dew point and cloud height from an airport report (METAR/SPECI).
+ * Dry air under a high cloud base often evaporates light rain before it reaches the gauge (virga):
+ * Dec 11 College Station had a band overhead at 18 C / dew point 3 C, clouds at 11,000 ft, and nothing at the ground.
+ */
+export function airOf(raw) {
+  if (!raw) return null;
+  const body = String(raw).toUpperCase().split(" RMK")[0];
+  const td = /\s(M?\d{2})\/(M?\d{2})?(\s|$)/.exec(body);
+  const n = x => (x == null ? null : x[0] === "M" ? -Number(x.slice(1)) : Number(x));
+  // precise tenths from the T group in the remarks when present (T01780028 = 17.8 / 2.8)
+  const tg = /\sT([01])(\d{3})([01])(\d{3})/.exec(String(raw).toUpperCase());
+  let t = td ? n(td[1]) : null, d = td ? n(td[2]) : null;
+  if (tg) { t = (tg[1] === "1" ? -1 : 1) * Number(tg[2]) / 10; d = (tg[3] === "1" ? -1 : 1) * Number(tg[4]) / 10; }
+  const layers = [...body.matchAll(/\s(FEW|SCT|BKN|OVC|VV)(\d{3})/g)].map(x => ({ cover: x[1], ft: Number(x[2]) * 100 }));
+  const base = layers.length ? Math.min(...layers.map(l => l.ft)) : null;
+  const ceil = layers.filter(l => l.cover === "BKN" || l.cover === "OVC" || l.cover === "VV").map(l => l.ft);
+  if (t == null && base == null) return null;
+  return { tempC: t, dewC: d, dewDep: t != null && d != null ? Math.round((t - d) * 10) / 10 : null, cloudBaseFt: base, ceilingFt: ceil.length ? Math.min(...ceil) : null, clear: /\s(CLR|SKC)(\s|$)/.test(body) };
+}
+/** Dry air: 8+ C between temperature and dew point, and no cloud below 5,000 ft. */
+export const isDryAir = a => !!a && a.dewDep != null && a.dewDep >= 8 && (a.cloudBaseFt == null || a.cloudBaseFt >= 5000);

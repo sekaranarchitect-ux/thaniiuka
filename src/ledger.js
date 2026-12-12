@@ -32,7 +32,7 @@ export function saveAll(state, snapRows, now, ticks = []) {
   fs.writeFileSync(f("trades.csv"), toCsv(TRADE_COLS, state.trades));
   if (snapRows.length) {
     const cols = ["run_utc", "city", "market_date", "hours_left", "yesBid", "yesAsk", "noBid", "noAsk", "last", "volume", "v2", "v1", "nws", "nbm", "nbmAmt", "hrrrAmt", "ens", "ensN", "qpf", "boundaryPop", "measured", "measured5", "measured1", "trace", "yesAskQty", "noAskQty", "yesDepth5", "noDepth5", "book", "ticker",
-      "rainNow", "wx", "radarDbz", "radarKm", "radarEta", "radarMax100", "onsetPct", "dryPct"];
+      "rainNow", "wx", "radarDbz", "radarKm", "radarEta", "radarMax100", "onsetPct", "dryPct", "tempC", "dewC", "dewDep", "cloudBaseFt", "dryAir"];
     // If the columns changed (new bot version), use the next file (-v2, -v3, ...) whose header matches, so layouts never mix
     const base = f(`prices/${now.toISOString().slice(0, 10)}`);
     let file = base + ".csv";

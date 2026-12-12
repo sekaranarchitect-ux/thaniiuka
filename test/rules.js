@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs"; import os from "node:os"; import path from "node:path";
 process.env.BOT_DATA = fs.mkdtempSync(path.join(os.tmpdir(), "rules-"));
-const { precipOf, rainState } = await import("../src/wx.js");
+const { precipOf, rainState, airOf, isDryAir } = await import("../src/wx.js");
 const { onsetChance, dryChance } = await import("../src/onset.js");
 const { decide, exitCheck } = await import("../src/strategy.js");
 const cfg = JSON.parse(fs.readFileSync("config.json", "utf8")).books;
@@ -113,4 +113,13 @@ d = decide(cfg.N_consensus, { yesBid: 82, yesAsk: 84, noAsk: 18 }, wetF, null, f
 assert.equal(decide(cfg.N_consensus, { yesBid: 94, yesAsk: 96, noAsk: 6 }, wetF, null, false, {}), null, "already priced in");
 d = decide(cfg.N_consensus, { yesBid: 11, yesAsk: 13, noAsk: 88 }, { v2: 2, nws: 5, nbm: 3, ens: 0, nbmAmt: 0, hrrrAmt: 0, hoursLeft: 24 }, null, false, {}); assert.equal(d.side, "NO");
 assert.equal(rainState({ synRecs: { 1: { t: (now - 3 * 60e3) / 1000, metar_remark: "AO2 SLP172 SHRA DSNT SE-S 60000" } } }, start, now).rainNow, false, "distant showers in the remarks are not rain at the airport");
+// 11. dry air
+const cll = airOf("METAR KCLL 112353Z 15012KT 10SM BKN110 18/03 A3003 RMK AO2 SLP166 T01780028 10211 20178 56015");
+assert.deepEqual([cll.tempC, cll.dewC, cll.dewDep, cll.cloudBaseFt, cll.ceilingFt], [17.8, 2.8, 15, 11000, 11000]); assert.equal(isDryAir(cll), true);
+const humid = airOf("METAR KPHL 111054Z 35008KT 8SM -RA SCT011 OVC028 07/05 A2963 RMK AO2 P0000 T00670050");
+assert.equal(humid.dewDep, 1.7); assert.equal(isDryAir(humid), false);
+assert.equal(airOf("METAR KAUS 112053Z 17014G22KT 10SM BKN110 19/M02 A3005 RMK AO2").dewDep, 21, "M02 = minus 2");
+d = decide(cfg.O_fade_dry, { yesBid: 37, yesAsk: 38, noAsk: 63 }, { v2: 16, nws: 39, nbm: 7, ens: 62, hoursLeft: 6 }, { total: 0 }, true, { air: cll, dryAir: true, radar: { dbzAt: 22, ageMin: 3 } });
+assert.equal(d.side, "NO"); assert.equal(d.priceC, 63);
+assert.equal(decide(cfg.O_fade_dry, { yesBid: 37, yesAsk: 38, noAsk: 63 }, { v2: 16, hoursLeft: 6 }, { total: 0 }, true, { air: humid, dryAir: false }), null, "humid air: no");
 console.log("RULE CHECKS PASSED");
