@@ -32,7 +32,7 @@ export function saveAll(state, snapRows, now, ticks = []) {
   fs.writeFileSync(f("trades.csv"), toCsv(TRADE_COLS, state.trades));
   if (snapRows.length) {
     const cols = ["run_utc", "city", "market_date", "hours_left", "yesBid", "yesAsk", "noBid", "noAsk", "last", "volume", "v2", "v1", "nws", "nbm", "nbmAmt", "hrrrAmt", "ens", "ensN", "qpf", "boundaryPop", "measured", "measured5", "measured1", "trace", "yesAskQty", "noAskQty", "yesDepth5", "noDepth5", "book", "ticker",
-      "rainNow", "wx", "radarDbz", "radarKm", "radarEta", "radarMax100", "onsetPct", "dryPct", "tempC", "dewC", "dewDep", "cloudBaseFt", "dryAir"];
+      "rainNow", "wx", "radarDbz", "radarKm", "radarEta", "radarMax100", "onsetPct", "dryPct", "tempC", "dewC", "dewDep", "cloudBaseFt", "dryAir", "mrmsRate", "mrmsMax10", "mrmsEst"];
     // If the columns changed (new bot version), use the next file (-v2, -v3, ...) whose header matches, so layouts never mix
     const base = f(`prices/${now.toISOString().slice(0, 10)}`);
     let file = base + ".csv";
@@ -152,7 +152,7 @@ export function summaryMd(state, now) {
   const ls = state.lastStatus;
   if (ls) {
     L.push(``, `## Data sources (last run, ${fmtCT(ls.at)})`, ``);
-    for (const [k, lab] of [["kalshi", "Kalshi"], ["metar", "Airport reports"], ["hf", "MADIS 5-minute"], ["synoptic", "Synoptic"], ["synoptic_regular", "Synoptic regular stations (no 1-minute)"], ["synoptic_msg", "Synoptic message"], ["synoptic_wx", "Synoptic weather phrases (last hour)"], ["radar", "Radar"], ["onset", "Rain-start history"], ["orderbooks", "Order books"]])
+    for (const [k, lab] of [["kalshi", "Kalshi"], ["metar", "Airport reports"], ["hf", "MADIS 5-minute"], ["synoptic", "Synoptic"], ["synoptic_regular", "Synoptic regular stations (no 1-minute)"], ["synoptic_msg", "Synoptic message"], ["synoptic_wx", "Synoptic weather phrases (last hour)"], ["radar", "Radar"], ["mrms", "MRMS rain rate"], ["onset", "Rain-start history"], ["orderbooks", "Order books"]])
       if (ls[k] != null) L.push(`- ${lab}: ${String(ls[k]).replace(/\|/g, "/")}`);
   }
   L.push(``, `Full detail: data/trades.csv. Every Kalshi price the bot saw: data/prices/.`);

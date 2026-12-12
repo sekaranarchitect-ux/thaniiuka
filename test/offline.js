@@ -8,7 +8,7 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "rainbot-"));
 fs.mkdirSync(path.join(tmp, "data"));
 process.env.BOT_DATA = path.join(tmp, "data");
 process.env.NTFY_TOPIC = "test-topic";
-process.env.HF_DISABLE = "1"; process.env.RADAR_DISABLE = "1"; process.env.ONSET_DISABLE = "1";
+process.env.HF_DISABLE = "1"; process.env.RADAR_DISABLE = "1"; process.env.MRMS_DISABLE = "1"; process.env.ONSET_DISABLE = "1";
 process.env.GRID_MAX_AGE_MIN = "0.0001";                          // the test moves time forward, so never reuse a cached forecast grid
 process.env.OM_CACHE = path.join(tmp, "om");
 
