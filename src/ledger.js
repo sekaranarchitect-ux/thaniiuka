@@ -152,7 +152,7 @@ export function summaryMd(state, now) {
   const ls = state.lastStatus;
   if (ls) {
     L.push(``, `## Data sources (last run, ${fmtCT(ls.at)})`, ``);
-    for (const [k, lab] of [["kalshi", "Kalshi"], ["metar", "Airport reports"], ["hf", "MADIS 5-minute"], ["synoptic", "Synoptic"], ["synoptic_regular", "Synoptic regular stations (no 1-minute)"], ["synoptic_msg", "Synoptic message"], ["radar", "Radar"], ["onset", "Rain-start history"], ["orderbooks", "Order books"]])
+    for (const [k, lab] of [["kalshi", "Kalshi"], ["metar", "Airport reports"], ["hf", "MADIS 5-minute"], ["synoptic", "Synoptic"], ["synoptic_regular", "Synoptic regular stations (no 1-minute)"], ["synoptic_msg", "Synoptic message"], ["synoptic_wx", "Synoptic weather phrases (last hour)"], ["radar", "Radar"], ["onset", "Rain-start history"], ["orderbooks", "Order books"]])
       if (ls[k] != null) L.push(`- ${lab}: ${String(ls[k]).replace(/\|/g, "/")}`);
   }
   L.push(``, `Full detail: data/trades.csv. Every Kalshi price the bot saw: data/prices/.`);

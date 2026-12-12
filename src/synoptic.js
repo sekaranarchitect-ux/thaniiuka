@@ -88,6 +88,12 @@ export async function synopticLoad(stations, status) {
   try { fs.mkdirSync(DIR, { recursive: true }); fs.writeFileSync(FILE, JSON.stringify(store)); } catch (e) {}
   // delay: how long after the observation time we first saw it (newest record per station)
   const lags = Object.values(store.stations).map(m => Object.values(m).sort((a, b) => b.t - a.t)[0]).filter(r => r && r.seen).map(r => (r.seen - r.t) / 60).sort((a, b) => a - b);
+  {                                                       // weather phrases seen in the last hour (to check the rain-start parser understands them)
+    const ph = new Set(), cut1 = Date.now() / 1000 - 3600;
+    for (const mem of Object.values(store.stations)) for (const r of Object.values(mem)) if (r.t > cut1)
+      for (const [k, v] of Object.entries(r)) if (/summary|condition/i.test(k) && typeof v === "string" && v.trim()) ph.add(v.trim());
+    status.synoptic_wx = [...ph].slice(0, 15).join(" / ") || "none";
+  }
   status.synoptic = `${store.mode === "1M" ? "1-minute" : "5-minute (no 1-minute access)"}: ${Object.keys(store.stations).length} stations, ${got} readings this run${errs ? `, ${errs} errors` : ""}; precip fields: ${[...vars].join(" ") || "none"}`;
   if (lags.length) status.syn_delay_min = Math.round(lags[Math.floor(lags.length / 2)]);
   synMode = store.mode === "1M" && store.had1M ? "1M" : "5min";
