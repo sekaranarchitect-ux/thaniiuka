@@ -176,7 +176,8 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
     // moment, and the price 2 hours later. Scored against the official result in SUMMARY.md.
     if (m.yesBid != null && m.yesAsk != null && (m.yesBid > 0 || m.yesAsk > 0)) {          // empty books (0/0 right at listing) are not a price
       const ok = c.city + "|" + m.date, op0 = (state.opens ||= {})[ok];
-      if (op0 && !(op0.open.yesBid > 0 || op0.open.yesAsk > 0)) delete state.opens[ok];       // Dec 12 fix: replace a saved empty book with the first real price
+      // Dec 12 fix: replace a saved empty book with the first real price; if that comes 30+ min after listing, it isn't an opening price
+      if (op0 && !(op0.open.yesBid > 0 || op0.open.yesAsk > 0)) { const lateFix = now - new Date(op0.open.t) > 30 * 60e3; delete state.opens[ok]; if (lateFix) state.opens[ok] = { city: c.city, date: m.date, open: { t: now.toISOString() }, late: true, fixed: true }; }
       const op = state.opens[ok];
       const snapNow = { t: now.toISOString(), hoursToEnd: +f.hoursToEnd.toFixed(1), yesBid: m.yesBid, yesAsk: m.yesAsk, v2: f.v2, nws: f.nws ?? null, nbm: f.nbm ?? null, ens: f.ens ?? null };
       if (!op) state.opens[ok] = { city: c.city, date: m.date, open: snapNow, late: f.hoursToEnd < 36 };      // late = bot first saw it well after the open (listing is ~42-50 h before the end)
