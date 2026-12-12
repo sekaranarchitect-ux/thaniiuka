@@ -152,5 +152,7 @@ console.log("outcomes:", Object.keys(st3.outcomes).length, "| D_all settled:", s
 const md = fs.readFileSync(path.join(tmp, "SUMMARY.md"), "utf8");
 assert.ok(/## Scoreboard/.test(md) && /7 PM evening before \| \d+/.test(md) && /## Research bets/.test(md), "scoreboard and research tables in SUMMARY.md");
 console.log(md.slice(md.indexOf("## Scoreboard")).split("\n").slice(0, 24).join("\n"));
+const liveFeed = JSON.parse(fs.readFileSync(path.join(tmp, "data", "live.json"), "utf8"));
+assert.ok(Object.keys(liveFeed.markets).length > 0 && "fade" in Object.values(liveFeed.markets)[0] && "dryAir" in Object.values(liveFeed.markets)[0], "live.json written for the dashboard");
 console.log("\nALL OFFLINE CHECKS PASSED");
 process.chdir(cwd);
