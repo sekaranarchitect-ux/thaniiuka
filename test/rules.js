@@ -122,4 +122,5 @@ assert.equal(airOf("METAR KAUS 112053Z 17014G22KT 10SM BKN110 19/M02 A3005 RMK A
 d = decide(cfg.O_fade_dry, { yesBid: 37, yesAsk: 38, noAsk: 63 }, { v2: 16, nws: 39, nbm: 7, ens: 62, hoursLeft: 6 }, { total: 0 }, true, { air: cll, dryAir: true, radar: { dbzAt: 22, ageMin: 3 } });
 assert.equal(d.side, "NO"); assert.equal(d.priceC, 63);
 assert.equal(decide(cfg.O_fade_dry, { yesBid: 37, yesAsk: 38, noAsk: 63 }, { v2: 16, hoursLeft: 6 }, { total: 0 }, true, { air: humid, dryAir: false }), null, "humid air: no");
+assert.equal(decide(cfg.O_fade_dry, { yesBid: 37, yesAsk: 38, noAsk: 63 }, { v2: 16, hoursLeft: 6 }, { total: 0 }, true, { air: cll, dryAir: true, radar: { dbzAt: null, nearestKm: 120, ageMin: 3 } }), null, "no rain around: plain fade book's job");
 console.log("RULE CHECKS PASSED");

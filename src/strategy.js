@@ -207,6 +207,9 @@ function fadeDry(book, m, f, meas, isToday, obs) {
   if (mid < (book.min_mid ?? 25) || mid > (book.max_mid ?? 90) || f.v2 > mid - (book.min_gap ?? 10)) return null;
   if (rd && rd.dbzAt != null && rd.dbzAt >= (book.max_dbz ?? 35)) return null;
   if (obs.rain && obs.rain.rainNow && obs.rain.intensity !== "light") return null;
+  // only when there is rain around to evaporate: echo over the airport, rain within 25 km, or light rain reported (dry air alone is common in December)
+  const near = (rd && (rd.dbzAt != null || (rd.nearestKm != null && rd.nearestKm <= (book.near_km ?? 25)))) || (obs.rain && obs.rain.rainNow);
+  if (!near) return null;
   if (m.noAsk < (book.min_ask ?? 10) || m.noAsk > (book.max_ask ?? 75)) return null;
   const a = obs.air;
   return { side: "NO", priceC: m.noAsk, fair: 100 - f.v2, edge: 100 - f.v2 - m.noAsk, limit: m.noAsk,
