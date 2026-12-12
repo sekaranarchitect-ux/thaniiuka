@@ -111,10 +111,13 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
       const topicNow = process.env.NTFY_TOPIC, al = state.alerts ||= {};
       const started = obs.rain && obs.rain.rainNow, hit = meas && meas.total >= 0.01;
       const onRadar = obs.radar && obs.radar.ageMin <= 15 && obs.radar.dbzAt >= 30;
-      const newStart = started && !al[k + "|start"], newHit = hit && !al[k + "|0.01"], newRadar = onRadar && !al[k + "|radar"];
-      if (newStart) al[k + "|start"] = at;
+      // Rain-observed and radar alerts re-arm after a "rain ended" alert (Dec 11 Austin: rain at 3 PM ended, came back at 6 PM, no alert),
+      // up to 3 rounds per city-day. "0.01 in measured" is once per day.
+      const rounds = al[k + "|rounds"] || 0, again = rounds > 0;
+      const newStart = started && !al[k + "|start"] && rounds < 3, newHit = hit && !al[k + "|0.01"], newRadar = onRadar && !al[k + "|radar"] && rounds < 3;
+      if (newStart) { al[k + "|start"] = at; delete al[k + "|ended"]; }
       if (newHit) al[k + "|0.01"] = at;
-      if (newRadar) al[k + "|radar"] = at;
+      if (newRadar) { al[k + "|radar"] = at; delete al[k + "|ended"]; }
       const synTxt = synTotal != null ? `Synoptic gauge (${synMode === "1M" ? "1-minute" : "5-minute"}): ${synTotal.toFixed(2)} in so far today.` : "Synoptic gauge: no reading for this airport.";
       // separate messages, in order: rain observed -> radar -> 0.01 in measured (several can go out in the same minute)
       if (topicNow && state.alertsArmed && (newStart || newHit || newRadar) && !process.env.ALERTS_DISABLE) {
@@ -135,12 +138,12 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
             (quiet ? "\n⚠ Forecasts expect little or no more rain (our model and NBM under 30%, HRRR 0.00 in): often ends as a trace." : "") +
             (noEcho ? "\n⚠ Radar shows no rain over the airport: may be a brief sprinkle." : "") +
             (obs.dryAir ? `\n💨 Dry air: ${obs.air.tempC}°C with dew point ${obs.air.dewC}°C${obs.air.cloudBaseFt ? `, clouds from ${obs.air.cloudBaseFt.toLocaleString()} ft` : ""}: light rain often evaporates before reaching the gauge.` : "");
-          await notify(topicNow, `🌧 Rain observed at airport: ${c.city}`,
+          await notify(topicNow, `🌧 Rain observed${again ? " again" : ""} at airport: ${c.city}`,
             `${rn.intensity || ""} ${rn.kind || "precipitation"} reported at ${c.station} at ${tLoc(rn.lastPrecipT)} local (${rn.src}). Nothing measured yet${meas && meas.trace ? " (trace only)" : ""}.${oc}\n${radarTxt}\n${synTxt}\n${price}\n${models}\n${left}\nRain starting does not guarantee 0.01 in: light drizzle often ends as a trace (settles NO).`, "max");
         }
         if (state.alertsArmedRadar && newRadar) {
           const rd = obs.radar;
-          await notify(topicNow, `📡 Radar: rain over ${c.city} airport`,
+          await notify(topicNow, `📡 Radar: rain${again ? " again" : ""} over ${c.city} airport`,
             `${rd.dbzAt} dBZ over ${c.station} on the ${new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", hour: "numeric", minute: "2-digit" }).format(new Date(Date.now() - rd.ageMin * 60e3))} CT radar image (${rd.dbzAt >= 45 ? "heavy" : rd.dbzAt >= 35 ? "moderate" : "light to moderate"}); rain covers ${rd.cover25}% of the area within 25 km.` +
             `\n${obs.rain && obs.rain.lastPrecipT ? `Airport report: ${obs.rain.intensity} ${obs.rain.kind} ${obs.rain.minsSince} min ago (${obs.rain.src}).` : "No airport report of rain yet."}` +
             `\n${synTxt}\nKalshi YES ${m.yesAsk ?? "?"}¢ to buy (bid ${m.yesBid ?? "?"}¢), NO ${m.noAsk ?? "?"}¢. Forecasts: our model ${f.v2}%, NWS ${f.nws ?? "?"}%, NBM ${f.nbm ?? "?"}%. ${f.hoursLeft.toFixed(1)} h left.` +
@@ -151,10 +154,10 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
       }
       // Rain ended without 0.01 in: after a rain-observed alert, no precipitation reported for 20+ minutes, no rain over or
       // within 15 km of the airport on a fresh radar image and none moving in, and less than 0.01 in measured. Once per city-day.
-      if (topicNow && al[k + "|start"] && !al[k + "|ended"] && !hit && obs.rain && !obs.rain.rainNow && (obs.rain.minsSince ?? 0) >= 20 &&
+      if (topicNow && (al[k + "|start"] || al[k + "|radar"]) && !al[k + "|ended"] && !hit && obs.rain && !obs.rain.rainNow && (obs.rain.minsSince ?? 0) >= 20 &&
           obs.radar && obs.radar.ageMin <= 15 && obs.radar.dbzAt == null && (obs.radar.nearestKm == null || obs.radar.nearestKm >= 15) &&
           !(obs.radar.etaMin != null && obs.radar.etaMin < f.hoursLeft * 60) && !process.env.ALERTS_DISABLE) {
-        al[k + "|ended"] = at;
+        al[k + "|ended"] = at; delete al[k + "|start"]; delete al[k + "|radar"]; al[k + "|rounds"] = (al[k + "|rounds"] || 0) + 1;   // re-arm for new rain
         const rd = obs.radar;
         await notify(topicNow, `☀️ Rain ended without 0.01 in: ${c.city}`,
           `No precipitation reported at ${c.station} for ${obs.rain.minsSince} min, and nothing measurable: ${(meas ? meas.total : 0).toFixed(2)} in so far${meas && meas.trace ? " (trace)" : ""} by every feed. ${synTxt}` +

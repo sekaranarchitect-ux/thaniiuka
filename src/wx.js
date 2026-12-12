@@ -25,6 +25,17 @@ export function precipOf(text) {
   return best;
 }
 
+/** Plain-words weather ("Light Rain", "Thunderstorm", "Drizzle") as Synoptic's weather_summary/condition fields give it. */
+export function precipWords(text) {
+  if (!text) return null;
+  const t = String(text).toLowerCase();
+  if (/vicinity|distant|nearby|ended|no precip|virga/.test(t)) return null;
+  const kind = /thunder/.test(t) ? "storm" : /snow|sleet|ice pellet|flurr/.test(t) ? "snow" : /drizzle/.test(t) ? "drizzle" : /rain|shower/.test(t) ? "rain" : null;
+  if (!kind) return null;
+  const intensity = /heavy/.test(t) ? "heavy" : /light/.test(t) ? "light" : "moderate";
+  return { kind, intensity, rank: { light: 1, moderate: 2, heavy: 3 }[intensity] + (kind === "storm" ? 1 : 0), token: text };
+}
+
 /**
  * Combine every source into one view for a city's market day.
  * metarList: [{obsTime(s), rawOb}], hfRecs: {key: [obs, rcv, acc, wx, dd, seen]}, synRecs: {sec: {t, metar?, weather_*?, precip_accum_one_minute?}}
@@ -44,7 +55,10 @@ export function rainState({ metarList, hfRecs, synRecs }, startMs, nowMs) {
     const t = r.t * 1000; if (t <= startMs || t > nowMs + 120e3) continue;
     let p = null;
     // skip remarks fields: "SHRA DSNT" (distant showers) or "VCSH" there is not rain at the airport (Dec 11 San Antonio false alarm)
-    for (const k of Object.keys(r)) if (/metar|weather|wx/i.test(k) && !/remark|rmk/i.test(k) && typeof r[k] === "string") { const q = precipOf(r[k]); if (q && (!p || q.rank > p.rank)) p = q; }
+    for (const k of Object.keys(r)) if (/metar|weather|wx/i.test(k) && !/remark|rmk/i.test(k) && typeof r[k] === "string") {
+      const q = precipOf(r[k]) || (/summary|condition/i.test(k) ? precipWords(r[k]) : null);       // Dec 11 Austin: "Light Rain" in plain words
+      if (q && (!p || q.rank > p.rank)) p = q;
+    }
     if (!p && r.precip_accum_one_minute > 0) p = { kind: "rain", intensity: r.precip_accum_one_minute >= 0.01 ? "moderate" : "light", rank: 2, token: "gauge tip" };
     const hasWx = p || Object.keys(r).some(k => /metar|weather|wx/i.test(k)) || "precip_accum_one_minute" in r;
     if (hasWx) ev.push({ t, p, src: "Synoptic" });

@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs"; import os from "node:os"; import path from "node:path";
 process.env.BOT_DATA = fs.mkdtempSync(path.join(os.tmpdir(), "rules-"));
-const { precipOf, rainState, airOf, isDryAir } = await import("../src/wx.js");
+const { precipOf, rainState, airOf, isDryAir, precipWords } = await import("../src/wx.js");
 const { onsetChance, dryChance } = await import("../src/onset.js");
 const { decide, exitCheck } = await import("../src/strategy.js");
 const cfg = JSON.parse(fs.readFileSync("config.json", "utf8")).books;
@@ -123,4 +123,6 @@ d = decide(cfg.O_fade_dry, { yesBid: 37, yesAsk: 38, noAsk: 63 }, { v2: 16, nws:
 assert.equal(d.side, "NO"); assert.equal(d.priceC, 63);
 assert.equal(decide(cfg.O_fade_dry, { yesBid: 37, yesAsk: 38, noAsk: 63 }, { v2: 16, hoursLeft: 6 }, { total: 0 }, true, { air: humid, dryAir: false }), null, "humid air: no");
 assert.equal(decide(cfg.O_fade_dry, { yesBid: 37, yesAsk: 38, noAsk: 63 }, { v2: 16, hoursLeft: 6 }, { total: 0 }, true, { air: cll, dryAir: true, radar: { dbzAt: null, nearestKm: 120, ageMin: 3 } }), null, "no rain around: plain fade book's job");
+assert.equal(precipWords("Light Rain").intensity, "light"); assert.equal(precipWords("Thunderstorm").kind, "storm"); assert.equal(precipWords("Rain in vicinity"), null); assert.equal(precipWords("Cloudy"), null);
+assert.equal(rainState({ synRecs: { 1: { t: (now - 3 * 60e3) / 1000, weather_summary: "Light Rain" } } }, start, now).rainNow, true, "Synoptic plain-words weather counts");
 console.log("RULE CHECKS PASSED");
