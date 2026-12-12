@@ -1,28 +1,28 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 11, 8:43 PM CT. Runs so far: 5851.
+Paper trading only: no real orders. Updated Dec 11, 8:48 PM CT. Runs so far: 5856.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
-| A_careful | 44 | 24 | 8 | 33% | $-99.13 | -43.3% | 20 ($182.31) | $11.60 |
+| A_careful | 44 | 24 | 8 | 33% | $-99.13 | -43.3% | 20 ($182.31) | $11.68 |
 | A_careful_exit | 44 | 37 | 20 | 54% | $-6.89 | -2.0% | 7 ($69.52) | $-17.97 |
-| B_loose | 68 | 50 | 23 | 46% | $-187.85 | -39.2% | 18 ($177.19) | $-10.25 |
+| B_loose | 68 | 50 | 23 | 46% | $-187.85 | -39.2% | 18 ($177.19) | $-9.92 |
 | B_loose_exit | 57 | 51 | 23 | 45% | $-85.70 | -17.6% | 6 ($59.43) | $-26.87 |
 | C_snipe | 11 | 4 | 3 | 75% | $-7.29 | -18.1% | 0 ($0.00) | $0.00 |
-| D_all | 101 | 59 | 39 | 66% | $-4.15 | -8.3% | 42 ($35.26) | $-10.05 |
+| D_all | 101 | 59 | 39 | 66% | $-4.15 | -8.3% | 42 ($35.26) | $-9.95 |
 | E_rainstart | 7 | 3 | 0 | 0% | $-31.50 | -100.0% | 4 ($33.42) | $0.24 |
-| G_agree_eve | 12 | 0 | 0 | — | $0.00 | — | 12 ($103.26) | $-34.68 |
+| G_agree_eve | 12 | 0 | 0 | — | $0.00 | — | 12 ($103.26) | $-34.51 |
 | G_agree_eve_exit | 12 | 8 | 3 | 38% | $13.18 | 18.3% | 4 ($31.26) | $-22.66 |
-| H_radar_incoming | 6 | 3 | 0 | 0% | $-31.30 | -100.0% | 3 ($31.58) | $55.93 |
-| I_fade_yes | 22 | 5 | 4 | 80% | $12.45 | 27.9% | 17 ($158.06) | $-4.72 |
+| H_radar_incoming | 6 | 3 | 0 | 0% | $-31.30 | -100.0% | 3 ($31.58) | $49.81 |
+| I_fade_yes | 22 | 5 | 4 | 80% | $12.45 | 27.9% | 17 ($158.06) | $-3.84 |
 | K_momentum | 12 | 11 | 2 | 18% | $-24.57 | -24.0% | 1 ($9.97) | $0.92 |
 | K_momentum_2m | 10 | 9 | 2 | 22% | $-18.44 | -23.5% | 1 ($9.97) | $0.92 |
 | K_radar_swing | 15 | 15 | 3 | 20% | $-37.21 | -31.0% | 0 ($0.00) | $0.00 |
 | K_radar_swing_2m | 14 | 14 | 4 | 29% | $-37.10 | -29.5% | 0 ($0.00) | $0.00 |
 | L_fade_high | 1 | 0 | 0 | — | $0.00 | — | 1 ($5.35) | $-5.35 |
 | M_open | 2 | 0 | 0 | — | $0.00 | — | 2 ($11.95) | $-7.27 |
-| N_consensus | 3 | 0 | 0 | — | $0.00 | — | 3 ($28.77) | $-0.61 |
-| O_fade_dry | 3 | 0 | 0 | — | $0.00 | — | 3 ($9.87) | $1.88 |
+| N_consensus | 3 | 0 | 0 | — | $0.00 | — | 3 ($28.77) | $-0.72 |
+| O_fade_dry | 3 | 0 | 0 | — | $0.00 | — | 3 ($9.87) | $2.19 |
 
 ## Open positions
 
@@ -249,8 +249,8 @@ Minutes between an airport reading and the bot receiving it (median across stati
 
 | Feed | Runs | Typical delay | Slow runs (90th percentile) |
 |---|---|---|---|
-| MADIS 5-minute | 3611 | 15 min | 18 min |
-| Synoptic (1-minute) | 3611 | 3 min | 11 min |
+| MADIS 5-minute | 3616 | 15 min | 18 min |
+| Synoptic (1-minute) | 3616 | 3 min | 11 min |
 
 ## Speed race: first 0.01 in vs Kalshi
 
@@ -269,15 +269,15 @@ For city-days where the bot was watching before Kalshi's YES bid reached 90¢. N
 
 No settled city-days yet (tracking started Dec 10; Dec 12 markets are the first full set).
 
-## Data sources (last run, Dec 11, 8:43 PM CT)
+## Data sources (last run, Dec 11, 8:48 PM CT)
 
 - Kalshi: 79 city-day markets from 322 listed
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 18 min ago
-- Synoptic: 5-minute (no 1-minute access): 53 stations, 50 readings this run; precip fields: metar weather_summary_set_1d weather_cond_code weather_condition_set_1d
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 13 min ago
+- Synoptic: 5-minute (no 1-minute access): 53 stations, 88 readings this run; precip fields: metar weather_summary_set_1d weather_cond_code weather_condition_set_1d
 - Synoptic weather phrases (last hour): thin scattered / clear / broken / scattered / overcast / light rain
 - Radar: cached: image 5 min old
-- MRMS rain rate: cached: grid 7 min old
+- MRMS rain rate: ok: 51 airports, grid 4 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
 - Order books: 39/39
 
