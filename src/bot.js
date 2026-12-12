@@ -119,7 +119,9 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
       // Rain-observed and radar alerts re-arm after a "rain ended" alert (Dec 11 Austin: rain at 3 PM ended, came back at 6 PM, no alert),
       // up to 3 rounds per city-day. "0.01 in measured" is once per day.
       const rounds = al[k + "|rounds"] || 0, again = rounds > 0;
-      const newStart = started && !al[k + "|start"] && rounds < 3, newHit = hit && !al[k + "|0.01"], newRadar = onRadar && !al[k + "|radar"] && rounds < 3;
+      // Dec 12: once 0.01 in is measured the city-day is settled for us: no more rain/radar/ended alerts for it, only cities still waiting.
+      const done = !!al[k + "|0.01"], quietNow = hit || done;
+      const newStart = !quietNow && started && !al[k + "|start"] && rounds < 3, newHit = hit && !done, newRadar = !quietNow && onRadar && !al[k + "|radar"] && rounds < 3;
       if (newStart) { al[k + "|start"] = at; delete al[k + "|ended"]; }
       if (newHit) al[k + "|0.01"] = at;
       if (newRadar) { al[k + "|radar"] = at; delete al[k + "|ended"]; }
@@ -135,7 +137,7 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
         const models = `Forecasts: our model ${f.v2}%, NWS ${f.nws ?? "?"}%, NBM ${f.nbm ?? "?"}%.`;
         const hitMsg = async () => notify(topicNow, `✅ 0.01 in measured: ${c.city}`,
             `${meas.total.toFixed(2)} in at ${c.station} so far today, seen by ${srcs.join(" + ") || "our feeds"}${srcs.length === 1 && !srcs[0].startsWith("hourly") ? " (only one source so far; the hourly report confirms at :51–:56)" : ""}.` +
-            `${newStart ? ` Rain started ${tLoc(rn.firstPrecipT)} local.` : ""}\n${synTxt}\n${price}\nThe official report settles it; a reading of 0.01 in or more means YES.\n${left}`, "max");
+            `${rn.firstPrecipT ? ` Rain first reported ${tLoc(rn.firstPrecipT)} local.` : ""}\n${synTxt}\n${price}\nThe official report settles it; a reading of 0.01 in or more means YES.\n${left}`, "max");
         if (newStart) {
           const fc = Math.max(f.v2 ?? 0, f.nbm ?? 0), quiet = fc < 30 && !((f.hrrrAmt ?? 0) >= 0.01);
           const noEcho = rd && rd.ageMin <= 15 && !(rd.dbzAt >= 20 || (rd.nearestKm != null && rd.nearestKm <= 5));
@@ -161,7 +163,7 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
       }
       // Rain ended without 0.01 in: after a rain-observed alert, no precipitation reported for 20+ minutes, no rain over or
       // within 15 km of the airport on a fresh radar image and none moving in, and less than 0.01 in measured. Once per city-day.
-      if (topicNow && (al[k + "|start"] || al[k + "|radar"]) && !al[k + "|ended"] && !hit && obs.rain && !obs.rain.rainNow && (obs.rain.minsSince ?? 0) >= 20 &&
+      if (topicNow && (al[k + "|start"] || al[k + "|radar"]) && !al[k + "|ended"] && !quietNow && obs.rain && !obs.rain.rainNow && (obs.rain.minsSince ?? 0) >= 20 &&
           obs.radar && obs.radar.ageMin <= 15 && obs.radar.dbzAt == null && (obs.radar.nearestKm == null || obs.radar.nearestKm >= 15) &&
           !(obs.radar.etaMin != null && obs.radar.etaMin < f.hoursLeft * 60) && !process.env.ALERTS_DISABLE) {
         al[k + "|ended"] = at; delete al[k + "|start"]; delete al[k + "|radar"]; al[k + "|rounds"] = (al[k + "|rounds"] || 0) + 1;   // re-arm for new rain

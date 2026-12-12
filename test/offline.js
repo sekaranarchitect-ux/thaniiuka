@@ -118,15 +118,16 @@ assert.equal(pick("A_careful_exit", "Dallas")?.side, "YES", "exit twin buys the 
 S["Dallas"] = { pop: 3, qpf: 0, ens: 0.05, nbm: 3, yes: [60, 62], day: 0 };
 // second run in the same day must not duplicate positions
 assert.ok(!sent.some(s => /Rain observed|Radar:|0\.01 in measured/.test(s.title)), "no rain alerts on the first run (cities that already rained are not re-announced)");
-globalThis.WX_NOW = { KOKC: "-RA BR" };            // rain now reported at Oklahoma City
+globalThis.WX_NOW = { KOKC: "-RA BR", KSEA: "-RA BR" };   // rain now reported at Oklahoma City (already 0.03 in today) and Seattle (nothing yet)
 const before = trades.length; await run({ now: new Date(NOW.getTime() + 600e3), configPath: path.join(tmp, "config.json") });
-const okc = sent.filter(s => /Rain observed at airport: Oklahoma City/.test(s.title));
-assert.equal(okc.length, 1, "rain-start alert sent once"); assert.match(okc[0].body, /light rain reported at KOKC/); assert.match(okc[0].body, /Kalshi YES \d+¢/);
+const sea = sent.filter(s => /Rain observed at airport: Seattle/.test(s.title));
+assert.equal(sea.length, 1, "rain-start alert sent once"); assert.match(sea[0].body, /light rain reported at KSEA/); assert.match(sea[0].body, /Kalshi YES \d+¢/);
+assert.ok(!sent.some(s => /Oklahoma City/.test(s.title || "") && /Rain observed|Radar:|Rain ended/.test(s.title)), "no more alerts for a city once 0.01 in is measured");
 const tr2 = JSON.parse(fs.readFileSync(path.join(tmp, "data", "state.json"), "utf8")).trades;
 const keys = tr2.map(t => t.book + "|" + t.city + "|" + t.market_date);
 console.log("new on run 2:", tr2.slice(before).map(t => `${t.book} ${t.city} ${t.side}`).join(", ") || "none");
 assert.equal(new Set(keys).size, keys.length, "no duplicate trades on the next run (one per book per city-day)");
-assert.ok(tr2.slice(before).every(t => ["I_fade_yes", "E_rainstart"].includes(t.book)), "only rain-start/fade can newly qualify on run 2 (Oklahoma City rain now reported)");
+assert.ok(tr2.slice(before).every(t => ["I_fade_yes", "E_rainstart"].includes(t.book)), "only rain-start/fade can newly qualify on run 2 (rain now reported)");
 const st2 = JSON.parse(fs.readFileSync(path.join(tmp, "data", "state.json"), "utf8")).trades;
 const dx = st2.find(t => t.book === "A_careful_exit" && t.city === "Dallas" && t.market_date === dk(0)), dp = st2.find(t => t.book === "A_careful" && t.city === "Dallas" && t.market_date === dk(0));
 console.log("exit:", dx.status, dx.sold_bidC, dx.pnl, dx.sell_why);
