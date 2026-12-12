@@ -276,3 +276,19 @@ export function fillSell(bids, n) {
   for (const [p, q] of bids || []) { const take = Math.min(q, left); got += take * p; left -= take; if (!left) break; }
   return left ? null : { avgC: Math.round((got / n) * 10) / 10, filled: n };
 }
+
+
+// "Possible NO" phone alert (Dec 12). Today's market, nothing measured, no rain falling, NO 50c or less, and either
+// (a) YES bid 60c+ with our model and NBM both 15+ points under it and no rain over/within 25 km or moving in, or
+// (b) 3 h or less left, YES bid 50c+, no rain within 50 km and nothing moving in. Returns {gap, why} or null.
+export function maybeNo(m, f, obs) {
+  const rd = obs && obs.radar;
+  if (!rd || !(rd.ageMin <= 15) || m.yesBid == null || m.noAsk == null || m.noAsk > 50) return null;
+  if (obs.rain && obs.rain.rainNow) return null;
+  const fcMax = Math.max(f.v2 ?? 0, f.nbm ?? 0), gap = m.yesBid - fcMax;
+  const noneNear = rd.dbzAt == null && (rd.nearestKm == null || rd.nearestKm >= 25) && !(rd.etaMin != null && rd.etaMin < f.hoursLeft * 60);
+  const noneWide = noneNear && (rd.nearestKm == null || rd.nearestKm >= 50);
+  if (m.yesBid >= 60 && gap >= 15 && noneNear) return { gap, why: "forecast" };
+  if (f.hoursLeft <= 3 && m.yesBid >= 50 && noneWide) return { gap, why: "late" };
+  return null;
+}

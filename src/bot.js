@@ -12,7 +12,7 @@ import { researchSlot, recordCalls, researchTrades, fetchOutcomes } from "./rese
 import { synopticLoad, synMeasured, synMode } from "./synoptic.js";
 import { notify, notifyLog } from "./notify.js";
 import { rainState, airOf, isDryAir } from "./wx.js";
-import { consensus } from "./strategy.js";
+import { consensus, maybeNo } from "./strategy.js";
 import fsLive from "node:fs";
 import pathLive from "node:path";
 import { DATA as DATA_DIR } from "./ledger.js";
@@ -172,6 +172,23 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
           `No precipitation reported at ${c.station} for ${obs.rain.minsSince} min, and nothing measurable: ${(meas ? meas.total : 0).toFixed(2)} in so far${meas && meas.trace ? " (trace)" : ""} by every feed. ${synTxt}` +
           `\nRadar: no rain over the airport; ${rd.nearestKm != null ? `nearest rain ${rd.nearestKm} km away` : "no rain within 150 km"}, nothing moving in.` +
           `\nKalshi YES ${m.yesAsk ?? "?"}¢ to buy (bid ${m.yesBid ?? "?"}¢), NO ${m.noAsk ?? "?"}¢ to buy (bid ${m.noBid ?? "?"}¢). ${f.hoursLeft.toFixed(1)} h left: more rain later would still count.`, "max");
+      }
+      // Dec 12: "possible NO" alert (user buys NO by hand). Today's market, nothing measured, no rain falling, YES still priced high, and
+      // either (a) our model and NBM both 15+ points under the market with no rain over/near the airport or moving in, or
+      // (b) 3 h or less left, YES 50c+, no rain within 50 km and nothing moving in. Once per city-day.
+      {
+        const rd = obs.radar, mn = maybeNo(m, f, obs), gap = mn && mn.gap;
+        if (topicNow && state.alertsArmed && isToday && !quietNow &&
+            mn && !al[k + "|maybeNo"] && !process.env.ALERTS_DISABLE) {
+          al[k + "|maybeNo"] = at;
+          await notify(topicNow, `🔻 Possible NO: ${c.city}`,
+            `Kalshi YES ${m.yesBid}-${m.yesAsk}¢, so NO costs ${m.noAsk}¢ (pays 100¢ if it stays under 0.01 in).` +
+            `\nNothing measured at ${c.station} yet${meas && meas.trace ? " (trace only)" : ""}; no rain reported now.` +
+            `\nForecasts: our model ${f.v2}%, NBM ${f.nbm ?? "?"}%, NWS ${f.nws ?? "?"}%; HRRR ${(f.hrrrAmt ?? 0).toFixed(2)} in.${gap != null ? ` Market is ${gap} points above our model/NBM.` : ""}` +
+            `\nRadar: ${rd.nearestKm != null ? `nearest rain ${rd.nearestKm} km away` : "no rain within 150 km"}, nothing moving in.` +
+            (obs.dryAir ? `\n💨 Dry air (${obs.air.tempC}°C, dew point ${obs.air.dewC}°C): light rain may evaporate before the gauge.` : "") +
+            `\n${f.hoursLeft.toFixed(1)} h left (until 11:59 PM local). Risk: late light rain reaching 0.01 in is our most common miss. Suggest a small NO with a limit at or below ${m.noAsk}¢.`, "max");
+        }
       }
     }
     // Opening prices: Kalshi's first price for each city-day (lists the next day about 4:10 AM CT), our forecasts at that

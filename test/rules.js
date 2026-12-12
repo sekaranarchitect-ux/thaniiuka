@@ -126,3 +126,21 @@ assert.equal(decide(cfg.O_fade_dry, { yesBid: 37, yesAsk: 38, noAsk: 63 }, { v2:
 assert.equal(precipWords("Light Rain").intensity, "light"); assert.equal(precipWords("Thunderstorm").kind, "storm"); assert.equal(precipWords("Rain in vicinity"), null); assert.equal(precipWords("Cloudy"), null);
 assert.equal(rainState({ synRecs: { 1: { t: (now - 3 * 60e3) / 1000, weather_summary: "Light Rain" } } }, start, now).rainNow, true, "Synoptic plain-words weather counts");
 console.log("RULE CHECKS PASSED");
+
+// "Possible NO" alert trigger (Dec 12, Milwaukee-like case)
+{
+  const { maybeNo } = await import("../src/strategy.js");
+  const rd = (x = {}) => ({ ageMin: 4, dbzAt: null, nearestKm: 67, etaMin: null, ...x });
+  const m = { yesBid: 82, yesAsk: 83, noAsk: 18 }, f = { v2: 65, nbm: 51, nws: 91, hoursLeft: 6.8 };
+  assert.equal(maybeNo(m, f, { radar: rd() })?.why, "forecast", "Milwaukee 5 PM: market 82 vs model 65, rain 67 km away -> alert");
+  assert.equal(maybeNo(m, f, { radar: rd({ dbzAt: 30, nearestKm: 0 }) }), null, "rain over the airport -> no alert");
+  assert.equal(maybeNo(m, f, { radar: rd({ nearestKm: 15 }) }), null, "rain 15 km away -> no alert");
+  assert.equal(maybeNo(m, f, { radar: rd({ etaMin: 90 }) }), null, "rain moving in before midnight -> no alert");
+  assert.equal(maybeNo(m, f, { radar: rd(), rain: { rainNow: true } }), null, "rain falling now -> no alert");
+  assert.equal(maybeNo(m, { ...f, v2: 75 }, { radar: rd() }), null, "model within 15 points of the market -> no alert");
+  assert.equal(maybeNo(m, f, { radar: rd({ ageMin: 40 }) }), null, "stale radar -> no alert");
+  assert.equal(maybeNo(m, f, { radar: null }), null, "no radar -> no alert");
+  assert.equal(maybeNo({ yesBid: 55, yesAsk: 57, noAsk: 45 }, { v2: 50, nbm: 50, hoursLeft: 2.5 }, { radar: rd({ nearestKm: 80 }) })?.why, "late", "late evening, no rain within 50 km -> alert");
+  assert.equal(maybeNo({ yesBid: 55, yesAsk: 57, noAsk: 45 }, { v2: 50, nbm: 50, hoursLeft: 2.5 }, { radar: rd({ nearestKm: 35 }) }), null, "late but rain 35 km away -> no alert");
+  console.log("POSSIBLE-NO CHECKS PASSED");
+}
