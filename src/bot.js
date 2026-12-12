@@ -174,8 +174,10 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
     }
     // Opening prices: Kalshi's first price for each city-day (lists the next day about 4:10 AM CT), our forecasts at that
     // moment, and the price 2 hours later. Scored against the official result in SUMMARY.md.
-    if (m.yesBid != null && m.yesAsk != null) {
-      const ok = c.city + "|" + m.date, op = (state.opens ||= {})[ok];
+    if (m.yesBid != null && m.yesAsk != null && (m.yesBid > 0 || m.yesAsk > 0)) {          // empty books (0/0 right at listing) are not a price
+      const ok = c.city + "|" + m.date, op0 = (state.opens ||= {})[ok];
+      if (op0 && !(op0.open.yesBid > 0 || op0.open.yesAsk > 0)) delete state.opens[ok];       // Dec 12 fix: replace a saved empty book with the first real price
+      const op = state.opens[ok];
       const snapNow = { t: now.toISOString(), hoursToEnd: +f.hoursToEnd.toFixed(1), yesBid: m.yesBid, yesAsk: m.yesAsk, v2: f.v2, nws: f.nws ?? null, nbm: f.nbm ?? null, ens: f.ens ?? null };
       if (!op) state.opens[ok] = { city: c.city, date: m.date, open: snapNow, late: f.hoursToEnd < 36 };      // late = bot first saw it well after the open (listing is ~42-50 h before the end)
       else if (op.late && !op.fixed) {                     // Dec 11 fix: records made with "hours left inside the day" (always 24 before the day starts)
