@@ -66,7 +66,7 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
     f.now = now.getTime();
     f.hoursToEnd = (e - now.getTime()) / 3600e3;           // hours until this market day ends (hoursLeft = hours left inside the day: 24 before it starts)
     const meas = isToday ? measuredSince(mets[c.station], s, now.getTime()) : null;
-    const hourlyOnly = meas ? meas.total : null;
+    const hourlyOnly = meas ? meas.total : null; if (meas) meas.hourly = hourlyOnly;
     if (meas && hf) {                                                      // the 5-minute readings usually see rain sooner than the hourly reports
       const h = hfMeasured(hf[c.station], s, now.getTime());
       if (h) {
@@ -215,6 +215,24 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
     state.testAlertSent = cfg.test_alert;
     const t = new Date();
     await notify(process.env.NTFY_TOPIC, "🔔 Test alert (timing check)", `Sent by the server at ${t.toLocaleTimeString("en-US", { timeZone: "America/Chicago", hour: "numeric", minute: "2-digit", second: "2-digit" })} CT. Compare with the time your phone shows for this message.`, "max");
+  }
+  // On-request status message (Dec 12): config "status_request": {"id": "...", "date": "YYYY-MM-DD", "cities": [...]}. Change id to send again.
+  const sr = cfg.status_request;
+  if (sr && sr.id && state.statusSent !== sr.id && process.env.NTFY_TOPIC) {
+    state.statusSent = sr.id;
+    for (const name of sr.cities || []) {
+      const x = seen.find(z => z.c.city === name && z.m.date === sr.date);
+      if (!x) { await notify(process.env.NTFY_TOPIC, `📋 ${name} ${sr.date}: no data`, "The bot has no market for this city and date right now.", "high"); continue; }
+      const { m, c, f, meas, obs } = x, tot = meas ? meas.total : 0, rd = obs.radar, rn = obs.rain || {};
+      const tLoc = new Intl.DateTimeFormat("en-US", { timeZone: c.tz, hour: "numeric", minute: "2-digit" }).format(now);
+      const head = tot >= 0.01 ? `✅ ${tot.toFixed(2)} in measured` : `${tot.toFixed(2)} in${meas && meas.trace ? " (trace)" : ""}, under 0.01`;
+      await notify(process.env.NTFY_TOPIC, `📋 ${name} ${sr.date}: ${head}`,
+        `As of ${tLoc} local (${f.hoursLeft.toFixed(1)} h left).` +
+        `\nGauge: hourly ${meas && meas.hourly != null ? meas.hourly.toFixed(2) : "?"} in, MADIS 5-min ${meas && meas.hf != null ? meas.hf.toFixed(2) : "?"} in, Synoptic ${meas && meas.syn != null ? meas.syn.toFixed(2) : "?"} in.` +
+        `\n${rn.lastPrecipT ? `Last rain reported: ${rn.intensity || ""} ${rn.kind || "rain"} ${rn.minsSince} min ago${rn.rainNow ? " (still falling)" : ""}.` : "No rain reported today."}` +
+        `\nRadar: ${rd ? (rd.dbzAt != null ? `${rd.dbzAt} dBZ over the airport` : rd.nearestKm != null ? `nearest rain ${rd.nearestKm} km` : "no rain within 150 km") : "n/a"}${obs.mrms ? `; NOAA radar estimate today ${obs.mrms.estIn.toFixed(2)} in` : ""}.` +
+        `\nKalshi YES ${m.yesBid ?? "?"}-${m.yesAsk ?? "?"}¢, NO ${m.noAsk ?? "?"}¢. Official result: NWS climate report tomorrow morning.`, "high");
+    }
   }
   for (const k of Object.keys(state.opens || {})) if (now - new Date(k.split("|")[1] + "T12:00:00Z") > 30 * 86400e3) delete state.opens[k];
   for (const k of Object.keys(state.px || {})) if (now - new Date(k.split("|")[1] + "T12:00:00Z") > 2 * 86400e3) delete state.px[k];
