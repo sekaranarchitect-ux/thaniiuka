@@ -379,6 +379,7 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
     status.outcomes = n;
   }
 
+  const fmtH = (t, tz) => new Intl.DateTimeFormat("en-US", { timeZone: tz, weekday: "short", hour: "numeric" }).format(new Date(t));
   // Live signals for the dashboard (data/live.json, pushed to GitHub every 5 minutes; derived values only)
   try {
     const live = { at: now.toISOString(), markets: {} };
@@ -395,7 +396,8 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
         radarDbz: obs.radar ? obs.radar.dbzAt : null, radarKm: obs.radar ? obs.radar.nearestKm : null, radarEta: obs.radar ? obs.radar.etaMin ?? null : null,
         estimate: obs.onset ? Math.round((obs.onset.pct + fc) / 2) : null, consensus: k, fade,
         dryAir: obs.air ? !!obs.dryAir : null, tempC: obs.air ? obs.air.tempC : null, dewC: obs.air ? obs.air.dewC : null, cloudBaseFt: obs.air ? obs.air.cloudBaseFt : null,
-        mrmsRate: obs.mrms ? obs.mrms.rateInHr : null, mrmsMax10: obs.mrms ? obs.mrms.max10InHr : null, mrmsEst: obs.mrms ? obs.mrms.estIn : null };
+        mrmsRate: obs.mrms ? obs.mrms.rateInHr : null, mrmsMax10: obs.mrms ? obs.mrms.max10InHr : null, mrmsEst: obs.mrms ? obs.mrms.estIn : null,
+        rainWin: f.win ? Object.fromEntries(Object.entries(f.win).map(([kk, w]) => [kk, w ? { from: fmtH(w.from, c.tz), to: fmtH(w.to, c.tz), peak: w.peak ? fmtH(w.peak, c.tz) : null } : null])) : null };
     }
     fsLive.mkdirSync(DATA_DIR, { recursive: true });
     fsLive.writeFileSync(pathLive.join(DATA_DIR, "live.json"), JSON.stringify(live));

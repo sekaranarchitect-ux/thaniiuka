@@ -56,6 +56,18 @@ export function assess({ city, a, b, isToday, grid, om, st }) {
   const nbm = om.nbm && om.nbm[st], hr = om.hrrr && om.hrrr[st];
   if (nbm) { f.nbm = pct(blockChance(omSeries(nbm, "precipitation_probability"), a, b)); const s = sumWindow(omSeries(nbm, "precipitation"), a, b); f.nbmAmt = s == null ? null : s / MM; }
   if (hr) { const s = sumWindow(omSeries(hr, "precipitation"), a, b); f.hrrrAmt = s == null ? null : s / MM; }
+  // Dec 12: when rain is expected inside the market day (from now on): hours with HRRR or NBM 0.01 in+ (0.25 mm), NBM or NWS chance 50%+
+  {
+    const a0 = Math.max(a, Date.now()), span = (ser, ok) => { let lo = null, hi = null, pk = null, pv = -1;
+      for (const x of ser) if (x.e > a0 && x.s < b && x.v != null && ok(x)) { lo = lo == null ? x.s : Math.min(lo, x.s); hi = Math.max(hi ?? 0, x.e); if (x.v > pv) { pv = x.v; pk = x.s; } }
+      return lo == null ? null : { from: Math.max(lo, a0), to: Math.min(hi, b), peak: pk }; };
+    f.win = {
+      hrrr: hr ? span(omSeries(hr, "precipitation"), x => x.v >= 0.25) : null,
+      nbm: nbm ? span(omSeries(nbm, "precipitation"), x => x.v >= 0.25) : null,
+      nbmPop: nbm ? span(omSeries(nbm, "precipitation_probability"), x => x.v >= 50) : null,
+      nws: grid && grid.pop ? span(grid.pop, x => x.p >= 50) : null,
+    };
+  }
   let n = 0, k = 0;
   for (const id of ["gefs", "ecens"]) { const h = om[id] && om[id][st]; if (!h) continue; const e = ensCount(h, a, b); n += e.n; k += e.k; }
   f.ens = n ? Math.round(100 * k / n) : null; f.ensN = n;
