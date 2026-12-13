@@ -11712,7 +11712,7 @@
   {
    "id": "B_loose-KSGF-2026-12-12",
    "book": "B_loose",
-   "status": "open",
+   "status": "lost",
    "opened_utc": "2026-12-11T10:18:21.822Z",
    "opened_ct": "Dec 11, 4:18 AM CT",
    "opened_ct_date": "2026-12-11",
@@ -11736,7 +11736,10 @@
    "hours_left": 24,
    "why": "v2 79%, NWS 75%, ensemble 99%, amount 0.04 in; fair 79¢ vs ask 68¢",
    "mark_bidC": 0,
-   "mark_pnl": -9.99
+   "mark_pnl": -9.99,
+   "cli": "T",
+   "settled_utc": "2026-12-13T06:40:11.544Z",
+   "pnl": -9.99
   },
   {
    "id": "B_loose_exit-KSGF-2026-12-12",
@@ -11776,7 +11779,7 @@
   {
    "id": "B_loose-KSDF-2026-12-12",
    "book": "B_loose",
-   "status": "open",
+   "status": "lost",
    "opened_utc": "2026-12-11T10:19:21.693Z",
    "opened_ct": "Dec 11, 4:19 AM CT",
    "opened_ct_date": "2026-12-11",
@@ -11800,7 +11803,10 @@
    "hours_left": 24,
    "why": "v2 16%, NWS 19%, ensemble 52%, amount 0.00 in; fair 84¢ vs ask 75¢",
    "mark_bidC": 0,
-   "mark_pnl": -9.93
+   "mark_pnl": -9.93,
+   "cli": "0.03",
+   "settled_utc": "2026-12-13T06:41:12.195Z",
+   "pnl": -9.93
   },
   {
    "id": "B_loose_exit-KSDF-2026-12-12",
@@ -11840,7 +11846,7 @@
   {
    "id": "I_fade_yes-KSDF-2026-12-12",
    "book": "I_fade_yes",
-   "status": "open",
+   "status": "lost",
    "opened_utc": "2026-12-11T10:19:21.693Z",
    "opened_ct": "Dec 11, 4:19 AM CT",
    "opened_ct_date": "2026-12-11",
@@ -11864,7 +11870,10 @@
    "hours_left": 24,
    "why": "YES 45¢ in the 25-75 band with nothing measured, our model 16% (NWS 19%, NBM 33%): the market has overpaid for YES in this band",
    "mark_bidC": 0,
-   "mark_pnl": -9.93
+   "mark_pnl": -9.93,
+   "cli": "0.03",
+   "settled_utc": "2026-12-13T06:41:12.195Z",
+   "pnl": -9.93
   },
   {
    "id": "B_loose-KMSP-2026-12-12",
@@ -12131,7 +12140,7 @@
   {
    "id": "A_careful-KLEX-2026-12-12",
    "book": "A_careful",
-   "status": "open",
+   "status": "won",
    "opened_utc": "2026-12-11T11:30:21.580Z",
    "opened_ct": "Dec 11, 5:30 AM CT",
    "opened_ct_date": "2026-12-11",
@@ -12155,7 +12164,10 @@
    "hours_left": 24,
    "why": "v2 1%, NWS 3%, ensemble 11%, amount 0.00 in; fair 97¢ vs ask 87¢",
    "mark_bidC": 91,
-   "mark_pnl": 0.35
+   "mark_pnl": 0.35,
+   "cli": "T",
+   "settled_utc": "2026-12-13T06:39:12.014Z",
+   "pnl": 1.34
   },
   {
    "id": "A_careful_exit-KLEX-2026-12-12",
@@ -12724,7 +12736,7 @@
   {
    "id": "G_agree_eve-KLEX-2026-12-12",
    "book": "G_agree_eve",
-   "status": "open",
+   "status": "won",
    "opened_utc": "2026-12-11T15:20:21.816Z",
    "opened_ct": "Dec 11, 9:20 AM CT",
    "opened_ct_date": "2026-12-11",
@@ -12748,7 +12760,10 @@
    "hours_left": 24,
    "why": "v2 1%, NWS 3%, NBM 6%, ensemble 13%, amount 0.00 in; fair 94¢ vs ask 84¢",
    "mark_bidC": 91,
-   "mark_pnl": 0.06
+   "mark_pnl": 0.06,
+   "cli": "T",
+   "settled_utc": "2026-12-13T06:39:12.014Z",
+   "pnl": 0.15
   },
   {
    "id": "G_agree_eve_exit-KLEX-2026-12-12",
@@ -12986,7 +13001,7 @@
   {
    "id": "I_fade_yes-KIND-2026-12-12",
    "book": "I_fade_yes",
-   "status": "open",
+   "status": "lost",
    "opened_utc": "2026-12-11T16:16:21.915Z",
    "opened_ct": "Dec 11, 10:16 AM CT",
    "opened_ct_date": "2026-12-11",
@@ -13010,7 +13025,10 @@
    "hours_left": 24,
    "why": "YES 64.5¢ in the 25-75 band with nothing measured, our model 59% (NWS 66%, NBM 67%): the market has overpaid for YES in this band",
    "mark_bidC": 0,
-   "mark_pnl": -10.44
+   "mark_pnl": -10.44,
+   "cli": "0.01",
+   "settled_utc": "2026-12-13T06:39:12.014Z",
+   "pnl": -10.44
   },
   {
    "id": "K_momentum-KSEA-2026-12-11",
@@ -13178,7 +13196,7 @@
   {
    "id": "I_fade_yes-KDTW-2026-12-12",
    "book": "I_fade_yes",
-   "status": "open",
+   "status": "won",
    "opened_utc": "2026-12-11T19:07:22.006Z",
    "opened_ct": "Dec 11, 1:07 PM CT",
    "opened_ct_date": "2026-12-11",
@@ -13202,12 +13220,15 @@
    "hours_left": 24,
    "why": "YES 26.5¢ in the 25-75 band with nothing measured, our model 15% (NWS 26%, NBM 38%): the market has overpaid for YES in this band",
    "mark_bidC": 99,
-   "mark_pnl": 2.94
+   "mark_pnl": 2.94,
+   "cli": "T",
+   "settled_utc": "2026-12-13T06:39:12.014Z",
+   "pnl": 3.07
   },
   {
    "id": "A_careful-KSGF-2026-12-12",
    "book": "A_careful",
-   "status": "open",
+   "status": "lost",
    "opened_utc": "2026-12-11T19:09:21.345Z",
    "opened_ct": "Dec 11, 1:09 PM CT",
    "opened_ct_date": "2026-12-11",
@@ -13231,7 +13252,10 @@
    "hours_left": 24,
    "why": "v2 60%, NWS 62%, ensemble 91%, amount 0.02 in; fair 60¢ vs ask 44¢",
    "mark_bidC": 0,
-   "mark_pnl": -10.18
+   "mark_pnl": -10.18,
+   "cli": "T",
+   "settled_utc": "2026-12-13T06:40:11.544Z",
+   "pnl": -10.18
   },
   {
    "id": "A_careful_exit-KSGF-2026-12-12",
@@ -13539,7 +13563,7 @@
   {
    "id": "A_careful-KDTW-2026-12-12",
    "book": "A_careful",
-   "status": "open",
+   "status": "won",
    "opened_utc": "2026-12-11T22:14:45.850Z",
    "opened_ct": "Dec 11, 4:14 PM CT",
    "opened_ct_date": "2026-12-11",
@@ -13563,7 +13587,10 @@
    "hours_left": 24,
    "why": "v2 13%, NWS 23%, ensemble 11%, amount 0.01 in; fair 77¢ vs ask 64¢",
    "mark_bidC": 99,
-   "mark_pnl": 5
+   "mark_pnl": 5,
+   "cli": "T",
+   "settled_utc": "2026-12-13T06:39:12.014Z",
+   "pnl": 5.15
   },
   {
    "id": "A_careful_exit-KDTW-2026-12-12",
@@ -14147,7 +14174,7 @@
    "id": "D_all-KSGF-2026-12-12-eve",
    "book": "D_all",
    "slot": "eve",
-   "status": "open",
+   "status": "lost",
    "opened_utc": "2026-12-12T01:00:55.687Z",
    "opened_ct": "Dec 11, 7:00 PM CT",
    "opened_ct_date": "2026-12-11",
@@ -14171,7 +14198,10 @@
    "hours_left": 24,
    "why": "7 PM research bet: v2 54% vs market 41%",
    "mark_bidC": 0,
-   "mark_pnl": -0.9
+   "mark_pnl": -0.9,
+   "cli": "T",
+   "settled_utc": "2026-12-13T06:40:11.544Z",
+   "pnl": -0.9
   },
   {
    "id": "D_all-KSEA-2026-12-12-eve",
@@ -14207,7 +14237,7 @@
    "id": "D_all-KSDF-2026-12-12-eve",
    "book": "D_all",
    "slot": "eve",
-   "status": "open",
+   "status": "lost",
    "opened_utc": "2026-12-12T01:00:55.687Z",
    "opened_ct": "Dec 11, 7:00 PM CT",
    "opened_ct_date": "2026-12-11",
@@ -14231,7 +14261,10 @@
    "hours_left": 24,
    "why": "7 PM research bet: v2 30% vs market 44%",
    "mark_bidC": 0,
-   "mark_pnl": -0.59
+   "mark_pnl": -0.59,
+   "cli": "0.03",
+   "settled_utc": "2026-12-13T06:41:12.195Z",
+   "pnl": -0.59
   },
   {
    "id": "D_all-KMKE-2026-12-12-eve",
@@ -14297,7 +14330,7 @@
    "id": "D_all-KLEX-2026-12-12-eve",
    "book": "D_all",
    "slot": "eve",
-   "status": "open",
+   "status": "won",
    "opened_utc": "2026-12-12T01:00:55.687Z",
    "opened_ct": "Dec 11, 7:00 PM CT",
    "opened_ct_date": "2026-12-11",
@@ -14321,13 +14354,16 @@
    "hours_left": 24,
    "why": "7 PM research bet: v2 5% vs market 16.5%",
    "mark_bidC": 91,
-   "mark_pnl": 0.05
+   "mark_pnl": 0.05,
+   "cli": "T",
+   "settled_utc": "2026-12-13T06:39:12.014Z",
+   "pnl": 0.14
   },
   {
    "id": "D_all-KIND-2026-12-12-eve",
    "book": "D_all",
    "slot": "eve",
-   "status": "open",
+   "status": "lost",
    "opened_utc": "2026-12-12T01:00:55.687Z",
    "opened_ct": "Dec 11, 7:00 PM CT",
    "opened_ct_date": "2026-12-11",
@@ -14351,7 +14387,10 @@
    "hours_left": 24,
    "why": "7 PM research bet: v2 31% vs market 58.5%",
    "mark_bidC": 0,
-   "mark_pnl": -0.9
+   "mark_pnl": -0.9,
+   "cli": "0.01",
+   "settled_utc": "2026-12-13T06:39:12.014Z",
+   "pnl": -0.9
   },
   {
    "id": "D_all-KHOU-2026-12-12-eve",
@@ -14387,7 +14426,7 @@
    "id": "D_all-KDTW-2026-12-12-eve",
    "book": "D_all",
    "slot": "eve",
-   "status": "open",
+   "status": "won",
    "opened_utc": "2026-12-12T01:00:55.687Z",
    "opened_ct": "Dec 11, 7:00 PM CT",
    "opened_ct_date": "2026-12-11",
@@ -14411,7 +14450,10 @@
    "hours_left": 24,
    "why": "7 PM research bet: v2 11% vs market 34%",
    "mark_bidC": 99,
-   "mark_pnl": 0.31
+   "mark_pnl": 0.31,
+   "cli": "T",
+   "settled_utc": "2026-12-13T06:39:12.014Z",
+   "pnl": 0.32
   },
   {
    "id": "D_all-KDEN-2026-12-12-eve",
@@ -14632,7 +14674,7 @@
   {
    "id": "B_loose-KDTW-2026-12-12",
    "book": "B_loose",
-   "status": "open",
+   "status": "won",
    "opened_utc": "2026-12-12T06:00:12.007Z",
    "opened_ct": "Dec 12, 12:00 AM CT",
    "opened_ct_date": "2026-12-12",
@@ -14656,12 +14698,15 @@
    "hours_left": 23,
    "why": "v2 14%, NWS 29%, ensemble 26%, amount 0.01 in; fair 86¢ vs ask 71¢",
    "mark_bidC": 99,
-   "mark_pnl": 3.26
+   "mark_pnl": 3.26,
+   "cli": "T",
+   "settled_utc": "2026-12-13T06:39:12.014Z",
+   "pnl": 3.38
   },
   {
    "id": "B_loose-KLEX-2026-12-12",
    "book": "B_loose",
-   "status": "open",
+   "status": "won",
    "opened_utc": "2026-12-12T06:00:12.007Z",
    "opened_ct": "Dec 12, 12:00 AM CT",
    "opened_ct_date": "2026-12-12",
@@ -14685,7 +14730,10 @@
    "hours_left": 23,
    "why": "v2 2%, NWS 8%, ensemble 32%, amount 0.00 in; fair 98¢ vs ask 87¢",
    "mark_bidC": 91,
-   "mark_pnl": 0.35
+   "mark_pnl": 0.35,
+   "cli": "T",
+   "settled_utc": "2026-12-13T06:39:12.014Z",
+   "pnl": 1.34
   },
   {
    "id": "B_loose_exit-KDTW-2026-12-12",
@@ -14990,7 +15038,7 @@
   {
    "id": "I_fade_yes-KSGF-2026-12-12",
    "book": "I_fade_yes",
-   "status": "open",
+   "status": "won",
    "opened_utc": "2026-12-12T07:26:28.816Z",
    "opened_ct": "Dec 12, 1:26 AM CT",
    "opened_ct_date": "2026-12-12",
@@ -15014,12 +15062,15 @@
    "hours_left": 22.6,
    "why": "YES 34.5¢ in the 25-75 band with nothing measured, our model 20% (NWS 31%, NBM 17%): the market has overpaid for YES in this band",
    "mark_bidC": 99,
-   "mark_pnl": 4.71
+   "mark_pnl": 4.71,
+   "cli": "T",
+   "settled_utc": "2026-12-13T06:40:11.544Z",
+   "pnl": 4.86
   },
   {
    "id": "B_loose-KIND-2026-12-12",
    "book": "B_loose",
-   "status": "open",
+   "status": "lost",
    "opened_utc": "2026-12-12T08:10:37.417Z",
    "opened_ct": "Dec 12, 2:10 AM CT",
    "opened_ct_date": "2026-12-12",
@@ -15043,7 +15094,10 @@
    "hours_left": 20.8,
    "why": "v2 50%, NWS 61%, ensemble 52%, amount 0.03 in; fair 50¢ vs ask 42¢",
    "mark_bidC": 0,
-   "mark_pnl": -0.4
+   "mark_pnl": -0.4,
+   "cli": "0.01",
+   "settled_utc": "2026-12-13T06:39:12.014Z",
+   "pnl": -0.4
   },
   {
    "id": "B_loose_exit-KIND-2026-12-12",
@@ -15383,8 +15437,8 @@
    "qpf": 0.04,
    "hours_left": 24,
    "why": "v2 60%, NWS 61%, ensemble 84%, amount 0.04 in; fair 60¢ vs ask 49¢",
-   "mark_bidC": 22,
-   "mark_pnl": -5.75
+   "mark_bidC": 32,
+   "mark_pnl": -3.75
   },
   {
    "id": "B_loose-KOKC-2026-12-13",
@@ -15412,8 +15466,8 @@
    "qpf": 0.01,
    "hours_left": 24,
    "why": "v2 18%, NWS 44%, ensemble 56%, amount 0.01 in; fair 82¢ vs ask 72¢",
-   "mark_bidC": 36,
-   "mark_pnl": -4.98
+   "mark_bidC": 37,
+   "mark_pnl": -4.84
   },
   {
    "id": "B_loose_exit-KDTW-2026-12-13",
@@ -15511,8 +15565,8 @@
    "qpf": 0.01,
    "hours_left": 24,
    "why": "YES 35¢ in the 25-75 band with nothing measured, our model 18% (NWS 44%, NBM 32%): the market has overpaid for YES in this band",
-   "mark_bidC": 36,
-   "mark_pnl": -4.98
+   "mark_bidC": 37,
+   "mark_pnl": -4.84
   },
   {
    "id": "I_fade_yes-KAUS-2026-12-13",
@@ -15540,8 +15594,8 @@
    "qpf": 0.01,
    "hours_left": 24,
    "why": "YES 64.5¢ in the 25-75 band with nothing measured, our model 49% (NWS 36%, NBM 47%): the market has overpaid for YES in this band",
-   "mark_bidC": 30,
-   "mark_pnl": -3.69
+   "mark_bidC": 31,
+   "mark_pnl": -3.47
   },
   {
    "id": "I_fade_yes-KMIA-2026-12-13",
@@ -15720,8 +15774,8 @@
    "qpf": 0.01,
    "hours_left": 24,
    "why": "v2 49%, NWS 36%, ensemble 85%, amount 0.01 in; fair 51¢ vs ask 39¢",
-   "mark_bidC": 30,
-   "mark_pnl": -2.67
+   "mark_bidC": 31,
+   "mark_pnl": -2.42
   },
   {
    "id": "B_loose_exit-KAUS-2026-12-13",
@@ -15784,8 +15838,8 @@
    "qpf": 0.01,
    "hours_left": 24,
    "why": "v2 49%, NWS 36%, NBM 47%, ensemble 85%, amount 0.01 in; fair 51¢ vs ask 39¢",
-   "mark_bidC": 30,
-   "mark_pnl": -2.67
+   "mark_bidC": 31,
+   "mark_pnl": -2.42
   },
   {
    "id": "G_agree_eve_exit-KAUS-2026-12-13",
@@ -16135,7 +16189,7 @@
    "id": "D_all-KSDF-2026-12-12-morn",
    "book": "D_all",
    "slot": "morn",
-   "status": "open",
+   "status": "lost",
    "opened_utc": "2026-12-12T15:00:40.771Z",
    "opened_ct": "Dec 12, 9:00 AM CT",
    "opened_ct_date": "2026-12-12",
@@ -16159,7 +16213,10 @@
    "hours_left": 14,
    "why": "9 AM research bet: v2 53% vs market 66.5%",
    "mark_bidC": 0,
-   "mark_pnl": -0.73
+   "mark_pnl": -0.73,
+   "cli": "0.03",
+   "settled_utc": "2026-12-13T06:41:12.195Z",
+   "pnl": -0.73
   },
   {
    "id": "D_all-KMKE-2026-12-12-morn",
@@ -16195,7 +16252,7 @@
    "id": "D_all-KLEX-2026-12-12-morn",
    "book": "D_all",
    "slot": "morn",
-   "status": "open",
+   "status": "won",
    "opened_utc": "2026-12-12T15:00:40.771Z",
    "opened_ct": "Dec 12, 9:00 AM CT",
    "opened_ct_date": "2026-12-12",
@@ -16219,13 +16276,16 @@
    "hours_left": 14,
    "why": "9 AM research bet: v2 9% vs market 19%",
    "mark_bidC": 91,
-   "mark_pnl": 0.07
+   "mark_pnl": 0.07,
+   "cli": "T",
+   "settled_utc": "2026-12-13T06:39:12.014Z",
+   "pnl": 0.16
   },
   {
    "id": "D_all-KIND-2026-12-12-morn",
    "book": "D_all",
    "slot": "morn",
-   "status": "open",
+   "status": "lost",
    "opened_utc": "2026-12-12T15:00:40.771Z",
    "opened_ct": "Dec 12, 9:00 AM CT",
    "opened_ct_date": "2026-12-12",
@@ -16249,13 +16309,16 @@
    "hours_left": 14,
    "why": "9 AM research bet: v2 49% vs market 56.5%",
    "mark_bidC": 0,
-   "mark_pnl": -0.92
+   "mark_pnl": -0.92,
+   "cli": "0.01",
+   "settled_utc": "2026-12-13T06:39:12.014Z",
+   "pnl": -0.92
   },
   {
    "id": "D_all-KDTW-2026-12-12-morn",
    "book": "D_all",
    "slot": "morn",
-   "status": "open",
+   "status": "won",
    "opened_utc": "2026-12-12T15:00:40.771Z",
    "opened_ct": "Dec 12, 9:00 AM CT",
    "opened_ct_date": "2026-12-12",
@@ -16279,7 +16342,10 @@
    "hours_left": 14,
    "why": "9 AM research bet: v2 16% vs market 24%",
    "mark_bidC": 99,
-   "mark_pnl": 0.2
+   "mark_pnl": 0.2,
+   "cli": "T",
+   "settled_utc": "2026-12-13T06:39:12.014Z",
+   "pnl": 0.21
   },
   {
    "id": "D_all-KORD-2026-12-12-morn",
@@ -16434,8 +16500,8 @@
    "qpf": 0.08,
    "hours_left": 24,
    "why": "v2 78%, NWS 78%, ensemble 95%, amount 0.08 in; fair 78¢ vs ask 45¢",
-   "mark_bidC": 22,
-   "mark_pnl": -5.4
+   "mark_bidC": 32,
+   "mark_pnl": -3.3
   },
   {
    "id": "A_careful_exit-KDTW-2026-12-13",
@@ -16498,8 +16564,8 @@
    "qpf": 0.08,
    "hours_left": 24,
    "why": "v2 78%, NWS 78%, NBM 61%, ensemble 95%, amount 0.08 in; fair 61¢ vs ask 45¢",
-   "mark_bidC": 22,
-   "mark_pnl": -5.4
+   "mark_bidC": 32,
+   "mark_pnl": -3.3
   },
   {
    "id": "G_agree_eve_exit-KDTW-2026-12-13",
@@ -16603,7 +16669,7 @@
   {
    "id": "F_radar_dry-KLEX-2026-12-12",
    "book": "F_radar_dry",
-   "status": "open",
+   "status": "won",
    "opened_utc": "2026-12-12T19:00:44.948Z",
    "opened_ct": "Dec 12, 1:00 PM CT",
    "opened_ct_date": "2026-12-12",
@@ -16627,12 +16693,15 @@
    "hours_left": 10,
    "why": "10.0 h left, nothing reported or measured, no rain on radar within 100 km; past dry days rained later 17% (radar-clear counted 10%); v2 11%, NWS 22%; fair 90¢ vs ask 80¢",
    "mark_bidC": 91,
-   "mark_pnl": 1.18
+   "mark_pnl": 1.18,
+   "cli": "T",
+   "settled_utc": "2026-12-13T06:39:12.014Z",
+   "pnl": 2.26
   },
   {
    "id": "I_fade_yes-KLEX-2026-12-12",
    "book": "I_fade_yes",
-   "status": "open",
+   "status": "won",
    "opened_utc": "2026-12-12T19:41:44.738Z",
    "opened_ct": "Dec 12, 1:41 PM CT",
    "opened_ct_date": "2026-12-12",
@@ -16656,12 +16725,15 @@
    "hours_left": 9.3,
    "why": "YES 25.5¢ in the 25-75 band with nothing measured, our model 11% (NWS 22%, NBM 13%): the market has overpaid for YES in this band",
    "mark_bidC": 91,
-   "mark_pnl": 1.9
+   "mark_pnl": 1.9,
+   "cli": "T",
+   "settled_utc": "2026-12-13T06:39:12.014Z",
+   "pnl": 3.07
   },
   {
    "id": "F_radar_dry-KSGF-2026-12-12",
    "book": "F_radar_dry",
-   "status": "open",
+   "status": "won",
    "opened_utc": "2026-12-12T20:12:52.093Z",
    "opened_ct": "Dec 12, 2:12 PM CT",
    "opened_ct_date": "2026-12-12",
@@ -16685,7 +16757,10 @@
    "hours_left": 9.8,
    "why": "9.8 h left, nothing reported or measured, no rain on radar within 100 km; past dry days rained later 9.3% (radar-clear counted 6%); v2 15%, NWS 28%; fair 94¢ vs ask 74¢",
    "mark_bidC": 99,
-   "mark_pnl": 2.92
+   "mark_pnl": 2.92,
+   "cli": "T",
+   "settled_utc": "2026-12-13T06:40:11.544Z",
+   "pnl": 3.05
   },
   {
    "id": "A_careful-KDFW-2026-12-13",
@@ -16925,13 +17000,13 @@
    "qpf": 0.063,
    "hours_left": 24,
    "why": "YES 74.5¢ in the 25-75 band with nothing measured, our model 64% (NWS 70%, NBM 78%): the market has overpaid for YES in this band",
-   "mark_bidC": 16,
-   "mark_pnl": -4.32
+   "mark_bidC": 15,
+   "mark_pnl": -4.7
   },
   {
    "id": "O_fade_dry-KIND-2026-12-12",
    "book": "O_fade_dry",
-   "status": "open",
+   "status": "lost",
    "opened_utc": "2026-12-12T21:25:52.163Z",
    "opened_ct": "Dec 12, 3:25 PM CT",
    "opened_ct_date": "2026-12-12",
@@ -16955,7 +17030,10 @@
    "hours_left": 7.6,
    "why": "YES 43.5¢, nothing measured, dry air 15°C / dew point -2.2°C, clouds from 13000 ft, radar no rain over the airport, our model 25%: light rain likely evaporates",
    "mark_bidC": 0,
-   "mark_pnl": -4.7
+   "mark_pnl": -4.7,
+   "cli": "0.01",
+   "settled_utc": "2026-12-13T06:39:12.014Z",
+   "pnl": -4.7
   },
   {
    "id": "K_momentum-KIND-2026-12-12",
@@ -17059,7 +17137,7 @@
   {
    "id": "O_fade_dry-KSDF-2026-12-12",
    "book": "O_fade_dry",
-   "status": "open",
+   "status": "lost",
    "opened_utc": "2026-12-12T23:00:58.123Z",
    "opened_ct": "Dec 12, 5:00 PM CT",
    "opened_ct_date": "2026-12-12",
@@ -17083,7 +17161,10 @@
    "hours_left": 6,
    "why": "YES 81.5¢, nothing measured, dry air 13.9°C / dew point -2.8°C, clouds from 6000 ft, radar no rain over the airport, our model 65%: light rain likely evaporates",
    "mark_bidC": 0,
-   "mark_pnl": -3.02
+   "mark_pnl": -3.02,
+   "cli": "0.03",
+   "settled_utc": "2026-12-13T06:41:12.195Z",
+   "pnl": -3.02
   },
   {
    "id": "K_radar_swing-KSTL-2026-12-12",
@@ -17257,7 +17338,7 @@
   {
    "id": "O_fade_dry-KLEX-2026-12-12",
    "book": "O_fade_dry",
-   "status": "open",
+   "status": "won",
    "opened_utc": "2026-12-13T00:10:10.088Z",
    "opened_ct": "Dec 12, 6:10 PM CT",
    "opened_ct_date": "2026-12-12",
@@ -17281,7 +17362,10 @@
    "hours_left": 4.8,
    "why": "YES 44.5¢, nothing measured, dry air 12.8°C / dew point -3.3°C, clouds from 12000 ft, radar no rain over the airport, our model 9%: light rain likely evaporates",
    "mark_bidC": 91,
-   "mark_pnl": 2.66
+   "mark_pnl": 2.66,
+   "cli": "T",
+   "settled_utc": "2026-12-13T06:39:12.014Z",
+   "pnl": 3.38
   },
   {
    "id": "G_agree_eve-KDCA-2026-12-13",
@@ -17514,8 +17598,8 @@
    "qpf": 0.063,
    "hours_left": 24,
    "why": "7 PM research bet: v2 64% vs market 72%",
-   "mark_bidC": 16,
-   "mark_pnl": -0.47
+   "mark_bidC": 15,
+   "mark_pnl": -0.5
   },
   {
    "id": "D_all-KTPA-2026-12-13-eve",
@@ -17574,8 +17658,8 @@
    "qpf": 0,
    "hours_left": 24,
    "why": "7 PM research bet: v2 3% vs market 6.5%",
-   "mark_bidC": 91,
-   "mark_pnl": -0.05
+   "mark_bidC": 89,
+   "mark_pnl": -0.07
   },
   {
    "id": "D_all-KSGF-2026-12-13-eve",
@@ -17724,8 +17808,8 @@
    "qpf": 0.04,
    "hours_left": 24,
    "why": "7 PM research bet: v2 49% vs market 43.5%",
-   "mark_bidC": 63,
-   "mark_pnl": 0.32
+   "mark_bidC": 62,
+   "mark_pnl": 0.3
   },
   {
    "id": "D_all-KMSP-2026-12-13-eve",
@@ -17814,8 +17898,8 @@
    "qpf": 0.08,
    "hours_left": 24,
    "why": "7 PM research bet: v2 62% vs market 53.5%",
-   "mark_bidC": 22,
-   "mark_pnl": -0.35
+   "mark_bidC": 32,
+   "mark_pnl": -0.25
   },
   {
    "id": "D_all-KDCA-2026-12-13-eve",
@@ -17934,8 +18018,8 @@
    "qpf": 0.06,
    "hours_left": 24,
    "why": "7 PM research bet: v2 69% vs market 57%",
-   "mark_bidC": 68,
-   "mark_pnl": 0.07
+   "mark_bidC": 67,
+   "mark_pnl": 0.06
   },
   {
    "id": "D_all-KABQ-2026-12-13-eve",
@@ -17964,8 +18048,8 @@
    "qpf": 0,
    "hours_left": 24,
    "why": "7 PM research bet: v2 15% vs market 19%",
-   "mark_bidC": 79,
-   "mark_pnl": -0.05
+   "mark_bidC": 82,
+   "mark_pnl": -0.02
   },
   {
    "id": "K_momentum-KMKE-2026-12-12",
@@ -18291,7 +18375,7 @@
   {
    "id": "E_rainstart-KIND-2026-12-12",
    "book": "E_rainstart",
-   "status": "open",
+   "status": "lost",
    "opened_utc": "2026-12-13T01:48:09.974Z",
    "opened_ct": "Dec 12, 7:48 PM CT",
    "opened_ct_date": "2026-12-12",
@@ -18315,12 +18399,15 @@
    "hours_left": 3.2,
    "why": "forecasts 24%, history 66% -> 45%; light rain falling now (Synoptic, 8 min ago, radar 30.5 dBZ); in past seasons 66% of such days reached 0.01 in (2-4|light|rain, 10 days at this airport); fair 55¢ vs ask 37¢",
    "mark_bidC": 0,
-   "mark_pnl": -10.37
+   "mark_pnl": -10.37,
+   "cli": "0.01",
+   "settled_utc": "2026-12-13T06:39:12.014Z",
+   "pnl": -10.37
   },
   {
    "id": "E_rainstart-KSDF-2026-12-12",
    "book": "E_rainstart",
-   "status": "open",
+   "status": "lost",
    "opened_utc": "2026-12-13T01:54:09.292Z",
    "opened_ct": "Dec 12, 7:54 PM CT",
    "opened_ct_date": "2026-12-12",
@@ -18344,12 +18431,15 @@
    "hours_left": 3.1,
    "why": "forecasts 65%, history 60% -> 63%; light rain falling now (Synoptic, 9 min ago, radar 39 dBZ); in past seasons 60% of such days reached 0.01 in (2-4|light|rain, 10 days at this airport); fair 37¢ vs ask 7¢",
    "mark_bidC": 0,
-   "mark_pnl": -10.66
+   "mark_pnl": -10.66,
+   "cli": "0.03",
+   "settled_utc": "2026-12-13T06:41:12.195Z",
+   "pnl": -10.66
   },
   {
    "id": "L_fade_high-KIND-2026-12-12",
    "book": "L_fade_high",
-   "status": "open",
+   "status": "lost",
    "opened_utc": "2026-12-13T02:02:09.712Z",
    "opened_ct": "Dec 12, 8:02 PM CT",
    "opened_ct_date": "2026-12-12",
@@ -18373,7 +18463,10 @@
    "hours_left": 3,
    "why": "YES 79¢ with nothing measured, radar no rain over the airport, our model 24%, NBM 22%: NO at 22¢ pays if it ends as a trace",
    "mark_bidC": 0,
-   "mark_pnl": -5.11
+   "mark_pnl": -5.11,
+   "cli": "0.01",
+   "settled_utc": "2026-12-13T06:39:12.014Z",
+   "pnl": -5.11
   },
   {
    "id": "E_rainstart-KORD-2026-12-12",
@@ -18439,7 +18532,7 @@
   {
    "id": "E_rainstart-KLEX-2026-12-12",
    "book": "E_rainstart",
-   "status": "open",
+   "status": "lost",
    "opened_utc": "2026-12-13T04:26:12.127Z",
    "opened_ct": "Dec 12, 10:26 PM CT",
    "opened_ct_date": "2026-12-12",
@@ -18463,7 +18556,10 @@
    "hours_left": 0.6,
    "why": "forecasts 45%, history 29% -> 37%; light rain falling now (MADIS 5-min, 16 min ago, radar 22.5 dBZ); in past seasons 29% of such days reached 0.01 in (0-1|light|rain, 5 days at this airport); fair 37¢ vs ask 27¢",
    "mark_bidC": 4,
-   "mark_pnl": -9
+   "mark_pnl": -9,
+   "cli": "T",
+   "settled_utc": "2026-12-13T06:39:12.014Z",
+   "pnl": -10.36
   },
   {
    "id": "A_careful-KSTL-2026-12-13",
@@ -18491,8 +18587,8 @@
    "qpf": 0,
    "hours_left": 24,
    "why": "v2 1%, NWS 3%, ensemble 15%, amount 0.00 in; fair 97¢ vs ask 86¢",
-   "mark_bidC": 91,
-   "mark_pnl": 0.66
+   "mark_bidC": 89,
+   "mark_pnl": 0.44
   },
   {
    "id": "A_careful_exit-KSTL-2026-12-13",
@@ -18520,8 +18616,8 @@
    "qpf": 0,
    "hours_left": 24,
    "why": "v2 1%, NWS 3%, ensemble 15%, amount 0.00 in; fair 97¢ vs ask 86¢",
-   "mark_bidC": 91,
-   "mark_pnl": 0.66
+   "mark_bidC": 89,
+   "mark_pnl": 0.44
   },
   {
    "id": "G_agree_eve-KSTL-2026-12-13",
@@ -18549,8 +18645,8 @@
    "qpf": 0,
    "hours_left": 24,
    "why": "v2 1%, NWS 3%, NBM 4%, ensemble 15%, amount 0.00 in; fair 96¢ vs ask 86¢",
-   "mark_bidC": 91,
-   "mark_pnl": 0.66
+   "mark_bidC": 89,
+   "mark_pnl": 0.44
   },
   {
    "id": "G_agree_eve_exit-KSTL-2026-12-13",
@@ -18578,8 +18674,8 @@
    "qpf": 0,
    "hours_left": 24,
    "why": "v2 1%, NWS 3%, NBM 4%, ensemble 15%, amount 0.00 in; fair 96¢ vs ask 86¢",
-   "mark_bidC": 91,
-   "mark_pnl": 0.66
+   "mark_bidC": 89,
+   "mark_pnl": 0.44
   },
   {
    "id": "K_radar_swing-KDTW-2026-12-13",
@@ -18677,8 +18773,8 @@
    "qpf": 0.08,
    "hours_left": 23,
    "why": "rain 13 km away moving in at 36 km/h (about 22 min), up to 40.5 dBZ; if it arrives, 90% of such days reach 0.01 in; counted at 50% to arrive; fair 54¢ vs ask 43¢",
-   "mark_bidC": 22,
-   "mark_pnl": -2.28
+   "mark_bidC": 32,
+   "mark_pnl": -1.28
   },
   {
    "id": "B_loose-KMCO-2026-12-13",
@@ -18735,8 +18831,8 @@
    "qpf": 0.063,
    "hours_left": 23,
    "why": "v2 70%, NWS 76%, ensemble 99%, amount 0.06 in; fair 30¢ vs ask 16¢",
-   "mark_bidC": 16,
-   "mark_pnl": -0.94
+   "mark_bidC": 15,
+   "mark_pnl": -1.53
   },
   {
    "id": "B_loose-KSTL-2026-12-13",
@@ -18764,8 +18860,8 @@
    "qpf": 0,
    "hours_left": 24,
    "why": "v2 1%, NWS 4%, ensemble 15%, amount 0.00 in; fair 99¢ vs ask 85¢",
-   "mark_bidC": 91,
-   "mark_pnl": 0.45
+   "mark_bidC": 89,
+   "mark_pnl": 0.23
   },
   {
    "id": "B_loose-KSGF-2026-12-13",
@@ -18950,8 +19046,8 @@
    "qpf": 0,
    "hours_left": 24,
    "why": "v2 1%, NWS 4%, ensemble 15%, amount 0.00 in; fair 99¢ vs ask 85¢",
-   "mark_bidC": 91,
-   "mark_pnl": 0.45
+   "mark_bidC": 89,
+   "mark_pnl": 0.23
   },
   {
    "id": "B_loose_exit-KSGF-2026-12-13",
@@ -19387,7 +19483,7 @@
   }
  },
  "lastSummary": "2026-12-10",
- "runs": 7521,
+ "runs": 7527,
  "lastSnapSlot": "2026-12-13T06:30",
  "metarSeen": {
   "KSFO": {
@@ -20721,11 +20817,6 @@
    }
   },
   "KDTW": {
-   "1796971020": {
-    "obsTime": 1796971020,
-    "rawOb": "SPECI KDTW 110637Z 29007KT 5SM BR SCT028 BKN045 OVC055 04/02 A2974 RMK AO2 RAE03 P0000 T00390022",
-    "metarType": "SPECI"
-   },
    "1796971980": {
     "obsTime": 1796971980,
     "rawOb": "METAR KDTW 110653Z COR 29009KT 5SM BR SCT028 BKN045 OVC055 04/02 A2975 RMK AO2 RAE03 SLP077 P0000 T00390022",
@@ -41434,7 +41525,8 @@
   "Minneapolis|2026-12-13": {
    "city": "Minneapolis",
    "date": "2026-12-13",
-   "firstSeen": "2026-12-13T06:00:11.796Z"
+   "firstSeen": "2026-12-13T06:00:11.796Z",
+   "radar": "2026-12-13T06:41:12.195Z"
   },
   "Houston|2026-12-13": {
    "city": "Houston",
@@ -41514,7 +41606,7 @@
   "Providence|2026-12-11": "0,1,0,0,0,1,0,0,,11",
   "St. Louis|2026-12-12": "99,100,0.01,0.01,0.01,1,2,0,,149",
   "Springfield, MO|2026-12-12": "0,1,0,0,0,1,0,0,,",
-  "Seattle|2026-12-12": "99,100,0.07,0.07,0.07,34,71,0,,40",
+  "Seattle|2026-12-12": "99,100,0.07,0.07,0.07,34,71,1,,44",
   "Milwaukee|2026-12-12": "99,100,0.02,0.02,0.02,2,5,0,,66",
   "Minneapolis|2026-12-12": "99,100,0.17,0.16,0.16,1,0,0,,11",
   "Indianapolis|2026-12-12": "99,100,0.01,0.01,0.01,10,63,0,,32",
@@ -41528,30 +41620,30 @@
   "Albuquerque|2026-12-12": "0,1,0,0,0,3,7,0,,10",
   "Cleveland|2026-12-12": "0,1,0,0,0,1,3,0,,22",
   "Columbus, OH|2026-12-12": "0,1,0,0,0,1,1,0,,11",
-  "West Palm Beach|2026-12-13": "82,84,0,0,0,70,76,0,,",
-  "Springfield, MO|2026-12-13": "91,92,0,0,0,78,61,0,,112",
+  "West Palm Beach|2026-12-13": "82,85,0,0,0,70,76,0,,",
+  "Springfield, MO|2026-12-13": "91,92,0,0,0,78,61,0,,81",
   "San Antonio|2026-12-13": "33,34,0,0,0,24,51,0,,128",
-  "Pittsburgh|2026-12-13": "84,87,0,0,0,79,91,0,,71",
-  "Oklahoma City|2026-12-13": "63,64,0,0,0,67,59,0,,102",
+  "Pittsburgh|2026-12-13": "84,87,0,0,0,79,91,0,,106",
+  "Oklahoma City|2026-12-13": "62,63,0,0,0,78,90,0,,92",
   "Miami|2026-12-13": "63,64,0,0,0,62,69,0,,",
-  "Detroit|2026-12-13": "22,27,0,0,0,45,75,0,,9",
-  "Washington DC|2026-12-13": "25,26,0,0,0,8,30,0,,97",
+  "Detroit|2026-12-13": "32,34,0,0,0,45,75,0,,10",
+  "Washington DC|2026-12-13": "25,26,0,0,0,8,30,0,,",
   "Dallas|2026-12-13": "92,94,0,0,0,84,92,0,,",
-  "Austin|2026-12-13": "68,70,0,0,0,74,72,0,,34",
-  "Atlanta|2026-12-13": "91,93,0,0,0,82,86,0,,83",
-  "Philadelphia|2026-12-13": "0,1,0,0,0,1,8,0,,46",
-  "Orlando|2026-12-13": "92,93,0,,0,72,78,0,,36",
-  "Albuquerque|2026-12-13": "20,21,,,,19,18,,,10",
-  "Tampa|2026-12-13": "90,91,0,0,0,85,91,0,,34",
-  "Indianapolis|2026-12-13": "86,89,0,0,0,88,92,0,,23",
+  "Austin|2026-12-13": "67,69,0,0,0,74,72,0,,34",
+  "Atlanta|2026-12-13": "91,93,0,0,0,82,86,0,,81",
+  "Philadelphia|2026-12-13": "0,1,0,0,0,1,8,0,,59",
+  "Orlando|2026-12-13": "92,93,0,,0,72,78,0,,33",
+  "Albuquerque|2026-12-13": "17,18,,,,19,18,,,10",
+  "Tampa|2026-12-13": "90,91,0,0,0,85,91,0,,28",
+  "Indianapolis|2026-12-13": "87,89,0,0,0,88,92,0,,32",
   "College Station|2026-12-13": "93,95,0,0,0,96,94,0,,28",
-  "St. Louis|2026-12-13": "8,9,0,0,0,4,4,0,,146",
-  "Houston|2026-12-13": "99,100,0,0,0,97,100,0,,19",
+  "St. Louis|2026-12-13": "9,11,0,0,0,4,4,0,,146",
+  "Houston|2026-12-13": "99,100,0,0,0,97,100,0,,16",
   "New Orleans|2026-12-12": "99,100,0.79,0.75,0.79,27,82,1,37,0",
-  "Chicago|2026-12-13": "0,1,0,0,0,2,4,0,,110",
-  "Minneapolis|2026-12-13": "1,2,0,0,0,1,23,0,,12",
+  "Chicago|2026-12-13": "0,1,0,0,0,2,4,0,,112",
+  "Minneapolis|2026-12-13": "1,2,0,0,0,1,23,0,33,2",
   "Denver|2026-12-13": "1,2,,,,1,13,,,27",
-  "Cleveland|2026-12-13": "99,100,0,0,0,98,100,0,,14"
+  "Cleveland|2026-12-13": "99,100,0,0,0,98,100,0,,12"
  },
  "delays": [
   {
@@ -73239,10 +73331,46 @@
    "madis5": 18,
    "synoptic": 14,
    "synMode": "5min"
+  },
+  {
+   "t": "2026-12-13T06:37:11.716Z",
+   "madis5": 18,
+   "synoptic": 14,
+   "synMode": "5min"
+  },
+  {
+   "t": "2026-12-13T06:38:12.045Z",
+   "madis5": 18,
+   "synoptic": 8,
+   "synMode": "5min"
+  },
+  {
+   "t": "2026-12-13T06:39:12.014Z",
+   "madis5": 18,
+   "synoptic": 8,
+   "synMode": "5min"
+  },
+  {
+   "t": "2026-12-13T06:40:11.544Z",
+   "madis5": 18,
+   "synoptic": 8,
+   "synMode": "5min"
+  },
+  {
+   "t": "2026-12-13T06:41:12.195Z",
+   "madis5": 18,
+   "synoptic": 8,
+   "synMode": "5min"
+  },
+  {
+   "t": "2026-12-13T06:42:12.088Z",
+   "madis5": 18,
+   "synoptic": 8,
+   "synMode": "5min"
   }
  ],
  "lastStatus": {
-  "at": "2026-12-13T06:36:12.112Z",
+  "at": "2026-12-13T06:42:12.088Z",
   "nws": "53/53",
   "kalshi": "48 city-day markets from 291 listed",
   "nbm": "cached",
@@ -73250,13 +73378,13 @@
   "gefs": "cached",
   "ecens": "cached",
   "metar": "53/53",
-  "hf": "hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 21 min ago",
+  "hf": "hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 17 min ago",
   "hf_delay_min": 18,
   "synoptic_wx": "broken / clear / light rain / overcast / thin scattered / mist / light rain/thunderstorm / rain / rain,mist / scattered",
-  "synoptic": "5-minute (no 1-minute access): 53 stations, 5 readings this run; precip fields: metar weather_summary_set_1d",
-  "syn_delay_min": 14,
-  "radar": "ok: 51 airports, image 3 min old",
-  "mrms": "cached: grid 7 min old",
+  "synoptic": "5-minute (no 1-minute access): 53 stations, 50 readings this run; precip fields: metar weather_summary_set_1d weather_cond_code weather_condition_set_1d precip_accum_one_hour",
+  "syn_delay_min": 8,
+  "radar": "cached: image 4 min old",
+  "mrms": "cached: grid 4 min old",
   "onset": "table ready (39 airports, built 2026-12-10)",
   "orderbooks": "22/22"
  },
@@ -73387,7 +73515,8 @@
   "New Orleans|2026-12-13|radar": "2026-12-13T06:00:11.796Z",
   "New Orleans|2026-12-13|0.01": "2026-12-13T06:12:11.454Z",
   "Detroit|2026-12-13|radar": "2026-12-13T06:17:11.740Z",
-  "Columbus, OH|2026-12-13|radar": "2026-12-13T06:27:11.745Z"
+  "Columbus, OH|2026-12-13|radar": "2026-12-13T06:27:11.745Z",
+  "Minneapolis|2026-12-13|radar": "2026-12-13T06:41:12.195Z"
  },
  "alertsArmed": true,
  "testAlertSent": "dec10-4",
@@ -87680,36 +87809,6 @@
   ],
   "Denver|2026-12-12": [
    [
-    1797141431312,
-    0,
-    1
-   ],
-   [
-    1797141492048,
-    0,
-    1
-   ],
-   [
-    1797141551389,
-    0,
-    1
-   ],
-   [
-    1797141611796,
-    0,
-    1
-   ],
-   [
-    1797141672399,
-    0,
-    1
-   ],
-   [
-    1797141731839,
-    0,
-    1
-   ],
-   [
     1797141792098,
     0,
     1
@@ -87876,42 +87975,42 @@
    ],
    [
     1797143772112,
+    0,
+    1
+   ],
+   [
+    1797143831716,
+    0,
+    1
+   ],
+   [
+    1797143892045,
+    0,
+    1
+   ],
+   [
+    1797143952014,
+    0,
+    1
+   ],
+   [
+    1797144011544,
+    0,
+    1
+   ],
+   [
+    1797144072195,
+    0,
+    1
+   ],
+   [
+    1797144132088,
     0,
     1
    ]
   ],
   "Albuquerque|2026-12-12": [
    [
-    1797141431312,
-    2,
-    4
-   ],
-   [
-    1797141492048,
-    2,
-    3
-   ],
-   [
-    1797141551389,
-    2,
-    3
-   ],
-   [
-    1797141611796,
-    0,
-    2
-   ],
-   [
-    1797141672399,
-    0,
-    2
-   ],
-   [
-    1797141731839,
-    0,
-    2
-   ],
-   [
     1797141792098,
     0,
     2
@@ -88078,42 +88177,42 @@
    ],
    [
     1797143772112,
+    0,
+    1
+   ],
+   [
+    1797143831716,
+    0,
+    1
+   ],
+   [
+    1797143892045,
+    0,
+    1
+   ],
+   [
+    1797143952014,
+    0,
+    1
+   ],
+   [
+    1797144011544,
+    0,
+    1
+   ],
+   [
+    1797144072195,
+    0,
+    1
+   ],
+   [
+    1797144132088,
     0,
     1
    ]
   ],
   "San Francisco|2026-12-12": [
    [
-    1797141431312,
-    0,
-    1
-   ],
-   [
-    1797141492048,
-    0,
-    1
-   ],
-   [
-    1797141551389,
-    0,
-    1
-   ],
-   [
-    1797141611796,
-    0,
-    1
-   ],
-   [
-    1797141672399,
-    0,
-    1
-   ],
-   [
-    1797141731839,
-    0,
-    1
-   ],
-   [
     1797141792098,
     0,
     1
@@ -88280,42 +88379,42 @@
    ],
    [
     1797143772112,
+    0,
+    1
+   ],
+   [
+    1797143831716,
+    0,
+    1
+   ],
+   [
+    1797143892045,
+    0,
+    1
+   ],
+   [
+    1797143952014,
+    0,
+    1
+   ],
+   [
+    1797144011544,
+    0,
+    1
+   ],
+   [
+    1797144072195,
+    0,
+    1
+   ],
+   [
+    1797144132088,
     0,
     1
    ]
   ],
   "Seattle|2026-12-12": [
    [
-    1797141431312,
-    99,
-    100
-   ],
-   [
-    1797141492048,
-    99,
-    100
-   ],
-   [
-    1797141551389,
-    99,
-    100
-   ],
-   [
-    1797141611796,
-    99,
-    100
-   ],
-   [
-    1797141672399,
-    99,
-    100
-   ],
-   [
-    1797141731839,
-    99,
-    100
-   ],
-   [
     1797141792098,
     99,
     100
@@ -88482,42 +88581,42 @@
    ],
    [
     1797143772112,
+    99,
+    100
+   ],
+   [
+    1797143831716,
+    99,
+    100
+   ],
+   [
+    1797143892045,
+    99,
+    100
+   ],
+   [
+    1797143952014,
+    99,
+    100
+   ],
+   [
+    1797144011544,
+    99,
+    100
+   ],
+   [
+    1797144072195,
+    99,
+    100
+   ],
+   [
+    1797144132088,
     99,
     100
    ]
   ],
   "San Diego|2026-12-12": [
    [
-    1797141431312,
-    0,
-    1
-   ],
-   [
-    1797141492048,
-    0,
-    1
-   ],
-   [
-    1797141551389,
-    0,
-    1
-   ],
-   [
-    1797141611796,
-    0,
-    1
-   ],
-   [
-    1797141672399,
-    0,
-    1
-   ],
-   [
-    1797141731839,
-    0,
-    1
-   ],
-   [
     1797141792098,
     0,
     1
@@ -88684,42 +88783,42 @@
    ],
    [
     1797143772112,
+    0,
+    1
+   ],
+   [
+    1797143831716,
+    0,
+    1
+   ],
+   [
+    1797143892045,
+    0,
+    1
+   ],
+   [
+    1797143952014,
+    0,
+    1
+   ],
+   [
+    1797144011544,
+    0,
+    1
+   ],
+   [
+    1797144072195,
+    0,
+    1
+   ],
+   [
+    1797144132088,
     0,
     1
    ]
   ],
   "Las Vegas|2026-12-12": [
    [
-    1797141431312,
-    0,
-    1
-   ],
-   [
-    1797141492048,
-    0,
-    1
-   ],
-   [
-    1797141551389,
-    0,
-    1
-   ],
-   [
-    1797141611796,
-    0,
-    1
-   ],
-   [
-    1797141672399,
-    0,
-    1
-   ],
-   [
-    1797141731839,
-    0,
-    1
-   ],
-   [
     1797141792098,
     0,
     1
@@ -88886,42 +88985,42 @@
    ],
    [
     1797143772112,
+    0,
+    1
+   ],
+   [
+    1797143831716,
+    0,
+    1
+   ],
+   [
+    1797143892045,
+    0,
+    1
+   ],
+   [
+    1797143952014,
+    0,
+    1
+   ],
+   [
+    1797144011544,
+    0,
+    1
+   ],
+   [
+    1797144072195,
+    0,
+    1
+   ],
+   [
+    1797144132088,
     0,
     1
    ]
   ],
   "Los Angeles|2026-12-12": [
    [
-    1797141431312,
-    0,
-    1
-   ],
-   [
-    1797141492048,
-    0,
-    1
-   ],
-   [
-    1797141551389,
-    0,
-    1
-   ],
-   [
-    1797141611796,
-    0,
-    1
-   ],
-   [
-    1797141672399,
-    0,
-    1
-   ],
-   [
-    1797141731839,
-    0,
-    1
-   ],
-   [
     1797141792098,
     0,
     1
@@ -89090,39 +89189,39 @@
     1797143772112,
     0,
     1
+   ],
+   [
+    1797143831716,
+    0,
+    1
+   ],
+   [
+    1797143892045,
+    0,
+    1
+   ],
+   [
+    1797143952014,
+    0,
+    1
+   ],
+   [
+    1797144011544,
+    0,
+    1
+   ],
+   [
+    1797144072195,
+    0,
+    1
+   ],
+   [
+    1797144132088,
+    0,
+    1
    ]
   ],
   "West Palm Beach|2026-12-13": [
-   [
-    1797141431312,
-    84,
-    87
-   ],
-   [
-    1797141492048,
-    84,
-    86
-   ],
-   [
-    1797141551389,
-    84,
-    86
-   ],
-   [
-    1797141611796,
-    84,
-    86
-   ],
-   [
-    1797141672399,
-    84,
-    86
-   ],
-   [
-    1797141731839,
-    81,
-    83
-   ],
    [
     1797141792098,
     82,
@@ -89292,39 +89391,39 @@
     1797143772112,
     82,
     84
+   ],
+   [
+    1797143831716,
+    82,
+    85
+   ],
+   [
+    1797143892045,
+    82,
+    85
+   ],
+   [
+    1797143952014,
+    82,
+    85
+   ],
+   [
+    1797144011544,
+    82,
+    85
+   ],
+   [
+    1797144072195,
+    82,
+    85
+   ],
+   [
+    1797144132088,
+    82,
+    85
    ]
   ],
   "Trenton|2026-12-13": [
-   [
-    1797141431312,
-    0,
-    1
-   ],
-   [
-    1797141492048,
-    0,
-    1
-   ],
-   [
-    1797141551389,
-    0,
-    1
-   ],
-   [
-    1797141611796,
-    0,
-    1
-   ],
-   [
-    1797141672399,
-    0,
-    1
-   ],
-   [
-    1797141731839,
-    0,
-    1
-   ],
    [
     1797141792098,
     0,
@@ -89492,42 +89591,42 @@
    ],
    [
     1797143772112,
+    0,
+    1
+   ],
+   [
+    1797143831716,
+    0,
+    1
+   ],
+   [
+    1797143892045,
+    0,
+    1
+   ],
+   [
+    1797143952014,
+    0,
+    1
+   ],
+   [
+    1797144011544,
+    0,
+    1
+   ],
+   [
+    1797144072195,
+    0,
+    1
+   ],
+   [
+    1797144132088,
     0,
     1
    ]
   ],
   "Tampa|2026-12-13": [
    [
-    1797141431312,
-    90,
-    91
-   ],
-   [
-    1797141492048,
-    90,
-    91
-   ],
-   [
-    1797141551389,
-    90,
-    91
-   ],
-   [
-    1797141611796,
-    90,
-    91
-   ],
-   [
-    1797141672399,
-    90,
-    91
-   ],
-   [
-    1797141731839,
-    90,
-    91
-   ],
-   [
     1797141792098,
     90,
     91
@@ -89694,42 +89793,42 @@
    ],
    [
     1797143772112,
+    90,
+    91
+   ],
+   [
+    1797143831716,
+    90,
+    91
+   ],
+   [
+    1797143892045,
+    90,
+    91
+   ],
+   [
+    1797143952014,
+    90,
+    91
+   ],
+   [
+    1797144011544,
+    90,
+    91
+   ],
+   [
+    1797144072195,
+    90,
+    91
+   ],
+   [
+    1797144132088,
     90,
     91
    ]
   ],
   "Louisville|2026-12-13": [
    [
-    1797141431312,
-    99,
-    100
-   ],
-   [
-    1797141492048,
-    99,
-    100
-   ],
-   [
-    1797141551389,
-    99,
-    100
-   ],
-   [
-    1797141611796,
-    99,
-    100
-   ],
-   [
-    1797141672399,
-    99,
-    100
-   ],
-   [
-    1797141731839,
-    99,
-    100
-   ],
-   [
     1797141792098,
     99,
     100
@@ -89896,42 +89995,42 @@
    ],
    [
     1797143772112,
+    99,
+    100
+   ],
+   [
+    1797143831716,
+    99,
+    100
+   ],
+   [
+    1797143892045,
+    99,
+    100
+   ],
+   [
+    1797143952014,
+    99,
+    100
+   ],
+   [
+    1797144011544,
+    99,
+    100
+   ],
+   [
+    1797144072195,
+    99,
+    100
+   ],
+   [
+    1797144132088,
     99,
     100
    ]
   ],
   "Providence|2026-12-13": [
    [
-    1797141431312,
-    0,
-    1
-   ],
-   [
-    1797141492048,
-    0,
-    1
-   ],
-   [
-    1797141551389,
-    0,
-    1
-   ],
-   [
-    1797141611796,
-    0,
-    1
-   ],
-   [
-    1797141672399,
-    0,
-    1
-   ],
-   [
-    1797141731839,
-    0,
-    1
-   ],
-   [
     1797141792098,
     0,
     1
@@ -90098,42 +90197,42 @@
    ],
    [
     1797143772112,
+    0,
+    1
+   ],
+   [
+    1797143831716,
+    0,
+    1
+   ],
+   [
+    1797143892045,
+    0,
+    1
+   ],
+   [
+    1797143952014,
+    0,
+    1
+   ],
+   [
+    1797144011544,
+    0,
+    1
+   ],
+   [
+    1797144072195,
+    0,
+    1
+   ],
+   [
+    1797144132088,
     0,
     1
    ]
   ],
   "Pittsburgh|2026-12-13": [
    [
-    1797141431312,
-    84,
-    87
-   ],
-   [
-    1797141492048,
-    84,
-    87
-   ],
-   [
-    1797141551389,
-    84,
-    87
-   ],
-   [
-    1797141611796,
-    84,
-    87
-   ],
-   [
-    1797141672399,
-    84,
-    87
-   ],
-   [
-    1797141731839,
-    84,
-    87
-   ],
-   [
     1797141792098,
     84,
     87
@@ -90300,42 +90399,42 @@
    ],
    [
     1797143772112,
+    84,
+    87
+   ],
+   [
+    1797143831716,
+    84,
+    87
+   ],
+   [
+    1797143892045,
+    84,
+    87
+   ],
+   [
+    1797143952014,
+    84,
+    87
+   ],
+   [
+    1797144011544,
+    84,
+    87
+   ],
+   [
+    1797144072195,
+    84,
+    87
+   ],
+   [
+    1797144132088,
     84,
     87
    ]
   ],
   "Philadelphia|2026-12-13": [
    [
-    1797141431312,
-    0,
-    1
-   ],
-   [
-    1797141492048,
-    0,
-    1
-   ],
-   [
-    1797141551389,
-    0,
-    1
-   ],
-   [
-    1797141611796,
-    0,
-    1
-   ],
-   [
-    1797141672399,
-    0,
-    1
-   ],
-   [
-    1797141731839,
-    0,
-    1
-   ],
-   [
     1797141792098,
     0,
     1
@@ -90504,39 +90603,39 @@
     1797143772112,
     0,
     1
+   ],
+   [
+    1797143831716,
+    0,
+    1
+   ],
+   [
+    1797143892045,
+    0,
+    1
+   ],
+   [
+    1797143952014,
+    0,
+    1
+   ],
+   [
+    1797144011544,
+    0,
+    1
+   ],
+   [
+    1797144072195,
+    0,
+    1
+   ],
+   [
+    1797144132088,
+    0,
+    1
    ]
   ],
   "Orlando|2026-12-13": [
-   [
-    1797141431312,
-    92,
-    93
-   ],
-   [
-    1797141492048,
-    92,
-    93
-   ],
-   [
-    1797141551389,
-    92,
-    93
-   ],
-   [
-    1797141611796,
-    92,
-    93
-   ],
-   [
-    1797141672399,
-    92,
-    93
-   ],
-   [
-    1797141731839,
-    92,
-    93
-   ],
    [
     1797141792098,
     92,
@@ -90706,39 +90805,39 @@
     1797143772112,
     92,
     93
+   ],
+   [
+    1797143831716,
+    92,
+    93
+   ],
+   [
+    1797143892045,
+    92,
+    93
+   ],
+   [
+    1797143952014,
+    92,
+    93
+   ],
+   [
+    1797144011544,
+    92,
+    93
+   ],
+   [
+    1797144072195,
+    92,
+    93
+   ],
+   [
+    1797144132088,
+    92,
+    93
    ]
   ],
   "New York City|2026-12-13": [
-   [
-    1797141431312,
-    0,
-    1
-   ],
-   [
-    1797141492048,
-    0,
-    1
-   ],
-   [
-    1797141551389,
-    0,
-    1
-   ],
-   [
-    1797141611796,
-    0,
-    1
-   ],
-   [
-    1797141672399,
-    0,
-    1
-   ],
-   [
-    1797141731839,
-    0,
-    1
-   ],
    [
     1797141792098,
     0,
@@ -90906,42 +91005,42 @@
    ],
    [
     1797143772112,
+    0,
+    1
+   ],
+   [
+    1797143831716,
+    0,
+    1
+   ],
+   [
+    1797143892045,
+    0,
+    1
+   ],
+   [
+    1797143952014,
+    0,
+    1
+   ],
+   [
+    1797144011544,
+    0,
+    1
+   ],
+   [
+    1797144072195,
+    0,
+    1
+   ],
+   [
+    1797144132088,
     0,
     1
    ]
   ],
   "Miami|2026-12-13": [
    [
-    1797141431312,
-    63,
-    64
-   ],
-   [
-    1797141492048,
-    63,
-    64
-   ],
-   [
-    1797141551389,
-    63,
-    64
-   ],
-   [
-    1797141611796,
-    63,
-    64
-   ],
-   [
-    1797141672399,
-    63,
-    64
-   ],
-   [
-    1797141731839,
-    63,
-    64
-   ],
-   [
     1797141792098,
     63,
     64
@@ -91108,42 +91207,42 @@
    ],
    [
     1797143772112,
+    63,
+    64
+   ],
+   [
+    1797143831716,
+    63,
+    64
+   ],
+   [
+    1797143892045,
+    63,
+    64
+   ],
+   [
+    1797143952014,
+    63,
+    64
+   ],
+   [
+    1797144011544,
+    63,
+    64
+   ],
+   [
+    1797144072195,
+    63,
+    64
+   ],
+   [
+    1797144132088,
     63,
     64
    ]
   ],
   "Lexington|2026-12-13": [
    [
-    1797141431312,
-    99,
-    100
-   ],
-   [
-    1797141492048,
-    99,
-    100
-   ],
-   [
-    1797141551389,
-    99,
-    100
-   ],
-   [
-    1797141611796,
-    99,
-    100
-   ],
-   [
-    1797141672399,
-    99,
-    100
-   ],
-   [
-    1797141731839,
-    99,
-    100
-   ],
-   [
     1797141792098,
     99,
     100
@@ -91312,39 +91411,39 @@
     1797143772112,
     99,
     100
+   ],
+   [
+    1797143831716,
+    99,
+    100
+   ],
+   [
+    1797143892045,
+    99,
+    100
+   ],
+   [
+    1797143952014,
+    99,
+    100
+   ],
+   [
+    1797144011544,
+    99,
+    100
+   ],
+   [
+    1797144072195,
+    99,
+    100
+   ],
+   [
+    1797144132088,
+    99,
+    100
    ]
   ],
   "Indianapolis|2026-12-13": [
-   [
-    1797141431312,
-    90,
-    91
-   ],
-   [
-    1797141492048,
-    90,
-    91
-   ],
-   [
-    1797141551389,
-    90,
-    91
-   ],
-   [
-    1797141611796,
-    90,
-    91
-   ],
-   [
-    1797141672399,
-    90,
-    91
-   ],
-   [
-    1797141731839,
-    90,
-    91
-   ],
    [
     1797141792098,
     91,
@@ -91514,39 +91613,39 @@
     1797143772112,
     86,
     89
+   ],
+   [
+    1797143831716,
+    87,
+    89
+   ],
+   [
+    1797143892045,
+    88,
+    90
+   ],
+   [
+    1797143952014,
+    86,
+    87
+   ],
+   [
+    1797144011544,
+    87,
+    89
+   ],
+   [
+    1797144072195,
+    87,
+    89
+   ],
+   [
+    1797144132088,
+    87,
+    89
    ]
   ],
   "Newark|2026-12-13": [
-   [
-    1797141431312,
-    0,
-    1
-   ],
-   [
-    1797141492048,
-    0,
-    1
-   ],
-   [
-    1797141551389,
-    0,
-    1
-   ],
-   [
-    1797141611796,
-    0,
-    1
-   ],
-   [
-    1797141672399,
-    0,
-    1
-   ],
-   [
-    1797141731839,
-    0,
-    1
-   ],
    [
     1797141792098,
     0,
@@ -91716,39 +91815,39 @@
     1797143772112,
     0,
     1
+   ],
+   [
+    1797143831716,
+    0,
+    1
+   ],
+   [
+    1797143892045,
+    0,
+    1
+   ],
+   [
+    1797143952014,
+    0,
+    1
+   ],
+   [
+    1797144011544,
+    0,
+    1
+   ],
+   [
+    1797144072195,
+    0,
+    1
+   ],
+   [
+    1797144132088,
+    0,
+    1
    ]
   ],
   "Detroit|2026-12-13": [
-   [
-    1797141431312,
-    40,
-    43
-   ],
-   [
-    1797141492048,
-    41,
-    43
-   ],
-   [
-    1797141551389,
-    39,
-    42
-   ],
-   [
-    1797141611796,
-    40,
-    42
-   ],
-   [
-    1797141672399,
-    40,
-    44
-   ],
-   [
-    1797141731839,
-    37,
-    39
-   ],
    [
     1797141792098,
     38,
@@ -91918,39 +92017,39 @@
     1797143772112,
     22,
     27
-   ]
-  ],
-  "Washington DC|2026-12-13": [
-   [
-    1797141431312,
-    24,
-    25
    ],
    [
-    1797141492048,
-    24,
-    25
+    1797143831716,
+    22,
+    27
    ],
    [
-    1797141551389,
-    24,
-    25
-   ],
-   [
-    1797141611796,
-    24,
-    25
-   ],
-   [
-    1797141672399,
-    24,
+    1797143892045,
+    22,
     26
    ],
    [
-    1797141731839,
-    24,
-    25
+    1797143952014,
+    22,
+    26
    ],
+   [
+    1797144011544,
+    26,
+    30
+   ],
+   [
+    1797144072195,
+    31,
+    34
+   ],
+   [
+    1797144132088,
+    32,
+    34
+   ]
+  ],
+  "Washington DC|2026-12-13": [
    [
     1797141792098,
     24,
@@ -92120,39 +92219,39 @@
     1797143772112,
     25,
     26
+   ],
+   [
+    1797143831716,
+    25,
+    26
+   ],
+   [
+    1797143892045,
+    25,
+    26
+   ],
+   [
+    1797143952014,
+    25,
+    26
+   ],
+   [
+    1797144011544,
+    25,
+    26
+   ],
+   [
+    1797144072195,
+    25,
+    26
+   ],
+   [
+    1797144132088,
+    25,
+    26
    ]
   ],
   "Columbus, OH|2026-12-13": [
-   [
-    1797141431312,
-    98,
-    99
-   ],
-   [
-    1797141492048,
-    98,
-    99
-   ],
-   [
-    1797141551389,
-    98,
-    99
-   ],
-   [
-    1797141611796,
-    98,
-    99
-   ],
-   [
-    1797141672399,
-    98,
-    99
-   ],
-   [
-    1797141731839,
-    98,
-    99
-   ],
    [
     1797141792098,
     98,
@@ -92320,42 +92419,42 @@
    ],
    [
     1797143772112,
+    98,
+    99
+   ],
+   [
+    1797143831716,
+    98,
+    99
+   ],
+   [
+    1797143892045,
+    98,
+    99
+   ],
+   [
+    1797143952014,
+    98,
+    99
+   ],
+   [
+    1797144011544,
+    98,
+    99
+   ],
+   [
+    1797144072195,
+    98,
+    99
+   ],
+   [
+    1797144132088,
     98,
     99
    ]
   ],
   "Cleveland|2026-12-13": [
    [
-    1797141431312,
-    97,
-    99
-   ],
-   [
-    1797141492048,
-    97,
-    99
-   ],
-   [
-    1797141551389,
-    97,
-    99
-   ],
-   [
-    1797141611796,
-    97,
-    99
-   ],
-   [
-    1797141672399,
-    97,
-    99
-   ],
-   [
-    1797141731839,
-    97,
-    99
-   ],
-   [
     1797141792098,
     97,
     99
@@ -92522,42 +92621,42 @@
    ],
    [
     1797143772112,
+    99,
+    100
+   ],
+   [
+    1797143831716,
+    99,
+    100
+   ],
+   [
+    1797143892045,
+    99,
+    100
+   ],
+   [
+    1797143952014,
+    99,
+    100
+   ],
+   [
+    1797144011544,
+    99,
+    100
+   ],
+   [
+    1797144072195,
+    99,
+    100
+   ],
+   [
+    1797144132088,
     99,
     100
    ]
   ],
   "Boston|2026-12-13": [
    [
-    1797141431312,
-    0,
-    1
-   ],
-   [
-    1797141492048,
-    0,
-    1
-   ],
-   [
-    1797141551389,
-    0,
-    1
-   ],
-   [
-    1797141611796,
-    0,
-    1
-   ],
-   [
-    1797141672399,
-    0,
-    1
-   ],
-   [
-    1797141731839,
-    0,
-    1
-   ],
-   [
     1797141792098,
     0,
     1
@@ -92724,42 +92823,42 @@
    ],
    [
     1797143772112,
+    0,
+    1
+   ],
+   [
+    1797143831716,
+    0,
+    1
+   ],
+   [
+    1797143892045,
+    0,
+    1
+   ],
+   [
+    1797143952014,
+    0,
+    1
+   ],
+   [
+    1797144011544,
+    0,
+    1
+   ],
+   [
+    1797144072195,
+    0,
+    1
+   ],
+   [
+    1797144132088,
     0,
     1
    ]
   ],
   "Atlanta|2026-12-13": [
    [
-    1797141431312,
-    90,
-    92
-   ],
-   [
-    1797141492048,
-    90,
-    92
-   ],
-   [
-    1797141551389,
-    90,
-    92
-   ],
-   [
-    1797141611796,
-    90,
-    92
-   ],
-   [
-    1797141672399,
-    89,
-    91
-   ],
-   [
-    1797141731839,
-    89,
-    91
-   ],
-   [
     1797141792098,
     89,
     91
@@ -92928,24 +93027,39 @@
     1797143772112,
     91,
     93
+   ],
+   [
+    1797143831716,
+    91,
+    93
+   ],
+   [
+    1797143892045,
+    91,
+    93
+   ],
+   [
+    1797143952014,
+    91,
+    93
+   ],
+   [
+    1797144011544,
+    91,
+    93
+   ],
+   [
+    1797144072195,
+    91,
+    93
+   ],
+   [
+    1797144132088,
+    91,
+    93
    ]
   ],
   "St. Louis|2026-12-13": [
-   [
-    1797141611796,
-    15,
-    17
-   ],
-   [
-    1797141672399,
-    14,
-    16
-   ],
-   [
-    1797141731839,
-    13,
-    16
-   ],
    [
     1797141792098,
     13,
@@ -93115,24 +93229,39 @@
     1797143772112,
     8,
     9
+   ],
+   [
+    1797143831716,
+    8,
+    9
+   ],
+   [
+    1797143892045,
+    9,
+    11
+   ],
+   [
+    1797143952014,
+    9,
+    11
+   ],
+   [
+    1797144011544,
+    9,
+    11
+   ],
+   [
+    1797144072195,
+    9,
+    11
+   ],
+   [
+    1797144132088,
+    9,
+    11
    ]
   ],
   "Springfield, MO|2026-12-13": [
-   [
-    1797141611796,
-    91,
-    93
-   ],
-   [
-    1797141672399,
-    91,
-    93
-   ],
-   [
-    1797141731839,
-    91,
-    93
-   ],
    [
     1797141792098,
     91,
@@ -93300,27 +93429,42 @@
    ],
    [
     1797143772112,
+    91,
+    92
+   ],
+   [
+    1797143831716,
+    91,
+    92
+   ],
+   [
+    1797143892045,
+    91,
+    92
+   ],
+   [
+    1797143952014,
+    91,
+    92
+   ],
+   [
+    1797144011544,
+    91,
+    92
+   ],
+   [
+    1797144072195,
+    91,
+    92
+   ],
+   [
+    1797144132088,
     91,
     92
    ]
   ],
   "San Antonio|2026-12-13": [
    [
-    1797141611796,
-    33,
-    35
-   ],
-   [
-    1797141672399,
-    31,
-    35
-   ],
-   [
-    1797141731839,
-    32,
-    34
-   ],
-   [
     1797141792098,
     32,
     34
@@ -93487,27 +93631,42 @@
    ],
    [
     1797143772112,
+    33,
+    34
+   ],
+   [
+    1797143831716,
+    33,
+    34
+   ],
+   [
+    1797143892045,
+    33,
+    34
+   ],
+   [
+    1797143952014,
+    33,
+    34
+   ],
+   [
+    1797144011544,
+    33,
+    34
+   ],
+   [
+    1797144072195,
+    33,
+    34
+   ],
+   [
+    1797144132088,
     33,
     34
    ]
   ],
   "Oklahoma City|2026-12-13": [
    [
-    1797141611796,
-    62,
-    65
-   ],
-   [
-    1797141672399,
-    63,
-    64
-   ],
-   [
-    1797141731839,
-    63,
-    64
-   ],
-   [
     1797141792098,
     64,
     67
@@ -93676,24 +93835,39 @@
     1797143772112,
     63,
     64
+   ],
+   [
+    1797143831716,
+    63,
+    64
+   ],
+   [
+    1797143892045,
+    63,
+    64
+   ],
+   [
+    1797143952014,
+    63,
+    64
+   ],
+   [
+    1797144011544,
+    63,
+    64
+   ],
+   [
+    1797144072195,
+    63,
+    64
+   ],
+   [
+    1797144132088,
+    62,
+    63
    ]
   ],
   "New Orleans|2026-12-13": [
-   [
-    1797141611796,
-    99,
-    100
-   ],
-   [
-    1797141672399,
-    99,
-    100
-   ],
-   [
-    1797141731839,
-    99,
-    100
-   ],
    [
     1797141792098,
     99,
@@ -93861,27 +94035,42 @@
    ],
    [
     1797143772112,
+    99,
+    100
+   ],
+   [
+    1797143831716,
+    99,
+    100
+   ],
+   [
+    1797143892045,
+    99,
+    100
+   ],
+   [
+    1797143952014,
+    99,
+    100
+   ],
+   [
+    1797144011544,
+    99,
+    100
+   ],
+   [
+    1797144072195,
+    99,
+    100
+   ],
+   [
+    1797144132088,
     99,
     100
    ]
   ],
   "Milwaukee|2026-12-13": [
    [
-    1797141611796,
-    0,
-    1
-   ],
-   [
-    1797141672399,
-    0,
-    1
-   ],
-   [
-    1797141731839,
-    0,
-    1
-   ],
-   [
     1797141792098,
     0,
     1
@@ -94048,27 +94237,42 @@
    ],
    [
     1797143772112,
+    0,
+    1
+   ],
+   [
+    1797143831716,
+    0,
+    1
+   ],
+   [
+    1797143892045,
+    0,
+    1
+   ],
+   [
+    1797143952014,
+    0,
+    1
+   ],
+   [
+    1797144011544,
+    0,
+    1
+   ],
+   [
+    1797144072195,
+    0,
+    1
+   ],
+   [
+    1797144132088,
     0,
     1
    ]
   ],
   "Minneapolis|2026-12-13": [
    [
-    1797141611796,
-    0,
-    1
-   ],
-   [
-    1797141672399,
-    0,
-    1
-   ],
-   [
-    1797141731839,
-    0,
-    1
-   ],
-   [
     1797141792098,
     0,
     1
@@ -94235,27 +94439,42 @@
    ],
    [
     1797143772112,
+    1,
+    2
+   ],
+   [
+    1797143831716,
+    1,
+    2
+   ],
+   [
+    1797143892045,
+    1,
+    2
+   ],
+   [
+    1797143952014,
+    1,
+    2
+   ],
+   [
+    1797144011544,
+    1,
+    2
+   ],
+   [
+    1797144072195,
+    1,
+    2
+   ],
+   [
+    1797144132088,
     1,
     2
    ]
   ],
   "Houston|2026-12-13": [
    [
-    1797141611796,
-    99,
-    100
-   ],
-   [
-    1797141672399,
-    99,
-    100
-   ],
-   [
-    1797141731839,
-    99,
-    100
-   ],
-   [
     1797141792098,
     99,
     100
@@ -94422,27 +94641,42 @@
    ],
    [
     1797143772112,
+    99,
+    100
+   ],
+   [
+    1797143831716,
+    99,
+    100
+   ],
+   [
+    1797143892045,
+    99,
+    100
+   ],
+   [
+    1797143952014,
+    99,
+    100
+   ],
+   [
+    1797144011544,
+    99,
+    100
+   ],
+   [
+    1797144072195,
+    99,
+    100
+   ],
+   [
+    1797144132088,
     99,
     100
    ]
   ],
   "Dallas|2026-12-13": [
    [
-    1797141611796,
-    92,
-    96
-   ],
-   [
-    1797141672399,
-    92,
-    95
-   ],
-   [
-    1797141731839,
-    92,
-    95
-   ],
-   [
     1797141792098,
     92,
     95
@@ -94609,27 +94843,42 @@
    ],
    [
     1797143772112,
+    92,
+    94
+   ],
+   [
+    1797143831716,
+    92,
+    94
+   ],
+   [
+    1797143892045,
+    92,
+    94
+   ],
+   [
+    1797143952014,
+    92,
+    94
+   ],
+   [
+    1797144011544,
+    92,
+    94
+   ],
+   [
+    1797144072195,
+    92,
+    94
+   ],
+   [
+    1797144132088,
     92,
     94
    ]
   ],
   "College Station|2026-12-13": [
    [
-    1797141611796,
-    92,
-    93
-   ],
-   [
-    1797141672399,
-    91,
-    94
-   ],
-   [
-    1797141731839,
-    92,
-    94
-   ],
-   [
     1797141792098,
     92,
     94
@@ -94796,27 +95045,42 @@
    ],
    [
     1797143772112,
+    93,
+    95
+   ],
+   [
+    1797143831716,
+    93,
+    95
+   ],
+   [
+    1797143892045,
+    93,
+    95
+   ],
+   [
+    1797143952014,
+    93,
+    95
+   ],
+   [
+    1797144011544,
+    93,
+    95
+   ],
+   [
+    1797144072195,
+    93,
+    95
+   ],
+   [
+    1797144132088,
     93,
     95
    ]
   ],
   "Chicago|2026-12-13": [
    [
-    1797141611796,
-    0,
-    1
-   ],
-   [
-    1797141672399,
-    0,
-    1
-   ],
-   [
-    1797141731839,
-    0,
-    1
-   ],
-   [
     1797141792098,
     0,
     1
@@ -94983,27 +95247,42 @@
    ],
    [
     1797143772112,
+    0,
+    1
+   ],
+   [
+    1797143831716,
+    0,
+    1
+   ],
+   [
+    1797143892045,
+    0,
+    1
+   ],
+   [
+    1797143952014,
+    0,
+    1
+   ],
+   [
+    1797144011544,
+    0,
+    1
+   ],
+   [
+    1797144072195,
+    0,
+    1
+   ],
+   [
+    1797144132088,
     0,
     1
    ]
   ],
   "Austin|2026-12-13": [
    [
-    1797141611796,
-    62,
-    65
-   ],
-   [
-    1797141672399,
-    63,
-    66
-   ],
-   [
-    1797141731839,
-    63,
-    66
-   ],
-   [
     1797141792098,
     63,
     65
@@ -95172,6 +95451,36 @@
     1797143772112,
     68,
     70
+   ],
+   [
+    1797143831716,
+    68,
+    70
+   ],
+   [
+    1797143892045,
+    67,
+    69
+   ],
+   [
+    1797143952014,
+    67,
+    69
+   ],
+   [
+    1797144011544,
+    67,
+    69
+   ],
+   [
+    1797144072195,
+    67,
+    69
+   ],
+   [
+    1797144132088,
+    67,
+    69
    ]
   ]
  },
