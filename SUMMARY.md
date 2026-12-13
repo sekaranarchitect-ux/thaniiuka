@@ -1,25 +1,25 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 13, 11:03 AM CT. Runs so far: 8147.
+Paper trading only: no real orders. Updated Dec 13, 11:09 AM CT. Runs so far: 8153.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
-| A_careful | 51 | 45 | 21 | 47% | $-86.85 | -20.6% | 6 ($46.30) | $-13.87 |
-| A_careful_exit | 51 | 50 | 25 | 50% | $-25.74 | -5.6% | 1 ($10.22) | $-3.92 |
-| B_loose | 92 | 75 | 37 | 49% | $-191.36 | -27.0% | 17 ($152.57) | $30.40 |
+| A_careful | 51 | 45 | 21 | 47% | $-86.85 | -20.6% | 6 ($46.30) | $-15.93 |
+| A_careful_exit | 51 | 50 | 25 | 50% | $-25.74 | -5.6% | 1 ($10.22) | $-5.54 |
+| B_loose | 92 | 75 | 37 | 49% | $-191.36 | -27.0% | 17 ($152.57) | $31.40 |
 | B_loose_exit | 81 | 77 | 27 | 35% | $-146.84 | -20.4% | 4 ($30.09) | $2.16 |
 | C_snipe | 12 | 5 | 4 | 80% | $-6.64 | -13.4% | 0 ($0.00) | $0.00 |
-| D_all | 141 | 109 | 64 | 59% | $-21.37 | -23.2% | 32 ($28.26) | $-0.76 |
+| D_all | 141 | 109 | 64 | 59% | $-21.37 | -23.2% | 32 ($28.26) | $-0.48 |
 | E_rainstart | 15 | 15 | 2 | 13% | $-75.24 | -52.9% | 0 ($0.00) | $0.00 |
 | F_radar_dry | 2 | 2 | 2 | 100% | $5.31 | 27.0% | 0 ($0.00) | $0.00 |
-| G_agree_eve | 18 | 12 | 5 | 42% | $-37.26 | -36.1% | 6 ($49.68) | $-1.65 |
+| G_agree_eve | 18 | 12 | 5 | 42% | $-37.26 | -36.1% | 6 ($49.68) | $0.28 |
 | G_agree_eve_exit | 18 | 17 | 6 | 35% | $-9.78 | -6.8% | 1 ($10.15) | $-3.01 |
-| H_radar_incoming | 10 | 7 | 2 | 29% | $-9.17 | -12.5% | 3 ($21.65) | $-8.76 |
-| I_fade_yes | 37 | 26 | 14 | 54% | $-16.73 | -7.1% | 11 ($98.52) | $-14.91 |
-| K_momentum | 22 | 21 | 8 | 38% | $-26.07 | -12.9% | 1 ($10.31) | $-1.21 |
+| H_radar_incoming | 10 | 7 | 2 | 29% | $-9.17 | -12.5% | 3 ($21.65) | $-11.54 |
+| I_fade_yes | 37 | 26 | 14 | 54% | $-16.73 | -7.1% | 11 ($98.52) | $-14.88 |
+| K_momentum | 22 | 22 | 8 | 36% | $-31.23 | -14.7% | 0 ($0.00) | $0.00 |
 | K_momentum_2m | 15 | 15 | 7 | 47% | $-13.17 | -9.9% | 0 ($0.00) | $0.00 |
-| K_radar_swing | 30 | 29 | 4 | 14% | $-60.97 | -25.4% | 1 ($10.19) | $-1.39 |
-| K_radar_swing_2m | 28 | 27 | 5 | 19% | $-59.53 | -24.4% | 1 ($10.19) | $-1.39 |
+| K_radar_swing | 30 | 29 | 4 | 14% | $-60.97 | -25.4% | 1 ($10.19) | $-0.43 |
+| K_radar_swing_2m | 28 | 27 | 5 | 19% | $-59.53 | -24.4% | 1 ($10.19) | $-0.43 |
 | L_fade_high | 2 | 2 | 0 | 0% | $-10.46 | -100.0% | 0 ($0.00) | $0.00 |
 | M_open | 4 | 3 | 0 | 0% | $-8.92 | -40.3% | 1 ($10.15) | $-3.01 |
 | N_consensus | 9 | 6 | 6 | 100% | $12.11 | 23.1% | 3 ($28.98) | $-2.37 |
@@ -116,12 +116,12 @@ Paper trading only: no real orders. Updated Dec 13, 11:03 AM CT. Runs so far: 81
 | D_all | Atlanta | 2026-12-13 | NO | 10¢ | 10 | 9 AM research bet: v2 88% vs market 92% |
 | K_radar_swing | Miami | 2026-12-13 | YES | 62¢ | 16 | rain band 13 km away, closing steadily at 72 km/h (about 11 min), up to 41 dBZ; YES 62¢ before the market prices it in |
 | K_radar_swing_2m | Miami | 2026-12-13 | YES | 62¢ | 16 | rain band 13 km away, closing steadily at 58 km/h (about 13 min), up to 41 dBZ; YES 62¢ before the market prices it in |
-| K_momentum | Austin | 2026-12-13 | YES | 38¢ | 26 | YES up 10.0¢ in 13 min with rain 35 km away; following the move at 38¢ |
 
 ## Last settled trades
 
 | Book | City | Day | Side | Price | Official report | Result | Profit |
 |---|---|---|---|---|---|---|---|
+| K_momentum | Austin | 2026-12-13 | YES | 38¢ | sold early at 21¢ | sold | $-5.16 |
 | G_agree_eve_exit | Dallas | 2026-12-13 | NO | 9¢ | sold early at 6¢ | sold | $-0.05 |
 | A_careful_exit | Dallas | 2026-12-13 | NO | 9¢ | sold early at 6¢ | sold | $-0.05 |
 | B_loose_exit | St. Louis | 2026-12-13 | NO | 86¢ | sold early at 98¢ | sold | $1.20 |
@@ -146,7 +146,6 @@ Paper trading only: no real orders. Updated Dec 13, 11:03 AM CT. Runs so far: 81
 | G_agree_eve | College Station | 2026-12-12 | YES | 21¢ | T in | lost | $-10.42 |
 | E_rainstart | Houston | 2026-12-12 | NO | 8.8¢ | 0.54 in | lost | $-10.54 |
 | N_consensus | Houston | 2026-12-12 | YES | 85¢ | 0.54 in | won | $1.55 |
-| D_all | Houston | 2026-12-12 | YES | 89¢ | 0.54 in | won | $0.10 |
 
 ## Scoreboard: our model vs NWS vs the market
 
@@ -194,8 +193,8 @@ Minutes between an airport reading and the bot receiving it (median across stati
 
 | Feed | Runs | Typical delay | Slow runs (90th percentile) |
 |---|---|---|---|
-| MADIS 5-minute | 5907 | 15 min | 18 min |
-| Synoptic (1-minute) | 5907 | 8 min | 12 min |
+| MADIS 5-minute | 5913 | 15 min | 18 min |
+| Synoptic (1-minute) | 5913 | 8 min | 12 min |
 
 ## Speed race: first 0.01 in vs Kalshi
 
@@ -223,15 +222,15 @@ For city-days where the bot was watching before Kalshi's YES bid reached 90¢. N
 
 When our model and the opening price differed by 10+ points (27 city-days): our model right 25, opening price right 19.
 
-## Data sources (last run, Dec 13, 11:03 AM CT)
+## Data sources (last run, Dec 13, 11:09 AM CT)
 
 - Kalshi: 79 city-day markets from 321 listed
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 23 min ago
-- Synoptic: 5-minute (no 1-minute access): 53 stations, 104 readings this run; precip fields: metar weather_summary_set_1d weather_cond_code weather_condition_set_1d precip_accum_one_hour
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 19 min ago
+- Synoptic: 5-minute (no 1-minute access): 53 stations, 44 readings this run; precip fields: metar weather_summary_set_1d weather_cond_code weather_condition_set_1d precip_accum_one_hour
 - Synoptic weather phrases (last hour): clear / thin scattered / broken / overcast / fog,mist / scattered / light snow,mist / light rain / light rain,mist / rain,mist / mist
-- Radar: cached: image 5 min old
-- MRMS rain rate: cached: grid 4 min old
+- Radar: ok: 51 airports, image 1 min old
+- MRMS rain rate: ok: 51 airports, grid 4 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
 - Order books: 26/26
 
