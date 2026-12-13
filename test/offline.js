@@ -89,7 +89,7 @@ globalThis.fetch = async (url, opts = {}) => {
 fs.writeFileSync(path.join(tmp, "data", "state.json"), JSON.stringify({ runs: 3, cache: { grid: {} }, trades: [
   { id: "A_careful-KAUS-x", book: "A_careful", status: "open", opened_utc: new Date(NOW - 20 * H).toISOString(), city: "Austin", station: "KAUS", market_date: dk(-1), side: "YES", priceC: 40, contracts: 25, cost: 10, fee: 0.42 }] }));
 
-const cwd = process.cwd(); process.chdir(tmp); fs.copyFileSync(path.join(cwd, "config.json"), path.join(tmp, "config.json"));
+const cwd = process.cwd(); process.chdir(tmp); { const c0 = JSON.parse(fs.readFileSync(path.join(cwd, "config.json"), "utf8")); delete c0.alert_cities; delete c0.status_request; delete c0.test_alert; fs.writeFileSync(path.join(tmp, "config.json"), JSON.stringify(c0)); }
 const setMsgs = v => { const c = JSON.parse(fs.readFileSync(path.join(tmp, "config.json"), "utf8")); c.phone_messages = v; fs.writeFileSync(path.join(tmp, "config.json"), JSON.stringify(c)); };
 setMsgs("all");                                  // the trade-message checks below need every message type
 const { run } = await import("../src/bot.js");
@@ -121,6 +121,11 @@ assert.ok(!sent.some(s => /Rain observed|Radar:|0\.01 in measured/.test(s.title)
 globalThis.WX_NOW = { KOKC: "-RA BR", KSEA: "-RA BR" };   // rain now reported at Oklahoma City (already 0.03 in today) and Seattle (nothing yet)
 const before = trades.length; await run({ now: new Date(NOW.getTime() + 600e3), configPath: path.join(tmp, "config.json") });
 const sea = sent.filter(s => /Rain observed at airport: Seattle/.test(s.title));
+{ const c1 = JSON.parse(fs.readFileSync(path.join(tmp, "config.json"), "utf8")); c1.alert_cities = { date: dk(0), cities: ["Dallas"] }; fs.writeFileSync(path.join(tmp, "config.json"), JSON.stringify(c1));
+  globalThis.WX_NOW = { KSEA: "-RA BR", KMIA: "-RA" }; const n0 = sent.length;
+  await run({ now: new Date(NOW.getTime() + 660e3), configPath: path.join(tmp, "config.json") });
+  assert.ok(!sent.slice(n0).some(s => /Miami|Seattle/.test(s.title || "") && /Rain observed|Radar:/.test(s.title)), "watch list: no rain alerts for cities not on it");
+  delete c1.alert_cities; fs.writeFileSync(path.join(tmp, "config.json"), JSON.stringify(c1)); globalThis.WX_NOW = { KOKC: "-RA BR", KSEA: "-RA BR" }; }
 assert.equal(sea.length, 1, "rain-start alert sent once"); assert.match(sea[0].body, /light rain reported at KSEA/); assert.match(sea[0].body, /Kalshi YES \d+¢/);
 assert.ok(!sent.some(s => /Oklahoma City/.test(s.title || "") && /Rain observed|Radar:|Rain ended/.test(s.title)), "no more alerts for a city once 0.01 in is measured");
 const tr2 = JSON.parse(fs.readFileSync(path.join(tmp, "data", "state.json"), "utf8")).trades;
