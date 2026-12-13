@@ -1,21 +1,21 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 12, 10:25 PM CT. Runs so far: 7390.
+Paper trading only: no real orders. Updated Dec 12, 10:30 PM CT. Runs so far: 7395.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
-| A_careful | 48 | 38 | 16 | 42% | $-85.39 | -24.3% | 10 ($89.37) | $-5.80 |
-| A_careful_exit | 48 | 46 | 24 | 52% | $-25.40 | -5.9% | 2 ($9.87) | $-0.72 |
-| B_loose | 80 | 65 | 32 | 49% | $-176.57 | -28.1% | 15 ($130.42) | $-27.26 |
+| A_careful | 48 | 38 | 16 | 42% | $-85.39 | -24.3% | 10 ($89.37) | $-6.58 |
+| A_careful_exit | 48 | 46 | 24 | 52% | $-25.40 | -5.9% | 2 ($9.87) | $-0.73 |
+| B_loose | 80 | 65 | 32 | 49% | $-176.57 | -28.1% | 15 ($130.42) | $-27.78 |
 | B_loose_exit | 69 | 68 | 26 | 38% | $-125.26 | -19.6% | 1 ($9.55) | $-0.97 |
 | C_snipe | 12 | 5 | 4 | 80% | $-6.64 | -13.4% | 0 ($0.00) | $0.00 |
-| D_all | 126 | 87 | 54 | 62% | $-12.53 | -17.1% | 39 ($34.12) | $-12.80 |
-| E_rainstart | 14 | 7 | 1 | 14% | $-30.92 | -47.6% | 7 ($66.96) | $-34.29 |
-| F_radar_dry | 2 | 0 | 0 | — | $0.00 | — | 2 ($19.69) | $3.02 |
-| G_agree_eve | 16 | 8 | 3 | 38% | $-19.69 | -27.5% | 8 ($61.75) | $-20.94 |
-| G_agree_eve_exit | 16 | 14 | 4 | 29% | $-10.88 | -8.8% | 2 ($9.97) | $-0.12 |
+| D_all | 126 | 87 | 54 | 62% | $-12.53 | -17.1% | 39 ($34.12) | $-12.82 |
+| E_rainstart | 15 | 7 | 1 | 14% | $-30.92 | -47.6% | 8 ($77.32) | $-36.49 |
+| F_radar_dry | 2 | 0 | 0 | — | $0.00 | — | 2 ($19.69) | $2.18 |
+| G_agree_eve | 16 | 8 | 3 | 38% | $-19.69 | -27.5% | 8 ($61.75) | $-20.77 |
+| G_agree_eve_exit | 16 | 14 | 4 | 29% | $-10.88 | -8.8% | 2 ($9.97) | $-0.13 |
 | H_radar_incoming | 7 | 6 | 1 | 17% | $-21.88 | -34.8% | 1 ($10.29) | $12.48 |
-| I_fade_yes | 34 | 16 | 11 | 69% | $32.71 | 22.5% | 18 ($162.39) | $-73.30 |
+| I_fade_yes | 34 | 16 | 11 | 69% | $32.71 | 22.5% | 18 ($162.39) | $-73.99 |
 | K_momentum | 19 | 19 | 7 | 37% | $-24.51 | -13.5% | 0 ($0.00) | $0.00 |
 | K_momentum_2m | 14 | 14 | 6 | 43% | $-15.41 | -12.5% | 0 ($0.00) | $0.00 |
 | K_radar_swing | 22 | 22 | 3 | 14% | $-49.92 | -28.9% | 0 ($0.00) | $0.00 |
@@ -23,7 +23,7 @@ Paper trading only: no real orders. Updated Dec 12, 10:25 PM CT. Runs so far: 73
 | L_fade_high | 2 | 1 | 0 | 0% | $-5.35 | -100.0% | 1 ($5.11) | $-5.11 |
 | M_open | 3 | 3 | 0 | 0% | $-8.92 | -40.3% | 0 ($0.00) | $0.00 |
 | N_consensus | 7 | 1 | 1 | 100% | $1.03 | 10.3% | 6 ($51.95) | $11.11 |
-| O_fade_dry | 7 | 3 | 3 | 100% | $4.13 | 41.8% | 4 ($13.87) | $-7.31 |
+| O_fade_dry | 7 | 3 | 3 | 100% | $4.13 | 41.8% | 4 ($13.87) | $-7.87 |
 
 ## Open positions
 
@@ -145,6 +145,7 @@ Paper trading only: no real orders. Updated Dec 12, 10:25 PM CT. Runs so far: 73
 | L_fade_high | Indianapolis | 2026-12-12 | NO | 22¢ | 22 | YES 79¢ with nothing measured, radar no rain over the airport, our model 24%, NBM 22%: NO at 22¢ pays if it ends as a trace |
 | E_rainstart | Chicago | 2026-12-12 | NO | 5¢ | 200 | forecasts 72%, history 62% -> 67%; light rain falling now (special report, 4 min ago, radar 39.5 dBZ); in past seasons 62% of such days reached 0.01 in (2-4|light|rain, 1 days at this airport); fair 33¢ vs ask 5¢ |
 | E_rainstart | Seattle | 2026-12-12 | NO | 12.8¢ | 77.03 | forecasts 80%, history 53% -> 67%; light rain falling now (hourly report, 7 min ago, radar 21.5 dBZ); in past seasons 53% of such days reached 0.01 in (2-4|light|rain, 8 days at this airport); fair 33¢ vs ask 12¢ |
+| E_rainstart | Lexington | 2026-12-12 | YES | 29¢ | 34 | forecasts 45%, history 29% -> 37%; light rain falling now (MADIS 5-min, 16 min ago, radar 22.5 dBZ); in past seasons 29% of such days reached 0.01 in (0-1|light|rain, 5 days at this airport); fair 37¢ vs ask 27¢ |
 
 ## Last settled trades
 
@@ -222,8 +223,8 @@ Minutes between an airport reading and the bot receiving it (median across stati
 
 | Feed | Runs | Typical delay | Slow runs (90th percentile) |
 |---|---|---|---|
-| MADIS 5-minute | 5150 | 15 min | 18 min |
-| Synoptic (1-minute) | 5150 | 4 min | 12 min |
+| MADIS 5-minute | 5155 | 15 min | 18 min |
+| Synoptic (1-minute) | 5155 | 4 min | 12 min |
 
 ## Speed race: first 0.01 in vs Kalshi
 
@@ -232,7 +233,7 @@ For city-days where the bot was watching before Kalshi's YES bid reached 90¢. N
 | Source | City-days | Median minutes vs market | Saw it first |
 |---|---|---|---|
 | Rain-start report (any feed) | 16 | 9 | 7 of 16 |
-| Radar 30+ dBZ over the airport | 14 | 59 | 6 of 14 |
+| Radar 30+ dBZ over the airport | 15 | 53 | 6 of 15 |
 | Hourly reports (0.01 in) | 19 | 82 | 0 of 19 |
 | MADIS 5-minute (0.01 in) | 19 | 82 | 0 of 19 |
 | Synoptic 5-minute (0.01 in) | 14 | 106 | 0 of 14 |
@@ -242,15 +243,15 @@ For city-days where the bot was watching before Kalshi's YES bid reached 90¢. N
 
 No settled city-days yet (tracking started Dec 10; Dec 12 markets are the first full set).
 
-## Data sources (last run, Dec 12, 10:25 PM CT)
+## Data sources (last run, Dec 12, 10:30 PM CT)
 
 - Kalshi: 79 city-day markets from 322 listed
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 15 min ago
-- Synoptic: 5-minute (no 1-minute access): 53 stations, 68 readings this run; precip fields: metar weather_summary_set_1d weather_cond_code weather_condition_set_1d precip_accum_one_hour
-- Synoptic weather phrases (last hour): clear / broken / scattered / overcast / light rain / haze / thin scattered / mist / light rain/thunderstorm,mist / light rain,mist / light rain/thunderstorm / rain / heavy rain / rain,mist
-- Radar: cached: image 7 min old
-- MRMS rain rate: ok: 51 airports, grid 3 min old
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 15 min ago
+- Synoptic: 5-minute (no 1-minute access): 53 stations, 28 readings this run; precip fields: metar weather_summary_set_1d weather_cond_code weather_condition_set_1d precip_accum_one_hour
+- Synoptic weather phrases (last hour): clear / broken / scattered / overcast / light rain / haze / thin scattered / mist / light rain,mist / light rain/thunderstorm,mist / light rain/thunderstorm / rain / heavy rain / rain,mist
+- Radar: ok: 51 airports, image 2 min old
+- MRMS rain rate: cached: grid 7 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
 - Order books: 32/32
 
