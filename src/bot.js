@@ -113,7 +113,10 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
       if (!r.firstSeen) r.firstSeen = at;
 
       // Phone alerts (the only messages now): rain started at the airport, then 0.01 in measured. Once each per city per market day.
-      const topicNow = process.env.NTFY_TOPIC, al = state.alerts ||= {};
+      // Dec 12: optional watch list. config "alert_cities": {"date": "YYYY-MM-DD", "cities": [...]}: while that date is today or ahead
+      // (Central time), rain alerts go only to those cities for that market day. After the date passes, all cities alert again.
+      const wl = cfg.alert_cities, wlOn = wl && wl.date && dateKeyOf(now, "America/Chicago") <= wl.date;
+      const topicNow = wlOn && !((wl.cities || []).includes(c.city) && m.date === wl.date) ? null : process.env.NTFY_TOPIC, al = state.alerts ||= {};
       const started = obs.rain && obs.rain.rainNow, hit = meas && meas.total >= 0.01;
       const onRadar = obs.radar && obs.radar.ageMin <= 15 && obs.radar.dbzAt >= 30;
       // Rain-observed and radar alerts re-arm after a "rain ended" alert (Dec 11 Austin: rain at 3 PM ended, came back at 6 PM, no alert),
