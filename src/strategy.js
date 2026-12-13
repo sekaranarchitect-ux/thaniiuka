@@ -137,8 +137,10 @@ function fade(book, m, f, meas) {
   if (mid < (book.min_mid ?? 25) || mid > (book.max_mid ?? 75)) return null;
   if (f.v2 > mid - (book.min_gap ?? 5)) return null;
   if (m.noAsk > (book.max_ask ?? 75) || m.noAsk < (book.min_ask ?? 20)) return null;
+  // Dec 13 backtest: only fade when NBM expects no measurable rain (amount under 0.01 in) for the rest of the day
+  if (book.max_nbm_amt != null && !(f.nbmAmt != null && f.nbmAmt < book.max_nbm_amt)) return null;
   return { side: "NO", priceC: m.noAsk, fair: 100 - f.v2, edge: 100 - f.v2 - m.noAsk, limit: m.noAsk,
-    why: `YES ${mid}¢ in the 25-75 band with nothing measured, our model ${f.v2}% (NWS ${f.nws ?? "?"}%, NBM ${f.nbm ?? "?"}%): the market has overpaid for YES in this band` };
+    why: `YES ${mid}¢ in the 25-75 band with nothing measured, our model ${f.v2}% (NWS ${f.nws ?? "?"}%, NBM ${f.nbm ?? "?"}%${book.max_nbm_amt != null ? `, NBM amount ${(f.nbmAmt ?? 0).toFixed(3)} in` : ""}): the market has overpaid for YES in this band` };
 }
 
 // ---- Consensus (Dec 11): every forecast agrees, with amounts to match. Dry consensus came true 98% (41 city-days),
@@ -232,6 +234,10 @@ export function exitCheck(book, t, m, f, meas, isToday, obs = {}) {
   const ex = book.exit; if (!ex || !m) return null;
   const bid = t.side === "YES" ? m.yesBid : m.noBid;
   if (bid == null || bid <= 0) return null;
+  if (ex.kind === "take_profit") {                 // Dec 13: sell once the bid is take_profit_c above what we paid; otherwise hold to the result
+    if (bid >= t.priceC + (ex.take_profit_c ?? 12)) return { bidC: bid, why: `take profit: bid ${bid}¢ vs bought ${t.priceC}¢` };
+    return null;
+  }
   if (ex.kind === "swing") {                       // trade the price move: take profit, cut losses, or get out when the rain goes away
     if (isToday && meas && meas.total >= 0.01) return null;                       // measured: YES will settle at 100, hold
     if (bid >= t.priceC + (ex.take_profit_c ?? 10)) return { bidC: bid, why: `take profit: bid ${bid}¢ vs bought ${t.priceC}¢` };

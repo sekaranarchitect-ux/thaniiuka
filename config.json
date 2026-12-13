@@ -278,6 +278,34 @@
       "max_dbz": 35,
       "min_ask": 10,
       "max_ask": 75
+    },
+    "P_fade_nbm_tp": {
+      "_what": "Dec 13 backtest winner: fade the hype (NO when YES 25-75c, nothing measured, our model 5+ points under the market) but only when NBM expects under 0.01 in for the rest of the day, and sell as soon as the NO bid is 12c above what we paid (otherwise hold to the result). Backtest Dec 9-12, $10 bets: +$26.44 (Dec 9-11 +$26.88, Dec 12 -$0.44, worst day -$4.73) vs the current fade book -$38.61.",
+      "enabled": true,
+      "type": "fade",
+      "min_edge": 0,
+      "min_mid": 25,
+      "max_mid": 75,
+      "min_gap": 5,
+      "min_ask": 20,
+      "max_ask": 75,
+      "max_nbm_amt": 0.01,
+      "exit": {
+        "kind": "take_profit",
+        "take_profit_c": 12
+      }
+    },
+    "P_fade_nbm_hold": {
+      "_what": "Same entry as P_fade_nbm_tp, held to the official result (backtest +$40.28, but Dec 12 -$23.91). Kept to compare holding vs taking profit.",
+      "enabled": true,
+      "type": "fade",
+      "min_edge": 0,
+      "min_mid": 25,
+      "max_mid": 75,
+      "min_gap": 5,
+      "min_ask": 20,
+      "max_ask": 75,
+      "max_nbm_amt": 0.01
     }
   },
   "test_alert": "dec10-4",

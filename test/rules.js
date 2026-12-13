@@ -144,3 +144,17 @@ console.log("RULE CHECKS PASSED");
   assert.equal(maybeNo({ yesBid: 55, yesAsk: 57, noAsk: 45 }, { v2: 50, nbm: 50, hoursLeft: 2.5 }, { radar: rd({ nearestKm: 35 }) }), null, "late but rain 35 km away -> no alert");
   console.log("POSSIBLE-NO CHECKS PASSED");
 }
+
+// Dec 13: P_fade_nbm books (NBM-amount guard + take-profit exit)
+{
+  const { decide, exitCheck } = await import("../src/strategy.js");
+  const book = { type: "fade", min_mid: 25, max_mid: 75, min_gap: 5, min_ask: 20, max_ask: 75, max_nbm_amt: 0.01, exit: { kind: "take_profit", take_profit_c: 12 } };
+  const m = { yesBid: 60, yesAsk: 62, noAsk: 40, noBid: 38 }, f = { v2: 30, nws: 45, nbm: 22, nbmAmt: 0, hrrrAmt: 0.02, ens: 50, hoursLeft: 8 };
+  assert.equal(decide(book, m, f, null, true)?.side, "NO", "NBM dry -> fade");
+  assert.equal(decide(book, m, { ...f, nbmAmt: 0.04 }, null, true), null, "NBM 0.04 in -> no fade");
+  assert.equal(decide(book, m, { ...f, nbmAmt: null }, null, true), null, "NBM amount missing -> no fade");
+  const t = { side: "NO", priceC: 40 };
+  assert.equal(exitCheck(book, t, { ...m, noBid: 51 }, f, null, true), null, "NO bid 51 vs 40 -> hold");
+  assert.match(exitCheck(book, t, { ...m, noBid: 52 }, f, null, true)?.why || "", /take profit/, "NO bid 52 vs 40 -> sell");
+  console.log("P_FADE_NBM CHECKS PASSED");
+}
