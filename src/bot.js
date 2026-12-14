@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { CITIES, cityByName } from "./cities.js";
 import { dateKeyOf, addDays, dayWindow, fmtCT, localParts, pool } from "./util.js";
-import { kalshiMarkets, nwsGrids, openMeteo, metars, measuredSince, getCLIs, orderBook, hfLoad, hfMeasured } from "./sources.js";
+import { hourlyDisputes, kalshiMarkets, nwsGrids, openMeteo, metars, measuredSince, getCLIs, orderBook, hfLoad, hfMeasured } from "./sources.js";
 import { assess } from "./model.js";
 import { decide, feeFor, contractsFor, wins, pnlOf, exitCheck, fillBuy, fillSell } from "./strategy.js";
 import { loadState, saveAll, bookStats } from "./ledger.js";
@@ -70,7 +70,7 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
     if (meas && hf) {                                                      // the 5-minute readings usually see rain sooner than the hourly reports
       const h = hfMeasured(hf[c.station], s, now.getTime());
       if (h) {
-        meas.hf = h.total;
+        meas.hf = h.total; meas.hfRainT = h.lastRainT;
         if (h.total > meas.total) { meas.total = h.total; meas.src = "5-min"; }
         if (h.lastRainT && (!meas.lastRainT || h.lastRainT > meas.lastRainT)) meas.lastRainT = h.lastRainT;
         if (h.trace && meas.total < 0.005) meas.trace = true;
@@ -79,7 +79,12 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
     let synTotal = null;
     if (meas && syn) {
       const y = synMeasured(syn[c.station], s, now.getTime());
-      if (y) { synTotal = y.total; meas.syn = y.total; if (y.total > meas.total) { meas.total = y.total; meas.src = "1-min"; } }
+      if (y) { synTotal = y.total; meas.syn = y.total; meas.synFirst01T = y.first01T; if (y.total > meas.total) { meas.total = y.total; meas.src = "1-min"; } }
+    }
+    // A lone 0.01 in from the 5-minute feeds that later airport reports call a trace is not counted (Dec 13 Oklahoma City settled-market lesson)
+    if (meas && meas.hourly < 0.005 && meas.total >= 0.005 && meas.total < 0.015) {
+      const fastT = Math.min(...[meas.synFirst01T, meas.hfRainT].filter(Boolean));
+      if (isFinite(fastT) && hourlyDisputes(mets[c.station], fastT, s)) { meas.disputed = meas.total; meas.total = 0; meas.trace = true; meas.src = "hourly (5-min 0.01 disputed)"; }
     }
     // Rain-start signal (present weather from every report) and radar over the airport
     const obs = { radar: radar ? radar[c.station] || null : null, station: c.station,

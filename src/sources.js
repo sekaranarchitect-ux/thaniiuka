@@ -157,6 +157,19 @@ export async function metars(status) {
   if (!status.metar) status.metar = `${Object.keys(out).length}/${ids.length}`;
   return out;
 }
+// Dec 13 (Oklahoma City): the 5-minute feeds showed 0.01 in at 6:37 PM, but every airport report after it said trace (P0000), and the market
+// was right. True when an airport report issued after fastMs (and within 75 min) carries a P-group of 0 (a trace) and none carries 0.01+.
+export function hourlyDisputes(reports, fastMs, startMs) {
+  if (!fastMs) return false;
+  let traceAfter = false;
+  for (const r of reports || []) {
+    const t = (r.obsTime || 0) * 1000, m = /\bP(\d{4})\b/.exec(String(r.rawOb || ""));
+    if (!m || t <= startMs) continue;
+    if (+m[1] > 0) return false;                       // an hourly report does show measurable rain: no dispute
+    if (t > fastMs && t - fastMs <= 75 * 60e3) traceAfter = true;
+  }
+  return traceAfter;
+}
 // Measured rain since local midnight from hourly P-groups (routine reports hold the hour's total; a SPECI holds the total since the last routine report)
 export function measuredSince(reports, startMs, endMs) {
   const rs = (reports || []).map(r => ({ t: (r.obsTime || 0) * 1000, raw: String(r.rawOb || ""), type: String(r.metarType || (/^SPECI/.test(r.rawOb || "") ? "SPECI" : "METAR")) }))

@@ -158,3 +158,19 @@ console.log("RULE CHECKS PASSED");
   assert.match(exitCheck(book, t, { ...m, noBid: 52 }, f, null, true)?.why || "", /take profit/, "NO bid 52 vs 40 -> sell");
   console.log("P_FADE_NBM CHECKS PASSED");
 }
+
+// Dec 13 Oklahoma City: 5-minute feeds 0.01 in at 6:37 PM, airport reports after it all P0000 (trace) -> disputed
+{
+  const { hourlyDisputes } = await import("../src/sources.js");
+  const T = s => Date.parse(s) / 1000, start = Date.parse("2026-12-13T06:00:00Z");
+  const reps = [
+    { obsTime: T("2026-12-13T23:52:00Z"), rawOb: "METAR KOKC 132352Z 03012KT 10SM -RA OVC046 05/M04 A2998 RMK AO2 P0000 60000" },
+    { obsTime: T("2026-12-14T00:40:00Z"), rawOb: "SPECI KOKC 140040Z 04018KT 10SM -RA -SN OVC035 02/00 A2999 RMK AO2 P0000" },
+    { obsTime: T("2026-12-14T00:52:00Z"), rawOb: "METAR KOKC 140052Z 03016KT 10SM -RA -SN OVC035 02/00 A3000 RMK AO2 P0000" },
+  ];
+  const fast = Date.parse("2026-12-14T00:37:00Z");
+  assert.equal(hourlyDisputes(reps, fast, start), true, "trace reports after the 5-min 0.01 -> disputed");
+  assert.equal(hourlyDisputes(reps.slice(0, 1), fast, start), false, "no airport report yet after the 5-min reading -> not disputed");
+  assert.equal(hourlyDisputes([...reps, { obsTime: T("2026-12-14T01:52:00Z"), rawOb: "METAR KOKC 140152Z RMK AO2 P0001" }], fast, start), false, "an airport report shows 0.01 -> not disputed");
+  console.log("DISPUTED-0.01 CHECKS PASSED");
+}
