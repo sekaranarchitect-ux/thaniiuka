@@ -9,7 +9,7 @@ export const contractsFor = (stake, priceC) => Math.max(1, Math.floor((stake * 1
  * returns { side, priceC, fair, edge, why } or null
  */
 export function decide(book, m, f, meas, isToday, obs = {}) {
-  if (book.type === "snipe") return snipe(book, m, f, meas, isToday, obs);
+  if (book.type === "snipe") return snipe(book, m, f, meas, isToday);
   if (book.type === "consensus") return consensusBook(book, m, f, meas, isToday);
   // Guard for every other book: never bet against a full consensus (e.g. Houston Dec 12: every model wet, 0.36-1.74 in)
   const r0 = decideInner(book, m, f, meas, isToday, obs), k = consensus(f);
@@ -20,7 +20,7 @@ function decideInner(book, m, f, meas, isToday, obs) {
   if (book.type === "onset") return onsetRule(book, m, f, meas, isToday, obs);
   if (book.type === "radar_in") return radarIn(book, m, f, meas, isToday, obs);
   if (book.type === "radar_dry") return radarDry(book, m, f, meas, isToday, obs);
-  if (book.type === "fade") return fade(book, m, f, meas, obs);
+  if (book.type === "fade") return fade(book, m, f, meas);
   if (book.type === "fade_dry") return fadeDry(book, m, f, meas, isToday, obs);
   if (book.type === "radar_swing") return radarSwing(book, m, f, meas, isToday, obs);
   if (book.type === "momentum") return momentum(book, m, f, meas, isToday, obs);
@@ -50,13 +50,8 @@ function decideInner(book, m, f, meas, isToday, obs) {
   return best;
 }
 
-function snipe(book, m, f, meas, isToday, obs = {}) {
+function snipe(book, m, f, meas, isToday) {
   if (!isToday || !meas) return null;
-  // Dec 14 (S_fast_snipe): a 0.01 in near freezing or with snow/sleet reported can end as a trace (Oklahoma City Dec 13, 2-3 C, rain and snow)
-  const air = obs.air || {}, kind = String((obs.rain && obs.rain.kind) || "");
-  const freezing = (air.tempC != null && air.tempC <= (book.min_temp_c ?? -99)) || (book.skip_snow && /snow|mix|sleet|pellet|freez/i.test(kind));
-  if (book.no_late_no && !(meas.total >= book.min_measured_in)) return null;
-  if (freezing && meas.total < 0.015) return null;
   if (meas.total >= book.min_measured_in && m.yesAsk != null && m.yesAsk <= book.max_yes_ask && m.yesAsk > 0)
     return { side: "YES", priceC: m.yesAsk, fair: 98, edge: 98 - m.yesAsk, why: `${meas.total.toFixed(2)} in already measured at the airport` };
   const quiet = meas.total < 0.005 && !(meas.lastRainT && (f.now ?? Date.now()) - meas.lastRainT < 2 * 3600e3);
@@ -135,17 +130,8 @@ function radarDry(book, m, f, meas, isToday, obs) {
 
 // Fade the hype (Dec 10 analysis): before any rain is measured, YES at 35-90c rained far less often than the price said.
 // Buy NO when YES is in the middle band and our model is below the market.
-function fade(book, m, f, meas, obs = {}) {
-  if (meas && meas.total >= 0.005) return null;
-  if (meas && meas.trace) {
-    // Dec 14 backtest (P_fade_trace_tp): a trace day can still be faded when it has been dry 2+ h and no rain is on radar within 15 km
-    if (!book.allow_trace) return null;
-    const rn = obs.rain || {}, rd = obs.radar;
-    if (rn.rainNow || (rn.minsSince != null && rn.minsSince < (book.trace_quiet_min ?? 120))) return null;
-    if (!rd || rd.dbzAt != null || (rd.nearestKm != null && rd.nearestKm < (book.trace_min_km ?? 15))) return null;
-  }
-  // Dec 14: in the last 3 h, no fade while NOAA's radar rate over the airport is 0.04 in/hr or more (5 of 7 such late cases reached 0.01 in)
-  if (book.late_mrms_max != null && f.hoursLeft <= 3 && obs.mrms && obs.mrms.rateInHr >= book.late_mrms_max) return null;
+function fade(book, m, f, meas) {
+  if (meas && (meas.total >= 0.005 || meas.trace)) return null;
   if (m.yesBid == null || m.yesAsk == null || m.noAsk == null || f.v2 == null) return null;
   const mid = (m.yesBid + m.yesAsk) / 2;
   if (mid < (book.min_mid ?? 25) || mid > (book.max_mid ?? 75)) return null;

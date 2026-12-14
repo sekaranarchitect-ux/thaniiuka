@@ -293,8 +293,7 @@
       "exit": {
         "kind": "take_profit",
         "take_profit_c": 12
-      },
-      "late_mrms_max": 0.04
+      }
     },
     "P_fade_nbm_hold": {
       "_what": "Same entry as P_fade_nbm_tp, held to the official result (backtest +$40.28, but Dec 12 -$23.91). Kept to compare holding vs taking profit.",
@@ -306,38 +305,7 @@
       "min_gap": 5,
       "min_ask": 20,
       "max_ask": 75,
-      "max_nbm_amt": 0.01,
-      "late_mrms_max": 0.04
-    },
-    "P_fade_trace_tp": {
-      "_what": "Dec 14 backtest: P_fade_nbm_tp also on days with a trace, if it has been dry 2+ h and no rain is on radar within 15 km; sell at +12c. Backtest Dec 8-13: 8 trades, +$10.55, 4 of 5 days positive (+$1.56 without the best trade).",
-      "enabled": true,
-      "type": "fade",
-      "min_edge": 0,
-      "min_mid": 25,
-      "max_mid": 75,
-      "min_gap": 5,
-      "min_ask": 20,
-      "max_ask": 75,
-      "max_nbm_amt": 0.01,
-      "exit": {
-        "kind": "take_profit",
-        "take_profit_c": 12
-      },
-      "late_mrms_max": 0.04,
-      "allow_trace": true,
-      "trace_quiet_min": 120,
-      "trace_min_km": 15
-    },
-    "S_fast_snipe": {
-      "_what": "Dec 14: buy YES as soon as any feed (incl. 5-minute) shows 0.01 in and YES is 90c or less; skip near freezing (4 C or below) or with snow/sleet reported unless 0.02 in. Dec 10-13: 34 first 5-minute 0.01 readings, 33 real; 3 real ones were still 52-88c (all won); the false one (Oklahoma City Dec 13) was at 2-3 C with snow.",
-      "enabled": true,
-      "type": "snipe",
-      "min_measured_in": 0.01,
-      "max_yes_ask": 90,
-      "min_temp_c": 4,
-      "skip_snow": true,
-      "no_late_no": true
+      "max_nbm_amt": 0.01
     }
   },
   "test_alert": "dec10-4",

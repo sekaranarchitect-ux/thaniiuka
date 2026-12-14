@@ -174,26 +174,3 @@ console.log("RULE CHECKS PASSED");
   assert.equal(hourlyDisputes([...reps, { obsTime: T("2026-12-14T01:52:00Z"), rawOb: "METAR KOKC 140152Z RMK AO2 P0001" }], fast, start), false, "an airport report shows 0.01 -> not disputed");
   console.log("DISPUTED-0.01 CHECKS PASSED");
 }
-
-// Dec 14: S_fast_snipe, P_fade_trace_tp, late radar-rate guard
-{
-  const { decide } = await import("../src/strategy.js");
-  const sn = { type: "snipe", min_measured_in: 0.01, max_yes_ask: 90, min_temp_c: 4, skip_snow: true, no_late_no: true };
-  const m = { yesBid: 52, yesAsk: 54, noAsk: 48 }, f = { v2: 60, nws: 70, nbm: 50, hoursLeft: 5 };
-  assert.equal(decide(sn, m, f, { total: 0.01 }, true, { air: { tempC: 12 }, rain: { kind: "rain" } })?.side, "YES", "0.01 in at 12 C, 54c -> buy YES");
-  assert.equal(decide(sn, m, f, { total: 0.01 }, true, { air: { tempC: 3 }, rain: { kind: "rain" } }), null, "3 C -> skip");
-  assert.equal(decide(sn, m, f, { total: 0.01 }, true, { air: { tempC: 8 }, rain: { kind: "mix" } }), null, "rain/snow mix -> skip");
-  assert.equal(decide(sn, m, f, { total: 0.02 }, true, { air: { tempC: 2 }, rain: { kind: "mix" } })?.side, "YES", "0.02 in even near freezing -> buy");
-  assert.equal(decide(sn, { yesBid: 94, yesAsk: 95, noAsk: 6 }, f, { total: 0.01 }, true, { air: { tempC: 12 } }), null, "YES 95c -> too dear");
-  assert.equal(decide(sn, { yesBid: 1, yesAsk: 2, noAsk: 98 }, { ...f, hoursLeft: 1, v2: 1, nws: 1 }, { total: 0 }, true, {}), null, "fast snipe never buys late NO");
-  const fd = { type: "fade", min_mid: 25, max_mid: 75, min_gap: 5, min_ask: 20, max_ask: 75, max_nbm_amt: 0.01, allow_trace: true, trace_quiet_min: 120, trace_min_km: 15, late_mrms_max: 0.04 };
-  const mf = { yesBid: 60, yesAsk: 62, noAsk: 40 }, ff = { v2: 30, nws: 40, nbm: 20, nbmAmt: 0, hrrrAmt: 0, ens: 40, hoursLeft: 6 };
-  const tr = { total: 0, trace: true }, quiet = { rain: { minsSince: 180 }, radar: { dbzAt: null, nearestKm: 40 } };
-  assert.equal(decide(fd, mf, ff, tr, true, quiet)?.side, "NO", "trace, dry 3 h, rain 40 km -> fade");
-  assert.equal(decide(fd, mf, ff, tr, true, { ...quiet, rain: { minsSince: 60 } }), null, "trace, rain 60 min ago -> no");
-  assert.equal(decide(fd, mf, ff, tr, true, { ...quiet, radar: { dbzAt: null, nearestKm: 10 } }), null, "trace, rain 10 km -> no");
-  assert.equal(decide({ ...fd, allow_trace: false }, mf, ff, tr, true, quiet), null, "book without allow_trace skips trace days");
-  assert.equal(decide(fd, mf, { ...ff, hoursLeft: 2 }, { total: 0 }, true, { mrms: { rateInHr: 0.06 } }), null, "last 3 h, radar rate 0.06 in/hr -> no fade");
-  assert.equal(decide(fd, mf, { ...ff, hoursLeft: 2 }, { total: 0 }, true, { mrms: { rateInHr: 0.01 } })?.side, "NO", "last 3 h, radar rate 0.01 -> fade ok");
-  console.log("DEC14 RULE CHECKS PASSED");
-}
