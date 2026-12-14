@@ -1,30 +1,30 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 14, 2:00 AM CT. Runs so far: 9043.
+Paper trading only: no real orders. Updated Dec 14, 2:06 AM CT. Runs so far: 9049.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
-| A_careful | 56 | 51 | 23 | 45% | $-110.74 | -24.2% | 5 ($45.77) | $-6.59 |
-| A_careful_exit | 56 | 54 | 25 | 46% | $-29.41 | -6.0% | 2 ($16.06) | $-2.72 |
-| B_loose | 96 | 85 | 42 | 49% | $-204.74 | -25.7% | 11 ($104.70) | $-24.96 |
-| B_loose_exit | 85 | 80 | 28 | 35% | $-151.80 | -20.5% | 5 ($50.38) | $2.16 |
+| A_careful | 56 | 51 | 23 | 45% | $-110.74 | -24.2% | 5 ($45.77) | $-6.61 |
+| A_careful_exit | 56 | 54 | 25 | 46% | $-29.41 | -6.0% | 2 ($16.06) | $-3.00 |
+| B_loose | 96 | 85 | 42 | 49% | $-204.74 | -25.7% | 11 ($104.70) | $-26.15 |
+| B_loose_exit | 85 | 80 | 28 | 35% | $-151.80 | -20.5% | 5 ($50.38) | $0.83 |
 | C_snipe | 12 | 5 | 4 | 80% | $-6.64 | -13.4% | 0 ($0.00) | $0.00 |
-| D_all | 147 | 130 | 71 | 55% | $-32.66 | -29.5% | 17 ($14.79) | $-5.56 |
+| D_all | 147 | 130 | 71 | 55% | $-32.66 | -29.5% | 17 ($14.79) | $-5.47 |
 | E_rainstart | 21 | 19 | 2 | 11% | $-116.07 | -63.4% | 2 ($20.88) | $11.79 |
 | F_radar_dry | 3 | 3 | 3 | 100% | $6.96 | 24.0% | 0 ($0.00) | $0.00 |
-| G_agree_eve | 19 | 16 | 7 | 44% | $-28.44 | -21.3% | 3 ($29.53) | $-5.74 |
+| G_agree_eve | 19 | 16 | 7 | 44% | $-28.44 | -21.3% | 3 ($29.53) | $-5.60 |
 | G_agree_eve_exit | 19 | 18 | 6 | 33% | $-15.67 | -10.2% | 1 ($10.03) | $1.75 |
 | H_radar_incoming | 12 | 12 | 3 | 25% | $-26.67 | -23.1% | 0 ($0.00) | $0.00 |
-| I_fade_yes | 40 | 32 | 18 | 56% | $-18.03 | -6.3% | 8 ($77.70) | $-3.77 |
+| I_fade_yes | 40 | 32 | 18 | 56% | $-18.03 | -6.3% | 8 ($77.70) | $-4.43 |
 | K_momentum | 30 | 30 | 10 | 33% | $-38.57 | -13.6% | 0 ($0.00) | $0.00 |
 | K_momentum_2m | 22 | 22 | 11 | 50% | $-7.13 | -3.6% | 0 ($0.00) | $0.00 |
-| K_radar_swing | 37 | 35 | 5 | 14% | $-70.55 | -24.2% | 2 ($20.43) | $-1.97 |
-| K_radar_swing_2m | 33 | 31 | 6 | 19% | $-63.22 | -22.6% | 2 ($20.43) | $-1.97 |
+| K_radar_swing | 37 | 36 | 5 | 14% | $-70.85 | -23.5% | 1 ($10.40) | $-1.76 |
+| K_radar_swing_2m | 33 | 32 | 6 | 19% | $-63.52 | -21.9% | 1 ($10.40) | $-1.76 |
 | L_fade_high | 5 | 4 | 1 | 25% | $-5.34 | -27.7% | 1 ($5.06) | $14.74 |
 | M_open | 4 | 4 | 0 | 0% | $-14.81 | -45.9% | 0 ($0.00) | $0.00 |
 | N_consensus | 10 | 8 | 8 | 100% | $13.80 | 22.0% | 2 ($19.53) | $3.24 |
 | O_fade_dry | 8 | 8 | 4 | 50% | $-4.89 | -18.2% | 0 ($0.00) | $0.00 |
-| P_fade_nbm_hold | 3 | 0 | 0 | — | $0.00 | — | 3 ($25.25) | $0.73 |
+| P_fade_nbm_hold | 3 | 0 | 0 | — | $0.00 | — | 3 ($25.25) | $1.05 |
 | P_fade_nbm_tp | 3 | 1 | 1 | 100% | $1.24 | 12.8% | 2 ($15.53) | $-0.75 |
 
 ## Open positions
@@ -82,12 +82,10 @@ Paper trading only: no real orders. Updated Dec 14, 2:00 AM CT. Runs so far: 904
 | B_loose_exit | Oklahoma City | 2026-12-14 | YES | 35¢ | 28 | v2 57%, NWS 70%, ensemble 90%, amount 0.02 in; fair 57¢ vs ask 32¢ |
 | B_loose | Chicago | 2026-12-14 | YES | 57¢ | 17 | v2 65%, NWS 59%, ensemble 95%, amount 0.01 in; fair 65¢ vs ask 57¢ |
 | B_loose_exit | Chicago | 2026-12-14 | YES | 57¢ | 17 | v2 65%, NWS 59%, ensemble 95%, amount 0.01 in; fair 65¢ vs ask 57¢ |
-| K_radar_swing | Miami | 2026-12-14 | YES | 51¢ | 19 | rain band 9 km away, closing steadily at 24 km/h (about 22 min), up to 57 dBZ; YES 51¢ before the market prices it in |
 | B_loose | New Orleans | 2026-12-14 | NO | 51¢ | 19 | v2 34%, NWS 39%, ensemble 80%, amount 0.02 in; fair 66¢ vs ask 51¢ |
 | B_loose_exit | New Orleans | 2026-12-14 | NO | 51¢ | 19 | v2 34%, NWS 39%, ensemble 80%, amount 0.02 in; fair 66¢ vs ask 51¢ |
 | G_agree_eve | New Orleans | 2026-12-14 | NO | 51¢ | 19 | v2 34%, NWS 39%, NBM 29%, ensemble 80%, amount 0.02 in; fair 61¢ vs ask 51¢ |
 | G_agree_eve_exit | New Orleans | 2026-12-14 | NO | 51¢ | 19 | v2 34%, NWS 39%, NBM 29%, ensemble 80%, amount 0.02 in; fair 61¢ vs ask 51¢ |
-| K_radar_swing_2m | Miami | 2026-12-14 | YES | 51¢ | 19 | rain band 7 km away, closing steadily at 24 km/h (about 17 min), up to 53 dBZ; YES 51¢ before the market prices it in |
 | K_radar_swing | Oklahoma City | 2026-12-14 | YES | 31¢ | 32 | rain band 0 km away, closing steadily at 36 km/h (about 0 min), up to 50.5 dBZ; YES 31¢ before the market prices it in |
 | K_radar_swing_2m | Oklahoma City | 2026-12-14 | YES | 31¢ | 32 | rain band 0 km away, closing steadily at 36 km/h (about 0 min), up to 50.5 dBZ; YES 31¢ before the market prices it in |
 | B_loose | West Palm Beach | 2026-12-14 | NO | 47¢ | 21 | v2 45%, NWS 55%, ensemble 98%, amount 0.00 in; fair 55¢ vs ask 46¢ |
@@ -102,6 +100,8 @@ Paper trading only: no real orders. Updated Dec 14, 2:00 AM CT. Runs so far: 904
 
 | Book | City | Day | Side | Price | Official report | Result | Profit |
 |---|---|---|---|---|---|---|---|
+| K_radar_swing_2m | Miami | 2026-12-14 | YES | 51¢ | sold early at 53¢ | sold | $-0.30 |
+| K_radar_swing | Miami | 2026-12-14 | YES | 51¢ | sold early at 53¢ | sold | $-0.30 |
 | K_radar_swing_2m | West Palm Beach | 2026-12-14 | YES | 62¢ | sold early at 53¢ | sold | $-1.99 |
 | K_radar_swing | West Palm Beach | 2026-12-14 | YES | 63¢ | sold early at 53¢ | sold | $-2.02 |
 | D_all | San Antonio | 2026-12-13 | NO | 71¢ | T in | won | $0.27 |
@@ -125,8 +125,6 @@ Paper trading only: no real orders. Updated Dec 14, 2:00 AM CT. Runs so far: 904
 | D_all | Minneapolis | 2026-12-13 | NO | 96¢ | 0.00 in | won | $0.03 |
 | D_all | Oklahoma City | 2026-12-13 | YES | 45¢ | T in | lost | $-0.94 |
 | I_fade_yes | Oklahoma City | 2026-12-13 | NO | 70.1¢ | T in | won | $3.98 |
-| B_loose | Oklahoma City | 2026-12-13 | NO | 70.1¢ | T in | won | $3.98 |
-| F_radar_dry | Washington DC | 2026-12-13 | NO | 84¢ | T in | won | $1.65 |
 
 ## Scoreboard: our model vs NWS vs the market
 
@@ -174,8 +172,8 @@ Minutes between an airport reading and the bot receiving it (median across stati
 
 | Feed | Runs | Typical delay | Slow runs (90th percentile) |
 |---|---|---|---|
-| MADIS 5-minute | 6803 | 15 min | 18 min |
-| Synoptic (1-minute) | 6803 | 8 min | 12 min |
+| MADIS 5-minute | 6809 | 15 min | 18 min |
+| Synoptic (1-minute) | 6809 | 8 min | 12 min |
 
 ## Speed race: first 0.01 in vs Kalshi
 
@@ -203,15 +201,15 @@ For city-days where the bot was watching before Kalshi's YES bid reached 90¢. N
 
 When our model and the opening price differed by 10+ points (27 city-days): our model right 25, opening price right 19.
 
-## Data sources (last run, Dec 14, 2:00 AM CT)
+## Data sources (last run, Dec 14, 2:06 AM CT)
 
-- Kalshi: 46 city-day markets from 290 listed
+- Kalshi: 41 city-day markets from 285 listed
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 15 min ago
-- Synoptic: 5-minute (no 1-minute access): 53 stations, 101 readings this run; precip fields: metar weather_summary_set_1d weather_cond_code precip_accum_one_hour weather_condition_set_1d
-- Synoptic weather phrases (last hour): broken / clear / scattered / overcast / light rain,mist / rain,mist / rain / thin scattered / mist / light rain / light snow / unknown precip / light snow,mist / heavy rain,mist / heavy rain/thunderstorm,mist
-- Radar: cached: image 7 min old
-- MRMS rain rate: cached: grid 4 min old
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 16 min ago
+- Synoptic: 5-minute (no 1-minute access): 53 stations, 105 readings this run; precip fields: metar weather_summary_set_1d weather_cond_code precip_accum_one_hour weather_condition_set_1d
+- Synoptic weather phrases (last hour): broken / overcast / scattered / clear / rain,mist / rain / heavy rain,mist / thin scattered / mist / light rain,mist / light rain / thunder,light rain / light snow / unknown precip / light snow,mist
+- Radar: ok: 51 airports, image 3 min old
+- MRMS rain rate: ok: 51 airports, grid 4 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
 - Order books: 12/12
 
