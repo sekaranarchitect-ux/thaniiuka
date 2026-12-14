@@ -89,7 +89,7 @@ globalThis.fetch = async (url, opts = {}) => {
 fs.writeFileSync(path.join(tmp, "data", "state.json"), JSON.stringify({ runs: 3, cache: { grid: {} }, trades: [
   { id: "A_careful-KAUS-x", book: "A_careful", status: "open", opened_utc: new Date(NOW - 20 * H).toISOString(), city: "Austin", station: "KAUS", market_date: dk(-1), side: "YES", priceC: 40, contracts: 25, cost: 10, fee: 0.42 }] }));
 
-const cwd = process.cwd(); process.chdir(tmp); { const c0 = JSON.parse(fs.readFileSync(path.join(cwd, "config.json"), "utf8")); delete c0.alert_cities; delete c0.status_request; delete c0.test_alert; fs.writeFileSync(path.join(tmp, "config.json"), JSON.stringify(c0)); }
+const cwd = process.cwd(); process.chdir(tmp); { const c0 = JSON.parse(fs.readFileSync(path.join(cwd, "config.json"), "utf8")); delete c0.alert_cities; delete c0.status_request; delete c0.test_alert; delete c0.alert_reset; fs.writeFileSync(path.join(tmp, "config.json"), JSON.stringify(c0)); }
 const setMsgs = v => { const c = JSON.parse(fs.readFileSync(path.join(tmp, "config.json"), "utf8")); c.phone_messages = v; fs.writeFileSync(path.join(tmp, "config.json"), JSON.stringify(c)); };
 setMsgs("all");                                  // the trade-message checks below need every message type
 const { run } = await import("../src/bot.js");

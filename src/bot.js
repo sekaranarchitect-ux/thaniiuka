@@ -133,9 +133,12 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
       // Dec 12: once 0.01 in is measured the city-day is settled for us: no more rain/radar/ended alerts for it, only cities still waiting.
       const done = !!al[k + "|0.01"], quietNow = hit || done;
       const newStart = !quietNow && started && !al[k + "|start"] && rounds < 3, newHit = hit && !done, newRadar = !quietNow && onRadar && !al[k + "|radar"] && rounds < 3;
-      if (newStart) { al[k + "|start"] = at; delete al[k + "|ended"]; }
-      if (newHit) al[k + "|0.01"] = at;
-      if (newRadar) { al[k + "|radar"] = at; delete al[k + "|ended"]; }
+      // Dec 13: only mark an alert as sent when it can actually be sent (a city off the watch list used up its flags without a message)
+      if (topicNow) {
+        if (newStart) { al[k + "|start"] = at; delete al[k + "|ended"]; }
+        if (newHit) al[k + "|0.01"] = at;
+        if (newRadar) { al[k + "|radar"] = at; delete al[k + "|ended"]; }
+      }
       const synTxt = synTotal != null ? `Synoptic gauge (${synMode === "1M" ? "1-minute" : "5-minute"}): ${synTotal.toFixed(2)} in so far today.` : "Synoptic gauge: no reading for this airport.";
       // separate messages, in order: rain observed -> radar -> 0.01 in measured (several can go out in the same minute)
       if (topicNow && state.alertsArmed && (newStart || newHit || newRadar) && !process.env.ALERTS_DISABLE) {
@@ -240,6 +243,12 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
     state.testAlertSent = cfg.test_alert;
     const t = new Date();
     await notify(process.env.NTFY_TOPIC, "🔔 Test alert (timing check)", `Sent by the server at ${t.toLocaleTimeString("en-US", { timeZone: "America/Chicago", hour: "numeric", minute: "2-digit", second: "2-digit" })} CT. Compare with the time your phone shows for this message.`, "max");
+  }
+  // One-time alert reset (Dec 13): config "alert_reset": {"id": "...", "keys": ["City|YYYY-MM-DD", ...]} clears that city-day's rain/radar/ended flags
+  const ar = cfg.alert_reset;
+  if (ar && ar.id && state.alertResetDone !== ar.id) {
+    state.alertResetDone = ar.id;
+    for (const key of ar.keys || []) for (const sfx of ["start", "radar", "ended", "rounds", "maybeNo", "0.01u", "0.01x"]) delete (state.alerts || {})[key + "|" + sfx];
   }
   // On-request status message (Dec 12): config "status_request": {"id": "...", "date": "YYYY-MM-DD", "cities": [...]}. Change id to send again.
   const sr = cfg.status_request;
