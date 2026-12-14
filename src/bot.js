@@ -122,7 +122,10 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
       // (Central time), rain alerts go only to those cities for that market day. After the date passes, all cities alert again.
       const wl = cfg.alert_cities, wlOn = wl && wl.date && dateKeyOf(now, "America/Chicago") <= wl.date;
       const topicNow = wlOn && !((wl.cities || []).includes(c.city) && m.date === wl.date) ? null : process.env.NTFY_TOPIC, al = state.alerts ||= {};
-      const started = obs.rain && obs.rain.rainNow, hit = meas && meas.total >= 0.01;
+      const started = obs.rain && obs.rain.rainNow, hitAny = meas && meas.total >= 0.01;
+      // Dec 13 (Oklahoma City): a lone 0.01 in on the 5-minute feeds, with no airport report showing it, is only "unconfirmed" until an airport
+      // report shows 0.01+ or the 5-minute feeds reach 0.02 in. The city stays on alert until then.
+      const unconf = hitAny && !(hourlyOnly >= 0.01) && meas.total < 0.015, hit = hitAny && !unconf;
       const onRadar = obs.radar && obs.radar.ageMin <= 15 && obs.radar.dbzAt >= 30;
       // Rain-observed and radar alerts re-arm after a "rain ended" alert (Dec 11 Austin: rain at 3 PM ended, came back at 6 PM, no alert),
       // up to 3 rounds per city-day. "0.01 in measured" is once per day.
@@ -143,7 +146,7 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
         const srcs = [hourlyOnly >= 0.01 ? "hourly report" : null, meas && meas.hf >= 0.01 ? "MADIS 5-min" : null, synTotal >= 0.01 ? `Synoptic ${synMode === "1M" ? "1-min" : "5-min"}` : null].filter(Boolean);
         const left = `${f.hoursLeft.toFixed(1)} h left in the market day (ends 11:59 PM local).`;
         const models = `Forecasts: our model ${f.v2}%, NWS ${f.nws ?? "?"}%, NBM ${f.nbm ?? "?"}%.`;
-        const hitMsg = async () => notify(topicNow, `✅ 0.01 in measured: ${c.city}`,
+        const hitMsg = async () => notify(topicNow, `✅ 0.01 in measured${al[k + "|0.01u"] ? " (confirmed)" : ""}: ${c.city}`,
             `${meas.total.toFixed(2)} in at ${c.station} so far today, seen by ${srcs.join(" + ") || "our feeds"}${srcs.length === 1 && !srcs[0].startsWith("hourly") ? " (only one source so far; the hourly report confirms at :51–:56)" : ""}.` +
             `${rn.firstPrecipT ? ` Rain first reported ${tLoc(rn.firstPrecipT)} local.` : ""}\n${synTxt}\n${price}\nThe official report settles it; a reading of 0.01 in or more means YES.\n${left}`, "max");
         if (newStart) {
@@ -168,6 +171,20 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
           `\nRadar can show rain that evaporates before the ground or passes quickly; the gauge decides.`, "max");
         }
         if (newHit) await hitMsg();
+      }
+      if (topicNow && state.alertsArmed && !process.env.ALERTS_DISABLE && !done && !hit) {
+        const price2 = `Kalshi YES ${m.yesAsk ?? "?"}¢ to buy (bid ${m.yesBid ?? "?"}¢), NO ${m.noAsk ?? "?"}¢.`;
+        if (unconf && !al[k + "|0.01u"]) {
+          al[k + "|0.01u"] = at;
+          await notify(topicNow, `⚠️ 0.01 in on 5-minute data only (not confirmed): ${c.city}`,
+            `The 5-minute feeds show ${meas.total.toFixed(2)} in at ${c.station}, but no airport report shows it yet (hourly ${(hourlyOnly ?? 0).toFixed(2)} in). ` +
+            `The official result follows the airport reports. On Dec 13 Oklahoma City showed 0.01 in on the 5-minute data and settled as a trace.\n` +
+            `You'll get ✅ if an airport report confirms it (or the 5-minute feeds reach 0.02 in), or ❌ if the next report says trace.\n${price2}\n${f.hoursLeft.toFixed(1)} h left.`, "high");
+        } else if (meas && meas.disputed && al[k + "|0.01u"] && !al[k + "|0.01x"]) {
+          al[k + "|0.01x"] = at;
+          await notify(topicNow, `❌ Not confirmed: ${c.city} airport report says trace`,
+            `The airport report after the 5-minute 0.01 in shows only a trace, so the bot no longer counts it (0.00 in, trace). ${price2}\n${f.hoursLeft.toFixed(1)} h left. Rain alerts for this city stay on.`, "high");
+        }
       }
       // Rain ended without 0.01 in: after a rain-observed alert, no precipitation reported for 20+ minutes, no rain over or
       // within 15 km of the airport on a fresh radar image and none moving in, and less than 0.01 in measured. Once per city-day.
