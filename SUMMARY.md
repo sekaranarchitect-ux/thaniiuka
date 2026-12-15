@@ -1,6 +1,6 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 15, 12:39 AM CT. Runs so far: 10373.
+Paper trading only: no real orders. Updated Dec 15, 12:44 AM CT. Runs so far: 10378.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
@@ -181,8 +181,8 @@ Minutes between an airport reading and the bot receiving it (median across stati
 
 | Feed | Runs | Typical delay | Slow runs (90th percentile) |
 |---|---|---|---|
-| MADIS 5-minute | 8133 | 15 min | 18 min |
-| Synoptic (1-minute) | 8133 | 8 min | 12 min |
+| MADIS 5-minute | 8138 | 15 min | 18 min |
+| Synoptic (1-minute) | 8138 | 8 min | 12 min |
 
 ## Speed race: first 0.01 in vs Kalshi
 
@@ -212,15 +212,15 @@ For city-days where the bot was watching before Kalshi's YES bid reached 90¢. N
 
 When our model and the opening price differed by 10+ points (32 city-days): our model right 27, opening price right 23.
 
-## Data sources (last run, Dec 15, 12:39 AM CT)
+## Data sources (last run, Dec 15, 12:44 AM CT)
 
 - Kalshi: 48 city-day markets from 286 listed
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 14 min ago
-- Synoptic: 5-minute (no 1-minute access): 53 stations, 96 readings this run; precip fields: metar weather_summary_set_1d weather_cond_code precip_accum_one_hour weather_condition_set_1d
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 19 min ago
+- Synoptic: 5-minute (no 1-minute access): 53 stations, 48 readings this run; precip fields: metar weather_summary_set_1d weather_cond_code precip_accum_one_hour weather_condition_set_1d
 - Synoptic weather phrases (last hour): clear / thin scattered / light rain / rain,mist / light rain,mist / broken / overcast / scattered / light drizzle,mist / light drizzle,fog,mist / mist / light snow / light snow,mist / heavy rain/thunderstorm,mist / heavy rain,mist
 - Radar: cached: image 6 min old
-- MRMS rain rate: ok: 51 airports, grid 3 min old
+- MRMS rain rate: no newer grid (4 min old)
 - Rain-start history: table ready (39 airports, built 2026-12-10)
 - Order books: 10/10
 
