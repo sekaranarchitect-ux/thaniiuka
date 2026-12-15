@@ -19,6 +19,13 @@ import { DATA as DATA_DIR } from "./ledger.js";
 import { radarLoad } from "./radar.js";
 import { mrmsLoad, accumSince } from "./mrms.js";
 import { ensureOnsetTable, onsetChance, dryChance } from "./onset.js";
+import { nowcastIngest, nowcastFor } from "./nowcast.js";
+import { nearbyLoad, upwind } from "./nearby.js";
+import { nowcastAlert, dailyRundown, writeDashboard, ensureWeb } from "./nowcast_msgs.js";
+
+// Nowcast columns for the logs and live.json
+const ncCols = obs => ({ ncEta: obs.nc ? obs.nc.etaMin : null, ncPct: obs.nc ? obs.nc.pct : null, ncAmt: obs.nc ? obs.nc.amtIn : null,
+  ncSpeed: obs.nc && obs.nc.motion ? obs.nc.motion.speedKmh : null, ncFrom: obs.nc && obs.nc.motion ? obs.nc.motion.fromDeg : null, upRain: obs.near ? obs.near.upRain : null });
 
 export async function run({ now = new Date(), configPath = path.resolve("config.json") } = {}) {
   const cfg = JSON.parse(fs.readFileSync(configPath, "utf8"));
@@ -44,7 +51,10 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
   const syn = await synopticLoad(CITIES.map(c => c.station), status).catch(e => { status.synoptic = "failed: " + e.message; return null; });   // Synoptic 1-minute (trial)
   // radar near every airport (positions from the NWS lookup kept in state.cache.grid)
   const radar = await radarLoad(Object.fromEntries(CITIES.map(c => [c.station, state.cache.grid[c.station]])), status).catch(e => { status.radar = "failed: " + e.message; return null; });
-  const mrms = await mrmsLoad(Object.fromEntries(CITIES.map(c => [c.station, state.cache.grid[c.station]])), status).catch(e => { status.mrms = "failed: " + e.message; return null; });
+  const points = Object.fromEntries(CITIES.map(c => [c.station, state.cache.grid[c.station]]));
+  // MRMS every 2 minutes; each new grid also feeds the radar nowcast (storm motion and arrival time at every airport)
+  const mrms = await mrmsLoad(points, status, Date.now(), process.env.NOWCAST_DISABLE ? null : (g, valid) => nowcastIngest(g, points, valid, status)).catch(e => { status.mrms = "failed: " + e.message; return null; });
+  const nearby = await nearbyLoad(points, status).catch(e => { status.nearby = "failed: " + e.message; return null; });   // every airport's latest report
   const marketCities = [...new Set(Object.values(markets).map(m => m.city))].map(cityByName).filter(Boolean);
   if (marketCities.length) ensureOnsetTable(marketCities, status);
   state.race ||= {};
@@ -92,6 +102,12 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
     if (isToday) obs.rain = rainState({ metarList: mets[c.station], hfRecs: hf ? hf[c.station] : null, synRecs: syn ? syn[c.station] : null }, s, now.getTime());
     if (obs.rain && obs.rain.rainNow) obs.onset = onsetChance(c.station, f.hoursLeft, obs.rain.kind, obs.rain.intensity);
     if (isToday) obs.dry = dryChance(c.station, f.hoursLeft);
+    if (isToday) {                                         // radar nowcast and airports around this one (upwind = where the rain comes from)
+      try {
+        obs.nc = nowcastFor(c.station, now.getTime(), f.hoursLeft * 60);
+        obs.near = upwind(nearby ? nearby[c.station] : null, obs.nc && obs.nc.motion ? obs.nc.motion.fromDeg : null);
+      } catch (e) { obs.nc = null; obs.near = null; status.nowcast_read = "failed: " + e.message; }
+    }
     if (isToday && mrms && mrms[c.station] && mrms[c.station].ageMin <= 15) {   // MRMS rain rate at the ground, and its estimate since midnight
       const q = mrms[c.station]; obs.mrms = { rateInHr: q.rateInHr, max10InHr: q.max10InHr, ageMin: q.ageMin, estIn: accumSince(q.hist, s, now.getTime()) };
     }
@@ -194,7 +210,7 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
       if (topicNow && (al[k + "|start"] || al[k + "|radar"]) && !al[k + "|ended"] && !quietNow && obs.rain && !obs.rain.rainNow && (obs.rain.minsSince ?? 0) >= 20 &&
           obs.radar && obs.radar.ageMin <= 15 && obs.radar.dbzAt == null && (obs.radar.nearestKm == null || obs.radar.nearestKm >= 15) &&
           !(obs.radar.etaMin != null && obs.radar.etaMin < f.hoursLeft * 60) && !process.env.ALERTS_DISABLE) {
-        al[k + "|ended"] = at; delete al[k + "|start"]; delete al[k + "|radar"]; al[k + "|rounds"] = (al[k + "|rounds"] || 0) + 1;   // re-arm for new rain
+        al[k + "|ended"] = at; delete al[k + "|start"]; delete al[k + "|radar"]; delete al[k + "|nowcast"]; al[k + "|rounds"] = (al[k + "|rounds"] || 0) + 1;   // re-arm for new rain
         const rd = obs.radar;
         await notify(topicNow, `☀️ Rain ended without 0.01 in: ${c.city}`,
           `No precipitation reported at ${c.station} for ${obs.rain.minsSince} min, and nothing measurable: ${(meas ? meas.total : 0).toFixed(2)} in so far${meas && meas.trace ? " (trace)" : ""} by every feed. ${synTxt}` +
@@ -218,6 +234,21 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
             `\n${f.hoursLeft.toFixed(1)} h left (until 11:59 PM local). Risk: late light rain reaching 0.01 in is our most common miss. Suggest a small NO with a limit at or below ${m.noAsk}¢.`, "max");
         }
       }
+      // Dec 15: radar nowcast alert. Rain is moving toward an airport that has no 0.01 in yet: most track variations give 0.01 in,
+      // arriving within the hour, and YES is not already priced in. Once per rain round (re-arms after "rain ended"), like the others.
+      {
+        const nc = obs.nc, nk = cfg.nowcast_alert || {};
+        const ncOn = nk.enabled !== false && nc && nc.fresh && nc.pct != null && nc.pct >= (nk.min_pct ?? 60) && nc.etaMin != null && nc.etaMin >= 1 &&
+          nc.etaMin <= (nk.max_eta_min ?? 60) && (nc.amtIn ?? 0) >= 0.01;
+        if (ncOn && !r.nowcast) r.nowcast = at;                                     // speed race
+        if (obs.near && obs.near.upRain && !r.upwind) r.upwind = at;
+        const priced = m.yesAsk == null || m.yesAsk <= (nk.max_yes_ask ?? 95);
+        if (topicNow && state.alertsArmed && !process.env.ALERTS_DISABLE && ncOn && priced && !quietNow && !started && !al[k + "|nowcast"] && rounds < 3) {
+          al[k + "|nowcast"] = at; delete al[k + "|ended"];
+          const { title, body } = nowcastAlert({ c, m, f, meas, obs, now, cfg });
+          await notify(topicNow, title, body, "max");
+        }
+      }
     }
     // Opening prices: Kalshi's first price for each city-day (lists the next day about 4:10 AM CT), our forecasts at that
     // moment, and the price 2 hours later. Scored against the official result in SUMMARY.md.
@@ -238,6 +269,8 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
 
   for (const k of Object.keys(state.race)) if (now - new Date(state.race[k].date + "T12:00:00Z") > 12 * 86400e3) delete state.race[k];
   if (Object.keys(markets).length) { state.alertsArmed = true; state.alertsArmedRadar = true; }
+  // Dec 15: list of today's open cities (no 0.01 in yet) at the hours in config daily_rundown (default 8 AM and 3 PM CT)
+  await dailyRundown(cfg, state, seen, now, notify).catch(e => { status.rundown = "failed: " + e.message; });
   // One-off test message (set "test_alert" in config.json to a new id to send another)
   if (cfg.test_alert && state.testAlertSent !== cfg.test_alert && process.env.NTFY_TOPIC) {
     state.testAlertSent = cfg.test_alert;
@@ -248,7 +281,7 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
   const ar = cfg.alert_reset;
   if (ar && ar.id && state.alertResetDone !== ar.id) {
     state.alertResetDone = ar.id;
-    for (const key of ar.keys || []) for (const sfx of ["start", "radar", "ended", "rounds", "maybeNo", "0.01u", "0.01x"]) delete (state.alerts || {})[key + "|" + sfx];
+    for (const key of ar.keys || []) for (const sfx of ["start", "radar", "ended", "rounds", "maybeNo", "0.01u", "0.01x", "nowcast"]) delete (state.alerts || {})[key + "|" + sfx];
   }
   // On-request status message (Dec 12): config "status_request": {"id": "...", "date": "YYYY-MM-DD", "cities": [...]}. Change id to send again.
   const sr = cfg.status_request;
@@ -295,7 +328,8 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
       onsetPct: obs.onset ? obs.onset.pct : null, dryPct: obs.dry ? obs.dry.pct : null,
       tempC: obs.air ? obs.air.tempC : null, dewC: obs.air ? obs.air.dewC : null, dewDep: obs.air ? obs.air.dewDep : null,
       cloudBaseFt: obs.air ? obs.air.cloudBaseFt : null, dryAir: obs.air ? (obs.dryAir ? 1 : 0) : null,
-      mrmsRate: obs.mrms ? obs.mrms.rateInHr : null, mrmsMax10: obs.mrms ? obs.mrms.max10InHr : null, mrmsEst: obs.mrms ? obs.mrms.estIn : null });
+      mrmsRate: obs.mrms ? obs.mrms.rateInHr : null, mrmsMax10: obs.mrms ? obs.mrms.max10InHr : null, mrmsEst: obs.mrms ? obs.mrms.estIn : null,
+      ...ncCols(obs) });
   }
 
   /* 2c. tick log: every minute, record any market still in play whose price or measured rain changed (shows who moves first) */
@@ -304,13 +338,14 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
   for (const { m, c, f, meas, isToday, obs } of seen) {
     if (m.yesAsk == null || m.yesBid == null) continue;
     const rainNow = obs.rain ? (obs.rain.rainNow ? 1 : 0) : null, rdz = obs.radar ? obs.radar.dbzAt : null, rkm = obs.radar ? obs.radar.nearestKm : null;
-    const k = c.city + "|" + m.date, cur = [m.yesBid, m.yesAsk, meas ? meas.total : null, meas && meas.hf != null ? meas.hf : null, meas && meas.syn != null ? meas.syn : null, f.v2, f.nws, rainNow, rdz, rkm].join(",");
+    const nn = ncCols(obs);
+    const k = c.city + "|" + m.date, cur = [m.yesBid, m.yesAsk, meas ? meas.total : null, meas && meas.hf != null ? meas.hf : null, meas && meas.syn != null ? meas.syn : null, f.v2, f.nws, rainNow, rdz, rkm, nn.ncEta, nn.ncPct, nn.upRain].join(",");
     const inPlay = (m.yesBid > 2 && m.yesAsk < 98) || (state.lastTick[k] && state.lastTick[k] !== cur);
     if (!inPlay || state.lastTick[k] === cur) continue;
     state.lastTick[k] = cur;
     ticks.push({ run_utc: now.toISOString(), city: c.city, market_date: m.date, yesBid: m.yesBid, yesAsk: m.yesAsk, measured: meas ? meas.total : null,
       measured5: meas && meas.hf != null ? meas.hf : null, measured1: meas && meas.syn != null ? meas.syn : null, v2: f.v2, nws: f.nws, today: isToday ? 1 : 0,
-      rainNow, radarDbz: rdz, radarKm: rkm });
+      rainNow, radarDbz: rdz, radarKm: rkm, ncEta: nn.ncEta, ncPct: nn.ncPct, upRain: nn.upRain });
   }
   for (const k of Object.keys(state.lastTick)) { const d = k.split("|")[1]; if (now - new Date(d + "T12:00:00Z") > 3 * 86400e3) delete state.lastTick[k]; }
 
@@ -428,11 +463,15 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
         estimate: obs.onset ? Math.round((obs.onset.pct + fc) / 2) : null, consensus: k, fade,
         dryAir: obs.air ? !!obs.dryAir : null, tempC: obs.air ? obs.air.tempC : null, dewC: obs.air ? obs.air.dewC : null, cloudBaseFt: obs.air ? obs.air.cloudBaseFt : null,
         mrmsRate: obs.mrms ? obs.mrms.rateInHr : null, mrmsMax10: obs.mrms ? obs.mrms.max10InHr : null, mrmsEst: obs.mrms ? obs.mrms.estIn : null,
+        ...ncCols(obs), ncDur: obs.nc ? obs.nc.durMin : null, ncAge: obs.nc ? obs.nc.ageMin : null,
         rainWin: f.win ? Object.fromEntries(Object.entries(f.win).map(([kk, w]) => [kk, w ? { from: fmtH(w.from, c.tz), to: fmtH(w.to, c.tz), peak: w.peak ? fmtH(w.peak, c.tz) : null } : null])) : null };
     }
     fsLive.mkdirSync(DATA_DIR, { recursive: true });
     fsLive.writeFileSync(pathLive.join(DATA_DIR, "live.json"), JSON.stringify(live));
   } catch (e) { status.live = "live.json failed: " + e.message; }
+  // Live dashboard data (www/nowcast.json, every run, kept on the server only) and its small web server
+  try { writeDashboard(seen, now, status, !!nearby); } catch (e) { status.dashboard = "failed: " + e.message; }
+  await ensureWeb(status).catch(e => { status.web = "failed: " + e.message; });
   state.lastStatus = { at: now.toISOString(), ...status };
   if (notifyLog.length) state.notifyLog = [...(state.notifyLog || []), ...notifyLog.splice(0)].slice(-20);                 // shown in SUMMARY.md (data sources section)
 

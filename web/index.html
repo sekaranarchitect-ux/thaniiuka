@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rain nowcast</title>
+<meta name="description" content="Live radar nowcast for today's Kalshi rain markets: arrival time, expected rain and upwind airports for every city, refreshed every minute.">
+<style>
+:root{color-scheme:dark;--bg:#08131f;--panel:#0f2030;--line:#1d3447;--ink:#e8f1f8;--dim:#8fa7b9;--acc:#ffd34d;--wet:#3ddc84;--warn:#ff8a5c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button{font:inherit;color:inherit}
+</style>
+</head>
+<body>
+<style>
+header{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 14px 10px}
+h1{margin:0;font-size:22px;line-height:1.1;font-weight:700}
+#meta{color:var(--dim);font-size:13px;margin-top:3px}
+#dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--dim);margin-right:6px;vertical-align:1px}
+#stale{display:none;margin-top:8px;padding:6px 10px;border-radius:8px;background:#4a1d10;color:#ffd2c2;font-size:13px}
+nav{display:flex;gap:6px;margin-top:10px;overflow-x:auto}
+nav button{flex:none;min-height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--line);background:var(--panel);cursor:pointer}
+nav button[aria-pressed=true]{background:var(--acc);color:#1a1300;border-color:var(--acc);font-weight:600}
+</style>
+<header>
+  <h1>Rain nowcast</h1>
+  <div id="meta"><span id="dot"></span><span id="upd">Loading…</span></div>
+  <div id="stale"></div>
+  <nav id="tabs">
+    <button data-f="open" aria-pressed="true">Open</button>
+    <button data-f="coming" aria-pressed="false">Rain coming</button>
+    <button data-f="all" aria-pressed="false">All today</button>
+    <button data-f="closed" aria-pressed="false">Closed</button>
+  </nav>
+</header>
+<style>
+main{max-width:860px;margin:0 auto;padding:10px 10px 40px}
+.c{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:12px;margin-bottom:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.c.hot{border-color:var(--acc)}
+.c canvas{width:96px;height:96px;border-radius:8px;background:#050d16}
+.c.big{grid-template-columns:minmax(0,1fr)}
+.c.big canvas{width:100%;max-width:340px;height:auto;aspect-ratio:1}
+.t{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.n{font-weight:700;font-size:17px}
+.lt{color:var(--dim);font-size:12px;white-space:nowrap}
+.s{font-size:18px;font-weight:650;margin:2px 0}
+.s.rain{color:var(--wet)}.s.go{color:var(--acc)}
+.p{color:var(--dim);font-size:13.5px}
+.p b{color:var(--ink);font-weight:600}
+.f{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.f span{font-size:12px;padding:2px 7px;border-radius:10px;background:#1b3044;color:#cfe0ec}
+.f .w{background:#4a2a12;color:#ffcfa8}
+.d{display:none;margin-top:8px;font-size:13.5px;color:var(--dim)}
+.c.big .d{display:block}
+.d a{color:var(--acc)}
+.empty{color:var(--dim);padding:30px 10px;text-align:center}
+.key{color:var(--dim);font-size:12px;margin:14px 4px 0}
+.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 3px 0 8px;vertical-align:-1px}
+</style>
+<main>
+  <div id="list"><div class="empty">Waiting for the first update from the server…</div></div>
+  <p class="key">Radar: <i style="background:#3f8f5a"></i>light <i style="background:#3ddc84"></i>steady <i style="background:#ffd34d"></i>moderate <i style="background:#ff8a3d"></i>heavy <i style="background:#ff3b3b"></i>very heavy · ✚ airport · arrow = storm motion (next hour) · dots = airports reporting rain. Map is ±130 km.</p>
+  <p class="key">Arrival, amount and % come from moving NOAA's 2-minute radar rain along the measured storm motion (9 variations). Showers grow and fade, so treat anything past an hour as rough; the airport gauge settles the market and a trace is NO.</p>
+</main>
+<script>
+{
+  const $ = s => document.querySelector(s);
+  const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const COLS = [null, "#3f8f5a", "#3ddc84", "#ffd34d", "#ff8a3d", "#ff3b3b"];
+  const DIRS = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"], cmp = d => d == null ? "" : DIRS[Math.round(d / 45) % 8];
+  let data = null, filter = "open", open = new Set(), lastOk = 0;
+  try { filter = localStorage.getItem("ncFilter") || "open"; } catch (e) {}
+
+  const tl = (tz, d = new Date()) => new Intl.DateTimeFormat("en-US", { timeZone: tz, hour: "numeric", minute: "2-digit" }).format(d);
+  const closed = r => r.meas != null && r.meas >= 0.01;
+  const coming = r => r.nc && r.nc.eta != null && r.nc.eta > 0;
+  const rank = r => closed(r) ? 9e6 : r.rainNow ? -1 : coming(r) ? r.nc.eta * (r.nc.pct >= 50 ? 1 : 3) : 1e4 + (r.nc && r.nc.km != null ? r.nc.km : 999);
+
+  function status(r) {
+    const nc = r.nc;
+    if (closed(r)) return ["rain", `✅ ${r.meas.toFixed(2)} in measured`];
+    if (r.rainNow) return ["rain", `Raining now${r.wx ? " · " + r.wx : ""}`];
+    if (nc && nc.eta === 0) return ["rain", "Radar: rain over the airport"];
+    if (coming(r)) return ["go", `Rain in ${nc.eta} min · ${nc.amt != null ? nc.amt.toFixed(2) + " in" : ""} · ${nc.pct ?? "?"}%`];
+    if (nc && nc.km != null) return ["", `Nearest rain ${nc.km} km ${cmp(nc.brg)}`];
+    if (nc) return ["", "No rain within 175 km"];
+    return ["", "No radar for this city"];
+  }
+
+  function draw(cv, r) {
+    const big = cv.width > 200, S = cv.width, x = cv.getContext("2d");
+    x.fillStyle = "#050d16"; x.fillRect(0, 0, S, S);
+    const t = r.thumb, cell = S / 61;
+    if (t) for (let i = 0; i < 3721; i++) { const v = t.charCodeAt(i) - 48; if (v > 0) { x.fillStyle = COLS[v]; x.fillRect((i % 61) * cell, Math.floor(i / 61) * cell, Math.ceil(cell), Math.ceil(cell)); } }
+    else { x.fillStyle = "#8fa7b9"; x.font = `${Math.round(S / 9)}px sans-serif`; x.textAlign = "center"; x.fillText("no radar", S / 2, S / 2 + 4); }
+    const c = S / 2, kmPx = S / (2 * 1.2 * 111.32);           // window ±1.2° north-south
+    x.strokeStyle = "rgba(255,255,255,.18)"; x.lineWidth = 1;
+    for (const k of [25, 75]) { x.beginPath(); x.arc(c, c, k * kmPx, 0, 7); x.stroke(); }
+    for (const a of (r.near && r.near.rain) || []) {
+      const rad = a.brg * Math.PI / 180, px = c + Math.sin(rad) * a.km * kmPx, py = c - Math.cos(rad) * a.km * kmPx;
+      if (px < 0 || py < 0 || px > S || py > S) continue;
+      x.fillStyle = a.up ? "#ffffff" : "rgba(255,255,255,.55)"; x.beginPath(); x.arc(px, py, big ? 4 : 2.5, 0, 7); x.fill();
+      if (big) { x.font = "11px sans-serif"; x.fillText(a.id, px + 6, py + 4); }
+    }
+    x.strokeStyle = "#fff"; x.lineWidth = big ? 2.5 : 2; x.beginPath(); x.moveTo(c - 6, c); x.lineTo(c + 6, c); x.moveTo(c, c - 6); x.lineTo(c, c + 6); x.stroke();
+    const nc = r.nc;
+    if (nc && nc.vx != null && nc.sp >= 3) {                  // arrow: where rain now over the airport will be in an hour
+      const ex = c + nc.vx * kmPx, ey = c - nc.vy * kmPx, ang = Math.atan2(ey - c, ex - c);
+      x.strokeStyle = "#ffd34d"; x.fillStyle = "#ffd34d"; x.lineWidth = big ? 3 : 2;
+      x.beginPath(); x.moveTo(c, c); x.lineTo(ex, ey); x.stroke();
+      x.beginPath(); x.moveTo(ex, ey); x.lineTo(ex - 8 * Math.cos(ang - .45), ey - 8 * Math.sin(ang - .45)); x.lineTo(ex - 8 * Math.cos(ang + .45), ey - 8 * Math.sin(ang + .45)); x.fill();
+    }
+  }
+
+  function card(r) {
+    const [cls, txt] = status(r), nc = r.nc || {}, big = open.has(r.st);
+    const price = r.yb != null ? `YES <b>${r.yb}–${r.ya}¢</b> · NO ${r.na ?? "?"}¢` : "No price";
+    const meas = closed(r) ? "" : ` · measured <b>${(r.meas ?? 0).toFixed(2)}</b> in${r.trace ? " (trace)" : ""}${r.disputed ? " (5-min 0.01 disputed)" : ""}`;
+    const fl = [];
+    if (nc.sp != null) fl.push(`<span>moving ${nc.sp} km/h from ${cmp(nc.from)}${nc.src && nc.src !== "tracked" ? " (" + esc(nc.src) + ")" : ""}</span>`);
+    if (nc.trend != null && Math.abs(nc.trend) >= 15) fl.push(`<span${nc.trend < 0 ? ' class="w"' : ""}>${nc.trend > 0 ? "growing" : "weakening"} ${nc.trend > 0 ? "+" : ""}${nc.trend}%</span>`);
+    if (r.near && r.near.upRain) fl.push(`<span>${r.near.upRain} upwind airport${r.near.upRain > 1 ? "s" : ""} raining</span>`);
+    if (r.dry && r.dry.on) fl.push(`<span class="w">dry air ${r.dry.t}°/${r.dry.td}°</span>`);
+    if (r.st === "KMCO") fl.push(`<span class="w">gauge not visible to us</span>`);
+    if (!closed(r) && coming(r) && r.left * 60 - nc.eta < 60) fl.push(`<span class="w">arrives near midnight</span>`);
+    const upList = r.near && r.near.rain.length ? r.near.rain.slice(0, 6).map(a => `${esc(a.id)} ${a.km} km ${cmp(a.brg)}: ${esc(a.intensity)} ${esc(a.kind)}${a.sinceMin != null ? `, ${a.sinceMin} min` : ""}${a.up ? " (upwind)" : ""}`).join("<br>") : `None of ${r.near ? r.near.n : "?"} airports within 150 km reports rain.`;
+    return `<article class="c${big ? " big" : ""}${!closed(r) && (coming(r) && nc.pct >= 60 && nc.eta <= 60 || r.rainNow) ? " hot" : ""}" data-st="${esc(r.st)}">
+      <canvas width="${big ? 340 : 192}" height="${big ? 340 : 192}" data-st="${esc(r.st)}"></canvas>
+      <div>
+        <div class="t"><span class="n">${esc(r.city)}</span><span class="lt">${tl(r.tz)} · ${r.left.toFixed(1)} h left</span></div>
+        <div class="s ${cls}">${esc(txt)}</div>
+        <div class="p">${price}${meas}</div>
+        <div class="p">Model <b>${r.v2 ?? "?"}%</b> · NBM ${r.nbm ?? "?"}% · NWS ${r.nws ?? "?"}% · HRRR ${r.hrrr ?? "?"} in</div>
+        <div class="f">${fl.join("")}</div>
+        <div class="d">
+          ${coming(r) ? `Arrives about <b>${tl(r.tz, new Date(Date.now() + nc.eta * 60e3))}</b> local, about ${nc.dur} min of rain, ${nc.amt?.toFixed(2)} in expected; ${nc.pct}% of track variations reach 0.01 in.<br>` : ""}
+          Radar frame ${nc.age ?? "?"} min old · rain covers ${nc.cover ?? "?"}% within 25 km${r.mrms ? ` · NOAA radar rate at airport ${r.mrms.rate} in/hr, radar total today ${r.mrms.est} in` : ""}.<br>
+          Hourly reports: ${(r.hourly ?? 0).toFixed(2)} in${r.wx ? ` · last precip: ${esc(r.wx)}` : ""}.<br>
+          <b>Nearby airports</b><br>${upList}<br>
+          <a href="https://www.weather.gov/wrh/timeseries?site=${esc(r.st)}&hourly=true" target="_blank" rel="noopener">Airport readings</a> ·
+          ${r.lat != null && r.lon != null ? `<a href="https://www.windy.com/?radar,${+r.lat},${+r.lon},8" target="_blank" rel="noopener">Radar loop</a>` : ""}
+        </div>
+      </div></article>`;
+  }
+
+  function render() {
+    if (!data) return;
+    let rows = data.rows.slice().sort((a, b) => rank(a) - rank(b));
+    if (filter === "open") rows = rows.filter(r => !closed(r));
+    if (filter === "coming") rows = rows.filter(r => !closed(r) && (coming(r) || r.rainNow || (r.nc && r.nc.eta === 0)));
+    if (filter === "closed") rows = rows.filter(closed);
+    $("#list").innerHTML = rows.length ? rows.map(card).join("") : `<div class="empty">${filter === "coming" ? "No rain heading for any open city right now." : "Nothing here."}</div>`;
+    for (const cv of document.querySelectorAll("canvas[data-st]")) { const r = data.rows.find(x => x.st === cv.dataset.st); if (r) draw(cv, r); }
+  }
+
+  function header() {
+    if (!data) return;
+    const at = new Date(data.at), age = (Date.now() - at) / 60e3, fr = data.frameAt ? Math.round((Date.now() - new Date(data.frameAt)) / 60e3) : null;
+    const nOpen = data.rows.filter(r => !closed(r)).length, nCome = data.rows.filter(r => !closed(r) && coming(r)).length;
+    $("#upd").textContent = `Updated ${tl("America/Chicago", at)} CT · radar ${fr == null ? "n/a" : fr + " min old"} · ${nOpen} open · ${nCome} with rain coming`;
+    $("#dot").style.background = age < 3 ? "var(--wet)" : "var(--warn)";
+    const st = $("#stale");
+    if (age >= 3 || (fr != null && fr > 10)) { st.style.display = "block"; st.textContent = age >= 3 ? `No new data for ${Math.round(age)} min: the server may be busy or down.` : `Radar is ${fr} min old: NOAA's feed is late, arrival times may be off.`; }
+    else st.style.display = "none";
+  }
+
+  async function load() {
+    try {
+      const r = await fetch("nowcast.json?ts=" + Date.now(), { cache: "no-store" });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      data = await r.json(); lastOk = Date.now();
+      render(); header();
+    } catch (e) { $("#upd").textContent = "Can't reach the server (" + e.message + "). Retrying…"; $("#dot").style.background = "var(--warn)"; }
+  }
+
+  $("#tabs").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    filter = b.dataset.f; try { localStorage.setItem("ncFilter", filter); } catch (er) {}
+    for (const x of document.querySelectorAll("#tabs button")) x.setAttribute("aria-pressed", x === b);
+    render();
+  });
+  $("#list").addEventListener("click", e => {
+    if (e.target.closest("a")) return;
+    const c = e.target.closest(".c"); if (!c) return;
+    const st = c.dataset.st; open.has(st) ? open.delete(st) : open.add(st); render();
+  });
+  for (const x of document.querySelectorAll("#tabs button")) x.setAttribute("aria-pressed", x.dataset.f === filter);
+  load(); setInterval(load, 30e3); setInterval(header, 15e3);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+}
+</script>
+</body>
+</html>

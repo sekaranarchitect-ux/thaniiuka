@@ -111,12 +111,13 @@ export function accumSince(hist, startMs, nowMs) {
 
 async function getText(url) { const r = await fetch(url, { signal: AbortSignal.timeout(30000) }); if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); }
 
-/** Newest grid at most every 3 minutes; keeps 30 hours of per-airport rates. Returns station -> { rateInHr, max10InHr, ageMin, hist }. */
-export async function mrmsLoad(points, status, now = Date.now()) {
+/** Looks for a newer grid every minute (NOAA adds one every 2 minutes); keeps 30 hours of per-airport rates. onGrid(g, validMs) gets
+ *  each new full grid (the radar nowcast uses it). Returns station -> { rateInHr, max10InHr, ageMin, hist }. */
+export async function mrmsLoad(points, status, now = Date.now(), onGrid = null) {
   if (process.env.MRMS_DISABLE) return null;
   let store = { t: 0, fetchedAt: 0, key: null, hist: {} };
   try { store = JSON.parse(fs.readFileSync(FILE, "utf8")); store.hist ||= {}; } catch (e) {}
-  if (now - (store.fetchedAt || 0) >= 3 * 60e3) {
+  if (now - (store.fetchedAt || 0) >= 55e3) {
     store.fetchedAt = now;
     try {
       const day = d => new Date(d).toISOString().slice(0, 10).replace(/-/g, "");
@@ -142,6 +143,7 @@ export async function mrmsLoad(points, status, now = Date.now()) {
           store.hist[st] = h.filter(x => now - x.t <= 30 * 3600e3); n++;
         }
         store.key = key; store.t = valid;
+        if (onGrid) { try { onGrid(g, valid); } catch (e) { status.nowcast = "failed: " + String(e.message).slice(0, 80); } }
         status.mrms = `ok: ${n} airports, grid ${Math.round((now - valid) / 60e3)} min old`;
       } else status.mrms = `no newer grid (${Math.round((now - store.t) / 60e3)} min old)`;
     } catch (e) { status.mrms = "failed: " + String(e.message).slice(0, 80); }

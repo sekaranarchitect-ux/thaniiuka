@@ -22,6 +22,14 @@ Results: **SUMMARY.md** (front page of the repository), including a daily **scor
 
 Rules are in **config.json**: edit a number there and the next run uses it.
 
+## Radar nowcast and live dashboard (Dec 15)
+
+- **Nowcast** (`src/nowcast.js`): every new NOAA MRMS 2-minute radar rain grid, the bot keeps a ~350 km window around each airport, finds the storm motion by matching the newest window with one ~10 minutes older, and moves the rain along it for up to 3 hours. Result per airport: arrival time, minutes of rain, expected rain, and the % of 9 track variations (speed ±20%, direction ±15°) giving 0.01 in before midnight.
+- **Upwind airports** (`src/nearby.js`): every US airport report, refreshed each minute by aviationweather.gov; airports within 150 km reporting precipitation, marked upwind when they lie where the rain is coming from.
+- **Phone**: 🛰 "Rain heading for …" when rain is moving toward a city with no 0.01 in yet (60%+ of tracks, arriving within 60 min, YES 95¢ or less), and 📋 a list of today's open cities at 8 AM and 3 PM CT. Settings: `nowcast_alert`, `daily_rundown` in config.json.
+- **Dashboard**: http://198.199.80.112:8080 (served by `src/web.js` on the server, refreshed every 30 seconds from `www/nowcast.json`, which the bot rewrites every minute; not saved to GitHub).
+- Logs: price log and tick log gain `ncEta`, `ncPct`, `ncAmt`, `upRain`; the speed race in SUMMARY.md gets nowcast and upwind rows.
+
 ## Setup (about 10 minutes, once)
 
 1. **Create a free GitHub account** at github.com if you don't have one.

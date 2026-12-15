@@ -11,6 +11,7 @@ process.env.NTFY_TOPIC = "test-topic";
 process.env.HF_DISABLE = "1"; process.env.RADAR_DISABLE = "1"; process.env.MRMS_DISABLE = "1"; process.env.ONSET_DISABLE = "1";
 process.env.GRID_MAX_AGE_MIN = "0.0001";                          // the test moves time forward, so never reuse a cached forecast grid
 process.env.OM_CACHE = path.join(tmp, "om");
+process.env.NEARBY_DISABLE = "1"; process.env.WEB_DISABLE = "1"; process.env.WWW_DIR = path.join(tmp, "www");
 
 const NOW = new Date("2026-12-06T18:00:00Z");                  // noon Central
 const H = 3600e3;
@@ -161,5 +162,26 @@ console.log(md.slice(md.indexOf("## Scoreboard")).split("\n").slice(0, 24).join(
 const liveFeed = JSON.parse(fs.readFileSync(path.join(tmp, "data", "live.json"), "utf8"));
 assert.ok(liveFeed.at && typeof liveFeed.markets === "object", "live.json written for the dashboard");
 for (const v of Object.values(liveFeed.markets)) assert.ok("fade" in v && "dryAir" in v && "consensus" in v);
+// radar nowcast: rain 20 minutes west of Dallas (nothing measured yet) -> one "Rain heading for" alert, dashboard file written
+{
+  const t = new Date(NOW.getTime() + 1800e3), dir = path.join(tmp, "om", "nowcast"); fs.mkdirSync(dir, { recursive: true });
+  const rates = Array.from({ length: 91 }, (_, k) => (k >= 10 && k < 40 ? 30 : 0));
+  fs.writeFileSync(path.join(dir, "results.json"), JSON.stringify({ KDFW: { t: t.getTime() - 2 * 60e3, lat: 32.9, motion: { vx: 40, vy: 0, speedKmh: 40, fromDeg: 270, src: "tracked", skill: 0.5 },
+    members: Array.from({ length: 9 }, () => rates), nearestKm: 14, nearestBrg: 270, cover25: 10, trend: 20, thumb: "0".repeat(3721) } }));
+  (await import("../src/nowcast.js")).nowcastReset();
+  globalThis.WX_NOW = {}; S["Dallas"] = { pop: 30, qpf: 0.05, ens: 0.3, nbm: 30, yes: [20, 22], day: 0 };
+  const dk0 = dk, n1 = sent.length;
+  await run({ now: t, configPath: path.join(tmp, "config.json") });
+  const nca = sent.slice(n1).filter(s => /Rain heading for Dallas/.test(s.title));
+  console.log(nca.map(s => s.title + "\n" + s.body).join("\n---\n"));
+  assert.equal(nca.length, 1, "one nowcast alert for Dallas"); assert.match(nca[0].body, /from the west/); assert.match(nca[0].body, /100% of 9 track variations/);
+  await run({ now: new Date(t.getTime() + 60e3), configPath: path.join(tmp, "config.json") });
+  assert.equal(sent.filter(s => /Rain heading for Dallas/.test(s.title)).length, 1, "not repeated");
+  const dash = JSON.parse(fs.readFileSync(path.join(tmp, "www", "nowcast.json"), "utf8")), dr = dash.rows.find(x => x.city === "Dallas");
+  assert.ok(dr && dr.nc && dr.nc.pct === 100 && dr.thumb && dr.thumb.length === 3721, "dashboard row has the nowcast");
+}
+await run({ now: new Date("2026-12-06T14:30:00Z"), configPath: path.join(tmp, "config.json") });   // 8:30 AM CT on the market day
+assert.ok(sent.some(s => /Open rain markets · 8 AM CT/.test(s.title)), "morning list of open cities sent");
+console.log(sent.find(s => /Open rain markets/.test(s.title)).body.slice(0, 600));
 console.log("\nALL OFFLINE CHECKS PASSED");
 process.chdir(cwd);
