@@ -318,15 +318,27 @@
     ]
   },
   "alert_cities": {
-    "date": "2026-12-14",
+    "date": "2026-12-15",
     "cities": [
-      "Miami",
-      "Chicago"
+      "Indianapolis",
+      "Louisville",
+      "Columbus, OH"
     ]
   },
   "_nowcast_alert": "Dec 15 radar nowcast alert: rain moving toward an airport with no 0.01 in yet. min_pct = share of 9 track variations giving 0.01 in; max_eta_min = arrives within this many minutes; max_yes_ask = skip when YES already costs more.",
-  "nowcast_alert": {"enabled": true, "min_pct": 60, "max_eta_min": 60, "max_yes_ask": 95},
+  "nowcast_alert": {
+    "enabled": true,
+    "min_pct": 60,
+    "max_eta_min": 60,
+    "max_yes_ask": 95
+  },
   "_daily_rundown": "List of today's open cities (no 0.01 in yet) sent at these Central-time hours.",
-  "daily_rundown": {"enabled": true, "hours_ct": [8, 15]},
+  "daily_rundown": {
+    "enabled": true,
+    "hours_ct": [
+      8,
+      15
+    ]
+  },
   "dashboard_url": "http://198.199.80.112:8080"
 }
