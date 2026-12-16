@@ -1,21 +1,21 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 16, 2:41 PM CT. Runs so far: 12626.
+Paper trading only: no real orders. Updated Dec 16, 2:46 PM CT. Runs so far: 12631.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
 | A_careful | 69 | 61 | 27 | 44% | $-137.69 | -25.7% | 8 ($64.28) | $92.49 |
 | A_careful_exit | 69 | 66 | 30 | 45% | $-40.30 | -6.9% | 3 ($20.75) | $94.44 |
-| B_loose | 120 | 104 | 48 | 46% | $-286.12 | -29.3% | 16 ($149.50) | $79.79 |
+| B_loose | 120 | 104 | 48 | 46% | $-286.12 | -29.3% | 16 ($149.50) | $80.15 |
 | B_loose_exit | 109 | 106 | 31 | 29% | $-220.73 | -22.4% | 3 ($30.41) | $115.26 |
 | C_snipe | 13 | 6 | 5 | 83% | $-6.18 | -10.4% | 0 ($0.00) | $0.00 |
-| D_all | 184 | 164 | 83 | 51% | $-47.03 | -33.7% | 20 ($17.42) | $10.04 |
+| D_all | 184 | 164 | 83 | 51% | $-47.03 | -33.7% | 20 ($17.42) | $10.06 |
 | E_rainstart | 32 | 27 | 4 | 15% | $-123.52 | -47.8% | 5 ($45.76) | $111.20 |
 | F_radar_dry | 4 | 3 | 3 | 100% | $6.96 | 24.0% | 1 ($10.32) | $1.47 |
 | G_agree_eve | 28 | 24 | 9 | 38% | $-86.65 | -42.5% | 4 ($32.38) | $93.44 |
 | G_agree_eve_exit | 28 | 25 | 10 | 40% | $-32.27 | -15.1% | 3 ($22.03) | $83.99 |
 | H_radar_incoming | 15 | 14 | 3 | 21% | $-47.49 | -34.8% | 1 ($10.67) | $-3.42 |
-| I_fade_yes | 59 | 46 | 22 | 48% | $-65.20 | -16.1% | 13 ($104.09) | $-21.68 |
+| I_fade_yes | 59 | 46 | 22 | 48% | $-65.20 | -16.1% | 13 ($104.09) | $-21.32 |
 | K_momentum | 43 | 43 | 12 | 28% | $-73.32 | -17.8% | 0 ($0.00) | $0.00 |
 | K_momentum_2m | 31 | 31 | 15 | 48% | $-16.77 | -5.9% | 0 ($0.00) | $0.00 |
 | K_radar_swing | 50 | 50 | 14 | 28% | $-54.45 | -12.9% | 0 ($0.00) | $0.00 |
@@ -24,8 +24,8 @@ Paper trading only: no real orders. Updated Dec 16, 2:41 PM CT. Runs so far: 126
 | M_open | 5 | 5 | 1 | 20% | $-14.05 | -33.8% | 0 ($0.00) | $0.00 |
 | N_consensus | 11 | 10 | 10 | 100% | $17.27 | 21.0% | 1 ($9.41) | $1.62 |
 | O_fade_dry | 8 | 8 | 4 | 50% | $-4.89 | -18.2% | 0 ($0.00) | $0.00 |
-| P_fade_nbm_hold | 14 | 8 | 3 | 38% | $-15.73 | -27.7% | 6 ($55.35) | $-15.54 |
-| P_fade_nbm_tp | 15 | 11 | 9 | 82% | $3.50 | 4.3% | 4 ($39.68) | $-10.57 |
+| P_fade_nbm_hold | 14 | 8 | 3 | 38% | $-15.73 | -27.7% | 6 ($55.35) | $-15.18 |
+| P_fade_nbm_tp | 15 | 11 | 9 | 82% | $3.50 | 4.3% | 4 ($39.68) | $-10.21 |
 | P_fade_trace_tp | 1 | 1 | 0 | 0% | $-10.04 | -100.0% | 0 ($0.00) | $0.00 |
 | Q_fade_nws | 4 | 0 | 0 | — | $0.00 | — | 4 ($27.98) | $-1.07 |
 
@@ -235,15 +235,15 @@ For city-days where the bot was watching before Kalshi's YES bid reached 90¢. N
 
 When our model and the opening price differed by 10+ points (95 city-days): our model right 87, opening price right 49.
 
-## Data sources (last run, Dec 16, 2:41 PM CT)
+## Data sources (last run, Dec 16, 2:46 PM CT)
 
 - Kalshi: 79 city-day markets from 293 listed
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 16 min ago
-- Synoptic: 5-minute (no 1-minute access): 53 stations, 36 readings this run; precip fields: metar weather_summary_set_1d weather_cond_code precip_accum_one_hour weather_condition_set_1d
-- Synoptic weather phrases (last hour): clear / thin scattered / scattered / light rain / light rain,mist / broken / overcast / light snow,mist / rain,mist
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 17 min ago
+- Synoptic: 5-minute (no 1-minute access): 53 stations, 52 readings this run; precip fields: metar weather_summary_set_1d weather_cond_code precip_accum_one_hour weather_condition_set_1d
+- Synoptic weather phrases (last hour): thin scattered / clear / scattered / light rain / light rain,mist / broken / overcast / light snow,mist / rain,mist
 - Radar: failed: fetch failed
-- MRMS rain rate: ok: 51 airports, grid 4 min old
+- MRMS rain rate: ok: 51 airports, grid 3 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
 - Order books: 40/40
 
