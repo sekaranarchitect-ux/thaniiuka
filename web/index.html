@@ -58,10 +58,19 @@ main{max-width:860px;margin:0 auto;padding:10px 10px 40px}
 .empty{color:var(--dim);padding:30px 10px;text-align:center}
 .key{color:var(--dim);font-size:12px;margin:14px 4px 0}
 .key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 3px 0 8px;vertical-align:-1px}
+.tlw{margin-top:7px}
+.tlh{font-size:12px;color:var(--dim);margin-bottom:3px}
+.tl{display:flex;gap:2px;overflow-x:auto;padding-bottom:2px}
+.tl div{flex:1 0 30px;min-width:30px;text-align:center;border-radius:5px;padding:2px 0;background:#13283a;font-size:11px;line-height:1.25;color:#cfe0ec}
+.tl div b{display:block;font-size:12px;color:var(--ink)}
+.tl .rd{outline:1px dashed #5d7d96;outline-offset:-1px}
+.tl .w1{background:#1f4a35}.tl .w2{background:#2f7a50}.tl .w3{background:#8a6a12;color:#fff}
+.tl .rr{background:#3ddc84;color:#062312}.tl .rr b{color:#062312}
 </style>
 <main>
   <div id="list"><div class="empty">Waiting for the first update from the server…</div></div>
   <p class="key">Radar: <i style="background:#3f8f5a"></i>light <i style="background:#3ddc84"></i>steady <i style="background:#ffd34d"></i>moderate <i style="background:#ff8a3d"></i>heavy <i style="background:#ff3b3b"></i>very heavy · ✚ airport · arrow = storm motion (next hour) · dots = airports reporting rain. Map is ±130 km.</p>
+  <p class="key">Timeline: each box is one hour from now to the city&#39;s midnight. Dashed boxes = radar track (up to 3 h; "rain" if the track reaches the airport that hour). After that, % = highest of NWS and NBM chance that hour; a number under it = forecast rain (in) from HRRR/NBM; green = 0.01 in or more expected. Hover a box (desktop) for the sources.</p>
   <p class="key">Arrival, amount and % come from moving NOAA's 2-minute radar rain along the measured storm motion (9 variations). Showers grow and fade, so treat anything past an hour as rough; the airport gauge settles the market and a trace is NO.</p>
 </main>
 <script>
@@ -114,6 +123,31 @@ main{max-width:860px;margin:0 auto;padding:10px 10px 40px}
     }
   }
 
+  // Dec 16: hour-by-hour strip from now to 11:59 PM local. Radar (dashed) for the hours it can see, forecasts after.
+  function timeline(r) {
+    const hs = r.hours || []; if (!hs.length) return "";
+    const nc = r.nc || {}, now = Date.now(), radEnd = nc.hor ? now + nc.hor * 60e3 : now;
+    const hl = t => new Intl.DateTimeFormat("en-US", { timeZone: r.tz, hour: "numeric" }).format(new Date(t)).replace(" ", "").replace("AM", "a").replace("PM", "p");
+    const rainS = nc.eta != null ? now + nc.eta * 60e3 : null, rainE = rainS != null ? rainS + Math.max(nc.dur || 0, 2) * 60e3 : null;
+    let firstWet = null, peak = 0;
+    const cells = hs.filter(([t]) => t + 3600e3 > now).map(([t, hr, nb, np, nw]) => {
+      const radar = nc.hor && t + 3600e3 <= radEnd + 15 * 60e3;            // hour mostly inside the radar horizon
+      const amt = Math.max(hr ?? 0, nb ?? 0), ch = Math.max(np ?? 0, nw ?? 0);
+      if (radar) {
+        const wet = rainS != null && rainS < t + 3600e3 && rainE > t;
+        if (wet && firstWet == null) firstWet = t;
+        return `<div class="rd${wet ? " rr" : ""}" title="radar track"><b>${hl(t)}</b>${wet ? "rain" : "–"}</div>`;
+      }
+      if ((amt >= 0.01 || ch >= 50) && firstWet == null) firstWet = t;
+      peak = Math.max(peak, ch);
+      const cls = amt >= 0.01 ? (amt >= 0.05 ? "w3" : "w2") : ch >= 30 ? "w1" : "";
+      return `<div class="${cls}" title="NWS ${nw ?? "?"}% · NBM ${np ?? "?"}% · HRRR ${hr ?? "?"} in · NBM ${nb ?? "?"} in"><b>${hl(t)}</b>${ch ? ch + "%" : "–"}${amt >= 0.01 ? "<br>" + amt.toFixed(2) : ""}</div>`;
+    });
+    const radTxt = nc.hor ? `radar ${Math.round(nc.hor / 6) / 10} h (dashed)` : "no radar track";
+    const sum = firstWet != null ? `rain most likely from about ${hl(firstWet)}` : "no hour shows rain before 11:59 PM";
+    return `<div class="tlw"><div class="tlh">Now → 11:59 PM: ${sum} · ${radTxt}, then forecasts (highest chance ${peak}%)</div><div class="tl">${cells.join("")}</div></div>`;
+  }
+
   function card(r) {
     const [cls, txt] = status(r), nc = r.nc || {}, big = open.has(r.st);
     const price = r.yb != null ? `YES <b>${r.yb}–${r.ya}¢</b> · NO ${r.na ?? "?"}¢` : "No price";
@@ -133,6 +167,7 @@ main{max-width:860px;margin:0 auto;padding:10px 10px 40px}
         <div class="s ${cls}">${esc(txt)}</div>
         <div class="p">${price}${meas}</div>
         <div class="p">Model <b>${r.v2 ?? "?"}%</b> · NBM ${r.nbm ?? "?"}% · NWS ${r.nws ?? "?"}% · HRRR ${r.hrrr ?? "?"} in</div>
+        ${closed(r) ? "" : timeline(r)}
         <div class="f">${fl.join("")}</div>
         <div class="d">
           ${coming(r) ? `Arrives about <b>${tl(r.tz, new Date(Date.now() + nc.eta * 60e3))}</b> local, about ${nc.dur} min of rain, ${nc.amt?.toFixed(2)} in expected; ${nc.pct}% of track variations reach 0.01 in.<br>` : ""}

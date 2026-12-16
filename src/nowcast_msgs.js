@@ -92,6 +92,7 @@ export function writeDashboard(seen, now, status, nearbyOk) {
       nc: nc ? { eta: nc.etaMin, dur: nc.durMin, amt: nc.amtIn, pct: nc.pct, age: nc.ageMin, hor: nc.horizonMin, km: nc.nearestKm, brg: nc.nearestBrg,
         cover: nc.cover25, trend: nc.trend, sp: nc.motion ? nc.motion.speedKmh : null, from: nc.motion ? nc.motion.fromDeg : null,
         vx: nc.motion ? nc.motion.vx : null, vy: nc.motion ? nc.motion.vy : null, src: nc.motion ? nc.motion.src : null } : null,
+      hours: (f.hours || []).map(h => [h.t, h.hrrr, h.nbm, h.nbmPop, h.nws]),
       near: obs.near || null, thumb: r && now - r.t <= 20 * 60e3 ? r.thumb : null,
       lat: r ? r.lat : null, lon: r ? r.lon ?? null : null });
   }

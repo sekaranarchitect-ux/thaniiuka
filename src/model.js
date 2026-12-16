@@ -67,6 +67,15 @@ export function assess({ city, a, b, isToday, grid, om, st }) {
       nbmPop: nbm ? span(omSeries(nbm, "precipitation_probability"), x => x.v >= 50) : null,
       nws: grid && grid.pop ? span(grid.pop, x => x.p >= 50) : null,
     };
+    // Dec 16: hour by hour from now to the end of the market day (the dashboard shows radar for the first hours, these after)
+    const hrSer = hr ? omSeries(hr, "precipitation") : [], nbSer = nbm ? omSeries(nbm, "precipitation") : [], npSer = nbm ? omSeries(nbm, "precipitation_probability") : [], nwSer = grid && grid.pop ? grid.pop : [];
+    const sumIn = (ser, s0, e0) => { let mm = 0, any = false; for (const x of ser) if (x.e > s0 && x.s < e0 && x.v != null) { mm += x.v * (Math.min(x.e, e0) - Math.max(x.s, s0)) / (x.e - x.s); any = true; } return any ? Math.round(mm / 25.4 * 1000) / 1000 : null; };
+    const maxOf = (ser, s0, e0, key) => { let m = null; for (const x of ser) if (x.e > s0 && x.s < e0) { const v = x[key] ?? x.v; if (v != null) m = Math.max(m ?? 0, v); } return m == null ? null : Math.round(m); };
+    f.hours = [];
+    for (let H = Math.floor(a0 / 3600e3) * 3600e3; H < b; H += 3600e3) {
+      const s0 = Math.max(H, a0), e0 = Math.min(H + 3600e3, b); if (e0 <= s0) continue;
+      f.hours.push({ t: H, hrrr: hr ? sumIn(hrSer, s0, e0) : null, nbm: nbm ? sumIn(nbSer, s0, e0) : null, nbmPop: nbm ? maxOf(npSer, s0, e0, "v") : null, nws: grid && grid.pop ? maxOf(nwSer, s0, e0, "p") : null });
+    }
   }
   let n = 0, k = 0;
   for (const id of ["gefs", "ecens"]) { const h = om[id] && om[id][st]; if (!h) continue; const e = ensCount(h, a, b); n += e.n; k += e.k; }
