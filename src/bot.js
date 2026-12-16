@@ -10,6 +10,7 @@ import { decide, feeFor, contractsFor, wins, pnlOf, exitCheck, fillBuy, fillSell
 import { loadState, saveAll, bookStats } from "./ledger.js";
 import { researchSlot, recordCalls, researchTrades, fetchOutcomes } from "./research.js";
 import { synopticLoad, synMeasured, synMode } from "./synoptic.js";
+import { pickMessages } from "./picks.js";
 import { notify, notifyLog } from "./notify.js";
 import { rainState, airOf, isDryAir } from "./wx.js";
 import { consensus, maybeNo } from "./strategy.js";
@@ -479,6 +480,8 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
 
   /* 6. save and tell the phone */
   // keep the price log to one snapshot per half hour (the first run after :00 and :30) so the files stay small
+  // Dec 16: picks for manual trading (🎯 buy / 💰 sell / 📋 morning list), config "picks"
+  try { await pickMessages({ state, cfg, fresh, sold, settled, seenBy, now }); } catch (e) { status.picks = "error: " + e.message; }
   const snapSlot = now.toISOString().slice(0, 13) + (now.getUTCMinutes() < 30 ? ":00" : ":30");
   const keepSnap = state.lastSnapSlot !== snapSlot; if (keepSnap) state.lastSnapSlot = snapSlot;
   saveAll(state, keepSnap ? snap : [], now, ticks);

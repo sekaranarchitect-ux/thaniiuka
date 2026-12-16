@@ -363,5 +363,25 @@
       15
     ]
   },
-  "dashboard_url": "http://198.199.80.112:8080"
+  "dashboard_url": "http://198.199.80.112:8080",
+  "picks": {
+    "_what": "Dec 16: phone picks copying the proven paper books. BUY when a book opens a trade (limit = bot price + 2c), SELL when the take-profit book sells, morning list at 7 AM CT. Quiet 10 PM-7 AM CT (held for the morning list).",
+    "enabled": true,
+    "books": [
+      "N_consensus",
+      "P_fade_nbm_tp",
+      "Q_fade_nws",
+      "F_radar_dry"
+    ],
+    "take_profit_books": [
+      "P_fade_nbm_tp"
+    ],
+    "quiet_ct": [
+      22,
+      7
+    ],
+    "morning_ct": 7,
+    "slippage_c": 2,
+    "stake_usd": 5
+  }
 }
