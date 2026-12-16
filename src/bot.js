@@ -144,11 +144,13 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
       const unconf = hitAny && !(hourlyOnly >= 0.01) && meas.total < 0.015, hit = hitAny && !unconf;
       const onRadar = obs.radar && obs.radar.ageMin <= 15 && obs.radar.dbzAt >= 30;
       // Rain-observed and radar alerts re-arm after a "rain ended" alert (Dec 11 Austin: rain at 3 PM ended, came back at 6 PM, no alert),
-      // up to 3 rounds per city-day. "0.01 in measured" is once per day.
+      // several rounds per city-day (see maxRounds). "0.01 in measured" is once per day.
       const rounds = al[k + "|rounds"] || 0, again = rounds > 0;
+      // Dec 15 (Louisville): snow on and off used up 3 rounds before 8 AM. Watch-list cities have no limit; others config alert_rounds_max (6).
+      const maxRounds = wlOn ? 99 : (cfg.alert_rounds_max ?? 6);
       // Dec 12: once 0.01 in is measured the city-day is settled for us: no more rain/radar/ended alerts for it, only cities still waiting.
       const done = !!al[k + "|0.01"], quietNow = hit || done;
-      const newStart = !quietNow && started && !al[k + "|start"] && rounds < 3, newHit = hit && !done, newRadar = !quietNow && onRadar && !al[k + "|radar"] && rounds < 3;
+      const newStart = !quietNow && started && !al[k + "|start"] && rounds < maxRounds, newHit = hit && !done, newRadar = !quietNow && onRadar && !al[k + "|radar"] && rounds < maxRounds;
       // Dec 13: only mark an alert as sent when it can actually be sent (a city off the watch list used up its flags without a message)
       if (topicNow) {
         if (newStart) { al[k + "|start"] = at; delete al[k + "|ended"]; }
@@ -243,7 +245,7 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
         if (ncOn && !r.nowcast) r.nowcast = at;                                     // speed race
         if (obs.near && obs.near.upRain && !r.upwind) r.upwind = at;
         const priced = m.yesAsk == null || m.yesAsk <= (nk.max_yes_ask ?? 95);
-        if (topicNow && state.alertsArmed && !process.env.ALERTS_DISABLE && ncOn && priced && !quietNow && !started && !al[k + "|nowcast"] && rounds < 3) {
+        if (topicNow && state.alertsArmed && !process.env.ALERTS_DISABLE && ncOn && priced && !quietNow && !started && !al[k + "|nowcast"] && rounds < maxRounds) {
           al[k + "|nowcast"] = at; delete al[k + "|ended"];
           const { title, body } = nowcastAlert({ c, m, f, meas, obs, now, cfg });
           await notify(topicNow, title, body, "max");
