@@ -9,18 +9,19 @@
   "books": {
     "A_careful": {
       "_what": "Main book. Bets only when our chance AND the NWS chance both beat the price by min_edge, the sources roughly agree, and no rain is expected near midnight.",
-      "enabled": true,
+      "enabled": false,
       "type": "forecast",
       "min_edge": 10,
       "max_source_gap": 35,
       "skip_boundary_risk": true,
       "min_ask": 5,
       "max_ask": 92,
-      "min_hours_left": 2
+      "min_hours_left": 2,
+      "_off": "Turned off Dec 16: losing money (see SUMMARY totals); open trades still settle."
     },
     "A_careful_exit": {
       "_what": "Same buying rules as A_careful, but also sells early (see exit) when holding is worth less than selling.",
-      "enabled": true,
+      "enabled": false,
       "type": "forecast",
       "min_edge": 10,
       "max_source_gap": 35,
@@ -32,11 +33,12 @@
         "_what": "Sell at the bid when: (1) the bid is 5+ points above what we think the position is worth (covers both stop-loss and take-profit); (2) rain is expected within 3 h of midnight (40%+) and nothing is measured yet; (3) a NO position after rain has been measured.",
         "margin_pts": 5,
         "midnight_risk_pct": 40
-      }
+      },
+      "_off": "Turned off Dec 16: losing money (see SUMMARY totals); open trades still settle."
     },
     "B_loose": {
       "_what": "Comparison book. Same idea with looser rules (our chance only, smaller edge, no filters), to see whether the filters earn their keep.",
-      "enabled": true,
+      "enabled": false,
       "type": "forecast",
       "min_edge": 8,
       "max_source_gap": 100,
@@ -44,11 +46,12 @@
       "use_v2_only": true,
       "min_ask": 3,
       "max_ask": 95,
-      "min_hours_left": 1
+      "min_hours_left": 1,
+      "_off": "Turned off Dec 16: losing money (see SUMMARY totals); open trades still settle."
     },
     "B_loose_exit": {
       "_what": "Same buying rules as B_loose, but also sells early (see exit).",
-      "enabled": true,
+      "enabled": false,
       "type": "forecast",
       "min_edge": 8,
       "max_source_gap": 100,
@@ -61,7 +64,8 @@
         "_what": "Sell at the bid when: (1) the bid is 5+ points above what we think the position is worth (covers both stop-loss and take-profit); (2) rain is expected within 3 h of midnight (40%+) and nothing is measured yet; (3) a NO position after rain has been measured.",
         "margin_pts": 5,
         "midnight_risk_pct": 40
-      }
+      },
+      "_off": "Turned off Dec 16: losing money (see SUMMARY totals); open trades still settle."
     },
     "C_snipe": {
       "_what": "Speed book. Buys YES once the airport has measured 0.02 in or more and YES is still 96 cents or less; buys NO late in the day when nothing fell and nothing more is forecast.",
@@ -82,7 +86,7 @@
     },
     "E_rainstart": {
       "_what": "Rain-start book. When the airport reports precipitation falling now and less than 0.01 in is measured, value YES at how often such days reached 0.01 in in past seasons (data/onset_table.json, same airport, same hours left and intensity). Buys YES when that beats the ask by min_edge, or NO when the market overpays by min_edge_no (light drizzle late in the day). Dec 10 update: radar must show 20+ dBZ over the airport, our model or NBM must be 30%+ (or HRRR 0.01 in+), and the value is the average of history and the higher forecast.",
-      "enabled": true,
+      "enabled": false,
       "type": "onset",
       "min_edge": 8,
       "min_edge_no": 12,
@@ -91,11 +95,12 @@
       "min_hours_left": 0.25,
       "need_radar": true,
       "min_forecast": 30,
-      "blend_forecast": true
+      "blend_forecast": true,
+      "_off": "Turned off Dec 16: losing money (see SUMMARY totals); open trades still settle."
     },
     "H_radar_incoming": {
       "_what": "Radar book. Rain on radar within max_km, moving toward the airport and arriving within max_eta_min, nothing measured or falling yet: buy YES before it arrives. Value = rain-start history x arrive_prob (not every band hits the airport). Dec 10 update: the rain must close in steadily over 3+ images at 80 km/h or less, arrive_prob 0.5, forecasts 30%+, value averaged with the higher forecast.",
-      "enabled": true,
+      "enabled": false,
       "type": "radar_in",
       "min_edge": 10,
       "max_km": 40,
@@ -106,7 +111,8 @@
       "max_ask": 90,
       "need_steady": true,
       "max_speed_kmh": 80,
-      "min_forecast": 30
+      "min_forecast": 30,
+      "_off": "Turned off Dec 16: losing money (see SUMMARY totals); open trades still settle."
     },
     "F_radar_dry": {
       "_what": "Dry book. Late in the day (max_hours_left), nothing reported or measured, no rain on radar within min_clear_km and nothing approaching, our model and NWS low: buy NO. Rain-later chance = past dry days at this airport x clear_factor (radar is clear).",
@@ -123,7 +129,7 @@
     },
     "G_agree_eve": {
       "_what": "Evening-before book (Dec 10 analysis: the only rule that made money on Dec 6-9). Bets only 18+ hours before the market day ends, only when our model, NWS and NBM are all on the same side of the price by min_edge.",
-      "enabled": true,
+      "enabled": false,
       "type": "forecast",
       "require_all_agree": true,
       "min_edge": 10,
@@ -131,11 +137,12 @@
       "skip_boundary_risk": true,
       "min_ask": 5,
       "max_ask": 92,
-      "min_hours_left": 18
+      "min_hours_left": 18,
+      "_off": "Turned off Dec 16: losing money (see SUMMARY totals); open trades still settle."
     },
     "G_agree_eve_exit": {
       "_what": "Same buying rules as G_agree_eve, but also sells early (see exit).",
-      "enabled": true,
+      "enabled": false,
       "type": "forecast",
       "require_all_agree": true,
       "min_edge": 10,
@@ -148,7 +155,8 @@
         "_what": "Sell at the bid when: (1) the bid is 5+ points above what we think the position is worth (covers both stop-loss and take-profit); (2) rain is expected within 3 h of midnight (40%+) and nothing is measured yet; (3) a NO position after rain has been measured.",
         "margin_pts": 5,
         "midnight_risk_pct": 40
-      }
+      },
+      "_off": "Turned off Dec 16: losing money (see SUMMARY totals); open trades still settle."
     },
     "I_fade_yes": {
       "_what": "Fade-the-hype book (Dec 10 analysis: before rain is measured, YES at 35-90c rained much less often than priced; 'NO when our model is below the market, YES 25-75c' won 15 of 20, +$38 on Dec 6-9). Buys NO once per city-day; holds to the official result.",
@@ -163,7 +171,7 @@
     },
     "K_radar_swing": {
       "_what": "Trades like the market's bots (Dec 10): rain band on radar closing in steadily within max_km, nothing measured, YES still under max_ask -> buy YES at the ask; sell at +take_profit or -stop_loss cents, when the band passes/fades, or when the rain ends without 0.01 in; hold to the result if 0.01 in is measured.",
-      "enabled": true,
+      "enabled": false,
       "type": "radar_swing",
       "min_edge": 0,
       "max_km": 40,
@@ -176,11 +184,12 @@
         "stop_loss_c": 12,
         "band_gone": true,
         "band_gone_km": 60
-      }
+      },
+      "_off": "Turned off Dec 16: losing money (see SUMMARY totals); open trades still settle."
     },
     "K_radar_swing_2m": {
       "_what": "Same as K_radar_swing, but the signal must still hold 2 minutes later (what buying by hand from a phone alert would get).",
-      "enabled": true,
+      "enabled": false,
       "type": "radar_swing",
       "min_edge": 0,
       "max_km": 40,
@@ -194,26 +203,12 @@
         "band_gone": true,
         "band_gone_km": 60
       },
-      "delay_min": 2
+      "delay_min": 2,
+      "_off": "Turned off Dec 16: losing money (see SUMMARY totals); open trades still settle."
     },
     "K_momentum": {
       "_what": "Follows the bots: YES up min_rise+ cents in about window_min minutes, rain on radar over or near the airport, nothing measured -> buy YES at the ask (up to max_ask); sell at +/-10 cents or when the rain ends; hold if 0.01 in is measured.",
-      "enabled": true,
-      "type": "momentum",
-      "min_edge": 0,
-      "window_min": 10,
-      "min_rise": 10,
-      "max_km": 40,
-      "max_ask": 90,
-      "exit": {
-        "kind": "swing",
-        "take_profit_c": 10,
-        "stop_loss_c": 10
-      }
-    },
-    "K_momentum_2m": {
-      "_what": "Same as K_momentum, signal must still hold 2 minutes later (buying by hand).",
-      "enabled": true,
+      "enabled": false,
       "type": "momentum",
       "min_edge": 0,
       "window_min": 10,
@@ -225,7 +220,24 @@
         "take_profit_c": 10,
         "stop_loss_c": 10
       },
-      "delay_min": 2
+      "_off": "Turned off Dec 16: losing money (see SUMMARY totals); open trades still settle."
+    },
+    "K_momentum_2m": {
+      "_what": "Same as K_momentum, signal must still hold 2 minutes later (buying by hand).",
+      "enabled": false,
+      "type": "momentum",
+      "min_edge": 0,
+      "window_min": 10,
+      "min_rise": 10,
+      "max_km": 40,
+      "max_ask": 90,
+      "exit": {
+        "kind": "swing",
+        "take_profit_c": 10,
+        "stop_loss_c": 10
+      },
+      "delay_min": 2,
+      "_off": "Turned off Dec 16: losing money (see SUMMARY totals); open trades still settle."
     },
     "L_fade_high": {
       "_what": "Bets against the bots' overreaction: YES at 75-95c with nothing measured, radar under max_dbz over the airport, our model and NBM low -> buy NO at 4-25c, $5 stake, hold to the official result.",
@@ -305,7 +317,20 @@
       "min_gap": 5,
       "min_ask": 20,
       "max_ask": 75,
-      "max_nbm_amt": 0.01
+      "max_nbm_amt": 0.01,
+      "max_nws": 50
+    },
+    "Q_fade_nws": {
+      "_what": "Dec 16: I_fade_yes (held to result) but no NO when NWS is 50% or more. Backtest on real fade trades Dec 10-16: blocked 35 (won 11, -$92.55); kept I_fade_yes trades +$22.34.",
+      "enabled": true,
+      "type": "fade",
+      "min_edge": 0,
+      "min_mid": 25,
+      "max_mid": 75,
+      "min_gap": 5,
+      "min_ask": 20,
+      "max_ask": 75,
+      "max_nws": 50
     }
   },
   "test_alert": "dec10-4",

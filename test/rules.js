@@ -174,3 +174,13 @@ console.log("RULE CHECKS PASSED");
   assert.equal(hourlyDisputes([...reps, { obsTime: T("2026-12-14T01:52:00Z"), rawOb: "METAR KOKC 140152Z RMK AO2 P0001" }], fast, start), false, "an airport report shows 0.01 -> not disputed");
   console.log("DISPUTED-0.01 CHECKS PASSED");
 }
+
+// Dec 16: max_nws guard on fades
+{
+  const { decide } = await import("../src/strategy.js");
+  const fd = { type: "fade", min_mid: 25, max_mid: 75, min_gap: 5, min_ask: 20, max_ask: 75, max_nws: 50 };
+  const m = { yesBid: 60, yesAsk: 62, noAsk: 40 }, f = { v2: 25, nws: 45, nbm: 20, nbmAmt: 0, ens: 40, hoursLeft: 10 };
+  assert.equal(decide(fd, m, f, { total: 0 }, true, {})?.side, "NO", "NWS 45 -> fade ok");
+  assert.equal(decide(fd, m, { ...f, nws: 70 }, { total: 0 }, true, {}), null, "NWS 70 -> no fade");
+  console.log("MAX_NWS CHECKS PASSED");
+}

@@ -139,6 +139,8 @@ function fade(book, m, f, meas) {
   if (m.noAsk > (book.max_ask ?? 75) || m.noAsk < (book.min_ask ?? 20)) return null;
   // Dec 13 backtest: only fade when NBM expects no measurable rain (amount under 0.01 in) for the rest of the day
   if (book.max_nbm_amt != null && !(f.nbmAmt != null && f.nbmAmt < book.max_nbm_amt)) return null;
+  // Dec 16 backtest: don't bet NO when NWS says rain is more likely than not (blocked fades won 11/35, -$92.55; Dec 12 and Dec 15 winter systems)
+  if (book.max_nws != null && f.nws != null && f.nws >= book.max_nws) return null;
   return { side: "NO", priceC: m.noAsk, fair: 100 - f.v2, edge: 100 - f.v2 - m.noAsk, limit: m.noAsk,
     why: `YES ${mid}¢ in the 25-75 band with nothing measured, our model ${f.v2}% (NWS ${f.nws ?? "?"}%, NBM ${f.nbm ?? "?"}%${book.max_nbm_amt != null ? `, NBM amount ${(f.nbmAmt ?? 0).toFixed(3)} in` : ""}): the market has overpaid for YES in this band` };
 }
