@@ -23,3 +23,15 @@ assert.match(sent[2].title, /Picks this morning: 1 open/); assert.match(sent[2].
 await pickMessages({ state, cfg, fresh: [], sold: [], seenBy: {}, now: new Date("2026-12-17T13:30:00Z"), notify });
 assert.equal(sent.length, 3, "morning list only once");
 console.log("PICKS CHECKS PASSED");
+// send_now: seeds open trades of the allowed books and sends the list immediately, filtered to those books
+{
+  const st = { trades: [{ book: "N_consensus", city: "West Palm Beach", market_date: "2026-12-18", side: "YES", priceC: 85, status: "open" }, { book: "I_fade_yes", city: "Detroit", market_date: "2026-12-18", side: "NO", priceC: 40, status: "open" }],
+    picks: { "Columbus, OH|2026-12-18|NO": { city: "Columbus, OH", date: "2026-12-18", side: "NO", priceC: 72, limit: 74, books: ["P_fade_nbm_tp"], target: 84 } } };
+  const c2 = { ...cfg, picks: { ...cfg.picks, books: ["N_consensus", "F_radar_dry"], send_now: "x1" } };
+  const out = []; const nt = async (t, title, body) => out.push({ title, body });
+  await pickMessages({ state: st, cfg: c2, fresh: [], sold: [], seenBy: { "West Palm Beach|2026-12-18": { m: { yesBid: 77, yesAsk: 78 }, meas: { total: 0 } } }, now: new Date("2026-12-17T14:15:00Z"), notify: nt });
+  assert.equal(out.length, 1); assert.match(out[0].title, /Picks now: 1 open/); assert.match(out[0].body, /West Palm Beach tomorrow .*still buyable: ask 78¢/); assert.ok(!/Columbus|Detroit/.test(out[0].body), "only the allowed books");
+  await pickMessages({ state: st, cfg: c2, fresh: [], sold: [], seenBy: {}, now: new Date("2026-12-17T14:20:00Z"), notify: nt });
+  assert.equal(out.length, 1, "send_now only once per id");
+  console.log("PICKS SEND_NOW PASSED");
+}

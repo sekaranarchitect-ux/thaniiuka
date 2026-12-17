@@ -68,11 +68,21 @@ export async function pickMessages({ state, cfg, fresh, sold, settled = [], seen
     if (p && !p.result) p.result = t.status === "won" ? "won" : "lost";
   }
 
-  // 4. morning list (once a day at cfg.picks.morning_ct, default 7)
-  const mh = pc.morning_ct ?? 7;
-  if (h === mh && state.picksMorning !== today) {
-    state.picksMorning = today;
-    const open = Object.entries(P).filter(([, p]) => p.date >= today && !p.result).sort((a, b) => a[1].date.localeCompare(b[1].date));
+  // 4. morning list (once a day at cfg.picks.morning_ct, default 7), only picks from the books currently in cfg.picks.books.
+  //    cfg.picks.send_now = "<id>": send the list once right away, first adding open trades of those books as picks (Dec 17).
+  const mh = pc.morning_ct ?? 7, sendNow = pc.send_now && state.picksSendNow !== pc.send_now;
+  if (sendNow) {
+    state.picksSendNow = pc.send_now;
+    for (const t of state.trades || []) {
+      if (t.status !== "open" || !books.has(t.book) || t.market_date < today) continue;
+      const key = `${t.city}|${t.market_date}|${t.side}`;
+      if (P[key]) { if (!P[key].books.includes(t.book)) P[key].books.push(t.book); continue; }
+      P[key] = { city: t.city, date: t.market_date, side: t.side, priceC: t.priceC, limit: Math.min(97, t.priceC + slip), books: [t.book], target: null, why: t.why, opened: t.opened_utc || now.toISOString(), sent: true };
+    }
+  }
+  if ((h === mh && state.picksMorning !== today) || sendNow) {
+    if (!sendNow) state.picksMorning = today;
+    const open = Object.entries(P).filter(([, p]) => p.date >= today && !p.result && p.books.some(b => books.has(b))).sort((a, b) => a[1].date.localeCompare(b[1].date));
     const lines = open.map(([key, p]) => {
       const x = seenBy[p.city + "|" + p.date], { bid, ask } = sidePrices(x && x.m, p.side);
       const meas = x && x.meas && x.meas.total >= 0.01;
@@ -84,7 +94,7 @@ export async function pickMessages({ state, cfg, fresh, sold, settled = [], seen
       else act = `ask now ${ask ?? "?"}¢, above the ${p.limit}¢ limit: don't chase${p.target ? `; holders sell at ${p.target}¢+` : ""}`;
       return `${p.side === "YES" ? "🟢" : "🔴"} ${p.city} ${dayLabel(p.date, today)} ${p.side} (bot paid ${p.priceC}¢): ${act}`;
     });
-    if (lines.length) await notify(topic, `📋 Picks this morning: ${lines.length} open`, lines.join("\n") + `\n\nSuggested stake $${stake} each. Paper books copied: ${[...books].join(", ")}.`, "default");
+    if (lines.length || sendNow) await notify(topic, `📋 ${sendNow ? "Picks now" : "Picks this morning"}: ${lines.length} open`, (lines.length ? lines.join("\n") : "No open picks from these books right now. New ones come as 🎯 BUY messages.") + `\n\nSuggested stake $${stake} each. Paper books copied: ${[...books].join(", ")}.`, "default");
     for (const [, p] of open) p.sent = true;
   }
 
