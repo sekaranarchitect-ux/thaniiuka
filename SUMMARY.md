@@ -1,6 +1,6 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 17, 1:28 AM CT. Runs so far: 13259.
+Paper trading only: no real orders. Updated Dec 17, 1:34 AM CT. Runs so far: 13265.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
@@ -9,13 +9,13 @@ Paper trading only: no real orders. Updated Dec 17, 1:28 AM CT. Runs so far: 132
 | B_loose | 120 | 116 | 54 | 47% | $-303.46 | -28.0% | 4 ($42.16) | $127.70 |
 | B_loose_exit | 109 | 108 | 33 | 31% | $-218.47 | -21.7% | 1 ($10.67) | $143.33 |
 | C_snipe | 13 | 6 | 5 | 83% | $-6.18 | -10.4% | 0 ($0.00) | $0.00 |
-| D_all | 200 | 178 | 92 | 52% | $-48.95 | -32.3% | 22 ($19.68) | $19.89 |
+| D_all | 200 | 178 | 92 | 52% | $-48.95 | -32.3% | 22 ($19.68) | $20.15 |
 | E_rainstart | 32 | 30 | 4 | 13% | $-148.06 | -52.3% | 2 ($21.22) | $165.74 |
 | F_radar_dry | 4 | 3 | 3 | 100% | $6.96 | 24.0% | 1 ($10.32) | $4.32 |
 | G_agree_eve | 28 | 27 | 10 | 37% | $-88.45 | -39.2% | 1 ($10.58) | $121.09 |
 | G_agree_eve_exit | 28 | 27 | 10 | 37% | $-43.72 | -19.4% | 1 ($10.58) | $121.09 |
 | H_radar_incoming | 15 | 14 | 3 | 21% | $-47.49 | -34.8% | 1 ($10.67) | $-9.21 |
-| I_fade_yes | 60 | 52 | 24 | 46% | $-87.36 | -19.0% | 8 ($55.00) | $13.06 |
+| I_fade_yes | 60 | 52 | 24 | 46% | $-87.36 | -19.0% | 8 ($55.00) | $12.30 |
 | K_momentum | 43 | 43 | 12 | 28% | $-73.32 | -17.8% | 0 ($0.00) | $0.00 |
 | K_momentum_2m | 31 | 31 | 15 | 48% | $-16.77 | -5.9% | 0 ($0.00) | $0.00 |
 | K_radar_swing | 50 | 50 | 14 | 28% | $-54.45 | -12.9% | 0 ($0.00) | $0.00 |
@@ -24,10 +24,10 @@ Paper trading only: no real orders. Updated Dec 17, 1:28 AM CT. Runs so far: 132
 | M_open | 5 | 5 | 1 | 20% | $-14.05 | -33.8% | 0 ($0.00) | $0.00 |
 | N_consensus | 12 | 11 | 11 | 100% | $19.00 | 20.7% | 1 ($3.84) | $-0.32 |
 | O_fade_dry | 8 | 8 | 4 | 50% | $-4.89 | -18.2% | 0 ($0.00) | $0.00 |
-| P_fade_nbm_hold | 14 | 11 | 4 | 36% | $-28.36 | -32.5% | 3 ($24.72) | $5.68 |
-| P_fade_nbm_tp | 16 | 14 | 11 | 79% | $-4.11 | -3.9% | 2 ($19.34) | $-0.10 |
+| P_fade_nbm_hold | 14 | 11 | 4 | 36% | $-28.36 | -32.5% | 3 ($24.72) | $5.29 |
+| P_fade_nbm_tp | 16 | 14 | 11 | 79% | $-4.11 | -3.9% | 2 ($19.34) | $-0.49 |
 | P_fade_trace_tp | 1 | 1 | 0 | 0% | $-10.04 | -100.0% | 0 ($0.00) | $0.00 |
-| Q_fade_nws | 4 | 0 | 0 | — | $0.00 | — | 4 ($27.98) | $-1.18 |
+| Q_fade_nws | 4 | 0 | 0 | — | $0.00 | — | 4 ($27.98) | $-1.57 |
 
 ## Open positions
 
@@ -195,15 +195,15 @@ For city-days where the bot was watching before Kalshi's YES bid reached 90¢. N
 
 When our model and the opening price differed by 10+ points (95 city-days): our model right 87, opening price right 49.
 
-## Data sources (last run, Dec 17, 1:28 AM CT)
+## Data sources (last run, Dec 17, 1:34 AM CT)
 
 - Kalshi: 46 city-day markets from 260 listed
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 18 min ago
-- Synoptic: 5-minute (no 1-minute access): 53 stations, 13 readings this run; precip fields: metar weather_summary_set_1d weather_cond_code weather_condition_set_1d
-- Synoptic weather phrases (last hour): clear / scattered / overcast / thin scattered / broken / light frz drizzle,mist / mist / light rain / light snow,mist
-- Radar: ok: 51 airports, image 0 min old
-- MRMS rain rate: ok: 51 airports, grid 3 min old
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 19 min ago
+- Synoptic: 5-minute (no 1-minute access): 53 stations, 47 readings this run; precip fields: metar weather_summary_set_1d weather_cond_code weather_condition_set_1d
+- Synoptic weather phrases (last hour): clear / scattered / overcast / light rain / broken / thin scattered / light frz drizzle,mist / mist / light snow,mist / light snow
+- Radar: cached: image 6 min old
+- MRMS rain rate: cached: grid 5 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
 - Order books: 19/19
 
