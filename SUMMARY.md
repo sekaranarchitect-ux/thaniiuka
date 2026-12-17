@@ -1,6 +1,6 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 17, 1:10 AM CT. Runs so far: 13241.
+Paper trading only: no real orders. Updated Dec 17, 1:16 AM CT. Runs so far: 13247.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
@@ -9,13 +9,13 @@ Paper trading only: no real orders. Updated Dec 17, 1:10 AM CT. Runs so far: 132
 | B_loose | 120 | 115 | 53 | 46% | $-308.47 | -28.7% | 5 ($52.15) | $132.56 |
 | B_loose_exit | 109 | 108 | 33 | 31% | $-218.47 | -21.7% | 1 ($10.67) | $143.33 |
 | C_snipe | 13 | 6 | 5 | 83% | $-6.18 | -10.4% | 0 ($0.00) | $0.00 |
-| D_all | 200 | 175 | 90 | 51% | $-48.18 | -32.4% | 25 ($22.45) | $18.98 |
+| D_all | 200 | 175 | 90 | 51% | $-48.18 | -32.4% | 25 ($22.45) | $18.91 |
 | E_rainstart | 32 | 30 | 4 | 13% | $-148.06 | -52.3% | 2 ($21.22) | $165.74 |
 | F_radar_dry | 4 | 3 | 3 | 100% | $6.96 | 24.0% | 1 ($10.32) | $4.32 |
 | G_agree_eve | 28 | 26 | 10 | 38% | $-77.77 | -36.2% | 2 ($21.26) | $110.41 |
 | G_agree_eve_exit | 28 | 26 | 10 | 38% | $-33.04 | -15.4% | 2 ($21.26) | $110.41 |
 | H_radar_incoming | 15 | 14 | 3 | 21% | $-47.49 | -34.8% | 1 ($10.67) | $-9.21 |
-| I_fade_yes | 60 | 52 | 24 | 46% | $-87.36 | -19.0% | 8 ($55.00) | $14.08 |
+| I_fade_yes | 60 | 52 | 24 | 46% | $-87.36 | -19.0% | 8 ($55.00) | $12.96 |
 | K_momentum | 43 | 43 | 12 | 28% | $-73.32 | -17.8% | 0 ($0.00) | $0.00 |
 | K_momentum_2m | 31 | 31 | 15 | 48% | $-16.77 | -5.9% | 0 ($0.00) | $0.00 |
 | K_radar_swing | 50 | 50 | 14 | 28% | $-54.45 | -12.9% | 0 ($0.00) | $0.00 |
@@ -27,7 +27,7 @@ Paper trading only: no real orders. Updated Dec 17, 1:10 AM CT. Runs so far: 132
 | P_fade_nbm_hold | 14 | 11 | 4 | 36% | $-28.36 | -32.5% | 3 ($24.72) | $5.68 |
 | P_fade_nbm_tp | 16 | 14 | 11 | 79% | $-4.11 | -3.9% | 2 ($19.34) | $-0.10 |
 | P_fade_trace_tp | 1 | 1 | 0 | 0% | $-10.04 | -100.0% | 0 ($0.00) | $0.00 |
-| Q_fade_nws | 4 | 0 | 0 | — | $0.00 | — | 4 ($27.98) | $-1.04 |
+| Q_fade_nws | 4 | 0 | 0 | — | $0.00 | — | 4 ($27.98) | $-1.88 |
 
 ## Open positions
 
@@ -204,14 +204,14 @@ For city-days where the bot was watching before Kalshi's YES bid reached 90¢. N
 
 When our model and the opening price differed by 10+ points (95 city-days): our model right 87, opening price right 49.
 
-## Data sources (last run, Dec 17, 1:10 AM CT)
+## Data sources (last run, Dec 17, 1:16 AM CT)
 
 - Kalshi: 46 city-day markets from 260 listed
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 2 (still to backfill 0), stations 51, newest obs 15 min ago
-- Synoptic: 5-minute (no 1-minute access): 53 stations, 56 readings this run; precip fields: metar weather_summary_set_1d weather_cond_code weather_condition_set_1d precip_accum_one_hour
-- Synoptic weather phrases (last hour): clear / scattered / overcast / thin scattered / broken / light frz drizzle,mist / light rain / mist / light snow,mist
-- Radar: cached: image 7 min old
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 2 (still to backfill 0), stations 51, newest obs 11 min ago
+- Synoptic: 5-minute (no 1-minute access): 53 stations, 51 readings this run; precip fields: metar weather_summary_set_1d weather_cond_code precip_accum_one_hour weather_condition_set_1d
+- Synoptic weather phrases (last hour): clear / scattered / overcast / thin scattered / broken / light frz drizzle,mist / mist / light rain / light snow,mist
+- Radar: cached: image 8 min old
 - MRMS rain rate: ok: 51 airports, grid 3 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
 - Order books: 19/19
