@@ -475,13 +475,13 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
   // Live dashboard data (www/nowcast.json, every run, kept on the server only) and its small web server
   try { writeDashboard(seen, now, status, !!nearby); } catch (e) { status.dashboard = "failed: " + e.message; }
   await ensureWeb(status).catch(e => { status.web = "failed: " + e.message; });
+  // Dec 16 (moved Dec 17 so its messages are logged): picks for manual trading (🎯 buy / 💰 sell / 📋 morning list), config "picks"
+  try { await pickMessages({ state, cfg, fresh, sold, settled, seenBy, now }); } catch (e) { status.picks = "error: " + e.message; }
   state.lastStatus = { at: now.toISOString(), ...status };
   if (notifyLog.length) state.notifyLog = [...(state.notifyLog || []), ...notifyLog.splice(0)].slice(-20);                 // shown in SUMMARY.md (data sources section)
 
   /* 6. save and tell the phone */
   // keep the price log to one snapshot per half hour (the first run after :00 and :30) so the files stay small
-  // Dec 16: picks for manual trading (🎯 buy / 💰 sell / 📋 morning list), config "picks"
-  try { await pickMessages({ state, cfg, fresh, sold, settled, seenBy, now }); } catch (e) { status.picks = "error: " + e.message; }
   const snapSlot = now.toISOString().slice(0, 13) + (now.getUTCMinutes() < 30 ? ":00" : ":30");
   const keepSnap = state.lastSnapSlot !== snapSlot; if (keepSnap) state.lastSnapSlot = snapSlot;
   saveAll(state, keepSnap ? snap : [], now, ticks);
