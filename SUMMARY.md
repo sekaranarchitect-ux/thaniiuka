@@ -1,6 +1,6 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 17, 4:12 AM CT. Runs so far: 13423.
+Paper trading only: no real orders. Updated Dec 17, 4:18 AM CT. Runs so far: 13429.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
@@ -9,25 +9,25 @@ Paper trading only: no real orders. Updated Dec 17, 4:12 AM CT. Runs so far: 134
 | B_loose | 120 | 119 | 55 | 46% | $-320.95 | -28.7% | 1 ($10.67) | $143.33 |
 | B_loose_exit | 109 | 108 | 33 | 31% | $-218.47 | -21.7% | 1 ($10.67) | $143.33 |
 | C_snipe | 13 | 6 | 5 | 83% | $-6.18 | -10.4% | 0 ($0.00) | $0.00 |
-| D_all | 200 | 182 | 94 | 52% | $-50.84 | -32.7% | 18 ($15.79) | $25.65 |
+| D_all | 200 | 182 | 94 | 52% | $-50.84 | -32.7% | 18 ($15.79) | $26.22 |
 | E_rainstart | 32 | 30 | 4 | 13% | $-148.06 | -52.3% | 2 ($21.22) | $165.74 |
 | F_radar_dry | 4 | 3 | 3 | 100% | $6.96 | 24.0% | 1 ($10.32) | $4.32 |
 | G_agree_eve | 28 | 27 | 10 | 37% | $-88.45 | -39.2% | 1 ($10.58) | $121.09 |
 | G_agree_eve_exit | 28 | 27 | 10 | 37% | $-43.72 | -19.4% | 1 ($10.58) | $121.09 |
 | H_radar_incoming | 15 | 15 | 3 | 20% | $-58.15 | -39.5% | 0 ($0.00) | $0.00 |
-| I_fade_yes | 62 | 53 | 25 | 47% | $-87.13 | -18.9% | 9 ($74.33) | $4.11 |
+| I_fade_yes | 62 | 53 | 25 | 47% | $-87.13 | -18.9% | 9 ($74.33) | $8.99 |
 | K_momentum | 43 | 43 | 12 | 28% | $-73.32 | -17.8% | 0 ($0.00) | $0.00 |
 | K_momentum_2m | 31 | 31 | 15 | 48% | $-16.77 | -5.9% | 0 ($0.00) | $0.00 |
 | K_radar_swing | 50 | 50 | 14 | 28% | $-54.45 | -12.9% | 0 ($0.00) | $0.00 |
 | K_radar_swing_2m | 46 | 46 | 15 | 33% | $-56.11 | -13.3% | 0 ($0.00) | $0.00 |
 | L_fade_high | 9 | 9 | 2 | 22% | $-11.34 | -25.0% | 0 ($0.00) | $0.00 |
 | M_open | 5 | 5 | 1 | 20% | $-14.05 | -33.8% | 0 ($0.00) | $0.00 |
-| N_consensus | 14 | 11 | 11 | 100% | $19.00 | 20.7% | 3 ($23.59) | $-2.93 |
+| N_consensus | 14 | 11 | 11 | 100% | $19.00 | 20.7% | 3 ($23.59) | $-0.75 |
 | O_fade_dry | 8 | 8 | 4 | 50% | $-4.89 | -18.2% | 0 ($0.00) | $0.00 |
 | P_fade_nbm_hold | 14 | 12 | 5 | 42% | $-24.23 | -24.9% | 2 ($14.85) | $1.43 |
-| P_fade_nbm_tp | 18 | 14 | 11 | 79% | $-4.11 | -3.9% | 4 ($39.44) | $-4.55 |
+| P_fade_nbm_tp | 18 | 14 | 11 | 79% | $-4.11 | -3.9% | 4 ($39.44) | $-0.05 |
 | P_fade_trace_tp | 1 | 1 | 0 | 0% | $-10.04 | -100.0% | 0 ($0.00) | $0.00 |
-| Q_fade_nws | 4 | 0 | 0 | — | $0.00 | — | 4 ($27.98) | $-2.28 |
+| Q_fade_nws | 4 | 0 | 0 | — | $0.00 | — | 4 ($27.98) | $-2.00 |
 
 ## Open positions
 
@@ -190,16 +190,16 @@ For city-days where the bot was watching before Kalshi's YES bid reached 90¢. N
 
 When our model and the opening price differed by 10+ points (95 city-days): our model right 87, opening price right 49.
 
-## Data sources (last run, Dec 17, 4:12 AM CT)
+## Data sources (last run, Dec 17, 4:18 AM CT)
 
 - Kalshi: 79 city-day markets from 293 listed
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 7 min ago
-- Synoptic: 5-minute (no 1-minute access): 53 stations, 76 readings this run; precip fields: metar weather_summary_set_1d weather_cond_code weather_condition_set_1d precip_accum_one_hour
-- Synoptic weather phrases (last hour): clear / thin scattered / overcast / light rain / scattered / mist / broken / light snow / light snow,mist
-- Radar: ok: 51 airports, image 4 min old
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 13 min ago
+- Synoptic: 5-minute (no 1-minute access): 53 stations, 64 readings this run; precip fields: metar weather_summary_set_1d weather_cond_code weather_condition_set_1d precip_accum_one_hour
+- Synoptic weather phrases (last hour): clear / thin scattered / light rain / overcast / scattered / mist / broken / light snow / light snow,mist
+- Radar: cached: image 5 min old
 - MRMS rain rate: ok: 51 airports, grid 3 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
-- Order books: 42/42
+- Order books: 43/43
 
 Full detail: data/trades.csv. Every Kalshi price the bot saw: data/prices/.
