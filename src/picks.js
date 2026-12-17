@@ -21,6 +21,7 @@ export function sidePrices(m, side) {
 export async function pickMessages({ state, cfg, fresh, sold, settled = [], seenBy, now, notify = defaultNotify }) {
   const pc = cfg.picks, topic = process.env.NTFY_TOPIC;
   if (!pc || !pc.enabled || !topic) return;
+  const skip = new Set(pc.skip_cities || []);                // Dec 17: cities whose gauge is in doubt (Miami)
   const books = new Set(pc.books || []), tpBooks = new Set(pc.take_profit_books || []);
   const [q0, q1] = pc.quiet_ct || [22, 7], h = hourCT(now), quiet = q0 > q1 ? (h >= q0 || h < q1) : (h >= q0 && h < q1);
   const today = dateCT(now), slip = pc.slippage_c ?? 2, stake = pc.stake_usd ?? 5;
@@ -29,7 +30,7 @@ export async function pickMessages({ state, cfg, fresh, sold, settled = [], seen
   // 1. new picks from fresh trades
   const newOnes = [];
   for (const t of fresh) {
-    if (!books.has(t.book)) continue;
+    if (!books.has(t.book) || skip.has(t.city)) continue;
     const key = `${t.city}|${t.market_date}|${t.side}`;
     const p = P[key];
     if (p) { if (!p.books.includes(t.book)) p.books.push(t.book); continue; }
@@ -82,7 +83,7 @@ export async function pickMessages({ state, cfg, fresh, sold, settled = [], seen
   }
   if ((h === mh && state.picksMorning !== today) || sendNow) {
     if (!sendNow) state.picksMorning = today;
-    const open = Object.entries(P).filter(([, p]) => p.date >= today && !p.result && p.books.some(b => books.has(b))).sort((a, b) => a[1].date.localeCompare(b[1].date));
+    const open = Object.entries(P).filter(([, p]) => p.date >= today && !p.result && !skip.has(p.city) && p.books.some(b => books.has(b))).sort((a, b) => a[1].date.localeCompare(b[1].date));
     const lines = open.map(([key, p]) => {
       const x = seenBy[p.city + "|" + p.date], { bid, ask } = sidePrices(x && x.m, p.side);
       const meas = x && x.meas && x.meas.total >= 0.01;

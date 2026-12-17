@@ -381,6 +381,10 @@
     "morning_ct": 7,
     "slippage_c": 2,
     "stake_usd": 5,
-    "send_now": "dec17-0810"
+    "send_now": "dec17-0810",
+    "skip_cities": [
+      "Miami"
+    ],
+    "_skip_why": "Miami gauge read 0.00 on Dec 15-16 while radar showed 0.3-2.4 in; both days unsettled. Remove once they settle normally."
   }
 }
