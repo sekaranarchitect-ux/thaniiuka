@@ -1,12 +1,12 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 17, 3:22 AM CT. Runs so far: 13373.
+Paper trading only: no real orders. Updated Dec 17, 3:28 AM CT. Runs so far: 13379.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
 | A_careful | 69 | 68 | 30 | 44% | $-138.26 | -23.4% | 1 ($10.57) | $118.79 |
 | A_careful_exit | 69 | 68 | 31 | 46% | $-39.34 | -6.7% | 1 ($10.57) | $118.79 |
-| B_loose | 120 | 118 | 55 | 47% | $-310.28 | -28.0% | 2 ($21.34) | $132.66 |
+| B_loose | 120 | 119 | 55 | 46% | $-320.95 | -28.7% | 1 ($10.67) | $143.33 |
 | B_loose_exit | 109 | 108 | 33 | 31% | $-218.47 | -21.7% | 1 ($10.67) | $143.33 |
 | C_snipe | 13 | 6 | 5 | 83% | $-6.18 | -10.4% | 0 ($0.00) | $0.00 |
 | D_all | 200 | 182 | 94 | 52% | $-50.84 | -32.7% | 18 ($15.79) | $20.50 |
@@ -33,7 +33,6 @@ Paper trading only: no real orders. Updated Dec 17, 3:22 AM CT. Runs so far: 133
 
 | Book | City | Day | Side | Price | Contracts | Why |
 |---|---|---|---|---|---|---|
-| B_loose | West Palm Beach | 2026-12-16 | NO | 7.1¢ | 141 | v2 77%, NWS 83%, ensemble 100%, amount 0.21 in; fair 23¢ vs ask 8¢ |
 | E_rainstart | Miami | 2026-12-15 | NO | 6¢ | 164.81 | forecasts 84%, history 66% -> 75%; light rain falling now (MADIS 5-min, 11 min ago, radar 36.5 dBZ); in past seasons 66% of such days reached 0.01 in (4-8|light|rain, 12 days at this airport); fair 25¢ vs ask 6¢ |
 | D_all | Miami | 2026-12-16 | NO | 4.5¢ | 22 | 7 PM research bet: v2 74% vs market 96.5% |
 | A_careful | Miami | 2026-12-16 | NO | 5.9¢ | 168 | v2 75%, NWS 81%, ensemble 100%, amount 0.29 in; fair 19¢ vs ask 5¢ |
@@ -82,6 +81,7 @@ Paper trading only: no real orders. Updated Dec 17, 3:22 AM CT. Runs so far: 133
 
 | Book | City | Day | Side | Price | Official report | Result | Profit |
 |---|---|---|---|---|---|---|---|
+| B_loose | West Palm Beach | 2026-12-16 | NO | 7.1¢ | 0.31 in | lost | $-10.67 |
 | D_all | St. Louis | 2026-12-16 | YES | 7¢ | 0.00 in | lost | $-1.05 |
 | H_radar_incoming | St. Louis | 2026-12-16 | YES | 6.9¢ | 0.00 in | lost | $-10.66 |
 | B_loose | St. Louis | 2026-12-16 | YES | 5¢ | 0.00 in | lost | $-10.67 |
@@ -106,7 +106,6 @@ Paper trading only: no real orders. Updated Dec 17, 3:22 AM CT. Runs so far: 133
 | B_loose_exit | Indianapolis | 2026-12-16 | NO | 88¢ | T in | won | $1.23 |
 | B_loose | Indianapolis | 2026-12-16 | NO | 88¢ | T in | won | $1.23 |
 | E_rainstart | Philadelphia | 2026-12-16 | NO | 30¢ | 0.05 in | lost | $-3.78 |
-| G_agree_eve | Philadelphia | 2026-12-16 | YES | 50¢ | 0.05 in | won | $9.65 |
 
 ## Scoreboard: our model vs NWS vs the market
 
@@ -185,15 +184,15 @@ For city-days where the bot was watching before Kalshi's YES bid reached 90¢. N
 
 When our model and the opening price differed by 10+ points (95 city-days): our model right 87, opening price right 49.
 
-## Data sources (last run, Dec 17, 3:22 AM CT)
+## Data sources (last run, Dec 17, 3:28 AM CT)
 
 - Kalshi: 46 city-day markets from 260 listed
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 12 min ago
-- Synoptic: 5-minute (no 1-minute access): 53 stations, 64 readings this run; precip fields: metar weather_summary_set_1d weather_cond_code precip_accum_one_hour weather_condition_set_1d
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 13 min ago
+- Synoptic: 5-minute (no 1-minute access): 53 stations, 30 readings this run; precip fields: metar weather_summary_set_1d weather_cond_code precip_accum_one_hour weather_condition_set_1d
 - Synoptic weather phrases (last hour): clear / thin scattered / overcast / light rain / light rain,mist / mist / scattered / broken / light snow / fog / light snow,mist
-- Radar: cached: image 4 min old
-- MRMS rain rate: ok: 51 airports, grid 3 min old
+- Radar: cached: image 5 min old
+- MRMS rain rate: no newer grid (5 min old)
 - Rain-start history: table ready (39 airports, built 2026-12-10)
 - Order books: 19/19
 
