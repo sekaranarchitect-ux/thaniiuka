@@ -197,7 +197,7 @@ export async function getCLIs(station, dateKeys) {
   }
   if (!list) return found;
   for (const it of (list["@graph"] || []).slice(0, 10)) {
-    if (dateKeys.every(k => found[k] && found[k].final)) break;
+    if (dateKeys.every(k => found[k] && found[k].final && found[k].prelim)) break;   // Dec 18: also keep the same-day (afternoon) report
     const prod = await getJson(`https://api.weather.gov/products/${it.id}`);
     const txt = (prod.productText || "").toUpperCase();
     const m = txt.match(/CLIMATE SUMMARY FOR\s+([A-Z]+)\s+(\d{1,2})\s+(\d{4})/);
@@ -209,9 +209,15 @@ export async function getCLIs(station, dateKeys) {
     const issued = new Date(prod.issuanceTime || it.issuanceTime);
     // A report saying "YESTERDAY" is the final one issued the next morning; "TODAY" is the same-day preliminary
     const final = /\n\s*YESTERDAY\s/.test(txt.slice(txt.indexOf("PRECIPITATION (IN)")));
-    if (found[key] && (found[key].final || !final)) continue;
-    const raw = pm[1];
-    found[key] = { raw, val: raw === "T" ? 0 : /^M/.test(raw) ? null : parseFloat(raw), trace: raw === "T", issued: issued.toISOString(), final };
+    const raw = pm[1], rec = { raw, val: raw === "T" ? 0 : /^M/.test(raw) ? null : parseFloat(raw), trace: raw === "T", issued: issued.toISOString(), final };
+    const asOf = (txt.match(/VALID (?:TODAY )?AS OF\s+(\d{3,4}\s*[AP]M)/) || [])[1] || null;
+    if (!final) {                                   // newest same-day report (list is newest first), e.g. "valid today as of 4 PM"
+      const pre = { raw, val: rec.val, issued: rec.issued, asOf };
+      if (found[key]) { if (!found[key].prelim) found[key].prelim = pre; continue; }
+      found[key] = { ...rec, prelim: pre }; continue;
+    }
+    if (found[key] && found[key].final) continue;
+    found[key] = { ...rec, prelim: found[key] ? found[key].prelim : null };
   }
   return found;
 }

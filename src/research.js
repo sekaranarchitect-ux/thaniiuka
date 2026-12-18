@@ -64,7 +64,12 @@ export async function fetchOutcomes(state, now) {
   let n = 0;
   await pool(Object.keys(byStation), 4, async st => {
     const clis = await getCLIs(st, byStation[st].map(r => r.date)).catch(() => ({}));
-    for (const r of byStation[st]) { const c = clis[r.date]; if (c && c.final && c.val != null) { state.outcomes[r.city + "|" + r.date] = c.val; n++; } }
+    for (const r of byStation[st]) {
+      const c = clis[r.date]; if (!(c && c.final)) continue;
+      if (c.val != null) { state.outcomes[r.city + "|" + r.date] = c.val; n++; }
+      // Dec 18: afternoon (same-day) report vs final, to learn how often a late "T" becomes 0.01+ (or the other way)
+      (state.cliCompare ||= {})[r.city + "|" + r.date] = { prelim: c.prelim ? c.prelim.raw : null, prelimAsOf: c.prelim ? c.prelim.asOf : null, prelimIssued: c.prelim ? c.prelim.issued : null, final: c.raw };
+    }
   });
   return n;
 }
@@ -89,4 +94,19 @@ export function scoreboard(state) {
   const bySlot = { eve: agg(rows.filter(x => x.slot === "eve")), morn: agg(rows.filter(x => x.slot === "morn")), all: agg(rows) };
   const cities = [...new Set(rows.map(x => x.city))].map(c => ({ city: c, ...agg(rows.filter(x => x.city === c)) }));
   return { bySlot, cities, n: rows.length };
+}
+
+// Dec 18: how often the same-day official report differs from the final one
+export function cliCompareLines(state) {
+  const rows = Object.entries(state.cliCompare || {}).filter(([, x]) => x.prelim != null);
+  if (!rows.length) return ["No pairs yet (collected from Dec 18 onward, at the 9 AM CT results fetch)."];
+  const num = r => r === "T" ? 0 : /^M/.test(r || "") ? null : parseFloat(r);
+  let same = 0, up = 0, down = 0, cross = []; 
+  for (const [k, x] of rows) {
+    const a = num(x.prelim), b = num(x.final); if (a == null || b == null) continue;
+    if (Math.abs(a - b) < 0.005) same++; else if (b > a) up++; else down++;
+    if ((a >= 0.01) !== (b >= 0.01)) cross.push(`${k} afternoon ${x.prelim}${x.prelimAsOf ? " (as of " + x.prelimAsOf + ")" : ""} → final ${x.final}`);
+  }
+  return [`City-days with both reports: ${rows.length}. Same amount: ${same}. Final higher (more rain after the afternoon report): ${up}. Final lower (corrected down): ${down}.`,
+    `Crossed the 0.01 in line: ${cross.length}${cross.length ? ":" : "."}`, ...cross.map(c => "- " + c)];
 }

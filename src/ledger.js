@@ -2,7 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fmtCT } from "./util.js";
-import { scoreboard } from "./research.js";
+import { scoreboard, cliCompareLines } from "./research.js";
 
 export const DATA = process.env.BOT_DATA || path.resolve("data");
 const f = p => path.join(DATA, p);
@@ -125,6 +125,8 @@ export function summaryMd(state, now) {
       if (d.length) L.push(`| ${lab} | ${d.length} | ${med(d).toFixed(0)} | ${d.filter(x => x < 0).length} of ${d.length} |`);
     }
   }
+  // Dec 18: same-day (afternoon) official report vs the final one
+  L.push(``, `## Afternoon vs final official reports`, ``, ...cliCompareLines(state));
   // Opening prices: how good is Kalshi's first price (about 4:10 AM CT the day before) compared with our forecasts then?
   const opened = Object.values(state.opens || {}).filter(o => !o.late && state.outcomes && state.outcomes[o.city + "|" + o.date] != null);
   L.push(``, `## Opening prices (first price after Kalshi lists the day, about 4:10 AM CT the day before)`, ``);

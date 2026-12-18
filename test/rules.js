@@ -197,3 +197,12 @@ console.log("RULE CHECKS PASSED");
   assert.equal(consensus({ v2: 6, nws: 12, nbm: 14, ens: 60, nbmAmt: 0, hrrrAmt: 0 }, lo), "dry", "dry with high ensemble ignored");
   console.log("CONSENSUS LOOSE CHECKS PASSED");
 }
+
+// Dec 18: afternoon vs final official report comparison
+{
+  const { cliCompareLines } = await import("../src/research.js");
+  const st = { cliCompare: { "Pittsburgh|2026-12-18": { prelim: "T", prelimAsOf: "400 PM", final: "0.02" }, "Austin|2026-12-18": { prelim: "0.00", final: "0.00" }, "Miami|2026-12-18": { prelim: "0.10", final: "M" } } };
+  const L = cliCompareLines(st).join("\n");
+  assert.match(L, /both reports: 3/); assert.match(L, /Same amount: 1/); assert.match(L, /Final higher .*: 1/); assert.match(L, /Crossed the 0.01 in line: 1/); assert.match(L, /Pittsburgh\|2026-12-18 afternoon T \(as of 400 PM\) → final 0.02/);
+  console.log("CLI COMPARE CHECKS PASSED");
+}
