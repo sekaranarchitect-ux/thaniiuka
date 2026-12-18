@@ -1,6 +1,6 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 18, 12:27 PM CT. Runs so far: 15348.
+Paper trading only: no real orders. Updated Dec 18, 12:32 PM CT. Runs so far: 15353.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
@@ -9,7 +9,7 @@ Paper trading only: no real orders. Updated Dec 18, 12:27 PM CT. Runs so far: 15
 | B_loose | 120 | 119 | 55 | 46% | $-320.95 | -28.7% | 1 ($10.67) | $143.33 |
 | B_loose_exit | 109 | 108 | 33 | 31% | $-218.47 | -21.7% | 1 ($10.67) | $143.33 |
 | C_snipe | 15 | 6 | 5 | 83% | $-6.18 | -10.4% | 2 ($19.16) | $-0.56 |
-| D_all | 222 | 204 | 104 | 51% | $-55.76 | -32.1% | 18 ($16.23) | $14.96 |
+| D_all | 222 | 204 | 104 | 51% | $-55.76 | -32.1% | 18 ($16.23) | $14.89 |
 | E_rainstart | 32 | 30 | 4 | 13% | $-148.06 | -52.3% | 2 ($21.22) | $165.74 |
 | F_radar_dry | 4 | 3 | 3 | 100% | $6.96 | 24.0% | 1 ($10.32) | $4.32 |
 | G_agree_eve | 28 | 27 | 10 | 37% | $-88.45 | -39.2% | 1 ($10.58) | $121.09 |
@@ -197,15 +197,16 @@ For city-days where the bot was watching before Kalshi's YES bid reached 90¢. N
 
 When our model and the opening price differed by 10+ points (121 city-days): our model right 113, opening price right 66.
 
-## Data sources (last run, Dec 18, 12:27 PM CT)
+## Data sources (last run, Dec 18, 12:32 PM CT)
 
 - Kalshi: 78 city-day markets from 288 listed
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 17 min ago
-- Synoptic: 5-minute (no 1-minute access): 53 stations, 40 readings this run; precip fields: metar weather_summary_set_1d
-- Synoptic weather phrases (last hour): clear / thin scattered / broken / scattered / overcast / light rain / light snow,mist / light snow / haze
-- Radar: cached: image 9 min old
-- MRMS rain rate: ok: 51 airports, grid 3 min old
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 22 min ago
+- Synoptic: 5-minute (no 1-minute access): 53 stations, 2 readings this run, 2 errors; precip fields: weather_cond_code precip_accum_one_hour metar weather_condition_set_1d weather_summary_set_1d
+- Synoptic message: No stations found for this request, or your account does not have access to the requested station(s). Please contact sup
+- Synoptic weather phrases (last hour): clear / thin scattered / broken / scattered / overcast / light rain / light rain,mist / light snow,mist / light snow / haze
+- Radar: ok: 51 airports, image 4 min old
+- MRMS rain rate: cached: grid 5 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
 - Order books: 26/26
 
