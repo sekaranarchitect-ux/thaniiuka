@@ -340,6 +340,22 @@
       "max_ask": 75,
       "max_nws": 50,
       "_off": "Turned off Dec 18 (user: keep only N_consensus and F_radar_dry); open trades still settle."
+    },
+    "N_consensus_loose": {
+      "_what": "Dec 18: looser consensus. Wet: our model 75%+, NWS 80%+, NBM 65%+, 0.05 in+; dry: ours 8% or less, NWS 15% or less, NBM 15% or less, 0.00 in; ensemble ignored. Same price caps (YES 85c, NO 90c). Backtest Dec 8-17 (price logs, $10, fees, held): 53 bets, 91% won, +$45.59, 9 of 10 days positive (current N_consensus rule on the same data: 19 bets, +$8.36).",
+      "enabled": true,
+      "type": "consensus",
+      "min_edge": 0,
+      "max_yes_ask": 85,
+      "max_no_ask": 90,
+      "ignore_ens": true,
+      "wet_v2": 75,
+      "wet_nws": 80,
+      "wet_nbm": 65,
+      "wet_amt": 0.05,
+      "dry_v2": 8,
+      "dry_nws": 15,
+      "dry_nbm": 15
     }
   },
   "test_alert": "dec10-4",
@@ -378,6 +394,7 @@
     "enabled": true,
     "books": [
       "N_consensus",
+      "N_consensus_loose",
       "F_radar_dry"
     ],
     "take_profit_books": [

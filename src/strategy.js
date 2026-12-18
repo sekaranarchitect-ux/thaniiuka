@@ -148,19 +148,20 @@ function fade(book, m, f, meas) {
 // ---- Consensus (Dec 11): every forecast agrees, with amounts to match. Dry consensus came true 98% (41 city-days),
 // wet consensus 3 of 4. The market usually knows it already, so it is a guard for the other books and a small paper book.
 export function consensus(f, c = {}) {
-  if (!f || f.v2 == null || f.nws == null || f.nbm == null || f.ens == null) return null;
+  if (!f || f.v2 == null || f.nws == null || f.nbm == null || (f.ens == null && !c.ignore_ens)) return null;
+  const ens = c.ignore_ens ? null : f.ens;                    // Dec 18: N_consensus_loose ignores the ensemble (least accurate source)
   const amt = Math.max(f.nbmAmt ?? 0, f.hrrrAmt ?? 0);
-  if (f.v2 >= (c.wet_v2 ?? 80) && f.nws >= (c.wet_nws ?? 85) && f.nbm >= (c.wet_nbm ?? 70) && f.ens >= (c.wet_ens ?? 90) && amt >= (c.wet_amt ?? 0.10)) return "wet";
-  if (f.v2 <= (c.dry_v2 ?? 5) && f.nws <= (c.dry_nws ?? 10) && f.nbm <= (c.dry_nbm ?? 10) && f.ens <= (c.dry_ens ?? 10) && amt < 0.005) return "dry";
+  if (f.v2 >= (c.wet_v2 ?? 80) && f.nws >= (c.wet_nws ?? 85) && f.nbm >= (c.wet_nbm ?? 70) && (ens == null || ens >= (c.wet_ens ?? 90)) && amt >= (c.wet_amt ?? 0.10)) return "wet";
+  if (f.v2 <= (c.dry_v2 ?? 5) && f.nws <= (c.dry_nws ?? 10) && f.nbm <= (c.dry_nbm ?? 10) && (ens == null || ens <= (c.dry_ens ?? 10)) && amt < 0.005) return "dry";
   return null;
 }
 function consensusBook(book, m, f, meas, isToday) {
   if (isToday && meas && (meas.total >= 0.005 || meas.trace)) return null;
   const k = consensus(f, book);
   if (k === "wet" && m.yesAsk != null && m.yesAsk >= 50 && m.yesAsk <= (book.max_yes_ask ?? 85))
-    return { side: "YES", priceC: m.yesAsk, fair: 97, edge: 97 - m.yesAsk, limit: m.yesAsk, why: `wet consensus: our model ${f.v2}%, NWS ${f.nws}%, NBM ${f.nbm}%, ensemble ${f.ens}%, up to ${Math.max(f.nbmAmt ?? 0, f.hrrrAmt ?? 0).toFixed(2)} in; YES only ${m.yesAsk}¢` };
+    return { side: "YES", priceC: m.yesAsk, fair: 97, edge: 97 - m.yesAsk, limit: m.yesAsk, why: `wet consensus: our model ${f.v2}%, NWS ${f.nws}%, NBM ${f.nbm}%, ${book.ignore_ens ? "" : `ensemble ${f.ens}%, `}up to ${Math.max(f.nbmAmt ?? 0, f.hrrrAmt ?? 0).toFixed(2)} in; YES only ${m.yesAsk}¢` };
   if (k === "dry" && m.noAsk != null && m.noAsk >= 50 && m.noAsk <= (book.max_no_ask ?? 90))
-    return { side: "NO", priceC: m.noAsk, fair: 98, edge: 98 - m.noAsk, limit: m.noAsk, why: `dry consensus: our model ${f.v2}%, NWS ${f.nws}%, NBM ${f.nbm}%, ensemble ${f.ens}%, 0.00 in; NO only ${m.noAsk}¢` };
+    return { side: "NO", priceC: m.noAsk, fair: 98, edge: 98 - m.noAsk, limit: m.noAsk, why: `dry consensus: our model ${f.v2}%, NWS ${f.nws}%, NBM ${f.nbm}%, ${book.ignore_ens ? "" : `ensemble ${f.ens}%, `}0.00 in; NO only ${m.noAsk}¢` };
   return null;
 }
 

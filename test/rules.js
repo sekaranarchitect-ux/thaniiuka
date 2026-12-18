@@ -184,3 +184,16 @@ console.log("RULE CHECKS PASSED");
   assert.equal(decide(fd, m, { ...f, nws: 70 }, { total: 0 }, true, {}), null, "NWS 70 -> no fade");
   console.log("MAX_NWS CHECKS PASSED");
 }
+
+// Dec 18: N_consensus_loose (no ensemble, looser thresholds)
+{
+  const { decide, consensus } = await import("../src/strategy.js");
+  const lo = { type: "consensus", max_yes_ask: 85, max_no_ask: 90, ignore_ens: true, wet_v2: 75, wet_nws: 80, wet_nbm: 65, wet_amt: 0.05, dry_v2: 8, dry_nws: 15, dry_nbm: 15 };
+  const f = { v2: 78, nws: 82, nbm: 67, ens: 40, nbmAmt: 0.06, hrrrAmt: 0.02 };
+  assert.equal(consensus(f), null, "strict rule: ensemble 40 blocks");
+  assert.equal(consensus(f, lo), "wet", "loose rule ignores the ensemble");
+  assert.equal(consensus({ ...f, ens: null }, lo), "wet", "loose rule works without an ensemble value");
+  assert.equal(decide(lo, { yesBid: 78, yesAsk: 80, noAsk: 22 }, f, { total: 0 }, false, {})?.side, "YES", "YES at 80c");
+  assert.equal(consensus({ v2: 6, nws: 12, nbm: 14, ens: 60, nbmAmt: 0, hrrrAmt: 0 }, lo), "dry", "dry with high ensemble ignored");
+  console.log("CONSENSUS LOOSE CHECKS PASSED");
+}
