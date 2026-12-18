@@ -69,20 +69,22 @@
     },
     "C_snipe": {
       "_what": "Speed book. Buys YES once the airport has measured 0.02 in or more and YES is still 96 cents or less; buys NO late in the day when nothing fell and nothing more is forecast.",
-      "enabled": true,
+      "enabled": false,
       "type": "snipe",
       "min_measured_in": 0.02,
       "max_yes_ask": 96,
       "late_no_hours_left": 2,
       "late_no_max_chance": 5,
-      "max_no_ask": 95
+      "max_no_ask": 95,
+      "_off": "Turned off Dec 18 (user: keep only N_consensus and F_radar_dry); open trades still settle."
     },
     "D_all": {
       "_what": "Research account: at 7 PM Central (for tomorrow) and 9 AM Central (for today), a $1 paper bet on every city where our chance differs from the market midpoint by 3+ points, on our side, only if the order book offers a price below our own value. Measures where our model makes money.",
-      "enabled": true,
+      "enabled": false,
       "type": "research",
       "stake_dollars": 1,
-      "min_diff": 3
+      "min_diff": 3,
+      "_off": "Turned off Dec 18 (user: keep only N_consensus and F_radar_dry); open trades still settle."
     },
     "E_rainstart": {
       "_what": "Rain-start book. When the airport reports precipitation falling now and less than 0.01 in is measured, value YES at how often such days reached 0.01 in in past seasons (data/onset_table.json, same airport, same hours left and intensity). Buys YES when that beats the ask by min_edge, or NO when the market overpays by min_edge_no (light drizzle late in the day). Dec 10 update: radar must show 20+ dBZ over the airport, our model or NBM must be 30%+ (or HRRR 0.01 in+), and the value is the average of history and the higher forecast.",
@@ -160,14 +162,15 @@
     },
     "I_fade_yes": {
       "_what": "Fade-the-hype book (Dec 10 analysis: before rain is measured, YES at 35-90c rained much less often than priced; 'NO when our model is below the market, YES 25-75c' won 15 of 20, +$38 on Dec 6-9). Buys NO once per city-day; holds to the official result.",
-      "enabled": true,
+      "enabled": false,
       "type": "fade",
       "min_edge": 0,
       "min_mid": 25,
       "max_mid": 75,
       "min_gap": 5,
       "min_ask": 20,
-      "max_ask": 75
+      "max_ask": 75,
+      "_off": "Turned off Dec 18 (user: keep only N_consensus and F_radar_dry); open trades still settle."
     },
     "K_radar_swing": {
       "_what": "Trades like the market's bots (Dec 10): rain band on radar closing in steadily within max_km, nothing measured, YES still under max_ask -> buy YES at the ask; sell at +take_profit or -stop_loss cents, when the band passes/fades, or when the rain ends without 0.01 in; hold to the result if 0.01 in is measured.",
@@ -241,7 +244,7 @@
     },
     "L_fade_high": {
       "_what": "Bets against the bots' overreaction: YES at 75-95c with nothing measured, radar under max_dbz over the airport, our model and NBM low -> buy NO at 4-25c, $5 stake, hold to the official result.",
-      "enabled": true,
+      "enabled": false,
       "type": "fade_high",
       "min_edge": 0,
       "stake": 5,
@@ -251,11 +254,12 @@
       "max_v2": 35,
       "max_nbm": 40,
       "min_ask": 4,
-      "max_ask": 25
+      "max_ask": 25,
+      "_off": "Turned off Dec 18 (user: keep only N_consensus and F_radar_dry); open trades still settle."
     },
     "M_open": {
       "_what": "Market-open book (Dec 10): Kalshi lists each day about 4:10 AM CT the day before, with thin, jumpy prices. Buys only in the first hours (36+ hours before the day ends; Kalshi lists each day about 42-50 hours before it ends) when our model, NWS and NBM all agree against the price by min_edge; sells early like the exit books.",
-      "enabled": true,
+      "enabled": false,
       "type": "forecast",
       "require_all_agree": true,
       "min_edge": 10,
@@ -268,7 +272,8 @@
         "margin_pts": 5,
         "midnight_risk_pct": 40
       },
-      "min_hours_to_end": 36
+      "min_hours_to_end": 36,
+      "_off": "Turned off Dec 18 (user: keep only N_consensus and F_radar_dry); open trades still settle."
     },
     "N_consensus": {
       "_what": "Consensus book (Dec 11): when every forecast agrees (wet: our model 80%+, NWS 85%+, NBM 70%+, ensemble 90%+, 0.10 in+; dry: all 10% or less (ours 5%), 0.00 in), buy that side only when Kalshi still offers it cheaply (YES 85c or less, NO 90c or less). Dec 7-10: dry consensus came true 98% of 41 city-days. Every other book is also blocked from betting against a consensus.",
@@ -280,7 +285,7 @@
     },
     "O_fade_dry": {
       "_what": "Dry-air fade (Dec 11, College Station/Austin): today, nothing measured, YES 25-90c, our model 10+ points below the market, air too dry for light rain to reach the gauge (8+ C between temperature and dew point, no cloud below 5,000 ft), radar under 35 dBZ over the airport: buy NO, $5, hold to the result.",
-      "enabled": true,
+      "enabled": false,
       "type": "fade_dry",
       "min_edge": 0,
       "stake": 5,
@@ -289,11 +294,12 @@
       "min_gap": 10,
       "max_dbz": 35,
       "min_ask": 10,
-      "max_ask": 75
+      "max_ask": 75,
+      "_off": "Turned off Dec 18 (user: keep only N_consensus and F_radar_dry); open trades still settle."
     },
     "P_fade_nbm_tp": {
       "_what": "Dec 13 backtest winner: fade the hype (NO when YES 25-75c, nothing measured, our model 5+ points under the market) but only when NBM expects under 0.01 in for the rest of the day, and sell as soon as the NO bid is 12c above what we paid (otherwise hold to the result). Backtest Dec 9-12, $10 bets: +$26.44 (Dec 9-11 +$26.88, Dec 12 -$0.44, worst day -$4.73) vs the current fade book -$38.61.",
-      "enabled": true,
+      "enabled": false,
       "type": "fade",
       "min_edge": 0,
       "min_mid": 25,
@@ -305,11 +311,12 @@
       "exit": {
         "kind": "take_profit",
         "take_profit_c": 12
-      }
+      },
+      "_off": "Turned off Dec 18 (user: keep only N_consensus and F_radar_dry); open trades still settle."
     },
     "P_fade_nbm_hold": {
       "_what": "Same entry as P_fade_nbm_tp, held to the official result (backtest +$40.28, but Dec 12 -$23.91). Kept to compare holding vs taking profit.",
-      "enabled": true,
+      "enabled": false,
       "type": "fade",
       "min_edge": 0,
       "min_mid": 25,
@@ -318,11 +325,12 @@
       "min_ask": 20,
       "max_ask": 75,
       "max_nbm_amt": 0.01,
-      "max_nws": 50
+      "max_nws": 50,
+      "_off": "Turned off Dec 18 (user: keep only N_consensus and F_radar_dry); open trades still settle."
     },
     "Q_fade_nws": {
       "_what": "Dec 16: I_fade_yes (held to result) but no NO when NWS is 50% or more. Backtest on real fade trades Dec 10-16: blocked 35 (won 11, -$92.55); kept I_fade_yes trades +$22.34.",
-      "enabled": true,
+      "enabled": false,
       "type": "fade",
       "min_edge": 0,
       "min_mid": 25,
@@ -330,7 +338,8 @@
       "min_gap": 5,
       "min_ask": 20,
       "max_ask": 75,
-      "max_nws": 50
+      "max_nws": 50,
+      "_off": "Turned off Dec 18 (user: keep only N_consensus and F_radar_dry); open trades still settle."
     }
   },
   "test_alert": "dec10-4",
