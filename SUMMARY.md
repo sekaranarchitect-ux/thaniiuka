@@ -1,6 +1,6 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 17, 11:35 PM CT. Runs so far: 14578.
+Paper trading only: no real orders. Updated Dec 17, 11:41 PM CT. Runs so far: 14584.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
@@ -9,25 +9,25 @@ Paper trading only: no real orders. Updated Dec 17, 11:35 PM CT. Runs so far: 14
 | B_loose | 120 | 119 | 55 | 46% | $-320.95 | -28.7% | 1 ($10.67) | $143.33 |
 | B_loose_exit | 109 | 108 | 33 | 31% | $-218.47 | -21.7% | 1 ($10.67) | $143.33 |
 | C_snipe | 14 | 6 | 5 | 83% | $-6.18 | -10.4% | 1 ($9.54) | $-0.64 |
-| D_all | 217 | 184 | 95 | 52% | $-51.44 | -32.8% | 33 ($28.59) | $11.83 |
+| D_all | 217 | 186 | 96 | 52% | $-49.94 | -31.5% | 31 ($27.09) | $10.31 |
 | E_rainstart | 32 | 30 | 4 | 13% | $-148.06 | -52.3% | 2 ($21.22) | $165.74 |
 | F_radar_dry | 4 | 3 | 3 | 100% | $6.96 | 24.0% | 1 ($10.32) | $4.32 |
 | G_agree_eve | 28 | 27 | 10 | 37% | $-88.45 | -39.2% | 1 ($10.58) | $121.09 |
 | G_agree_eve_exit | 28 | 27 | 10 | 37% | $-43.72 | -19.4% | 1 ($10.58) | $121.09 |
 | H_radar_incoming | 15 | 15 | 3 | 20% | $-58.15 | -39.5% | 0 ($0.00) | $0.00 |
-| I_fade_yes | 65 | 54 | 25 | 46% | $-97.37 | -20.7% | 11 ($93.23) | $-11.43 |
+| I_fade_yes | 65 | 55 | 25 | 45% | $-107.04 | -22.3% | 10 ($83.56) | $-1.89 |
 | K_momentum | 43 | 43 | 12 | 28% | $-73.32 | -17.8% | 0 ($0.00) | $0.00 |
 | K_momentum_2m | 31 | 31 | 15 | 48% | $-16.77 | -5.9% | 0 ($0.00) | $0.00 |
 | K_radar_swing | 50 | 50 | 14 | 28% | $-54.45 | -12.9% | 0 ($0.00) | $0.00 |
 | K_radar_swing_2m | 46 | 46 | 15 | 33% | $-56.11 | -13.3% | 0 ($0.00) | $0.00 |
-| L_fade_high | 11 | 9 | 2 | 22% | $-11.34 | -25.0% | 2 ($10.38) | $-10.38 |
+| L_fade_high | 11 | 10 | 2 | 20% | $-16.38 | -32.6% | 1 ($5.34) | $-5.34 |
 | M_open | 7 | 7 | 1 | 14% | $-16.35 | -26.4% | 0 ($0.00) | $0.00 |
-| N_consensus | 16 | 11 | 11 | 100% | $19.00 | 20.7% | 5 ($43.01) | $5.04 |
+| N_consensus | 16 | 11 | 11 | 100% | $19.00 | 20.7% | 5 ($43.01) | $4.92 |
 | O_fade_dry | 9 | 9 | 4 | 44% | $-10.07 | -31.4% | 0 ($0.00) | $0.00 |
-| P_fade_nbm_hold | 17 | 12 | 5 | 42% | $-24.23 | -24.9% | 5 ($44.59) | $-16.43 |
-| P_fade_nbm_tp | 21 | 16 | 12 | 75% | $-12.82 | -10.1% | 5 ($49.27) | $-24.31 |
+| P_fade_nbm_hold | 17 | 13 | 5 | 38% | $-33.90 | -31.7% | 4 ($34.92) | $-6.89 |
+| P_fade_nbm_tp | 21 | 17 | 12 | 71% | $-22.49 | -16.5% | 4 ($39.60) | $-14.77 |
 | P_fade_trace_tp | 1 | 1 | 0 | 0% | $-10.04 | -100.0% | 0 ($0.00) | $0.00 |
-| Q_fade_nws | 8 | 1 | 0 | 0% | $-1.77 | -100.0% | 7 ($57.12) | $-14.22 |
+| Q_fade_nws | 8 | 2 | 0 | 0% | $-11.44 | -100.0% | 6 ($47.45) | $-4.68 |
 
 ## Open positions
 
@@ -48,10 +48,6 @@ Paper trading only: no real orders. Updated Dec 17, 11:35 PM CT. Runs so far: 14
 | Q_fade_nws | Miami | 2026-12-16 | NO | 66¢ | 12.04 | YES 35¢ in the 25-75 band with nothing measured, our model 4% (NWS 14%, NBM 12%): the market has overpaid for YES in this band |
 | I_fade_yes | Pittsburgh | 2026-12-17 | NO | 73¢ | 13 | YES 37¢ in the 25-75 band with nothing measured, our model 22% (NWS 55%, NBM 25%): the market has overpaid for YES in this band |
 | I_fade_yes | Detroit | 2026-12-17 | NO | 35¢ | 27.64 | YES 74.5¢ in the 25-75 band with nothing measured, our model 69% (NWS 86%, NBM 63%): the market has overpaid for YES in this band |
-| I_fade_yes | Cleveland | 2026-12-17 | NO | 73¢ | 13 | YES 27¢ in the 25-75 band with nothing measured, our model 18% (NWS 41%, NBM 24%): the market has overpaid for YES in this band |
-| P_fade_nbm_tp | Cleveland | 2026-12-17 | NO | 73¢ | 13 | YES 27¢ in the 25-75 band with nothing measured, our model 18% (NWS 41%, NBM 24%, NBM amount 0.000 in): the market has overpaid for YES in this band |
-| P_fade_nbm_hold | Cleveland | 2026-12-17 | NO | 73¢ | 13 | YES 27¢ in the 25-75 band with nothing measured, our model 18% (NWS 41%, NBM 24%, NBM amount 0.000 in): the market has overpaid for YES in this band |
-| Q_fade_nws | Cleveland | 2026-12-17 | NO | 73¢ | 13 | YES 27¢ in the 25-75 band with nothing measured, our model 18% (NWS 41%, NBM 24%): the market has overpaid for YES in this band |
 | F_radar_dry | Miami | 2026-12-16 | NO | 52.5¢ | 19.009999999999998 | 10.0 h left, nothing reported or measured, no rain on radar within 100 km; past dry days rained later 10.2% (radar-clear counted 6%); v2 4%, NWS 14%; fair 94¢ vs ask 52¢ |
 | I_fade_yes | Tampa | 2026-12-17 | NO | 50¢ | 0.01 | YES 52¢ in the 25-75 band with nothing measured, our model 29% (NWS 44%, NBM 52%): the market has overpaid for YES in this band |
 | Q_fade_nws | Tampa | 2026-12-17 | NO | 50¢ | 0.01 | YES 52¢ in the 25-75 band with nothing measured, our model 29% (NWS 44%, NBM 52%): the market has overpaid for YES in this band |
@@ -67,7 +63,6 @@ Paper trading only: no real orders. Updated Dec 17, 11:35 PM CT. Runs so far: 14
 | D_all | Minneapolis | 2026-12-17 | NO | 86¢ | 1 | 7 PM research bet: v2 2% vs market 15.5% |
 | D_all | Miami | 2026-12-17 | YES | 95¢ | 1 | 7 PM research bet: v2 98% vs market 94.5% |
 | D_all | Detroit | 2026-12-17 | NO | 16¢ | 6 | 7 PM research bet: v2 80% vs market 84.5% |
-| D_all | Cleveland | 2026-12-17 | NO | 65¢ | 1 | 7 PM research bet: v2 19% vs market 36% |
 | D_all | Atlanta | 2026-12-17 | NO | 82¢ | 1 | 7 PM research bet: v2 5% vs market 20% |
 | D_all | Indianapolis | 2026-12-17 | NO | 36.5¢ | 1.34 | 7 PM research bet: v2 62% vs market 65.5% |
 | D_all | Springfield, MO | 2026-12-17 | NO | 93¢ | 1 | 7 PM research bet: v2 3% vs market 6.5% |
@@ -85,7 +80,6 @@ Paper trading only: no real orders. Updated Dec 17, 11:35 PM CT. Runs so far: 14
 | D_all | Pittsburgh | 2026-12-17 | NO | 84¢ | 1 | 9 AM research bet: v2 4% vs market 16.5% |
 | D_all | Miami | 2026-12-17 | YES | 80¢ | 1 | 9 AM research bet: v2 98% vs market 78% |
 | D_all | Indianapolis | 2026-12-17 | NO | 27¢ | 3 | 9 AM research bet: v2 43% vs market 73.5% |
-| D_all | Cleveland | 2026-12-17 | YES | 26¢ | 3 | 9 AM research bet: v2 32% vs market 24.5% |
 | D_all | Atlanta | 2026-12-17 | NO | 94¢ | 1 | 9 AM research bet: v2 3% vs market 6.5% |
 | D_all | Orlando | 2026-12-17 | YES | 17¢ | 5 | 9 AM research bet: v2 30% vs market 17.5% |
 | L_fade_high | Indianapolis | 2026-12-17 | NO | 5¢ | 100 | YES 94.5¢ with nothing measured, radar 29.5 dBZ over the airport, our model 31%, NBM 17%: NO at 6¢ pays if it ends as a trace |
@@ -96,7 +90,6 @@ Paper trading only: no real orders. Updated Dec 17, 11:35 PM CT. Runs so far: 14
 | P_fade_nbm_tp | Columbus, OH | 2026-12-18 | NO | 71¢ | 14 | YES 30.5¢ in the 25-75 band with nothing measured, our model 6% (NWS 31%, NBM 9%, NBM amount 0.000 in): the market has overpaid for YES in this band |
 | P_fade_nbm_hold | Columbus, OH | 2026-12-18 | NO | 71¢ | 14 | YES 30.5¢ in the 25-75 band with nothing measured, our model 6% (NWS 31%, NBM 9%, NBM amount 0.000 in): the market has overpaid for YES in this band |
 | C_snipe | Miami | 2026-12-17 | YES | 95¢ | 10 | 0.97 in already measured at the airport |
-| L_fade_high | Cleveland | 2026-12-17 | NO | 23.9¢ | 20 | YES 76.5¢ with nothing measured, radar no rain over the airport, our model 19%, NBM 25%: NO at 25¢ pays if it ends as a trace |
 | D_all | Tampa | 2026-12-18 | NO | 90¢ | 1 | 7 PM research bet: v2 1% vs market 10.5% |
 | D_all | Pittsburgh | 2026-12-18 | NO | 23¢ | 4 | 7 PM research bet: v2 31% vs market 78% |
 | D_all | Philadelphia | 2026-12-18 | NO | 92¢ | 1 | 7 PM research bet: v2 1% vs market 8.5% |
@@ -116,6 +109,13 @@ Paper trading only: no real orders. Updated Dec 17, 11:35 PM CT. Runs so far: 14
 
 | Book | City | Day | Side | Price | Official report | Result | Profit |
 |---|---|---|---|---|---|---|---|
+| L_fade_high | Cleveland | 2026-12-17 | NO | 23.9¢ | 0.02 in | lost | $-5.04 |
+| D_all | Cleveland | 2026-12-17 | YES | 26¢ | 0.02 in | won | $2.17 |
+| D_all | Cleveland | 2026-12-17 | NO | 65¢ | 0.02 in | lost | $-0.67 |
+| Q_fade_nws | Cleveland | 2026-12-17 | NO | 73¢ | 0.02 in | lost | $-9.67 |
+| P_fade_nbm_hold | Cleveland | 2026-12-17 | NO | 73¢ | 0.02 in | lost | $-9.67 |
+| P_fade_nbm_tp | Cleveland | 2026-12-17 | NO | 73¢ | 0.02 in | lost | $-9.67 |
+| I_fade_yes | Cleveland | 2026-12-17 | NO | 73¢ | 0.02 in | lost | $-9.67 |
 | O_fade_dry | Columbus, OH | 2026-12-17 | NO | 19.6¢ | 0.02 in | lost | $-5.18 |
 | Q_fade_nws | Columbus, OH | 2026-12-17 | NO | 36¢ | 0.02 in | lost | $-1.77 |
 | D_all | Columbus, OH | 2026-12-17 | YES | 56¢ | 0.02 in | won | $0.42 |
@@ -134,13 +134,6 @@ Paper trading only: no real orders. Updated Dec 17, 11:35 PM CT. Runs so far: 14
 | A_careful | Washington DC | 2026-12-16 | YES | 8.8¢ | T in | lost | $-10.58 |
 | D_all | Washington DC | 2026-12-16 | NO | 82¢ | T in | won | $0.16 |
 | P_fade_nbm_hold | Washington DC | 2026-12-16 | NO | 69¢ | T in | won | $4.13 |
-| B_loose | Washington DC | 2026-12-16 | NO | 71¢ | T in | won | $3.85 |
-| I_fade_yes | Washington DC | 2026-12-16 | NO | 75¢ | T in | won | $0.23 |
-| G_agree_eve_exit | Orlando | 2026-12-16 | YES | 4¢ | 0.00 in | lost | $-10.68 |
-| G_agree_eve | Orlando | 2026-12-16 | YES | 4¢ | 0.00 in | lost | $-10.68 |
-| D_all | Orlando | 2026-12-16 | YES | 12¢ | 0.00 in | lost | $-1.02 |
-| N_consensus | Minneapolis | 2026-12-16 | YES | 83.5¢ | 0.09 in | won | $1.73 |
-| A_careful_exit | Minneapolis | 2026-12-16 | YES | 83.5¢ | 0.09 in | won | $1.73 |
 
 ## Scoreboard: our model vs NWS vs the market
 
@@ -172,13 +165,13 @@ Every city, recorded at 7 PM Central the evening before and 9 AM Central on the 
 
 | Group | Bets | Won | Profit | Return |
 |---|---|---|---|---|
-| All | 184 | 95 | $-51.44 | -32.8% |
-| 7 PM evening before | 110 | 53 | $-30.73 | -32.9% |
-| 9 AM same day | 74 | 42 | $-20.71 | -32.7% |
-| Bought YES | 45 | 17 | $-19.62 | -52.4% |
-| Bought NO | 139 | 78 | $-31.82 | -26.6% |
-| Edge under 10 pts | 116 | 64 | $-29.40 | -29.2% |
-| Edge 10+ pts | 68 | 31 | $-22.04 | -39.3% |
+| All | 186 | 96 | $-49.94 | -31.5% |
+| 7 PM evening before | 111 | 53 | $-31.40 | -33.4% |
+| 9 AM same day | 75 | 43 | $-18.54 | -28.9% |
+| Bought YES | 46 | 18 | $-17.45 | -45.6% |
+| Bought NO | 140 | 78 | $-32.49 | -27.1% |
+| Edge under 10 pts | 117 | 65 | $-27.23 | -26.8% |
+| Edge 10+ pts | 69 | 31 | $-22.71 | -40.0% |
 
 Best cities: Lexington $6.00, Philadelphia $1.06, Houston $0.82, Washington DC $0.79, West Palm Beach $0.61. Worst: St. Louis $-5.94, Atlanta $-4.70, Orlando $-3.97, Austin $-3.85, Springfield, MO $-3.43.
 
@@ -219,15 +212,15 @@ For city-days where the bot was watching before Kalshi's YES bid reached 90¢. N
 
 When our model and the opening price differed by 10+ points (121 city-days): our model right 113, opening price right 66.
 
-## Data sources (last run, Dec 17, 11:35 PM CT)
+## Data sources (last run, Dec 17, 11:41 PM CT)
 
 - Kalshi: 60 city-day markets from 272 listed
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 15 min ago
-- Synoptic: 5-minute (no 1-minute access): 53 stations, 102 readings this run; precip fields: metar weather_summary_set_1d precip_accum_one_hour weather_cond_code weather_condition_set_1d
-- Synoptic weather phrases (last hour): clear / thin scattered / light rain / broken / haze / overcast / heavy rain,mist / heavy rain / scattered / light rain,light snow / light snow,mist / mist
-- Radar: cached: image 2 min old
-- MRMS rain rate: ok: 51 airports, grid 4 min old
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 16 min ago
+- Synoptic: 5-minute (no 1-minute access): 53 stations, 29 readings this run; precip fields: metar weather_summary_set_1d weather_cond_code precip_accum_one_hour weather_condition_set_1d
+- Synoptic weather phrases (last hour): thin scattered / clear / light rain / broken / haze / overcast / heavy rain,mist / heavy rain / scattered / light rain,light snow / mist / light snow,mist
+- Radar: cached: image 3 min old
+- MRMS rain rate: ok: 51 airports, grid 3 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
 - Order books: 21/21
 
