@@ -1,6 +1,6 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 18, 4:00 AM CT. Runs so far: 14843.
+Paper trading only: no real orders. Updated Dec 18, 4:06 AM CT. Runs so far: 14849.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
@@ -9,13 +9,13 @@ Paper trading only: no real orders. Updated Dec 18, 4:00 AM CT. Runs so far: 148
 | B_loose | 120 | 119 | 55 | 46% | $-320.95 | -28.7% | 1 ($10.67) | $143.33 |
 | B_loose_exit | 109 | 108 | 33 | 31% | $-218.47 | -21.7% | 1 ($10.67) | $143.33 |
 | C_snipe | 15 | 6 | 5 | 83% | $-6.18 | -10.4% | 2 ($19.16) | $-0.56 |
-| D_all | 217 | 204 | 104 | 51% | $-55.76 | -32.1% | 13 ($11.55) | $16.13 |
+| D_all | 217 | 204 | 104 | 51% | $-55.76 | -32.1% | 13 ($11.55) | $16.22 |
 | E_rainstart | 32 | 30 | 4 | 13% | $-148.06 | -52.3% | 2 ($21.22) | $165.74 |
 | F_radar_dry | 4 | 3 | 3 | 100% | $6.96 | 24.0% | 1 ($10.32) | $4.32 |
 | G_agree_eve | 28 | 27 | 10 | 37% | $-88.45 | -39.2% | 1 ($10.58) | $121.09 |
 | G_agree_eve_exit | 28 | 27 | 10 | 37% | $-43.72 | -19.4% | 1 ($10.58) | $121.09 |
 | H_radar_incoming | 15 | 15 | 3 | 20% | $-58.15 | -39.5% | 0 ($0.00) | $0.00 |
-| I_fade_yes | 66 | 61 | 28 | 46% | $-123.71 | -23.6% | 5 ($49.64) | $14.46 |
+| I_fade_yes | 66 | 61 | 28 | 46% | $-123.71 | -23.6% | 5 ($49.64) | $15.68 |
 | K_momentum | 43 | 43 | 12 | 28% | $-73.32 | -17.8% | 0 ($0.00) | $0.00 |
 | K_momentum_2m | 31 | 31 | 15 | 48% | $-16.77 | -5.9% | 0 ($0.00) | $0.00 |
 | K_radar_swing | 50 | 50 | 14 | 28% | $-54.45 | -12.9% | 0 ($0.00) | $0.00 |
@@ -24,10 +24,10 @@ Paper trading only: no real orders. Updated Dec 18, 4:00 AM CT. Runs so far: 148
 | M_open | 7 | 7 | 1 | 14% | $-16.35 | -26.4% | 0 ($0.00) | $0.00 |
 | N_consensus | 16 | 11 | 11 | 100% | $19.00 | 20.7% | 5 ($43.01) | $6.28 |
 | O_fade_dry | 9 | 9 | 4 | 44% | $-10.07 | -31.4% | 0 ($0.00) | $0.00 |
-| P_fade_nbm_hold | 18 | 14 | 5 | 36% | $-43.56 | -37.4% | 4 ($35.03) | $1.54 |
-| P_fade_nbm_tp | 22 | 18 | 12 | 67% | $-32.15 | -22.1% | 4 ($39.71) | $-5.62 |
+| P_fade_nbm_hold | 18 | 14 | 5 | 36% | $-43.56 | -37.4% | 4 ($35.03) | $2.63 |
+| P_fade_nbm_tp | 22 | 19 | 13 | 68% | $-30.68 | -19.7% | 3 ($29.56) | $-5.96 |
 | P_fade_trace_tp | 1 | 1 | 0 | 0% | $-10.04 | -100.0% | 0 ($0.00) | $0.00 |
-| Q_fade_nws | 9 | 5 | 2 | 40% | $-17.25 | -55.2% | 4 ($37.39) | $-0.04 |
+| Q_fade_nws | 9 | 5 | 2 | 40% | $-17.25 | -55.2% | 4 ($37.39) | $1.00 |
 
 ## Open positions
 
@@ -57,7 +57,6 @@ Paper trading only: no real orders. Updated Dec 18, 4:00 AM CT. Runs so far: 148
 | Q_fade_nws | Columbus, OH | 2026-12-18 | NO | 72¢ | 13 | YES 27¢ in the 25-75 band with nothing measured, our model 20% (NWS 46%, NBM 19%): the market has overpaid for YES in this band |
 | N_consensus | West Palm Beach | 2026-12-18 | YES | 85¢ | 11 | wet consensus: our model 87%, NWS 95%, NBM 82%, ensemble 93%, up to 1.21 in; YES only 85¢ |
 | D_all | Miami | 2026-12-17 | YES | 80¢ | 1 | 9 AM research bet: v2 98% vs market 78% |
-| P_fade_nbm_tp | Columbus, OH | 2026-12-18 | NO | 71¢ | 14 | YES 30.5¢ in the 25-75 band with nothing measured, our model 6% (NWS 31%, NBM 9%, NBM amount 0.000 in): the market has overpaid for YES in this band |
 | P_fade_nbm_hold | Columbus, OH | 2026-12-18 | NO | 71¢ | 14 | YES 30.5¢ in the 25-75 band with nothing measured, our model 6% (NWS 31%, NBM 9%, NBM amount 0.000 in): the market has overpaid for YES in this band |
 | C_snipe | Miami | 2026-12-17 | YES | 95¢ | 10 | 0.97 in already measured at the airport |
 | D_all | Tampa | 2026-12-18 | NO | 90¢ | 1 | 7 PM research bet: v2 1% vs market 10.5% |
@@ -84,6 +83,7 @@ Paper trading only: no real orders. Updated Dec 18, 4:00 AM CT. Runs so far: 148
 
 | Book | City | Day | Side | Price | Official report | Result | Profit |
 |---|---|---|---|---|---|---|---|
+| P_fade_nbm_tp | Columbus, OH | 2026-12-18 | NO | 71¢ | sold early at 84¢ | sold | $1.47 |
 | D_all | Tampa | 2026-12-17 | NO | 34¢ | T in | won | $1.28 |
 | D_all | Tampa | 2026-12-17 | NO | 41.6¢ | T in | won | $0.97 |
 | Q_fade_nws | Tampa | 2026-12-17 | NO | 50¢ | T in | won | $0.00 |
@@ -108,7 +108,6 @@ Paper trading only: no real orders. Updated Dec 18, 4:00 AM CT. Runs so far: 148
 | I_fade_yes | Detroit | 2026-12-17 | NO | 35¢ | 0.05 in | lost | $-10.12 |
 | D_all | Louisville | 2026-12-17 | NO | 5¢ | 0.06 in | lost | $-1.07 |
 | D_all | Pittsburgh | 2026-12-17 | NO | 84¢ | T in | won | $0.15 |
-| D_all | Pittsburgh | 2026-12-17 | NO | 68¢ | T in | won | $0.30 |
 
 ## Scoreboard: our model vs NWS vs the market
 
@@ -187,15 +186,15 @@ For city-days where the bot was watching before Kalshi's YES bid reached 90¢. N
 
 When our model and the opening price differed by 10+ points (121 city-days): our model right 113, opening price right 66.
 
-## Data sources (last run, Dec 18, 4:00 AM CT)
+## Data sources (last run, Dec 18, 4:06 AM CT)
 
 - Kalshi: 41 city-day markets from 253 listed
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 15 min ago
-- Synoptic: 5-minute (no 1-minute access): 53 stations, 115 readings this run; precip fields: metar weather_summary_set_1d precip_accum_one_hour weather_cond_code weather_condition_set_1d
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 16 min ago
+- Synoptic: 5-minute (no 1-minute access): 53 stations, 102 readings this run; precip fields: metar weather_summary_set_1d precip_accum_one_hour weather_cond_code weather_condition_set_1d
 - Synoptic weather phrases (last hour): clear / thin scattered / light rain / overcast / broken / mist / light rain,light snow,mist / light snow,light rain,mist / light snow,mist / light snow / light drizzle / scattered
-- Radar: ok: 51 airports, image 2 min old
-- MRMS rain rate: no newer grid (4 min old)
+- Radar: cached: image 3 min old
+- MRMS rain rate: ok: 51 airports, grid 4 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
 - Order books: 12/12
 
