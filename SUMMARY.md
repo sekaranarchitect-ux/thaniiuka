@@ -1,6 +1,6 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 19, 9:33 AM CT. Runs so far: 16556.
+Paper trading only: no real orders. Updated Dec 19, 9:39 AM CT. Runs so far: 16561.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
@@ -15,7 +15,7 @@ Paper trading only: no real orders. Updated Dec 19, 9:33 AM CT. Runs so far: 165
 | G_agree_eve | 28 | 27 | 10 | 37% | $-88.45 | -39.2% | 1 ($10.58) | $121.09 |
 | G_agree_eve_exit | 28 | 27 | 10 | 37% | $-43.72 | -19.4% | 1 ($10.58) | $121.09 |
 | H_radar_incoming | 15 | 15 | 3 | 20% | $-58.15 | -39.5% | 0 ($0.00) | $0.00 |
-| I_fade_yes | 68 | 65 | 32 | 49% | $-105.82 | -18.8% | 3 ($30.26) | $12.37 |
+| I_fade_yes | 68 | 65 | 32 | 49% | $-105.82 | -18.8% | 3 ($30.26) | $12.50 |
 | K_momentum | 43 | 43 | 12 | 28% | $-73.32 | -17.8% | 0 ($0.00) | $0.00 |
 | K_momentum_2m | 31 | 31 | 15 | 48% | $-16.77 | -5.9% | 0 ($0.00) | $0.00 |
 | K_radar_swing | 50 | 50 | 14 | 28% | $-54.45 | -12.9% | 0 ($0.00) | $0.00 |
@@ -23,12 +23,12 @@ Paper trading only: no real orders. Updated Dec 19, 9:33 AM CT. Runs so far: 165
 | L_fade_high | 11 | 11 | 2 | 18% | $-21.72 | -39.0% | 0 ($0.00) | $0.00 |
 | M_open | 7 | 7 | 1 | 14% | $-16.35 | -26.4% | 0 ($0.00) | $0.00 |
 | N_consensus | 18 | 15 | 15 | 100% | $25.18 | 19.3% | 3 ($23.81) | $2.84 |
-| N_consensus_loose | 4 | 1 | 1 | 100% | $1.34 | 13.9% | 3 ($21.55) | $1.31 |
+| N_consensus_loose | 4 | 1 | 1 | 100% | $1.34 | 13.9% | 3 ($21.55) | $1.20 |
 | O_fade_dry | 9 | 9 | 4 | 44% | $-10.07 | -31.4% | 0 ($0.00) | $0.00 |
-| P_fade_nbm_hold | 20 | 17 | 8 | 47% | $-33.41 | -22.8% | 3 ($24.78) | $-5.25 |
+| P_fade_nbm_hold | 20 | 17 | 8 | 47% | $-33.41 | -22.8% | 3 ($24.78) | $-5.12 |
 | P_fade_nbm_tp | 24 | 23 | 17 | 74% | $-26.17 | -13.4% | 1 ($9.80) | $-9.80 |
 | P_fade_trace_tp | 1 | 1 | 0 | 0% | $-10.04 | -100.0% | 0 ($0.00) | $0.00 |
-| Q_fade_nws | 11 | 8 | 5 | 63% | $-7.50 | -12.4% | 3 ($27.87) | $-6.77 |
+| Q_fade_nws | 11 | 8 | 5 | 63% | $-7.50 | -12.4% | 3 ($27.87) | $-6.64 |
 
 ## Open positions
 
@@ -141,8 +141,8 @@ Minutes between an airport reading and the bot receiving it (median across stati
 
 | Feed | Runs | Typical delay | Slow runs (90th percentile) |
 |---|---|---|---|
-| MADIS 5-minute | 9938 | 14 min | 18 min |
-| Synoptic (5-minute) | 9938 | 9 min | 13 min |
+| MADIS 5-minute | 9936 | 14 min | 18 min |
+| Synoptic (5-minute) | 9936 | 9 min | 13 min |
 
 ## Speed race: first 0.01 in vs Kalshi
 
@@ -177,15 +177,15 @@ Crossed the 0.01 in line: 0.
 
 When our model and the opening price differed by 10+ points (126 city-days): our model right 118, opening price right 68.
 
-## Data sources (last run, Dec 19, 9:33 AM CT)
+## Data sources (last run, Dec 19, 9:39 AM CT)
 
 - Kalshi: 77 city-day markets from 285 listed
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 19 min ago
-- Synoptic: 5-minute (no 1-minute access): 53 stations, 30 readings this run; precip fields: metar weather_summary_set_1d weather_cond_code weather_condition_set_1d
-- Synoptic weather phrases (last hour): clear / thin scattered / broken / light rain,mist / light rain / scattered / overcast / haze / light snow / mist / fog
-- Radar: failed: This operation was aborted
-- MRMS rain rate: ok: 51 airports, grid 3 min old
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 20 min ago
+- Synoptic: 5-minute (no 1-minute access): 53 stations, 81 readings this run; precip fields: metar weather_summary_set_1d weather_cond_code precip_accum_one_hour weather_condition_set_1d
+- Synoptic weather phrases (last hour): thin scattered / broken / clear / light rain,mist / light rain / scattered / overcast / light snow / haze / mist / fog
+- Radar: failed: fetch failed
+- MRMS rain rate: no newer grid (4 min old)
 - Rain-start history: table ready (39 airports, built 2026-12-10)
 - Order books: 31/31
 
