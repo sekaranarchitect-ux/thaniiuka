@@ -356,6 +356,16 @@
       "dry_v2": 8,
       "dry_nws": 15,
       "dry_nbm": 15
+    },
+    "T_afternoon_trace": {
+      "_what": "Dec 19: NO after the same-day official report (valid as of ~4 PM) says T or 0.00, with no rain now, none on radar within 30 km, nowcast under 30%, forecasts 0.00 in for the rest of the day, NWS under 50%, NO 20-95c. Paper only (not in picks).",
+      "enabled": true,
+      "type": "afterTrace",
+      "min_km": 30,
+      "max_nc": 30,
+      "max_nws": 50,
+      "min_ask": 20,
+      "max_ask": 95
     }
   },
   "test_alert": "dec10-4",
@@ -408,9 +418,7 @@
     "slippage_c": 2,
     "stake_usd": 5,
     "send_now": "dec17-0810",
-    "skip_cities": [
-      "Miami"
-    ],
-    "_skip_why": "Miami gauge read 0.00 on Dec 15-16 while radar showed 0.3-2.4 in; both days unsettled. Remove once they settle normally."
+    "skip_cities": [],
+    "_skip_why": "Miami removed Dec 19: gauge working again (Dec 18 final 2.16 in); Dec 15-17 finals were MM (missing)."
   }
 }

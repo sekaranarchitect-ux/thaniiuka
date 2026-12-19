@@ -206,3 +206,19 @@ console.log("RULE CHECKS PASSED");
   assert.match(L, /both reports: 3/); assert.match(L, /Same amount: 1/); assert.match(L, /Final higher .*: 1/); assert.match(L, /Crossed the 0.01 in line: 1/); assert.match(L, /Pittsburgh\|2026-12-18 afternoon T \(as of 400 PM\) → final 0.02/);
   console.log("CLI COMPARE CHECKS PASSED");
 }
+
+// Dec 19: T_afternoon_trace
+{
+  const { decide } = await import("../src/strategy.js");
+  const bk = { type: "afterTrace", min_km: 30, max_nc: 30, max_nws: 50, min_ask: 20, max_ask: 95 };
+  const m = { yesBid: 68, yesAsk: 71, noAsk: 32 }, f = { v2: 2, nws: 25, nbm: 3, nbmAmt: 0, hrrrAmt: 0, hoursLeft: 6 };
+  const quiet = { prelim: { raw: "T", asOf: "0400 PM" }, rain: { rainNow: false }, radar: { dbzAt: null, nearestKm: 60 }, nc: { pct: 0 } };
+  assert.equal(decide(bk, m, f, { total: 0.01 }, true, quiet)?.side, "NO", "report T, quiet -> NO (a stray 0.01 on our feeds is allowed)");
+  assert.equal(decide(bk, m, f, { total: 0 }, true, { ...quiet, prelim: { raw: "0.03" } }), null, "report 0.03 -> no");
+  assert.equal(decide(bk, m, f, { total: 0 }, true, { ...quiet, rain: { rainNow: true } }), null, "snow falling now -> no");
+  assert.equal(decide(bk, m, f, { total: 0 }, true, { ...quiet, nc: { pct: 78 } }), null, "nowcast 78% -> no");
+  assert.equal(decide(bk, m, f, { total: 0 }, true, { ...quiet, radar: { dbzAt: null, nearestKm: 15 } }), null, "rain 15 km -> no");
+  assert.equal(decide(bk, m, { ...f, hrrrAmt: 0.03 }, { total: 0 }, true, quiet), null, "HRRR 0.03 in later -> no");
+  assert.equal(decide(bk, m, f, { total: 0 }, false, quiet), null, "only today's market");
+  console.log("AFTERNOON TRACE CHECKS PASSED");
+}

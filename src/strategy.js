@@ -11,6 +11,7 @@ export const contractsFor = (stake, priceC) => Math.max(1, Math.floor((stake * 1
 export function decide(book, m, f, meas, isToday, obs = {}) {
   if (book.type === "snipe") return snipe(book, m, f, meas, isToday);
   if (book.type === "consensus") return consensusBook(book, m, f, meas, isToday);
+  if (book.type === "afterTrace") return afterTrace(book, m, f, meas, isToday, obs);
   // Guard for every other book: never bet against a full consensus (e.g. Houston Dec 12: every model wet, 0.36-1.74 in)
   const r0 = decideInner(book, m, f, meas, isToday, obs), k = consensus(f);
   if (r0 && ((k === "wet" && r0.side === "NO") || (k === "dry" && r0.side === "YES"))) return null;
@@ -300,4 +301,19 @@ export function maybeNo(m, f, obs) {
   if (m.yesBid >= 60 && gap >= 15 && noneNear) return { gap, why: "forecast" };
   if (f.hoursLeft <= 3 && m.yesBid >= 50 && noneWide) return { gap, why: "late" };
   return null;
+}
+
+// Dec 19 (T_afternoon_trace): after the afternoon official report says T or 0.00, buy NO when nothing more is coming.
+// Pittsburgh Dec 18: report "T" at 4 PM, YES still 71c, final 0.00. Afternoon vs final crossed the 0.01 line 0 of 38 times.
+function afterTrace(book, m, f, meas, isToday, obs = {}) {
+  const p = obs.prelim; if (!isToday || !p || !(p.raw === "T" || p.raw === "0.00")) return null;
+  if (meas && meas.total >= 0.02) return null;                       // more than a stray 0.01 on our feeds since: skip
+  const rn = obs.rain || {}, rd = obs.radar, nc = obs.nc;
+  if (rn.rainNow) return null;
+  if (!rd || rd.dbzAt != null || (rd.nearestKm != null && rd.nearestKm < (book.min_km ?? 30))) return null;
+  if (nc && nc.pct != null && nc.pct >= (book.max_nc ?? 30)) return null;
+  if (Math.max(f.nbmAmt ?? 0, f.hrrrAmt ?? 0) >= 0.01 || (f.nws != null && f.nws >= (book.max_nws ?? 50))) return null;
+  if (m.noAsk == null || m.noAsk > (book.max_ask ?? 95) || m.noAsk < (book.min_ask ?? 20)) return null;
+  return { side: "NO", priceC: m.noAsk, fair: 96, edge: 96 - m.noAsk, limit: m.noAsk,
+    why: `afternoon official report says ${p.raw}${p.asOf ? " (as of " + p.asOf + ")" : ""}; no rain now, nearest ${rd.nearestKm ?? ">150"} km, nowcast ${nc && nc.pct != null ? nc.pct + "%" : "n/a"}, forecasts 0.00 in, NWS ${f.nws ?? "?"}%; NO ${m.noAsk}c` };
 }

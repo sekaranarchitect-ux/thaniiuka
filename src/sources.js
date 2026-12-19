@@ -189,7 +189,7 @@ export function measuredSince(reports, startMs, endMs) {
 
 /* ---------------- Official Daily Climate Report (settlement) ---------------- */
 const MONTHS = ["JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"];
-export async function getCLIs(station, dateKeys) {
+export async function getCLIs(station, dateKeys, opts = {}) {
   const found = {};
   let list = null;
   for (const loc of (CLI_LOCS[station] || [station.slice(1)])) {
@@ -197,7 +197,8 @@ export async function getCLIs(station, dateKeys) {
   }
   if (!list) return found;
   for (const it of (list["@graph"] || []).slice(0, 10)) {
-    if (dateKeys.every(k => found[k] && found[k].final && found[k].prelim)) break;   // Dec 18: also keep the same-day (afternoon) report
+    if (dateKeys.every(k => found[k] && found[k].final && found[k].prelim)) break;
+    if (opts.prelimOnly && dateKeys.every(k => found[k] && found[k].prelim)) break;     // Dec 19: same-day report only   // Dec 18: also keep the same-day (afternoon) report
     const prod = await getJson(`https://api.weather.gov/products/${it.id}`);
     const txt = (prod.productText || "").toUpperCase();
     const m = txt.match(/CLIMATE SUMMARY FOR\s+([A-Z]+)\s+(\d{1,2})\s+(\d{4})/);

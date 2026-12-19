@@ -65,6 +65,24 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
   state.delays = state.delays.filter(d => now - new Date(d.t) < 7 * 86400e3);
   log("sources", JSON.stringify(status));
 
+  // Dec 19: today's afternoon official report ("valid today as of 4 PM") for the T_afternoon_trace book. Asked per station
+  // from 4:15 PM local, at most every 30 min, until found. 38 of 38 afternoon reports matched the final on the 0.01 line (Dec 18).
+  state.prelimCli ||= {}; state.prelimTry ||= {};
+  const wantPre = [];
+  for (const m of Object.values(markets)) {
+    const c = cityByName(m.city); if (!c || m.date !== dateKeyOf(now, c.tz)) continue;
+    const lp = localParts(now, c.tz), k = m.city + "|" + m.date;
+    if (lp.h < 16 || (lp.h === 16 && lp.min < 15) || state.prelimCli[k] || now - (state.prelimTry[c.station] || 0) < 30 * 60e3) continue;
+    if (!wantPre.some(x => x.c.station === c.station)) wantPre.push({ c, m, k });
+  }
+  if (wantPre.length && !process.env.CLI_PRELIM_DISABLE) await pool(wantPre, 4, async ({ c, m, k }) => {
+    state.prelimTry[c.station] = now.getTime();
+    try { const r = await getCLIs(c.station, [m.date], { prelimOnly: true }); const x = r[m.date];
+      if (x && x.prelim && dateKeyOf(new Date(x.prelim.issued), c.tz) === m.date) state.prelimCli[k] = x.prelim; } catch (e) {}
+  });
+  for (const k of Object.keys(state.prelimCli)) if (now - new Date(state.prelimCli[k].issued) > 3 * 86400e3) delete state.prelimCli[k];
+  status.prelim_cli = Object.keys(state.prelimCli).length;
+
   /* 2. assess every open market for today / tomorrow (each city's own calendar) */
   const snap = [], seen = [];
   for (const key of Object.keys(markets)) {
@@ -100,6 +118,7 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
     // Rain-start signal (present weather from every report) and radar over the airport
     const obs = { radar: radar ? radar[c.station] || null : null, station: c.station,
       onsetFn: (h, kind, intensity) => onsetChance(c.station, h, kind, intensity), dryFn: h => dryChance(c.station, h) };
+    if (isToday) obs.prelim = state.prelimCli[m.city + "|" + m.date] || null;
     if (isToday) obs.rain = rainState({ metarList: mets[c.station], hfRecs: hf ? hf[c.station] : null, synRecs: syn ? syn[c.station] : null }, s, now.getTime());
     if (obs.rain && obs.rain.rainNow) obs.onset = onsetChance(c.station, f.hoursLeft, obs.rain.kind, obs.rain.intensity);
     if (isToday) obs.dry = dryChance(c.station, f.hoursLeft);
