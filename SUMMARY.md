@@ -1,6 +1,6 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 20, 3:25 AM CT. Runs so far: 17571.
+Paper trading only: no real orders. Updated Dec 20, 3:31 AM CT. Runs so far: 17577.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
@@ -15,7 +15,7 @@ Paper trading only: no real orders. Updated Dec 20, 3:25 AM CT. Runs so far: 175
 | G_agree_eve | 28 | 27 | 10 | 37% | $-88.45 | -39.2% | 1 ($10.58) | $121.09 |
 | G_agree_eve_exit | 28 | 27 | 10 | 37% | $-43.72 | -19.4% | 1 ($10.58) | $121.09 |
 | H_radar_incoming | 15 | 15 | 3 | 20% | $-58.15 | -39.5% | 0 ($0.00) | $0.00 |
-| I_fade_yes | 68 | 66 | 33 | 50% | $-102.75 | -17.9% | 2 ($20.33) | $10.47 |
+| I_fade_yes | 68 | 67 | 33 | 49% | $-112.55 | -19.3% | 1 ($10.53) | $20.27 |
 | K_momentum | 43 | 43 | 12 | 28% | $-73.32 | -17.8% | 0 ($0.00) | $0.00 |
 | K_momentum_2m | 31 | 31 | 15 | 48% | $-16.77 | -5.9% | 0 ($0.00) | $0.00 |
 | K_radar_swing | 50 | 50 | 14 | 28% | $-54.45 | -12.9% | 0 ($0.00) | $0.00 |
@@ -25,10 +25,10 @@ Paper trading only: no real orders. Updated Dec 20, 3:25 AM CT. Runs so far: 175
 | N_consensus | 19 | 16 | 16 | 100% | $26.22 | 18.7% | 3 ($23.30) | $1.48 |
 | N_consensus_loose | 4 | 2 | 2 | 100% | $1.68 | 14.2% | 2 ($19.42) | $0.16 |
 | O_fade_dry | 9 | 9 | 4 | 44% | $-10.07 | -31.4% | 0 ($0.00) | $0.00 |
-| P_fade_nbm_hold | 20 | 18 | 9 | 50% | $-30.21 | -19.3% | 2 ($14.98) | $-7.28 |
-| P_fade_nbm_tp | 24 | 23 | 17 | 74% | $-26.17 | -13.4% | 1 ($9.80) | $-9.80 |
+| P_fade_nbm_hold | 20 | 19 | 9 | 47% | $-40.01 | -24.1% | 1 ($5.18) | $2.52 |
+| P_fade_nbm_tp | 24 | 24 | 17 | 71% | $-35.97 | -17.5% | 0 ($0.00) | $0.00 |
 | P_fade_trace_tp | 1 | 1 | 0 | 0% | $-10.04 | -100.0% | 0 ($0.00) | $0.00 |
-| Q_fade_nws | 11 | 9 | 6 | 67% | $-4.43 | -6.3% | 2 ($17.94) | $-8.67 |
+| Q_fade_nws | 11 | 10 | 6 | 60% | $-14.23 | -17.7% | 1 ($8.14) | $1.13 |
 
 ## Open positions
 
@@ -53,10 +53,6 @@ Paper trading only: no real orders. Updated Dec 20, 3:25 AM CT. Runs so far: 175
 | N_consensus | Miami | 2026-12-17 | YES | 70¢ | 14 | wet consensus: our model 98%, NWS 100%, NBM 98%, ensemble 100%, up to 2.17 in; YES only 70¢ |
 | D_all | Miami | 2026-12-17 | YES | 80¢ | 1 | 9 AM research bet: v2 98% vs market 78% |
 | C_snipe | Miami | 2026-12-17 | YES | 95¢ | 10 | 0.97 in already measured at the airport |
-| I_fade_yes | West Palm Beach | 2026-12-19 | NO | 74¢ | 13 | YES 32.5¢ in the 25-75 band with nothing measured, our model 20% (NWS 46%, NBM 21%): the market has overpaid for YES in this band |
-| P_fade_nbm_tp | West Palm Beach | 2026-12-19 | NO | 74¢ | 13 | YES 32.5¢ in the 25-75 band with nothing measured, our model 20% (NWS 46%, NBM 21%, NBM amount 0.000 in): the market has overpaid for YES in this band |
-| P_fade_nbm_hold | West Palm Beach | 2026-12-19 | NO | 74¢ | 13 | YES 32.5¢ in the 25-75 band with nothing measured, our model 20% (NWS 46%, NBM 21%, NBM amount 0.000 in): the market has overpaid for YES in this band |
-| Q_fade_nws | West Palm Beach | 2026-12-19 | NO | 74¢ | 13 | YES 32.5¢ in the 25-75 band with nothing measured, our model 20% (NWS 46%, NBM 21%): the market has overpaid for YES in this band |
 | N_consensus_loose | New Orleans | 2026-12-20 | NO | 90¢ | 11 | dry consensus: our model 1%, NWS 4%, NBM 3%, 0.00 in; NO only 90¢ |
 | N_consensus_loose | Houston | 2026-12-20 | YES | 85¢ | 11 | wet consensus: our model 80%, NWS 80%, NBM 80%, up to 0.23 in; YES only 85¢ |
 | N_consensus | Houston | 2026-12-20 | YES | 85¢ | 11 | wet consensus: our model 85%, NWS 88%, NBM 75%, ensemble 100%, up to 0.11 in; YES only 85¢ |
@@ -65,6 +61,10 @@ Paper trading only: no real orders. Updated Dec 20, 3:25 AM CT. Runs so far: 175
 
 | Book | City | Day | Side | Price | Official report | Result | Profit |
 |---|---|---|---|---|---|---|---|
+| Q_fade_nws | West Palm Beach | 2026-12-19 | NO | 74¢ | 0.03 in | lost | $-9.80 |
+| P_fade_nbm_hold | West Palm Beach | 2026-12-19 | NO | 74¢ | 0.03 in | lost | $-9.80 |
+| P_fade_nbm_tp | West Palm Beach | 2026-12-19 | NO | 74¢ | 0.03 in | lost | $-9.80 |
+| I_fade_yes | West Palm Beach | 2026-12-19 | NO | 74¢ | 0.03 in | lost | $-9.80 |
 | N_consensus | Orlando | 2026-12-19 | NO | 89.8¢ | T in | won | $1.04 |
 | N_consensus_loose | Orlando | 2026-12-19 | NO | 85¢ | T in | won | $0.34 |
 | P_fade_nbm_hold | Cleveland | 2026-12-19 | NO | 74¢ | T in | won | $3.20 |
@@ -86,10 +86,6 @@ Paper trading only: no real orders. Updated Dec 20, 3:25 AM CT. Runs so far: 175
 | I_fade_yes | Orlando | 2026-12-18 | NO | 73.8¢ | T in | won | $3.23 |
 | D_all | Detroit | 2026-12-18 | NO | 74¢ | T in | won | $0.24 |
 | D_all | Pittsburgh | 2026-12-18 | NO | 31¢ | T in | won | $2.02 |
-| Q_fade_nws | Detroit | 2026-12-18 | NO | 75¢ | T in | won | $3.07 |
-| P_fade_nbm_hold | Detroit | 2026-12-18 | NO | 75¢ | T in | won | $3.07 |
-| I_fade_yes | Detroit | 2026-12-18 | NO | 75¢ | T in | won | $3.07 |
-| D_all | Detroit | 2026-12-18 | NO | 82¢ | T in | won | $0.16 |
 
 ## Scoreboard: our model vs NWS vs the market
 
@@ -173,14 +169,15 @@ Crossed the 0.01 in line: 0.
 
 When our model and the opening price differed by 10+ points (126 city-days): our model right 118, opening price right 68.
 
-## Data sources (last run, Dec 20, 3:25 AM CT)
+## Data sources (last run, Dec 20, 3:31 AM CT)
 
-- Kalshi: 40 city-day markets from 244 listed
+- Kalshi: 40 city-day markets from 248 listed
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 15 min ago
-- Synoptic: 5-minute (no 1-minute access): 53 stations, 36 readings this run; precip fields: metar weather_summary_set_1d weather_cond_code weather_condition_set_1d
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 21 min ago
+- Synoptic: 5-minute (no 1-minute access): 53 stations, 1 readings this run, 2 errors; precip fields: metar weather_summary_set_1d
+- Synoptic message: No stations found for this request, or your account does not have access to the requested station(s). Please contact sup
 - Synoptic weather phrases (last hour): clear / thin scattered / scattered / overcast / broken / mist / fog / light rain
-- Radar: cached: image 7 min old
+- Radar: cached: image 8 min old
 - MRMS rain rate: ok: 51 airports, grid 4 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
 - Order books: 19/19
