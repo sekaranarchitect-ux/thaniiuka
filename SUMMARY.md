@@ -1,6 +1,6 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 20, 4:13 PM CT. Runs so far: 18314.
+Paper trading only: no real orders. Updated Dec 20, 4:18 PM CT. Runs so far: 18319.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
@@ -29,6 +29,7 @@ Paper trading only: no real orders. Updated Dec 20, 4:13 PM CT. Runs so far: 183
 | P_fade_nbm_tp | 24 | 24 | 17 | 71% | $-35.97 | -17.5% | 0 ($0.00) | $0.00 |
 | P_fade_trace_tp | 1 | 1 | 0 | 0% | $-10.04 | -100.0% | 0 ($0.00) | $0.00 |
 | Q_fade_nws | 11 | 10 | 6 | 60% | $-14.23 | -17.7% | 1 ($8.14) | $1.13 |
+| T_afternoon_trace | 1 | 0 | 0 | — | $0.00 | — | 1 ($9.16) | $-0.26 |
 
 ## Open positions
 
@@ -58,6 +59,7 @@ Paper trading only: no real orders. Updated Dec 20, 4:13 PM CT. Runs so far: 183
 | N_consensus | Houston | 2026-12-20 | YES | 85¢ | 11 | wet consensus: our model 85%, NWS 88%, NBM 75%, ensemble 100%, up to 0.11 in; YES only 85¢ |
 | N_consensus_loose | College Station | 2026-12-20 | NO | 90¢ | 11 | dry consensus: our model 6%, NWS 14%, NBM 9%, 0.00 in; NO only 90¢ |
 | N_consensus_loose | Detroit | 2026-12-20 | NO | 87¢ | 7.21 | dry consensus: our model 8%, NWS 15%, NBM 14%, 0.00 in; NO only 87¢ |
+| T_afternoon_trace | Austin | 2026-12-20 | NO | 91¢ | 10 | afternoon official report says 0.00 (as of 0700 AM); no rain now, nearest 41 km, nowcast 0%, forecasts 0.00 in, NWS 29%; NO 91c |
 
 ## Last settled trades
 
@@ -171,17 +173,16 @@ Crossed the 0.01 in line: 0.
 
 When our model and the opening price differed by 10+ points (163 city-days): our model right 154, opening price right 103.
 
-## Data sources (last run, Dec 20, 4:13 PM CT)
+## Data sources (last run, Dec 20, 4:18 PM CT)
 
-- Kalshi: 77 city-day markets from 282 listed
+- Kalshi: 77 city-day markets from 277 listed
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 19 min ago
-- Synoptic: 5-minute (no 1-minute access): 53 stations, 1 readings this run, 2 errors; precip fields: metar weather_summary_set_1d
-- Synoptic message: No stations found for this request, or your account does not have access to the requested station(s). Please contact sup
-- Synoptic weather phrases (last hour): clear / broken / scattered / thin scattered / snow,fog / light rain,mist / light rain / overcast
-- Radar: cached: image 5 min old
-- MRMS rain rate: no newer grid (4 min old)
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 9 min ago
+- Synoptic: 5-minute (no 1-minute access): 53 stations, 102 readings this run; precip fields: metar weather_summary_set_1d weather_cond_code precip_accum_one_hour weather_condition_set_1d
+- Synoptic weather phrases (last hour): clear / broken / scattered / thin scattered / snow,fog / light rain / overcast / light rain,mist
+- Radar: cached: image 6 min old
+- MRMS rain rate: ok: 51 airports, grid 3 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
-- Order books: 37/37
+- Order books: 35/35
 
 Full detail: data/trades.csv. Every Kalshi price the bot saw: data/prices/.
