@@ -1,6 +1,6 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 20, 2:46 AM CT. Runs so far: 17533.
+Paper trading only: no real orders. Updated Dec 20, 2:52 AM CT. Runs so far: 17538.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
@@ -137,8 +137,8 @@ Minutes between an airport reading and the bot receiving it (median across stati
 
 | Feed | Runs | Typical delay | Slow runs (90th percentile) |
 |---|---|---|---|
-| MADIS 5-minute | 9883 | 14 min | 18 min |
-| Synoptic (5-minute) | 9883 | 9 min | 13 min |
+| MADIS 5-minute | 9882 | 14 min | 18 min |
+| Synoptic (5-minute) | 9882 | 9 min | 13 min |
 
 ## Speed race: first 0.01 in vs Kalshi
 
@@ -173,15 +173,15 @@ Crossed the 0.01 in line: 0.
 
 When our model and the opening price differed by 10+ points (126 city-days): our model right 118, opening price right 68.
 
-## Data sources (last run, Dec 20, 2:46 AM CT)
+## Data sources (last run, Dec 20, 2:52 AM CT)
 
 - Kalshi: 40 city-day markets from 248 listed
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 17 min ago
-- Synoptic: 5-minute (no 1-minute access): 53 stations, 53 readings this run; precip fields: metar weather_summary_set_1d weather_cond_code weather_condition_set_1d
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 17 min ago
+- Synoptic: 5-minute (no 1-minute access): 53 stations, 46 readings this run; precip fields: metar weather_summary_set_1d weather_cond_code weather_condition_set_1d
 - Synoptic weather phrases (last hour): scattered / clear / thin scattered / overcast / mist / broken / fog
-- Radar: cached: image 3 min old
-- MRMS rain rate: ok: 51 airports, grid 3 min old
+- Radar: ok: 51 airports, image 4 min old
+- MRMS rain rate: no newer grid (4 min old)
 - Rain-start history: table ready (39 airports, built 2026-12-10)
 - Order books: 19/19
 
