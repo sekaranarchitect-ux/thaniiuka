@@ -1,0 +1,26 @@
+// Dec 20: snow watch (Telluride, Santa Fe)
+import assert from "node:assert";
+import fs from "node:fs"; import os from "node:os"; import path from "node:path";
+import { snowIn, snowDepth, snowWatch } from "../src/snowwatch.js";
+assert.deepEqual(snowIn("KTEX 201552Z 18005KT 3SM -SN BR OVC020 M04/M06 A3010 RMK AO2"), { inten: "light", kind: "snow" });
+assert.deepEqual(snowIn("KSAF 201552Z 3SM SHSN OVC030 M01/M03 A3010"), { inten: "moderate", kind: "snow showers" });
+assert.equal(snowIn("KSAF 201552Z 10SM VCSH SCT060 05/M10 A3010 RMK AO2 SNE10"), null, "remarks and vicinity ignored");
+assert.equal(snowIn("KTEX 201552Z 10SM -RA OVC040 03/01"), null, "rain is not snow");
+assert.equal(snowDepth("KTEX 201200Z ... RMK AO2 4/012 98000"), 12);
+process.env.NTFY_TOPIC = "t";
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "snow-")), sent = [], notify = async (t, title, body) => sent.push({ title, body });
+const days = Array.from({ length: 16 }, (_, i) => `2026-12-${String(21 + i > 31 ? i - 10 : 21 + i).padStart(2, "0")}`);
+const om = { daily: { time: days, snowfall_sum: days.map((_, i) => i === 1 ? 12.7 : i === 9 ? 5 : 0), precipitation_probability_max: days.map(() => 40), temperature_2m_max: days.map(() => 0), temperature_2m_min: days.map(() => -10) } };
+let metar = [{ icaoId: "KTEX", obsTime: Date.parse("2026-12-21T15:52:00Z") / 1000, rawOb: "KTEX 211552Z 3SM -SN OVC020 M04/M06 A3010 RMK AO2 4/003" }];
+const fetchFn = async url => ({ ok: true, json: async () => url.includes("aviationweather") ? metar : om });
+const cfg = { snow_watch: { enabled: true, forecast_ct: 7, send_now: "x", places: [{ name: "Telluride", station: "KTEX", lat: 37.95, lon: -107.9, tz: "America/Denver" }, { name: "Santa Fe", station: "KSAF", lat: 35.6, lon: -106.1, tz: "America/Denver" }] } };
+const state = {};
+await snowWatch({ state, cfg, now: new Date("2026-12-21T16:00:00Z"), notify, fetchFn, dataDir: tmp });
+assert.ok(sent.some(s => /❄️ Snow at Telluride: light snow/.test(s.title) && /Snow on the ground: 3 in/.test(s.body)), "snow start");
+const ol = sent.find(s => /Snow outlook/.test(s.title)); assert.ok(ol, "outlook sent on request"); assert.match(ol.title, /Telluride 5 in/); assert.match(ol.body, /week 2 about 2 in/);
+assert.ok(fs.existsSync(path.join(tmp, "snowwatch.json")));
+metar = [{ icaoId: "KTEX", obsTime: Date.parse("2026-12-21T17:52:00Z") / 1000, rawOb: "KTEX 211752Z 10SM FEW040 M01/M08 A3015" }];
+await snowWatch({ state, cfg, now: new Date("2026-12-21T18:00:00Z"), notify, fetchFn, dataDir: tmp });
+assert.ok(sent.some(s => /Snow stopped at Telluride/.test(s.title)), "snow stop after 60 min without snow");
+const n = sent.length; await snowWatch({ state, cfg, now: new Date("2026-12-21T18:10:00Z"), notify, fetchFn, dataDir: tmp }); assert.equal(sent.length, n, "no repeats");
+console.log("SNOW WATCH CHECKS PASSED");

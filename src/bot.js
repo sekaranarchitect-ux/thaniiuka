@@ -11,6 +11,7 @@ import { loadState, saveAll, bookStats } from "./ledger.js";
 import { researchSlot, recordCalls, researchTrades, fetchOutcomes } from "./research.js";
 import { synopticLoad, synMeasured, synMode } from "./synoptic.js";
 import { pickMessages } from "./picks.js";
+import { snowWatch } from "./snowwatch.js";
 import { notify, notifyLog } from "./notify.js";
 import { rainState, airOf, isDryAir } from "./wx.js";
 import { consensus, maybeNo } from "./strategy.js";
@@ -521,6 +522,8 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
   // Live dashboard data (www/nowcast.json, every run, kept on the server only) and its small web server
   try { writeDashboard(seen, now, status, !!nearby); } catch (e) { status.dashboard = "failed: " + e.message; }
   await ensureWeb(status).catch(e => { status.web = "failed: " + e.message; });
+  // Dec 20: snow watch for Telluride and Santa Fe (prediction only, no market), config "snow_watch"
+  if (!process.env.SNOW_WATCH_DISABLE) { try { await snowWatch({ state, cfg, now }); status.snow_watch = "ok"; } catch (e) { status.snow_watch = "error: " + e.message; } }
   // Dec 16 (moved Dec 17 so its messages are logged): picks for manual trading (🎯 buy / 💰 sell / 📋 morning list), config "picks"
   try { await pickMessages({ state, cfg, fresh, sold, settled, seenBy, now }); } catch (e) { status.picks = "error: " + e.message; }
   state.lastStatus = { at: now.toISOString(), ...status };

@@ -459,5 +459,27 @@
     "send_now": "dec17-0810",
     "skip_cities": [],
     "_skip_why": "Miami removed Dec 19: gauge working again (Dec 18 final 2.16 in); Dec 15-17 finals were MM (missing)."
+  },
+  "snow_watch": {
+    "_what": "Dec 20: snow notifications and daily outlook for places with no Kalshi market (prediction only).",
+    "enabled": true,
+    "forecast_ct": 7,
+    "send_now": "dec20-first",
+    "places": [
+      {
+        "name": "Telluride",
+        "station": "KTEX",
+        "lat": 37.9539,
+        "lon": -107.9086,
+        "tz": "America/Denver"
+      },
+      {
+        "name": "Santa Fe",
+        "station": "KSAF",
+        "lat": 35.617,
+        "lon": -106.0894,
+        "tz": "America/Denver"
+      }
+    ]
   }
 }
