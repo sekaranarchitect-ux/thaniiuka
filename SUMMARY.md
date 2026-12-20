@@ -1,6 +1,6 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 20, 1:55 AM CT. Runs so far: 17486.
+Paper trading only: no real orders. Updated Dec 20, 2:00 AM CT. Runs so far: 17490.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
@@ -22,8 +22,8 @@ Paper trading only: no real orders. Updated Dec 20, 1:55 AM CT. Runs so far: 174
 | K_radar_swing_2m | 46 | 46 | 15 | 33% | $-56.11 | -13.3% | 0 ($0.00) | $0.00 |
 | L_fade_high | 11 | 11 | 2 | 18% | $-21.72 | -39.0% | 0 ($0.00) | $0.00 |
 | M_open | 7 | 7 | 1 | 14% | $-16.35 | -26.4% | 0 ($0.00) | $0.00 |
-| N_consensus | 19 | 16 | 16 | 100% | $26.22 | 18.7% | 3 ($23.30) | $1.37 |
-| N_consensus_loose | 4 | 2 | 2 | 100% | $1.68 | 14.2% | 2 ($19.42) | $0.05 |
+| N_consensus | 19 | 16 | 16 | 100% | $26.22 | 18.7% | 3 ($23.30) | $1.26 |
+| N_consensus_loose | 4 | 2 | 2 | 100% | $1.68 | 14.2% | 2 ($19.42) | $-0.06 |
 | O_fade_dry | 9 | 9 | 4 | 44% | $-10.07 | -31.4% | 0 ($0.00) | $0.00 |
 | P_fade_nbm_hold | 20 | 18 | 9 | 50% | $-30.21 | -19.3% | 2 ($14.98) | $-7.28 |
 | P_fade_nbm_tp | 24 | 23 | 17 | 74% | $-26.17 | -13.4% | 1 ($9.80) | $-9.80 |
@@ -137,8 +137,8 @@ Minutes between an airport reading and the bot receiving it (median across stati
 
 | Feed | Runs | Typical delay | Slow runs (90th percentile) |
 |---|---|---|---|
-| MADIS 5-minute | 9887 | 14 min | 18 min |
-| Synoptic (5-minute) | 9887 | 9 min | 13 min |
+| MADIS 5-minute | 9886 | 14 min | 18 min |
+| Synoptic (5-minute) | 9886 | 9 min | 13 min |
 
 ## Speed race: first 0.01 in vs Kalshi
 
@@ -173,15 +173,15 @@ Crossed the 0.01 in line: 0.
 
 When our model and the opening price differed by 10+ points (126 city-days): our model right 118, opening price right 68.
 
-## Data sources (last run, Dec 20, 1:55 AM CT)
+## Data sources (last run, Dec 20, 2:00 AM CT)
 
-- Kalshi: 45 city-day markets from 253 listed
+- Kalshi: 40 city-day markets from 248 listed
 - Airport reports: 53/53
 - MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 15 min ago
-- Synoptic: 5-minute (no 1-minute access): 53 stations, 98 readings this run; precip fields: metar weather_summary_set_1d weather_cond_code weather_condition_set_1d
-- Synoptic weather phrases (last hour): clear / thin scattered / broken / overcast / scattered / haze / mist
+- Synoptic: 5-minute (no 1-minute access): 53 stations, 134 readings this run; precip fields: metar weather_summary_set_1d weather_cond_code weather_condition_set_1d precip_accum_one_hour
+- Synoptic weather phrases (last hour): clear / scattered / thin scattered / broken / overcast / haze / mist
 - Radar: failed: This operation was aborted
-- MRMS rain rate: ok: 51 airports, grid 3 min old
+- MRMS rain rate: ok: 51 airports, grid 4 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
 - Order books: 19/19
 
