@@ -35,3 +35,13 @@ console.log("PICKS CHECKS PASSED");
   assert.equal(out.length, 1, "send_now only once per id");
   console.log("PICKS SEND_NOW PASSED");
 }
+// Dec 20: split book shows both prices; the resting second half sends nothing new
+{
+  const st = {}; const out = []; const nt = async (t, title, body) => out.push({ title, body });
+  const c3 = { picks: { enabled: true, books: ["N_value", "N_split"], quiet_ct: [22, 7], slippage_c: 0, stake_usd: 5 }, books: { N_value: {}, N_split: { split: { under_c: 9 } } } };
+  await pickMessages({ state: st, cfg: c3, fresh: [{ book: "N_value", city: "Houston", market_date: "2026-12-21", side: "YES", priceC: 84, why: "w" }, { book: "N_split", city: "Houston", market_date: "2026-12-21", side: "YES", priceC: 84, restingLimitC: 75, why: "w" }], sold: [], seenBy: {}, now: new Date("2026-12-20T15:00:00Z"), notify: nt });
+  assert.equal(out.length, 1); assert.match(out[0].body, /buy YES at ≤84¢ \(half now\), and a limit for the other half at 75¢/);
+  await pickMessages({ state: st, cfg: c3, fresh: [{ book: "N_split", city: "Houston", market_date: "2026-12-21", side: "YES", priceC: 75, resting: true, why: "w" }], sold: [], seenBy: {}, now: new Date("2026-12-20T18:00:00Z"), notify: nt });
+  assert.equal(out.length, 1, "resting fill sends no new BUY");
+  console.log("PICKS SPLIT PASSED");
+}

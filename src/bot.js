@@ -404,7 +404,8 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
       let contracts, priceC = d.priceC, fill = "top of book (no order book)";
       if (x.book) {
         const limit = rules.type === "snipe" ? (d.side === "YES" ? rules.max_yes_ask : rules.max_no_ask) : d.limit ?? Math.floor(d.fair - rules.min_edge);
-        const fb = fillBuy(d.side === "YES" ? x.book.yesAsks : x.book.noAsks, limit, rules.stake ?? cfg.stake_dollars);
+        const stakeNow = (rules.stake ?? cfg.stake_dollars) * (rules.split ? (rules.split.now_frac ?? 0.5) : 1);
+        const fb = fillBuy(d.side === "YES" ? x.book.yesAsks : x.book.noAsks, limit, stakeNow);
         if (!fb) { status.no_fill = (status.no_fill || 0) + 1; continue; }
         contracts = fb.contracts; priceC = fb.avgC; fill = fb.levels.map(([p, q]) => `${q}@${p}`).join(" ");
       } else contracts = contractsFor(rules.stake ?? cfg.stake_dollars, d.priceC);
@@ -414,8 +415,34 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
         cost: Math.round(contracts * priceC) / 100, fee, fair: d.fair, edge: Math.round((d.fair - priceC) * 10) / 10, v2: x.f.v2, v1: x.f.v1, nws: x.f.nws, ens: x.f.ens,
         qpf: x.f.qpf == null ? null : +x.f.qpf.toFixed(3), hours_left: +x.f.hoursLeft.toFixed(1), why: d.why };
       state.trades.push(t); fresh.push(t); n++; dayCount++;
+      if (rules.split) {                         // Dec 20 (N_split): the other part waits as a limit order a few cents lower
+        const sp = rules.split, lim = Math.max(1, Math.round(priceC) - (sp.under_c ?? 9));
+        (state.resting ||= []).push({ id: t.id + "-2", book, city: t.city, station: t.station, market_date: t.market_date, ticker: t.ticker, side: t.side,
+          limitC: lim, stake: (rules.stake ?? cfg.stake_dollars) * (1 - (sp.now_frac ?? 0.5)), created: now.toISOString(),
+          expires: new Date(now.getTime() + Math.max(0, (x.f.hoursToEnd ?? 0) - (sp.until_hours_to_end ?? 12)) * 3600e3).toISOString(), why: t.why });
+        t.restingLimitC = lim;
+      }
     }
   }
+  /* 3a. resting limit orders (N_split): fill when the ask comes down to the limit while the forecasts still agree */
+  for (const o of state.resting || []) {
+    if (o.done) continue;
+    if (now > new Date(o.expires)) { o.done = "expired"; continue; }
+    const x = seen.find(z => z.c.city === o.city && z.m.date === o.market_date), rules = cfg.books[o.book];
+    if (!x || !rules) continue;
+    const k = consensus(x.f, rules); if ((o.side === "YES" && k !== "wet") || (o.side === "NO" && k !== "dry")) continue;
+    if (x.meas && x.meas.total >= 0.01) continue;
+    const ask = o.side === "YES" ? x.m.yesAsk : x.m.noAsk; if (ask == null || ask > o.limitC) continue;
+    let contracts, priceC = ask, fill = "top of book (no order book)";
+    if (x.book) { const fb = fillBuy(o.side === "YES" ? x.book.yesAsks : x.book.noAsks, o.limitC, o.stake); if (!fb) continue; contracts = fb.contracts; priceC = fb.avgC; fill = fb.levels.map(([p, q]) => `${q}@${p}`).join(" "); }
+    else contracts = contractsFor(o.stake, ask);
+    const t = { id: o.id, book: o.book, status: "open", opened_utc: now.toISOString(), opened_ct: fmtCT(now), opened_ct_date: todayCT, city: o.city, station: o.station,
+      market_date: o.market_date, ticker: o.ticker, side: o.side, priceC, contracts, fill, cost: Math.round(contracts * priceC) / 100, fee: feeFor(contracts, priceC, cfg.fee_rate),
+      fair: null, edge: null, v2: x.f.v2, v1: x.f.v1, nws: x.f.nws, ens: x.f.ens, qpf: x.f.qpf == null ? null : +x.f.qpf.toFixed(3), hours_left: +x.f.hoursLeft.toFixed(1),
+      why: `resting limit ${o.limitC}c filled (second half): ${o.why}`, resting: true };
+    state.trades.push(t); fresh.push(t); o.done = "filled";
+  }
+  state.resting = (state.resting || []).filter(o => !o.done || now - new Date(o.created) < 4 * 86400e3);
 
   /* 3b. early exits for books that have them (sell at the bid, pay the fee again) */
   const sold = [];

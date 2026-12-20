@@ -222,3 +222,17 @@ console.log("RULE CHECKS PASSED");
   assert.equal(decide(bk, m, f, { total: 0 }, false, quiet), null, "only today's market");
   console.log("AFTERNOON TRACE CHECKS PASSED");
 }
+
+// Dec 20: N_value (24 h+, cap 85 both sides)
+{
+  const { decide } = await import("../src/strategy.js");
+  const v = { type: "consensus", ignore_ens: true, wet_v2: 75, wet_nws: 80, wet_nbm: 65, wet_amt: 0.05, dry_v2: 8, dry_nws: 15, dry_nbm: 15, max_yes_ask: 85, max_no_ask: 85, min_hours_to_end: 24 };
+  const f = { v2: 80, nws: 88, nbm: 75, ens: null, nbmAmt: 0.11, hrrrAmt: 0.02, hoursToEnd: 31 };
+  assert.equal(decide(v, { yesBid: 78, yesAsk: 80, noAsk: 22 }, f, null, false, {})?.side, "YES", "31 h ahead, 80c -> buy");
+  assert.equal(decide(v, { yesBid: 85, yesAsk: 87, noAsk: 15 }, f, null, false, {}), null, "87c -> skip");
+  assert.equal(decide(v, { yesBid: 78, yesAsk: 80, noAsk: 22 }, { ...f, hoursToEnd: 16 }, null, true, {}), null, "16 h before close -> skip");
+  const fd = { v2: 2, nws: 5, nbm: 4, ens: null, nbmAmt: 0, hrrrAmt: 0, hoursToEnd: 30 };
+  assert.equal(decide(v, { yesBid: 12, yesAsk: 14, noAsk: 88 }, fd, null, false, {}), null, "dry NO at 88c -> skip (cap 85)");
+  assert.equal(decide(v, { yesBid: 16, yesAsk: 18, noAsk: 84 }, fd, null, false, {})?.side, "NO", "dry NO at 84c -> buy");
+  console.log("N_VALUE CHECKS PASSED");
+}

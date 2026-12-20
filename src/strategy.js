@@ -10,7 +10,10 @@ export const contractsFor = (stake, priceC) => Math.max(1, Math.floor((stake * 1
  */
 export function decide(book, m, f, meas, isToday, obs = {}) {
   if (book.type === "snipe") return snipe(book, m, f, meas, isToday);
-  if (book.type === "consensus") return consensusBook(book, m, f, meas, isToday);
+  if (book.type === "consensus") {          // Dec 20: N_value / N_split buy only the day before (24+ h before close)
+    if (book.min_hours_to_end != null && (f.hoursToEnd ?? 0) < book.min_hours_to_end) return null;
+    return consensusBook(book, m, f, meas, isToday);
+  }
   if (book.type === "afterTrace") return afterTrace(book, m, f, meas, isToday, obs);
   // Guard for every other book: never bet against a full consensus (e.g. Houston Dec 12: every model wet, 0.36-1.74 in)
   const r0 = decideInner(book, m, f, meas, isToday, obs), k = consensus(f);

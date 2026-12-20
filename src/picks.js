@@ -33,13 +33,15 @@ export async function pickMessages({ state, cfg, fresh, sold, settled = [], seen
     if (!books.has(t.book) || skip.has(t.city)) continue;
     const key = `${t.city}|${t.market_date}|${t.side}`;
     const p = P[key];
-    if (p) { if (!p.books.includes(t.book)) p.books.push(t.book); continue; }
+    if (t.resting) continue;                                   // second half of a split order: the pick already told you
+    if (p) { if (!p.books.includes(t.book)) p.books.push(t.book); if (t.restingLimitC) p.limit2 = t.restingLimitC; continue; }
     const tp = cfg.books[t.book] && cfg.books[t.book].exit && cfg.books[t.book].exit.kind === "take_profit" ? (cfg.books[t.book].exit.take_profit_c ?? 12) : null;
     P[key] = { city: t.city, date: t.market_date, side: t.side, priceC: t.priceC, limit: Math.min(97, t.priceC + slip), books: [t.book],
-      target: tp != null ? t.priceC + tp : null, why: t.why, opened: now.toISOString(), sent: false };
+      target: tp != null ? t.priceC + tp : null, limit2: t.restingLimitC || null, why: t.why, opened: now.toISOString(), sent: false };
     newOnes.push(key);
   }
   const buyLine = p => `${p.side === "YES" ? "🟢" : "🔴"} ${p.city} ${dayLabel(p.date, today)}: buy ${p.side} at ≤${p.limit}¢` +
+    (p.limit2 ? ` (half now), and a limit for the other half at ${p.limit2}¢ until the evening before` : "") +
     (p.target ? `, sell at ${p.target}¢ or more` : ", hold to the result");
   if (newOnes.length && !quiet) {
     for (const key of newOnes) {
@@ -91,7 +93,7 @@ export async function pickMessages({ state, cfg, fresh, sold, settled = [], seen
       if (p.side === "NO" && meas) act = "0.01 in measured, lost";
       else if (p.soldSent) act = `sell signal at ${p.soldAt}¢ (${new Date(p.soldSent).toLocaleTimeString("en-US", { timeZone: "America/Chicago", hour: "numeric", minute: "2-digit" })} CT); bid now ${bid ?? "?"}¢`;
       else if (p.target && bid != null && bid >= p.target) act = `SELL now at ${bid}¢ (target ${p.target}¢)`;
-      else if (ask != null && ask <= p.limit) act = `still buyable: ask ${ask}¢ (limit ${p.limit}¢)${p.target ? `, sell at ${p.target}¢+` : ", hold"}`;
+      else if (ask != null && ask <= p.limit) act = `still buyable: ask ${ask}¢ (limit ${p.limit}¢)${p.limit2 ? `, other half limit ${p.limit2}¢` : ""}${p.target ? `, sell at ${p.target}¢+` : ", hold"}`;
       else act = `ask now ${ask ?? "?"}¢, above the ${p.limit}¢ limit: don't chase${p.target ? `; holders sell at ${p.target}¢+` : ""}`;
       return `${p.side === "YES" ? "🟢" : "🔴"} ${p.city} ${dayLabel(p.date, today)} ${p.side} (bot paid ${p.priceC}¢): ${act}`;
     });

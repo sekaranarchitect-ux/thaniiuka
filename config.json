@@ -366,6 +366,45 @@
       "max_nws": 50,
       "min_ask": 20,
       "max_ask": 95
+    },
+    "N_value": {
+      "_what": "Dec 20: 'consensus at a good price'. Loose consensus (no ensemble), only 24+ h before close, never above 85c (YES or NO), held to the result. Backtest Dec 9-18: 26 bets, 92% won, avg 80.3c, +$37.39 ($1.44/bet) vs loose-any-price 57 bets $0.91/bet.",
+      "enabled": true,
+      "type": "consensus",
+      "min_edge": 0,
+      "max_yes_ask": 85,
+      "max_no_ask": 85,
+      "ignore_ens": true,
+      "wet_v2": 75,
+      "wet_nws": 80,
+      "wet_nbm": 65,
+      "wet_amt": 0.05,
+      "dry_v2": 8,
+      "dry_nws": 15,
+      "dry_nbm": 15,
+      "min_hours_to_end": 24
+    },
+    "N_split": {
+      "_what": "Dec 20: N_value, but half now at the ask (<=85c) and half as a resting limit 9c lower until 12 h before close (fills only if the forecasts still agree). Tests whether waiting for panic dips pays more per dollar.",
+      "enabled": true,
+      "type": "consensus",
+      "min_edge": 0,
+      "max_yes_ask": 85,
+      "max_no_ask": 85,
+      "ignore_ens": true,
+      "wet_v2": 75,
+      "wet_nws": 80,
+      "wet_nbm": 65,
+      "wet_amt": 0.05,
+      "dry_v2": 8,
+      "dry_nws": 15,
+      "dry_nbm": 15,
+      "min_hours_to_end": 24,
+      "split": {
+        "now_frac": 0.5,
+        "under_c": 9,
+        "until_hours_to_end": 12
+      }
     }
   },
   "test_alert": "dec10-4",
@@ -400,11 +439,11 @@
   },
   "dashboard_url": "http://198.199.80.112:8080",
   "picks": {
-    "_what": "Dec 16: phone picks copying the proven paper books. BUY when a book opens a trade (limit = bot price + 2c), SELL when the take-profit book sells, morning list at 7 AM CT. Quiet 10 PM-7 AM CT (held for the morning list). Dec 17: picks only from N_consensus and F_radar_dry (the only winning books); fades stay paper-only until the Dec 24 review.",
+    "_what": "Dec 16: phone picks copying the proven paper books. BUY when a book opens a trade (limit = bot price + 2c), SELL when the take-profit book sells, morning list at 7 AM CT. Quiet 10 PM-7 AM CT (held for the morning list). Dec 17: picks only from N_consensus and F_radar_dry (the only winning books); fades stay paper-only until the Dec 24 review. Dec 20: picks from N_value, N_split (both prices shown) and F_radar_dry; limit = bot price (no +2c).",
     "enabled": true,
     "books": [
-      "N_consensus",
-      "N_consensus_loose",
+      "N_value",
+      "N_split",
       "F_radar_dry"
     ],
     "take_profit_books": [
@@ -415,7 +454,7 @@
       7
     ],
     "morning_ct": 7,
-    "slippage_c": 2,
+    "slippage_c": 0,
     "stake_usd": 5,
     "send_now": "dec17-0810",
     "skip_cities": [],
