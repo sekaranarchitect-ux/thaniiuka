@@ -75,10 +75,12 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
   // from 4:15 PM local, at most every 30 min, until found. 38 of 38 afternoon reports matched the final on the 0.01 line (Dec 18).
   state.prelimCli ||= {}; state.prelimTry ||= {};
   const wantPre = [];
+  // Dec 21: a morning report (as of 7-8 AM) is not the afternoon one: keep asking until a report valid 4 PM or later is found
+  const isAfternoon = x => { const q = x && /^(\d{1,2})\d{2}\s*(AM|PM)/i.exec(String(x.asOf || "")); return !!q && /PM/i.test(q[2]) && (+q[1] % 12) >= 4; };
   for (const m of Object.values(markets)) {
     const c = cityByName(m.city); if (!c || m.date !== dateKeyOf(now, c.tz)) continue;
     const lp = localParts(now, c.tz), k = m.city + "|" + m.date;
-    if (lp.h < 16 || (lp.h === 16 && lp.min < 15) || state.prelimCli[k] || now - (state.prelimTry[c.station] || 0) < 30 * 60e3) continue;
+    if (lp.h < 16 || (lp.h === 16 && lp.min < 15) || isAfternoon(state.prelimCli[k]) || now - (state.prelimTry[c.station] || 0) < 30 * 60e3) continue;
     if (!wantPre.some(x => x.c.station === c.station)) wantPre.push({ c, m, k });
   }
   if (wantPre.length && !process.env.CLI_PRELIM_DISABLE) await pool(wantPre, 4, async ({ c, m, k }) => {
