@@ -2,7 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fmtCT } from "./util.js";
-import { scoreboard, cliCompareLines } from "./research.js";
+import { scoreboard, cliCompareLines, lampLines } from "./research.js";
 
 export const DATA = process.env.BOT_DATA || path.resolve("data");
 const f = p => path.join(DATA, p);
@@ -32,7 +32,7 @@ export function saveAll(state, snapRows, now, ticks = []) {
   fs.writeFileSync(f("trades.csv"), toCsv(TRADE_COLS, state.trades));
   if (snapRows.length) {
     const cols = ["run_utc", "city", "market_date", "hours_left", "yesBid", "yesAsk", "noBid", "noAsk", "last", "volume", "v2", "v1", "nws", "nbm", "nbmAmt", "hrrrAmt", "ens", "ensN", "qpf", "boundaryPop", "measured", "measured5", "measured1", "trace", "yesAskQty", "noAskQty", "yesDepth5", "noDepth5", "book", "ticker",
-      "rainNow", "wx", "radarDbz", "radarKm", "radarEta", "radarMax100", "onsetPct", "dryPct", "tempC", "dewC", "dewDep", "cloudBaseFt", "dryAir", "mrmsRate", "mrmsMax10", "mrmsEst", "ncEta", "ncPct", "ncAmt", "ncSpeed", "ncFrom", "upRain"];
+      "rainNow", "wx", "radarDbz", "radarKm", "radarEta", "radarMax100", "onsetPct", "dryPct", "tempC", "dewC", "dewDep", "cloudBaseFt", "dryAir", "mrmsRate", "mrmsMax10", "mrmsEst", "ncEta", "ncPct", "ncAmt", "ncSpeed", "ncFrom", "upRain", "lamp", "hrrrWet", "hrrrN"];
     // If the columns changed (new bot version), use the next file (-v2, -v3, ...) whose header matches, so layouts never mix
     const base = f(`prices/${now.toISOString().slice(0, 10)}`);
     let file = base + ".csv";
@@ -127,6 +127,7 @@ export function summaryMd(state, now) {
   }
   // Dec 18: same-day (afternoon) official report vs the final one
   L.push(``, `## Afternoon vs final official reports`, ``, ...cliCompareLines(state));
+  L.push(``, `## New inputs under test: LAMP and HRRR steadiness (recorded only, no bets)`, ``, ...lampLines(state));
   // Opening prices: how good is Kalshi's first price (about 4:10 AM CT the day before) compared with our forecasts then?
   const opened = Object.values(state.opens || {}).filter(o => !o.late && state.outcomes && state.outcomes[o.city + "|" + o.date] != null);
   L.push(``, `## Opening prices (first price after Kalshi lists the day, about 4:10 AM CT the day before)`, ``);

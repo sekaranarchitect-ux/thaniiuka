@@ -1,4 +1,5 @@
 // Data sources. Everything here is public and needs no login.
+import { hrrrRemember } from "./lamp.js";
 import fs from "node:fs";
 import path from "node:path";
 import { getJson, pool, MM } from "./util.js";
@@ -135,7 +136,7 @@ export async function openMeteo(cache, status) {
         const j = await getJson(`${set.host}?latitude=${lat}&longitude=${lon}&hourly=${set.vars}&timeformat=unixtime&timezone=GMT&forecast_days=3&past_days=1&models=${m}`, { timeout: 60000 });
         const arr = Array.isArray(j) ? j : [j];
         idx.forEach((ci, k) => { if (arr[k] && arr[k].hourly) out[set.id][CITIES[ci].station] = arr[k].hourly; });
-        status[set.id] = "ok"; omSave(set.id, out[set.id]); break;
+        status[set.id] = "ok"; omSave(set.id, out[set.id]); if (set.id === "hrrr" && !process.env.OM_NO_CACHE) hrrrRemember(out[set.id]); break;
       } catch (e) { status[set.id] = "unavailable"; }
     }
   }
@@ -184,7 +185,23 @@ export function measuredSince(reports, startMs, endMs) {
     pending = 0; lastRoutine = r.t;
   }
   total += pending;
-  return { total: Math.round(total * 100) / 100, trace: trace && total < 0.005, reports: rs.length, lastRainT };
+  // Dec 21: the 3- and 6-hour totals (6xxxx in the remarks) fill in rain missing from the hourly reports. Only periods that lie
+  // wholly inside the market day count; a period adds only what the hourly reports in it did not show.
+  let sixAdd = 0, coveredFrom = Infinity;
+  for (const r of rs.slice().reverse()) {
+    if (/SPECI/.test(r.type)) continue;
+    const g = /\sRMK\b.*?\s6(\d{4})(?=\s|$)/.exec(r.raw), hr = Math.round(r.t / 3600e3) % 24;
+    if (!g || hr % 3) continue;
+    const from = r.t - (hr % 6 ? 3 : 6) * 3600e3;
+    if (from < startMs || r.t > coveredFrom) continue;
+    coveredFrom = from;
+    const v = +g[1] / 100;
+    if (v === 0) { trace = true; continue; }
+    const hourly = rs.filter(x => !/SPECI/.test(x.type) && x.t > from + 60e3 && x.t <= r.t).reduce((s, x) => { const m = /\bP(\d{4})\b/.exec(x.raw); return s + (m ? +m[1] / 100 : 0); }, 0);
+    if (v - hourly > 0.005) { sixAdd += v - hourly; if (lastRainT == null) lastRainT = from; }
+  }
+  total += sixAdd;
+  return { total: Math.round(total * 100) / 100, trace: trace && total < 0.005, reports: rs.length, lastRainT, sixAdd: Math.round(sixAdd * 100) / 100 };
 }
 
 /* ---------------- Official Daily Climate Report (settlement) ---------------- */

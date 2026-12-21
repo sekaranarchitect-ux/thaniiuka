@@ -12,6 +12,9 @@ import { researchSlot, recordCalls, researchTrades, fetchOutcomes } from "./rese
 import { synopticLoad, synMeasured, synMode } from "./synoptic.js";
 import { pickMessages } from "./picks.js";
 import { snowWatch } from "./snowwatch.js";
+import { lampLoad, lampChance, hrrrRuns } from "./lamp.js";
+import { sumWindow } from "./model.js";
+import { omSeries } from "./sources.js";
 import { notify, notifyLog } from "./notify.js";
 import { rainState, airOf, isDryAir } from "./wx.js";
 import { consensus, maybeNo } from "./strategy.js";
@@ -38,7 +41,9 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
 
   /* 1. prices and data */
   const [markets, grids] = await Promise.all([kalshiMarkets(status).catch(e => { status.kalshi = "failed: " + e.message; return {}; }), nwsGrids(state.cache, status)]);
-  const [om, metsNow] = await Promise.all([openMeteo(state.cache, status), metars(status)]);
+  const [om, metsNow, lamp] = await Promise.all([openMeteo(state.cache, status), metars(status),
+    lampLoad(CITIES.map(c => c.station), status).catch(e => { status.lamp = "failed: " + e.message; return null; })]);
+  const hruns = process.env.OM_NO_CACHE ? [] : hrrrRuns();
   // The airport-report feed only returns the most recent hours, so earlier rain drops out of it during the day.
   // Keep every report seen in the last 48 h (by station and time) and add up from that memory instead.
   state.metarSeen ||= {};
@@ -94,6 +99,10 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
     if (e <= a) continue;
     const f = assess({ city: c.city, a, b: e, isToday, grid: grids[c.station], om, st: c.station });
     f.now = now.getTime();
+    // Dec 21: recorded only (no book reads these): LAMP chance, and how many of the last hourly HRRR downloads give 0.01 in+
+    f.lamp = lamp ? lampChance(lamp[c.station], a, e) : null;
+    { const v = hruns.map(r => r.data[c.station] ? sumWindow(omSeries(r.data[c.station], "precipitation"), a, e) : null).filter(x => x != null);
+      f.hrrrN = v.length; f.hrrrWet = v.length ? Math.round(100 * v.filter(x => x >= 0.254).length / v.length) : null; }
     f.hoursToEnd = (e - now.getTime()) / 3600e3;           // hours until this market day ends (hoursLeft = hours left inside the day: 24 before it starts)
     const meas = isToday ? measuredSince(mets[c.station], s, now.getTime()) : null;
     const hourlyOnly = meas ? meas.total : null; if (meas) meas.hourly = hourlyOnly;
@@ -352,7 +361,7 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
       tempC: obs.air ? obs.air.tempC : null, dewC: obs.air ? obs.air.dewC : null, dewDep: obs.air ? obs.air.dewDep : null,
       cloudBaseFt: obs.air ? obs.air.cloudBaseFt : null, dryAir: obs.air ? (obs.dryAir ? 1 : 0) : null,
       mrmsRate: obs.mrms ? obs.mrms.rateInHr : null, mrmsMax10: obs.mrms ? obs.mrms.max10InHr : null, mrmsEst: obs.mrms ? obs.mrms.estIn : null,
-      ...ncCols(obs) });
+      ...ncCols(obs), lamp: f.lamp ?? null, hrrrWet: f.hrrrWet ?? null, hrrrN: f.hrrrN ?? null });
   }
 
   /* 2c. tick log: every minute, record any market still in play whose price or measured rain changed (shows who moves first) */
@@ -505,7 +514,7 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
       const fc = Math.max(f.v2 ?? 0, f.nbm ?? 0);
       const fade = !(measured >= 0.005) && !(meas && meas.trace) && mid >= 25 && mid <= 75 && f.v2 != null && f.v2 <= mid - 5 && k !== "wet";
       live.markets[c.city + "|" + m.date] = { city: c.city, date: m.date, station: c.station, today: isToday ? 1 : 0, hoursToEnd: +f.hoursToEnd.toFixed(1),
-        yesBid: m.yesBid, yesAsk: m.yesAsk, noAsk: m.noAsk, mid, v2: f.v2, nws: f.nws ?? null, nbm: f.nbm ?? null, ens: f.ens ?? null,
+        yesBid: m.yesBid, yesAsk: m.yesAsk, noAsk: m.noAsk, mid, v2: f.v2, nws: f.nws ?? null, nbm: f.nbm ?? null, ens: f.ens ?? null, lamp: f.lamp ?? null, hrrrWet: f.hrrrWet ?? null, hrrrN: f.hrrrN ?? null,
         nbmAmt: f.nbmAmt == null ? null : +f.nbmAmt.toFixed(3), hrrrAmt: f.hrrrAmt == null ? null : +f.hrrrAmt.toFixed(3),
         measured, trace: meas ? !!meas.trace : null, rainNow: obs.rain ? (obs.rain.rainNow ? 1 : 0) : null,
         wx: obs.rain && obs.rain.lastPrecipT ? `${obs.rain.intensity} ${obs.rain.kind} ${obs.rain.minsSince} min ago (${obs.rain.src})` : null,

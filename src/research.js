@@ -22,7 +22,7 @@ export function recordCalls(state, seen, slot, now) {
     const k = x.c.city + "|" + x.m.date;
     const rec = state.calls[k] ||= { city: x.c.city, station: x.c.station, date: x.m.date };
     if (rec[slot]) continue;
-    rec[slot] = { at: now.toISOString(), v2: x.f.v2, v1: x.f.v1, nws: x.f.nws, ens: x.f.ens, nbm: x.f.nbm, mid: mid(x.m), yesBid: x.m.yesBid, yesAsk: x.m.yesAsk,
+    rec[slot] = { at: now.toISOString(), v2: x.f.v2, v1: x.f.v1, nws: x.f.nws, ens: x.f.ens, nbm: x.f.nbm, lamp: x.f.lamp ?? null, hrrrWet: x.f.hrrrWet ?? null, hrrrAmt: x.f.hrrrAmt ?? null, mid: mid(x.m), yesBid: x.m.yesBid, yesAsk: x.m.yesAsk,
       midRisk: x.f.boundaryPop ?? null, measured: x.meas ? x.meas.total : null };
   }
 }
@@ -94,6 +94,23 @@ export function scoreboard(state) {
   const bySlot = { eve: agg(rows.filter(x => x.slot === "eve")), morn: agg(rows.filter(x => x.slot === "morn")), all: agg(rows) };
   const cities = [...new Set(rows.map(x => x.city))].map(c => ({ city: c, ...agg(rows.filter(x => x.city === c)) }));
   return { bySlot, cities, n: rows.length };
+}
+
+// Dec 21: LAMP and HRRR steadiness against our model and the market, on the same city-days (nothing measured yet)
+export function lampLines(state) {
+  const L = [];
+  for (const [slot, lab] of [["eve", "7 PM evening before"], ["morn", "9 AM same day"]]) for (const mixed of [false, true]) {
+    const xs = [];
+    for (const [k, r] of Object.entries(state.calls || {})) {
+      const o = (state.outcomes || {})[k], c = r[slot];
+      if (o == null || !c || c.mid == null || c.lamp == null || c.measured >= 0.005 || (mixed && (c.mid < 10 || c.mid > 90))) continue;
+      xs.push({ ...c, y: o > 0.0005 ? 1 : 0 });
+    }
+    if (!xs.length) continue;
+    const b = key => { const v = xs.filter(x => x[key] != null); return v.length ? (v.reduce((s, x) => s + (x[key] / 100 - x.y) ** 2, 0) / v.length).toFixed(3) : "-"; };
+    L.push(`| ${lab}${mixed ? ", market 10-90¢" : ""} | ${xs.length} | ${b("lamp")} | ${b("hrrrWet")} | ${b("v2")} | ${b("nbm")} | ${b("nws")} | ${b("mid")} |`);
+  }
+  return L.length ? ["Brier score, lower is better.", "", "| When | City-days | LAMP | HRRR runs wet | v2 | NBM | NWS | Market |", "|---|---|---|---|---|---|---|---|", ...L] : ["No settled city-days yet (recording started Dec 21)."];
 }
 
 // Dec 18: how often the same-day official report differs from the final one

@@ -1,0 +1,41 @@
+// Dec 21: LAMP reader, HRRR history, 6-hour rain remarks
+import assert from "node:assert";
+import fs from "node:fs"; import os from "node:os"; import path from "node:path";
+import { parseLamp, lampChance, lampLoad, hrrrRemember, hrrrRuns } from "../src/lamp.js";
+import { measuredSince } from "../src/sources.js";
+const H = 3600e3, U = (d, h, m = 0) => Date.UTC(2026, 11, d, h, m);
+const row = (lab, xs) => " " + lab + " " + xs.map(x => String(x).padStart(3)).join("");
+const bul = (id, first, n, p01, p06) => { const hrs = Array.from({ length: n }, (_, i) => (first + i) % 24);
+  return [` ${id}   TEST AIRPORT          GFS LAMP GUIDANCE  12/21/2026  2230 UTC`, row("UTC", hrs.map(h => String(h).padStart(2, "0"))), row("TMP", hrs.map(() => 50)), row("P01", p01), row("P06", p06), ""].join("\n"); };
+// hours 1-25 (23Z on the 21st to 23Z on the 22nd); 6-hour periods end at 06, 12, 18Z
+const h1 = Array.from({ length: 25 }, (_, i) => (23 + i) % 24);
+const main = bul("KMCO", 23, 25, h1.map((h, i) => (i === 24 ? 100 : i)), h1.map((h, i) => (i > 0 && h % 6 === 0 && i > 5 ? h : ""))) + bul("KXXX", 23, 25, h1, h1);
+const extra = bul("KMCO", 0, 13, Array(13).fill(7), Array.from({ length: 13 }, (_, i) => (i === 0 || i === 6 || i === 12 ? 40 : "")));
+const x = parseLamp(main, ["KMCO"]), y = parseLamp(extra, ["KMCO"], true);
+assert.deepEqual(Object.keys(x), ["KMCO"], "only wanted airports");
+assert.equal(x.KMCO.p01[U(21, 23)], 0); assert.equal(x.KMCO.p01[U(22, 1)], 2); assert.equal(x.KMCO.p01[U(22, 23)], 100, "three-digit value");
+assert.equal(x.KMCO.p06[U(22, 12)], 12); assert.equal(x.KMCO.p06[U(22, 13)], undefined);
+assert.equal(y.KMCO.p01[U(23, 0)], 7, "ext file starts after hour 25"); assert.equal(y.KMCO.p06[U(23, 6)], 40);
+assert.deepEqual(parseLamp(main.replace(/ 23 00 01/, " 23 05 01"), ["KMCO"]).KMCO.p01, {}, "hours out of order: ignored");
+assert.equal(lampChance({ p01: {}, p06: { [U(22, 12)]: 50, [U(22, 18)]: 50 } }, U(22, 6), U(22, 18)), 75, "6-hour periods combine");
+assert.equal(lampChance({ p01: { [U(22, 7)]: 10, [U(22, 8)]: 30 }, p06: {} }, U(22, 6), U(22, 8)), 30, "left-over hours use the highest");
+assert.equal(lampChance({ p01: { [U(22, 7)]: 10 }, p06: {} }, U(22, 6), U(22, 12)), null, "not covered");
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "lamp-")), file = path.join(tmp, "lamp.json"), urls = [];
+const fetchFn = async u => { urls.push(u); return { ok: true, text: async () => (/_ext/.test(u) ? extra : main) }; };
+let st = {}; const d = await lampLoad(["KMCO", "KNYC"], st, { now: U(21, 23, 20), fetchFn, file });
+assert.match(urls[0], /lmp\.20261221\/lmp\.t2230z\.lavtxt\.ascii$/); assert.ok(d.KMCO.p06[U(23, 6)] === 40, "files joined"); assert.match(st.lamp, /1\/2.*missing KNYC/);
+await lampLoad(["KMCO"], st, { now: U(21, 23, 40), fetchFn, file }); assert.equal(urls.length, 2, "one download per cycle");
+st = {}; const none = await lampLoad(["KMCO"], st, { now: U(22, 9), fetchFn: async () => ({ ok: false, status: 503 }), file }); assert.equal(none, null); assert.match(st.lamp, /unavailable: HTTP 503/);
+const rf = path.join(tmp, "r.json"); hrrrRemember({ KMCO: { time: [1], precipitation: [0] } }, U(21, 1), rf); hrrrRemember({ KMCO: { time: [1], precipitation: [1] } }, U(21, 20), rf);
+assert.equal(hrrrRuns(rf).length, 1, "older than 13 h dropped");
+// 6-hour remarks
+const R = (d2, h, raw, type = "METAR") => ({ obsTime: U(d2, h, 53) / 1000, rawOb: `${type} KTST ${raw}`, metarType: type });
+const s0 = U(21, 5), e0 = U(22, 5);
+assert.equal(measuredSince([R(21, 13, "10SM RMK AO2 P0002"), R(21, 17, "10SM RMK AO2 SLP1 60005 T01")], s0, e0).total, 0.05, "6-hour total fills the gap");
+assert.equal(measuredSince([R(21, 13, "10SM RMK AO2 P0005"), R(21, 17, "10SM RMK AO2 60005 T01")], s0, e0).total, 0.05, "no double count");
+assert.equal(measuredSince([R(21, 14, "10SM RMK AO2 60003"), R(21, 17, "10SM RMK AO2 60005")], s0, e0).total, 0.05, "3-hour total inside the 6-hour one not added again");
+assert.equal(measuredSince([R(21, 8, "10SM RMK AO2 60005")], s0, e0).total, 0.05, "3-hour period 05:53-08:53 is inside the day");
+assert.equal(measuredSince([R(21, 5, "10SM RMK AO2 60005")], s0, e0).total, 0, "period from before midnight ignored");
+const tr = measuredSince([R(21, 17, "10SM RMK AO2 60000 T01")], s0, e0); assert.equal(tr.total, 0); assert.equal(tr.trace, true, "60000 = trace");
+assert.equal(measuredSince([R(21, 16, "10SM RMK AO2 60005")], s0, e0).total, 0, "only at 3-hourly reports");
+console.log("LAMP / HRRR RUNS / 6-HOUR RAIN CHECKS PASSED");
