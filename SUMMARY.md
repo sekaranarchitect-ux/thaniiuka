@@ -1,6 +1,6 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 21, 8:14 AM CT. Runs so far: 19268.
+Paper trading only: no real orders. Updated Dec 21, 8:18 AM CT. Runs so far: 19272.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
@@ -185,15 +185,15 @@ Crossed the 0.01 in line: 0.
 
 When our model and the opening price differed by 10+ points (163 city-days): our model right 154, opening price right 103.
 
-## Data sources (last run, Dec 21, 8:14 AM CT)
+## Data sources (last run, Dec 21, 8:18 AM CT)
 
-- Kalshi: 77 city-day markets from 274 listed
+- Kalshi: 77 city-day markets from 265 listed
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 9 min ago
-- Synoptic: 5-minute (no 1-minute access): 53 stations, 34 readings this run; precip fields: precip_accum_one_hour metar weather_summary_set_1d weather_cond_code weather_condition_set_1d
-- Synoptic weather phrases (last hour): broken / thin scattered / light rain / overcast / heavy rain / clear / mist / fog / scattered / mist,fog / fog,mist / light drizzle,fog / light rain,mist / heavy rain,mist / snow,freezing fog
-- Radar: cached: image 1 min old
-- MRMS rain rate: cached: grid 5 min old
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 13 min ago
+- Synoptic: 5-minute (no 1-minute access): 53 stations, 87 readings this run; precip fields: metar weather_summary_set_1d weather_cond_code precip_accum_one_hour weather_condition_set_1d
+- Synoptic weather phrases (last hour): broken / thin scattered / clear / overcast / light rain / heavy rain / mist / fog / scattered / mist,fog / fog,mist / light drizzle,fog / heavy rain,mist / light rain,mist / snow,freezing fog
+- Radar: failed: fetch failed
+- MRMS rain rate: ok: 51 airports, grid 3 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
 - Order books: 39/39
 
