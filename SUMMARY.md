@@ -1,6 +1,6 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 20, 11:49 PM CT. Runs so far: 18766.
+Paper trading only: no real orders. Updated Dec 20, 11:55 PM CT. Runs so far: 18772.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
@@ -170,15 +170,15 @@ Crossed the 0.01 in line: 0.
 
 When our model and the opening price differed by 10+ points (163 city-days): our model right 154, opening price right 103.
 
-## Data sources (last run, Dec 20, 11:49 PM CT)
+## Data sources (last run, Dec 20, 11:55 PM CT)
 
-- Kalshi: 59 city-day markets from 257 listed
+- Kalshi: 59 city-day markets from 270 listed
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 14 min ago
-- Synoptic: 5-minute (no 1-minute access): 53 stations, 90 readings this run; precip fields: metar weather_summary_set_1d weather_cond_code precip_accum_one_hour weather_condition_set_1d
-- Synoptic weather phrases (last hour): broken / clear / scattered / overcast / light snow,mist / light rain,mist / light rain / haze / thin scattered / mist
-- Radar: cached: image 1 min old
-- MRMS rain rate: no newer grid (4 min old)
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 15 min ago
+- Synoptic: 5-minute (no 1-minute access): 53 stations, 91 readings this run; precip fields: metar weather_summary_set_1d weather_cond_code precip_accum_one_hour weather_condition_set_1d precip_accum_six_hour
+- Synoptic weather phrases (last hour): clear / scattered / broken / overcast / light snow,mist / light rain,mist / light rain / haze / thin scattered / mist
+- Radar: cached: image 7 min old
+- MRMS rain rate: ok: 51 airports, grid 4 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
 - Order books: 23/23
 
