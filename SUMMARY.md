@@ -1,6 +1,6 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 21, 4:52 PM CT. Runs so far: 19644.
+Paper trading only: no real orders. Updated Dec 21, 4:58 PM CT. Runs so far: 19647.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
@@ -147,8 +147,8 @@ Minutes between an airport reading and the bot receiving it (median across stati
 
 | Feed | Runs | Typical delay | Slow runs (90th percentile) |
 |---|---|---|---|
-| MADIS 5-minute | 9721 | 14 min | 18 min |
-| Synoptic (5-minute) | 9721 | 9 min | 13 min |
+| MADIS 5-minute | 9720 | 14 min | 18 min |
+| Synoptic (5-minute) | 9720 | 9 min | 13 min |
 
 ## Speed race: first 0.01 in vs Kalshi
 
@@ -189,15 +189,15 @@ No settled city-days yet (recording started Dec 21).
 
 When our model and the opening price differed by 10+ points (167 city-days): our model right 158, opening price right 107.
 
-## Data sources (last run, Dec 21, 4:52 PM CT)
+## Data sources (last run, Dec 21, 4:58 PM CT)
 
-- Kalshi: 77 city-day markets from 263 listed
+- Kalshi: 77 city-day markets from 277 listed
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 13 min ago
-- Synoptic: 5-minute (no 1-minute access): 53 stations, 30 readings this run; precip fields: metar weather_summary_set_1d
-- Synoptic weather phrases (last hour): clear / scattered / broken / thin scattered / overcast / light rain
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 19 min ago
+- Synoptic: 5-minute (no 1-minute access): 53 stations, 131 readings this run; precip fields: metar weather_summary_set_1d precip_accum_one_hour
+- Synoptic weather phrases (last hour): clear / thin scattered / broken / scattered / overcast
 - Radar: failed: fetch failed
-- MRMS rain rate: ok: 51 airports, grid 4 min old
+- MRMS rain rate: ok: 51 airports, grid 3 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
 - Order books: 28/28
 
