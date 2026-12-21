@@ -1,11 +1,11 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 20, 11:17 PM CT. Runs so far: 18734.
+Paper trading only: no real orders. Updated Dec 20, 11:22 PM CT. Runs so far: 18739.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
-| A_careful | 69 | 68 | 30 | 44% | $-138.26 | -23.4% | 1 ($10.57) | $118.79 |
-| A_careful_exit | 69 | 68 | 31 | 46% | $-39.34 | -6.7% | 1 ($10.57) | $118.79 |
+| A_careful | 69 | 68 | 30 | 44% | $-138.26 | -23.4% | 0 ($0.00) | $0.00 |
+| A_careful_exit | 69 | 68 | 31 | 46% | $-39.34 | -6.7% | 0 ($0.00) | $0.00 |
 | B_loose | 120 | 119 | 55 | 46% | $-320.95 | -28.7% | 1 ($10.67) | $143.33 |
 | B_loose_exit | 109 | 108 | 33 | 31% | $-218.47 | -21.7% | 1 ($10.67) | $143.33 |
 | C_snipe | 15 | 7 | 6 | 86% | $-5.80 | -8.4% | 1 ($9.54) | $-0.64 |
@@ -23,20 +23,18 @@ Paper trading only: no real orders. Updated Dec 20, 11:17 PM CT. Runs so far: 18
 | L_fade_high | 11 | 11 | 2 | 18% | $-21.72 | -39.0% | 0 ($0.00) | $0.00 |
 | M_open | 7 | 7 | 1 | 14% | $-16.35 | -26.4% | 0 ($0.00) | $0.00 |
 | N_consensus | 19 | 16 | 16 | 100% | $26.22 | 18.7% | 3 ($23.30) | $3.57 |
-| N_consensus_loose | 7 | 2 | 2 | 100% | $1.68 | 14.2% | 5 ($45.69) | $2.59 |
+| N_consensus_loose | 7 | 2 | 2 | 100% | $1.68 | 14.2% | 5 ($45.69) | $3.36 |
 | O_fade_dry | 9 | 9 | 4 | 44% | $-10.07 | -31.4% | 0 ($0.00) | $0.00 |
 | P_fade_nbm_hold | 20 | 19 | 9 | 47% | $-40.01 | -24.1% | 1 ($5.18) | $2.52 |
 | P_fade_nbm_tp | 24 | 24 | 17 | 71% | $-35.97 | -17.5% | 0 ($0.00) | $0.00 |
 | P_fade_trace_tp | 1 | 1 | 0 | 0% | $-10.04 | -100.0% | 0 ($0.00) | $0.00 |
 | Q_fade_nws | 11 | 10 | 6 | 60% | $-14.23 | -17.7% | 1 ($8.14) | $1.13 |
-| T_afternoon_trace | 3 | 0 | 0 | — | $0.00 | — | 3 ($25.39) | $-18.51 |
+| T_afternoon_trace | 3 | 0 | 0 | — | $0.00 | — | 3 ($25.39) | $-17.95 |
 
 ## Open positions
 
 | Book | City | Day | Side | Price | Contracts | Why |
 |---|---|---|---|---|---|---|
-| A_careful | Miami | 2026-12-16 | NO | 5.9¢ | 168 | v2 75%, NWS 81%, ensemble 100%, amount 0.29 in; fair 19¢ vs ask 5¢ |
-| A_careful_exit | Miami | 2026-12-16 | NO | 5.9¢ | 168 | v2 75%, NWS 81%, ensemble 100%, amount 0.29 in; fair 19¢ vs ask 5¢ |
 | G_agree_eve | Miami | 2026-12-16 | NO | 5.8¢ | 171 | v2 75%, NWS 81%, NBM 78%, ensemble 100%, amount 0.28 in; fair 19¢ vs ask 5¢ |
 | G_agree_eve_exit | Miami | 2026-12-16 | NO | 5.8¢ | 171 | v2 75%, NWS 81%, NBM 78%, ensemble 100%, amount 0.28 in; fair 19¢ vs ask 5¢ |
 | B_loose | Miami | 2026-12-16 | NO | 5¢ | 200 | v2 72%, NWS 78%, ensemble 100%, amount 0.23 in; fair 28¢ vs ask 5¢ |
@@ -174,15 +172,15 @@ Crossed the 0.01 in line: 0.
 
 When our model and the opening price differed by 10+ points (163 city-days): our model right 154, opening price right 103.
 
-## Data sources (last run, Dec 20, 11:17 PM CT)
+## Data sources (last run, Dec 20, 11:22 PM CT)
 
-- Kalshi: 59 city-day markets from 271 listed
+- Kalshi: 59 city-day markets from 264 listed
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 7 min ago
-- Synoptic: 5-minute (no 1-minute access): 53 stations, 106 readings this run; precip fields: metar weather_summary_set_1d weather_cond_code precip_accum_one_hour weather_condition_set_1d
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 12 min ago
+- Synoptic: 5-minute (no 1-minute access): 53 stations, 70 readings this run; precip fields: metar weather_summary_set_1d weather_cond_code precip_accum_one_hour weather_condition_set_1d
 - Synoptic weather phrases (last hour): clear / broken / scattered / overcast / light snow,mist / haze / light rain,mist / thin scattered / mist / light rain
 - Radar: ok: 51 airports, image 4 min old
-- MRMS rain rate: no newer grid (4 min old)
+- MRMS rain rate: ok: 51 airports, grid 3 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
 - Order books: 23/23
 
