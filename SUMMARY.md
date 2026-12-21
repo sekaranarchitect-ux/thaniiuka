@@ -1,6 +1,6 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 21, 8:56 AM CT. Runs so far: 19310.
+Paper trading only: no real orders. Updated Dec 21, 9:01 AM CT. Runs so far: 19314.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
@@ -9,7 +9,7 @@ Paper trading only: no real orders. Updated Dec 21, 8:56 AM CT. Runs so far: 193
 | B_loose | 120 | 119 | 55 | 46% | $-320.95 | -28.7% | 0 ($0.00) | $0.00 |
 | B_loose_exit | 109 | 108 | 33 | 31% | $-218.47 | -21.7% | 0 ($0.00) | $0.00 |
 | C_snipe | 15 | 7 | 6 | 86% | $-5.80 | -8.4% | 1 ($9.54) | $-0.64 |
-| D_all | 222 | 218 | 116 | 53% | $-51.33 | -27.5% | 3 ($2.60) | $0.72 |
+| D_all | 222 | 218 | 116 | 53% | $-51.33 | -27.5% | 2 ($1.78) | $0.00 |
 | E_rainstart | 32 | 30 | 4 | 13% | $-148.06 | -52.3% | 0 ($0.00) | $0.00 |
 | F_radar_dry | 4 | 3 | 3 | 100% | $6.96 | 24.0% | 1 ($10.32) | $4.32 |
 | G_agree_eve | 28 | 27 | 10 | 37% | $-88.45 | -39.2% | 0 ($0.00) | $0.00 |
@@ -37,7 +37,6 @@ Paper trading only: no real orders. Updated Dec 21, 8:56 AM CT. Runs so far: 193
 
 | Book | City | Day | Side | Price | Contracts | Why |
 |---|---|---|---|---|---|---|
-| D_all | Miami | 2026-12-16 | NO | 39¢ | 2 | 9 AM research bet: v2 13% vs market 61% |
 | Q_fade_nws | Miami | 2026-12-16 | NO | 66¢ | 12.04 | YES 35¢ in the 25-75 band with nothing measured, our model 4% (NWS 14%, NBM 12%): the market has overpaid for YES in this band |
 | F_radar_dry | Miami | 2026-12-16 | NO | 52.5¢ | 19.009999999999998 | 10.0 h left, nothing reported or measured, no rain on radar within 100 km; past dry days rained later 10.2% (radar-clear counted 6%); v2 4%, NWS 14%; fair 94¢ vs ask 52¢ |
 | D_all | Miami | 2026-12-17 | YES | 95¢ | 1 | 7 PM research bet: v2 98% vs market 94.5% |
@@ -109,25 +108,25 @@ Every city, recorded at 7 PM Central the evening before and 9 AM Central on the 
 
 | When | City-days | Brier v2 | Brier NWS | Brier market | Hit v2 | Hit NWS | Hit market |
 |---|---|---|---|---|---|---|---|
-| 7 PM evening before | 452 | 0.047 | 0.056 | 0.043 | 94% | 93% | 95% |
-| 9 AM same day | 452 | 0.071 | 0.067 | 0.023 | 91% | 91% | 97% |
-| Both | 904 | 0.059 | 0.061 | 0.033 | 93% | 92% | 96% |
+| 7 PM evening before | 489 | 0.047 | 0.056 | 0.043 | 94% | 93% | 95% |
+| 9 AM same day | 489 | 0.070 | 0.067 | 0.024 | 91% | 91% | 97% |
+| Both | 978 | 0.059 | 0.061 | 0.034 | 93% | 92% | 96% |
 
 **Where our model beats the market most** (positive = v2 better than the market price):
 
 | City | City-days | Brier v2 | Brier market | v2 better by |
 |---|---|---|---|---|
-| Washington DC | 24 | 0.023 | 0.032 | +0.009 |
-| Seattle | 24 | 0.036 | 0.039 | +0.003 |
-| Oklahoma City | 24 | 0.043 | 0.046 | +0.003 |
-| Albuquerque | 24 | 0.001 | 0.002 | +0.000 |
-| Houston | 24 | 0.009 | 0.009 | +0.000 |
+| Washington DC | 26 | 0.021 | 0.030 | +0.008 |
+| Seattle | 26 | 0.033 | 0.036 | +0.003 |
+| Oklahoma City | 26 | 0.039 | 0.042 | +0.003 |
+| Minneapolis | 26 | 0.010 | 0.013 | +0.003 |
+| Albuquerque | 26 | 0.001 | 0.002 | +0.000 |
 | … | | | | |
-| Lexington | 24 | 0.146 | 0.086 | -0.060 |
-| Springfield, MO | 24 | 0.120 | 0.048 | -0.072 |
-| Cleveland | 24 | 0.138 | 0.054 | -0.083 |
-| West Palm Beach | 24 | 0.123 | 0.034 | -0.090 |
-| Atlanta | 24 | 0.221 | 0.118 | -0.103 |
+| Lexington | 26 | 0.135 | 0.080 | -0.055 |
+| Springfield, MO | 26 | 0.111 | 0.044 | -0.067 |
+| Cleveland | 26 | 0.129 | 0.051 | -0.078 |
+| West Palm Beach | 26 | 0.114 | 0.031 | -0.083 |
+| Atlanta | 26 | 0.204 | 0.109 | -0.095 |
 
 ## Research bets (D_all, $1 each)
 
@@ -149,8 +148,8 @@ Minutes between an airport reading and the bot receiving it (median across stati
 
 | Feed | Runs | Typical delay | Slow runs (90th percentile) |
 |---|---|---|---|
-| MADIS 5-minute | 9851 | 14 min | 18 min |
-| Synoptic (5-minute) | 9851 | 9 min | 13 min |
+| MADIS 5-minute | 9850 | 14 min | 18 min |
+| Synoptic (5-minute) | 9850 | 9 min | 13 min |
 
 ## Speed race: first 0.01 in vs Kalshi
 
@@ -169,31 +168,33 @@ For city-days where the bot was watching before Kalshi's YES bid reached 90¢. N
 
 ## Afternoon vs final official reports
 
-City-days with both reports: 73. Same amount: 67. Final higher (more rain after the afternoon report): 4. Final lower (corrected down): 0.
-Crossed the 0.01 in line: 0.
+City-days with both reports: 109. Same amount: 98. Final higher (more rain after the afternoon report): 9. Final lower (corrected down): 0.
+Crossed the 0.01 in line: 2:
+- San Antonio|2026-12-20 afternoon T (as of 0500 PM) → final 0.02
+- Austin|2026-12-20 afternoon 0.00 (as of 0500 PM) → final 0.02
 
 ## Opening prices (first price after Kalshi lists the day, about 4:10 AM CT the day before)
 
 | Source | City-days | Right (50% line) | Brier (lower = better) |
 |---|---|---|---|
-| Kalshi opening price | 270 | 75% | 0.158 |
-| Kalshi 2 hours later | 270 | 96% | 0.031 |
-| Our model (v2) at the open | 270 | 95% | 0.034 |
-| NWS at the open | 270 | 95% | 0.038 |
-| NBM at the open | 270 | 93% | 0.045 |
-| Ensemble at the open | 270 | 94% | 0.052 |
+| Kalshi opening price | 307 | 78% | 0.146 |
+| Kalshi 2 hours later | 307 | 96% | 0.034 |
+| Our model (v2) at the open | 307 | 95% | 0.035 |
+| NWS at the open | 307 | 94% | 0.040 |
+| NBM at the open | 307 | 93% | 0.046 |
+| Ensemble at the open | 307 | 93% | 0.055 |
 
-When our model and the opening price differed by 10+ points (163 city-days): our model right 154, opening price right 103.
+When our model and the opening price differed by 10+ points (167 city-days): our model right 158, opening price right 107.
 
-## Data sources (last run, Dec 21, 8:56 AM CT)
+## Data sources (last run, Dec 21, 9:01 AM CT)
 
-- Kalshi: 77 city-day markets from 276 listed
+- Kalshi: 77 city-day markets from 280 listed
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 17 min ago
-- Synoptic: 5-minute (no 1-minute access): 53 stations, 91 readings this run; precip fields: metar weather_summary_set_1d precip_accum_three_hour precip_accum_one_hour weather_cond_code weather_condition_set_1d
-- Synoptic weather phrases (last hour): broken / clear / overcast / light rain / rain / thin scattered / fog / mist / light drizzle,fog / scattered / rain,mist / light rain,mist / snow,freezing fog / light snow,mist / light snow,freezing fog
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 17 min ago
+- Synoptic: 5-minute (no 1-minute access): 53 stations, 69 readings this run; precip fields: metar weather_summary_set_1d precip_accum_three_hour weather_cond_code precip_accum_one_hour weather_condition_set_1d
+- Synoptic weather phrases (last hour): thin scattered / broken / clear / overcast / light rain / rain / heavy rain,mist / fog / mist / scattered / light drizzle,fog / rain,mist / light rain,mist / snow,freezing fog / light snow,mist
 - Radar: ok: 51 airports, image 4 min old
-- MRMS rain rate: ok: 51 airports, grid 3 min old
+- MRMS rain rate: ok: 51 airports, grid 5 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
 - Order books: 37/37
 
