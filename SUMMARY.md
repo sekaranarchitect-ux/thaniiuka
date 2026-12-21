@@ -1,6 +1,6 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 21, 2:22 AM CT. Runs so far: 18918.
+Paper trading only: no real orders. Updated Dec 21, 2:28 AM CT. Runs so far: 18924.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
@@ -29,7 +29,7 @@ Paper trading only: no real orders. Updated Dec 21, 2:22 AM CT. Runs so far: 189
 | P_fade_nbm_tp | 24 | 24 | 17 | 71% | $-35.97 | -17.5% | 0 ($0.00) | $0.00 |
 | P_fade_trace_tp | 1 | 1 | 0 | 0% | $-10.04 | -100.0% | 0 ($0.00) | $0.00 |
 | Q_fade_nws | 11 | 10 | 6 | 60% | $-14.23 | -17.7% | 1 ($8.14) | $1.13 |
-| T_afternoon_trace | 3 | 1 | 1 | 100% | $1.12 | 16.3% | 2 ($18.51) | $-18.51 |
+| T_afternoon_trace | 3 | 3 | 1 | 33% | $-17.39 | -68.5% | 0 ($0.00) | $0.00 |
 
 ## Open positions
 
@@ -46,8 +46,6 @@ Paper trading only: no real orders. Updated Dec 21, 2:22 AM CT. Runs so far: 189
 | D_all | Miami | 2026-12-17 | YES | 80¢ | 1 | 9 AM research bet: v2 98% vs market 78% |
 | C_snipe | Miami | 2026-12-17 | YES | 95¢ | 10 | 0.97 in already measured at the airport |
 | N_consensus_loose | New Orleans | 2026-12-20 | NO | 90¢ | 11 | dry consensus: our model 1%, NWS 4%, NBM 3%, 0.00 in; NO only 90¢ |
-| T_afternoon_trace | Austin | 2026-12-20 | NO | 91¢ | 10 | afternoon official report says 0.00 (as of 0700 AM); no rain now, nearest 41 km, nowcast 0%, forecasts 0.00 in, NWS 29%; NO 91c |
-| T_afternoon_trace | San Antonio | 2026-12-20 | NO | 93¢ | 10 | afternoon official report says T (as of 0700 AM); no rain now, nearest 61 km, nowcast 0%, forecasts 0.00 in, NWS 34%; NO 93c |
 | N_consensus_loose | Dallas | 2026-12-21 | NO | 90¢ | 11 | dry consensus: our model 1%, NWS 2%, NBM 0%, 0.00 in; NO only 90¢ |
 | N_consensus_loose | Boston | 2026-12-21 | YES | 83¢ | 12 | wet consensus: our model 84%, NWS 80%, NBM 85%, up to 0.05 in; YES only 83¢ |
 
@@ -55,6 +53,8 @@ Paper trading only: no real orders. Updated Dec 21, 2:22 AM CT. Runs so far: 189
 
 | Book | City | Day | Side | Price | Official report | Result | Profit |
 |---|---|---|---|---|---|---|---|
+| T_afternoon_trace | San Antonio | 2026-12-20 | NO | 93¢ | 0.02 in | lost | $-9.35 |
+| T_afternoon_trace | Austin | 2026-12-20 | NO | 91¢ | 0.02 in | lost | $-9.16 |
 | T_afternoon_trace | College Station | 2026-12-20 | NO | 85¢ | T in | won | $1.12 |
 | N_consensus_loose | College Station | 2026-12-20 | NO | 90¢ | T in | won | $1.03 |
 | N_consensus | Houston | 2026-12-20 | YES | 85¢ | 0.22 in | won | $1.55 |
@@ -78,8 +78,6 @@ Paper trading only: no real orders. Updated Dec 21, 2:22 AM CT. Runs so far: 189
 | N_consensus | West Palm Beach | 2026-12-18 | YES | 85¢ | 0.34 in | won | $1.55 |
 | C_snipe | Miami | 2026-12-18 | YES | 95.9¢ | 2.16 in | won | $0.38 |
 | D_all | Miami | 2026-12-18 | YES | 72¢ | 2.16 in | won | $0.26 |
-| N_consensus | Miami | 2026-12-18 | YES | 80¢ | 2.16 in | won | $2.26 |
-| D_all | Orlando | 2026-12-18 | YES | 14¢ | T in | lost | $-1.04 |
 
 ## Scoreboard: our model vs NWS vs the market
 
@@ -163,14 +161,14 @@ Crossed the 0.01 in line: 0.
 
 When our model and the opening price differed by 10+ points (163 city-days): our model right 154, opening price right 103.
 
-## Data sources (last run, Dec 21, 2:22 AM CT)
+## Data sources (last run, Dec 21, 2:28 AM CT)
 
-- Kalshi: 40 city-day markets from 251 listed
+- Kalshi: 40 city-day markets from 245 listed
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 12 min ago
-- Synoptic: 5-minute (no 1-minute access): 53 stations, 53 readings this run; precip fields: metar weather_summary_set_1d weather_cond_code weather_condition_set_1d precip_accum_one_hour
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 18 min ago
+- Synoptic: 5-minute (no 1-minute access): 53 stations, 38 readings this run; precip fields: metar weather_summary_set_1d weather_cond_code weather_condition_set_1d precip_accum_one_hour
 - Synoptic weather phrases (last hour): broken / clear / scattered / overcast / thin scattered / mist / fog / light rain / heavy rain,mist / light rain,mist
-- Radar: cached: image 4 min old
+- Radar: cached: image 5 min old
 - MRMS rain rate: ok: 51 airports, grid 3 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
 - Order books: 16/16
