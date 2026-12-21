@@ -1,6 +1,6 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 21, 7:08 AM CT. Runs so far: 19202.
+Paper trading only: no real orders. Updated Dec 21, 7:13 AM CT. Runs so far: 19207.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
@@ -22,12 +22,12 @@ Paper trading only: no real orders. Updated Dec 21, 7:08 AM CT. Runs so far: 192
 | K_radar_swing_2m | 46 | 46 | 15 | 33% | $-56.11 | -13.3% | 0 ($0.00) | $0.00 |
 | L_fade_high | 11 | 11 | 2 | 18% | $-21.72 | -39.0% | 0 ($0.00) | $0.00 |
 | M_open | 7 | 7 | 1 | 14% | $-16.35 | -26.4% | 0 ($0.00) | $0.00 |
-| N_consensus | 24 | 17 | 17 | 100% | $27.77 | 18.5% | 7 ($57.92) | $-1.59 |
-| N_consensus_loose | 14 | 6 | 6 | 100% | $6.17 | 13.0% | 8 ($73.97) | $-1.62 |
-| N_split | 7 | 0 | 0 | — | $0.00 | — | 7 ($31.43) | $-2.45 |
-| N_value | 6 | 0 | 0 | — | $0.00 | — | 6 ($53.92) | $-4.12 |
+| N_consensus | 24 | 17 | 17 | 100% | $27.77 | 18.5% | 7 ($57.92) | $-1.37 |
+| N_consensus_loose | 14 | 6 | 6 | 100% | $6.17 | 13.0% | 8 ($73.97) | $-1.40 |
+| N_split | 7 | 0 | 0 | — | $0.00 | — | 7 ($31.43) | $-2.29 |
+| N_value | 6 | 0 | 0 | — | $0.00 | — | 6 ($53.92) | $-3.90 |
 | O_fade_dry | 9 | 9 | 4 | 44% | $-10.07 | -31.4% | 0 ($0.00) | $0.00 |
-| P_fade_nbm_hold | 20 | 19 | 9 | 47% | $-40.01 | -24.1% | 1 ($5.18) | $2.52 |
+| P_fade_nbm_hold | 20 | 19 | 9 | 47% | $-40.01 | -24.1% | 0 ($0.00) | $0.00 |
 | P_fade_nbm_tp | 24 | 24 | 17 | 71% | $-35.97 | -17.5% | 0 ($0.00) | $0.00 |
 | P_fade_trace_tp | 1 | 1 | 0 | 0% | $-10.04 | -100.0% | 0 ($0.00) | $0.00 |
 | Q_fade_nws | 11 | 10 | 6 | 60% | $-14.23 | -17.7% | 1 ($8.14) | $1.13 |
@@ -37,7 +37,6 @@ Paper trading only: no real orders. Updated Dec 21, 7:08 AM CT. Runs so far: 192
 
 | Book | City | Day | Side | Price | Contracts | Why |
 |---|---|---|---|---|---|---|
-| P_fade_nbm_hold | Miami | 2026-12-16 | NO | 50¢ | 10 | YES 50.5¢ in the 25-75 band with nothing measured, our model 14% (NWS 24%, NBM 26%, NBM amount 0.010 in): the market has overpaid for YES in this band |
 | D_all | Miami | 2026-12-16 | NO | 39¢ | 2 | 9 AM research bet: v2 13% vs market 61% |
 | Q_fade_nws | Miami | 2026-12-16 | NO | 66¢ | 12.04 | YES 35¢ in the 25-75 band with nothing measured, our model 4% (NWS 14%, NBM 12%): the market has overpaid for YES in this band |
 | F_radar_dry | Miami | 2026-12-16 | NO | 52.5¢ | 19.009999999999998 | 10.0 h left, nothing reported or measured, no rain on radar within 100 km; past dry days rained later 10.2% (radar-clear counted 6%); v2 4%, NWS 14%; fair 94¢ vs ask 52¢ |
@@ -185,15 +184,15 @@ Crossed the 0.01 in line: 0.
 
 When our model and the opening price differed by 10+ points (163 city-days): our model right 154, opening price right 103.
 
-## Data sources (last run, Dec 21, 7:08 AM CT)
+## Data sources (last run, Dec 21, 7:13 AM CT)
 
-- Kalshi: 77 city-day markets from 280 listed
+- Kalshi: 77 city-day markets from 284 listed
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 18 min ago
-- Synoptic: 5-minute (no 1-minute access): 53 stations, 88 readings this run; precip fields: metar weather_summary_set_1d weather_cond_code precip_accum_one_hour weather_condition_set_1d
-- Synoptic weather phrases (last hour): clear / broken / thin scattered / light rain / overcast / rain / heavy rain / mist / fog / scattered / light drizzle,fog / light rain,mist / light rain,fog / light snow,mist
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 8 min ago
+- Synoptic: 5-minute (no 1-minute access): 53 stations, 55 readings this run; precip fields: metar weather_cond_code weather_condition_set_1d weather_summary_set_1d precip_accum_one_hour
+- Synoptic weather phrases (last hour): clear / broken / thin scattered / light rain / overcast / heavy rain / rain / mist / fog / scattered / light drizzle,fog / light rain,fog / light rain,mist / light snow,mist
 - Radar: cached: image 5 min old
-- MRMS rain rate: cached: grid 4 min old
+- MRMS rain rate: ok: 51 airports, grid 4 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
 - Order books: 41/41
 
