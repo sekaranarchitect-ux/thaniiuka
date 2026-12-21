@@ -1,6 +1,6 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 21, 3:32 AM CT. Runs so far: 18988.
+Paper trading only: no real orders. Updated Dec 21, 3:38 AM CT. Runs so far: 18994.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
@@ -15,7 +15,7 @@ Paper trading only: no real orders. Updated Dec 21, 3:32 AM CT. Runs so far: 189
 | G_agree_eve | 28 | 27 | 10 | 37% | $-88.45 | -39.2% | 0 ($0.00) | $0.00 |
 | G_agree_eve_exit | 28 | 27 | 10 | 37% | $-43.72 | -19.4% | 0 ($0.00) | $0.00 |
 | H_radar_incoming | 15 | 15 | 3 | 20% | $-58.15 | -39.5% | 0 ($0.00) | $0.00 |
-| I_fade_yes | 68 | 67 | 33 | 49% | $-112.55 | -19.3% | 1 ($10.53) | $20.27 |
+| I_fade_yes | 68 | 67 | 33 | 49% | $-112.55 | -19.3% | 0 ($0.00) | $0.00 |
 | K_momentum | 43 | 43 | 12 | 28% | $-73.32 | -17.8% | 0 ($0.00) | $0.00 |
 | K_momentum_2m | 31 | 31 | 15 | 48% | $-16.77 | -5.9% | 0 ($0.00) | $0.00 |
 | K_radar_swing | 50 | 50 | 14 | 28% | $-54.45 | -12.9% | 0 ($0.00) | $0.00 |
@@ -35,7 +35,6 @@ Paper trading only: no real orders. Updated Dec 21, 3:32 AM CT. Runs so far: 189
 
 | Book | City | Day | Side | Price | Contracts | Why |
 |---|---|---|---|---|---|---|
-| I_fade_yes | Miami | 2026-12-16 | NO | 25¢ | 40 | YES 74.5¢ in the 25-75 band with nothing measured, our model 61% (NWS 68%, NBM 66%): the market has overpaid for YES in this band |
 | P_fade_nbm_hold | Miami | 2026-12-16 | NO | 50¢ | 10 | YES 50.5¢ in the 25-75 band with nothing measured, our model 14% (NWS 24%, NBM 26%, NBM amount 0.010 in): the market has overpaid for YES in this band |
 | D_all | Miami | 2026-12-16 | NO | 39¢ | 2 | 9 AM research bet: v2 13% vs market 61% |
 | Q_fade_nws | Miami | 2026-12-16 | NO | 66¢ | 12.04 | YES 35¢ in the 25-75 band with nothing measured, our model 4% (NWS 14%, NBM 12%): the market has overpaid for YES in this band |
@@ -160,14 +159,14 @@ Crossed the 0.01 in line: 0.
 
 When our model and the opening price differed by 10+ points (163 city-days): our model right 154, opening price right 103.
 
-## Data sources (last run, Dec 21, 3:32 AM CT)
+## Data sources (last run, Dec 21, 3:38 AM CT)
 
-- Kalshi: 40 city-day markets from 234 listed
+- Kalshi: 40 city-day markets from 251 listed
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 17 min ago
-- Synoptic: 5-minute (no 1-minute access): 53 stations, 65 readings this run; precip fields: metar weather_summary_set_1d precip_accum_one_hour weather_cond_code weather_condition_set_1d
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 13 min ago
+- Synoptic: 5-minute (no 1-minute access): 53 stations, 90 readings this run; precip fields: metar weather_summary_set_1d precip_accum_one_hour weather_cond_code weather_condition_set_1d
 - Synoptic weather phrases (last hour): broken / clear / overcast / light rain / thin scattered / mist / scattered / fog / light rain,mist / haze / rain,mist / heavy rain
-- Radar: cached: image 4 min old
+- Radar: cached: image 5 min old
 - MRMS rain rate: ok: 51 airports, grid 3 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
 - Order books: 15/15
