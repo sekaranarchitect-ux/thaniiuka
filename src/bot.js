@@ -12,6 +12,7 @@ import { researchSlot, recordCalls, researchTrades, fetchOutcomes } from "./rese
 import { synopticLoad, synMeasured, synMode } from "./synoptic.js";
 import { pickMessages } from "./picks.js";
 import { snowWatch } from "./snowwatch.js";
+import { resultsLoad, applyResults } from "./kalshi_results.js";
 import { lampLoad, lampChance, hrrrRuns } from "./lamp.js";
 import { sumWindow } from "./model.js";
 import { omSeries } from "./sources.js";
@@ -498,6 +499,13 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
       settled.push(t);
     } else if (now - new Date(t.opened_utc) > 5 * 86400e3) { t.status = "unsettled"; t.pnl = 0; }
   }
+
+  /* 5a. Kalshi's own results decide (The Weather Company is the source named in the rules) */
+  try {
+    await resultsLoad(state, status, now);
+    const kr = applyResults(state, pnlOf, now); settled.push(...kr.settled);
+    if (kr.regraded.length) status.kalshi_regraded = kr.regraded.length;
+  } catch (e) { status.kalshi_results = "failed: " + e.message; }
 
   /* 5b. once a day, fetch official results for every recorded city-day (for the scoreboard) */
   if (localParts(now, "America/Chicago").h >= 9 && state.lastOutcomes !== todayCT) {

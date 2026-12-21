@@ -8,7 +8,7 @@ import { CITIES, CLI_LOCS, cityFromText } from "./cities.js";
 /* ---------------- Kalshi (public market data) ---------------- */
 export const KALSHI = process.env.KALSHI_API || "https://api.elections.kalshi.com/trade-api/v2";
 const MON = { JAN: 1, FEB: 2, MAR: 3, APR: 4, MAY: 5, JUN: 6, JUL: 7, AUG: 8, SEP: 9, OCT: 10, NOV: 11, DEC: 12 };
-function kalDate(m) {                       // event tickers end in -26DEC06 (year, month, day)
+export function kalDate(m) {                       // event tickers end in -26DEC06 (year, month, day)
   const x = /-(\d{2})([A-Z]{3})(\d{2})(?:-|$)/.exec(String(m.event_ticker || m.ticker || ""));
   return x && MON[x[2]] ? `20${x[1]}-${String(MON[x[2]]).padStart(2, "0")}-${x[3]}` : null;
 }
