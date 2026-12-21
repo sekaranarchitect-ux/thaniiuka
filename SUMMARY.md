@@ -1,6 +1,6 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 21, 5:26 PM CT. Runs so far: 19662.
+Paper trading only: no real orders. Updated Dec 21, 5:31 PM CT. Runs so far: 19665.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
@@ -148,8 +148,8 @@ Minutes between an airport reading and the bot receiving it (median across stati
 
 | Feed | Runs | Typical delay | Slow runs (90th percentile) |
 |---|---|---|---|
-| MADIS 5-minute | 9711 | 14 min | 18 min |
-| Synoptic (5-minute) | 9711 | 9 min | 13 min |
+| MADIS 5-minute | 9708 | 14 min | 18 min |
+| Synoptic (5-minute) | 9708 | 9 min | 13 min |
 
 ## Speed race: first 0.01 in vs Kalshi
 
@@ -196,16 +196,15 @@ No settled city-days yet (recording started Dec 21).
 
 When our model and the opening price differed by 10+ points (167 city-days): our model right 158, opening price right 107.
 
-## Data sources (last run, Dec 21, 5:26 PM CT)
+## Data sources (last run, Dec 21, 5:31 PM CT)
 
-- Kalshi: 77 city-day markets from 273 listed
+- Kalshi: 76 city-day markets from 279 listed
 - Airport reports: 53/53
 - MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 17 min ago
-- Synoptic: 5-minute (no 1-minute access): 53 stations, 0 readings this run, 1 errors; precip fields: none
-- Synoptic message: No stations found for this request, or your account does not have access to the requested station(s). Please contact sup
+- Synoptic: 5-minute (no 1-minute access): 53 stations, 55 readings this run; precip fields: metar weather_summary_set_1d
 - Synoptic weather phrases (last hour): clear / thin scattered / broken / scattered / overcast
 - Radar: failed: fetch failed
-- MRMS rain rate: no newer grid (5 min old)
+- MRMS rain rate: ok: 51 airports, grid 3 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
 - Order books: 28/28
 
