@@ -310,6 +310,11 @@ export function maybeNo(m, f, obs) {
 // Pittsburgh Dec 18: report "T" at 4 PM, YES still 71c, final 0.00. Afternoon vs final crossed the 0.01 line 0 of 38 times.
 function afterTrace(book, m, f, meas, isToday, obs = {}) {
   const p = obs.prelim; if (!isToday || !p || !(p.raw === "T" || p.raw === "0.00")) return null;
+  // Dec 21: only a report valid as of 4 PM or later counts (Dec 20 Austin/San Antonio bets used the 7 AM report)
+  const am = String(p.asOf || "").match(/^(\d{1,2})(\d{2})\s*(AM|PM)/i);
+  if (!am) return null;
+  const h24 = (+am[1] % 12) + (am[3].toUpperCase() === "PM" ? 12 : 0);
+  if (h24 < (book.min_asof_hour ?? 16)) return null;
   if (meas && meas.total >= 0.02) return null;                       // more than a stray 0.01 on our feeds since: skip
   const rn = obs.rain || {}, rd = obs.radar, nc = obs.nc;
   if (rn.rainNow) return null;

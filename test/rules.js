@@ -215,6 +215,7 @@ console.log("RULE CHECKS PASSED");
   const quiet = { prelim: { raw: "T", asOf: "0400 PM" }, rain: { rainNow: false }, radar: { dbzAt: null, nearestKm: 60 }, nc: { pct: 0 } };
   assert.equal(decide(bk, m, f, { total: 0.01 }, true, quiet)?.side, "NO", "report T, quiet -> NO (a stray 0.01 on our feeds is allowed)");
   assert.equal(decide(bk, m, f, { total: 0 }, true, { ...quiet, prelim: { raw: "0.03" } }), null, "report 0.03 -> no");
+  assert.equal(decide(bk, m, f, { total: 0 }, true, { ...quiet, prelim: { raw: "0.00", asOf: "0700 AM" } }), null, "morning report -> no");
   assert.equal(decide(bk, m, f, { total: 0 }, true, { ...quiet, rain: { rainNow: true } }), null, "snow falling now -> no");
   assert.equal(decide(bk, m, f, { total: 0 }, true, { ...quiet, nc: { pct: 78 } }), null, "nowcast 78% -> no");
   assert.equal(decide(bk, m, f, { total: 0 }, true, { ...quiet, radar: { dbzAt: null, nearestKm: 15 } }), null, "rain 15 km -> no");

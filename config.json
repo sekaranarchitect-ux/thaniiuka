@@ -358,12 +358,13 @@
       "dry_nbm": 15
     },
     "T_afternoon_trace": {
-      "_what": "Dec 19: NO after the same-day official report (valid as of ~4 PM) says T or 0.00, with no rain now, none on radar within 30 km, nowcast under 30%, forecasts 0.00 in for the rest of the day, NWS under 50%, NO 20-95c. Paper only (not in picks).",
+      "_what": "Dec 19: NO after the same-day official report (valid as of ~4 PM) says T or 0.00, with no rain now, none on radar within 30 km, nowcast under 30%, forecasts 0.00 in for the rest of the day, NWS under 50%, NO 20-95c. Paper only (not in picks). Dec 21: lost Austin and San Antonio Dec 20 (bot read the 7 AM report; NWS 29-34%; 0.02 fell in the evening). Now needs a report valid 4 PM or later and NWS under 20%.",
       "enabled": true,
       "type": "afterTrace",
       "min_km": 30,
       "max_nc": 30,
-      "max_nws": 50,
+      "max_nws": 20,
+      "min_asof_hour": 16,
       "min_ask": 20,
       "max_ask": 95
     },
