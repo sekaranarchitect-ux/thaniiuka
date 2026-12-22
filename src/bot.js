@@ -13,6 +13,7 @@ import { synopticLoad, synMeasured, synMode } from "./synoptic.js";
 import { pickMessages } from "./picks.js";
 import { snowWatch } from "./snowwatch.js";
 import { resultsLoad, applyResults } from "./kalshi_results.js";
+import { tafLoad, tafWindow, wetHours, windKt } from "./taf.js";
 import { lampLoad, lampChance, hrrrRuns } from "./lamp.js";
 import { sumWindow } from "./model.js";
 import { omSeries } from "./sources.js";
@@ -42,8 +43,9 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
 
   /* 1. prices and data */
   const [markets, grids] = await Promise.all([kalshiMarkets(status).catch(e => { status.kalshi = "failed: " + e.message; return {}; }), nwsGrids(state.cache, status)]);
-  const [om, metsNow, lamp] = await Promise.all([openMeteo(state.cache, status), metars(status),
-    lampLoad(CITIES.map(c => c.station), status).catch(e => { status.lamp = "failed: " + e.message; return null; })]);
+  const [om, metsNow, lamp, taf] = await Promise.all([openMeteo(state.cache, status), metars(status),
+    lampLoad(CITIES.map(c => c.station), status).catch(e => { status.lamp = "failed: " + e.message; return null; }),
+    tafLoad(CITIES.map(c => c.station), status).catch(e => { status.taf = "failed: " + e.message; return null; })]);
   const hruns = process.env.OM_NO_CACHE ? [] : hrrrRuns();
   // The airport-report feed only returns the most recent hours, so earlier rain drops out of it during the day.
   // Keep every report seen in the last 48 h (by station and time) and add up from that memory instead.
@@ -103,6 +105,7 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
     const f = assess({ city: c.city, a, b: e, isToday, grid: grids[c.station], om, st: c.station });
     f.now = now.getTime();
     // Dec 21: recorded only (no book reads these): LAMP chance, and how many of the last hourly HRRR downloads give 0.01 in+
+    f.taf = taf ? tafWindow(taf[c.station], a, e) : null;
     f.lamp = lamp ? lampChance(lamp[c.station], a, e) : null;
     { const v = hruns.map(r => r.data[c.station] ? sumWindow(omSeries(r.data[c.station], "precipitation"), a, e) : null).filter(x => x != null);
       f.hrrrN = v.length; f.hrrrWet = v.length ? Math.round(100 * v.filter(x => x >= 0.254).length / v.length) : null; }
@@ -146,6 +149,7 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
     }
     {                                                      // dry air and cloud height from the newest airport report (last 2 h)
       const lastMet = (mets[c.station] || []).filter(r => now.getTime() / 1000 - r.obsTime <= 7200).sort((a, b) => b.obsTime - a.obsTime)[0];
+      obs.wind = lastMet ? windKt(lastMet.rawOb) : null; if (isToday) obs.wet = wetHours(mets[c.station], s, now.getTime());
       obs.air = lastMet ? airOf(lastMet.rawOb) : null; obs.dryAir = isDryAir(obs.air);
     }
     if (isToday && m.yesBid != null && m.yesAsk != null) {                   // 40 minutes of prices, for the momentum book
@@ -364,7 +368,9 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
       tempC: obs.air ? obs.air.tempC : null, dewC: obs.air ? obs.air.dewC : null, dewDep: obs.air ? obs.air.dewDep : null,
       cloudBaseFt: obs.air ? obs.air.cloudBaseFt : null, dryAir: obs.air ? (obs.dryAir ? 1 : 0) : null,
       mrmsRate: obs.mrms ? obs.mrms.rateInHr : null, mrmsMax10: obs.mrms ? obs.mrms.max10InHr : null, mrmsEst: obs.mrms ? obs.mrms.estIn : null,
-      ...ncCols(obs), lamp: f.lamp ?? null, hrrrWet: f.hrrrWet ?? null, hrrrN: f.hrrrN ?? null, openInt: m.openInt ?? null, ensGefs: f.es ? f.es.gefs : null, ensEc: f.es ? f.es.ec : null, ens05: f.es ? f.es.p05 : null, ens10: f.es ? f.es.p10 : null, ensMed: f.es ? f.es.med : null, ensHi: f.es ? f.es.hi : null });
+      ...ncCols(obs), lamp: f.lamp ?? null, hrrrWet: f.hrrrWet ?? null, hrrrN: f.hrrrN ?? null, openInt: m.openInt ?? null, ensGefs: f.es ? f.es.gefs : null, ensEc: f.es ? f.es.ec : null, ens05: f.es ? f.es.p05 : null, ens10: f.es ? f.es.p10 : null, ensMed: f.es ? f.es.med : null, ensHi: f.es ? f.es.hi : null,
+      tafCov: f.taf ? f.taf.cov : null, tafMain: f.taf ? f.taf.main : null, tafMaybe: f.taf ? f.taf.maybe : null, tafWx: f.taf ? f.taf.wx : null,
+      windKt: obs.wind ?? null, wetHrs: obs.wet ? obs.wet.hours : null, wetLight: obs.wet && obs.wet.light != null ? (obs.wet.light ? 1 : 0) : null });
   }
 
   /* 2c. tick log: every minute, record any market still in play whose price or measured rain changed (shows who moves first) */

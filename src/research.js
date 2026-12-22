@@ -22,7 +22,7 @@ export function recordCalls(state, seen, slot, now) {
     const k = x.c.city + "|" + x.m.date;
     const rec = state.calls[k] ||= { city: x.c.city, station: x.c.station, date: x.m.date };
     if (rec[slot]) continue;
-    rec[slot] = { at: now.toISOString(), v2: x.f.v2, v1: x.f.v1, nws: x.f.nws, ens: x.f.ens, nbm: x.f.nbm, lamp: x.f.lamp ?? null, hrrrWet: x.f.hrrrWet ?? null, hrrrAmt: x.f.hrrrAmt ?? null, ensGefs: x.f.es ? x.f.es.gefs : null, ensEc: x.f.es ? x.f.es.ec : null, ens05: x.f.es ? x.f.es.p05 : null, mid: mid(x.m), yesBid: x.m.yesBid, yesAsk: x.m.yesAsk,
+    rec[slot] = { at: now.toISOString(), v2: x.f.v2, v1: x.f.v1, nws: x.f.nws, ens: x.f.ens, nbm: x.f.nbm, taf: x.f.taf ?? null, lamp: x.f.lamp ?? null, hrrrWet: x.f.hrrrWet ?? null, hrrrAmt: x.f.hrrrAmt ?? null, ensGefs: x.f.es ? x.f.es.gefs : null, ensEc: x.f.es ? x.f.es.ec : null, ens05: x.f.es ? x.f.es.p05 : null, mid: mid(x.m), yesBid: x.m.yesBid, yesAsk: x.m.yesAsk,
       midRisk: x.f.boundaryPop ?? null, measured: x.meas ? x.meas.total : null };
   }
 }
@@ -111,6 +111,23 @@ export function lampLines(state) {
     L.push(`| ${lab}${mixed ? ", market 10-90¢" : ""} | ${xs.length} | ${b("lamp")} | ${b("hrrrWet")} | ${b("ensEc")} | ${b("ensGefs")} | ${b("ens05")} | ${b("v2")} | ${b("nbm")} | ${b("nws")} | ${b("mid")} |`);
   }
   return L.length ? ["Brier score, lower is better.", "", "| When | City-days | LAMP | HRRR runs wet | ECMWF 0.01+ | GEFS 0.01+ | Ensemble 0.05+ | v2 | NBM | NWS | Market |", "|---|---|---|---|---|---|---|---|---|---|---|", ...L] : ["No settled city-days yet (recording started Dec 21)."];
+}
+
+// Dec 21: simple price rules followed on the 7 PM calls, one contract at the ask with the fee. Split at Dec 21 = the day the rule was written down.
+export function shadowLines(state) {
+  const fee = p => 7 * p * (100 - p) / 10000, L = [];
+  const rules = [["NO when evening YES is 20-40¢", e => e.mid >= 20 && e.mid < 40, "NO"], ["YES when our evening model is 70%+ and YES costs 88¢ or less", e => e.v2 >= 70 && e.yesAsk <= 88, "YES"]];
+  for (const [lab, ok, side] of rules) for (const [when, inn] of [["Dec 8-21 (looked at first)", d => d <= "2026-12-21"], ["Dec 22 on (new days)", d => d > "2026-12-21"]]) {
+    let n = 0, w = 0, c = 0; const days = {};
+    for (const [k, r] of Object.entries(state.calls || {})) {
+      const e = r.eve, kr = (state.kalshiResults || {})[k], o = kr ? kr.result === "yes" : state.outcomes && state.outcomes[k] != null ? state.outcomes[k] >= 0.005 : null;
+      if (o == null || !e || e.yesAsk == null || e.yesBid == null || e.mid == null || !inn(r.date) || !ok(e)) continue;
+      const p = side === "YES" ? e.yesAsk : 100 - e.yesBid, win = side === "YES" ? o : !o, x = (win ? 100 : 0) - p - fee(p);
+      n++; w += win ? 1 : 0; c += x; days[r.date] = (days[r.date] || 0) + x;
+    }
+    if (n) L.push(`| ${lab} | ${when} | ${w}/${n} | ${(c / n).toFixed(1)}¢ | ${Object.values(days).filter(x => x > 0).length} of ${Object.keys(days).length} |`);
+  }
+  return L.length ? ["| Rule | Days | Won | Per contract | Days in profit |", "|---|---|---|---|---|", ...L] : ["No settled days yet."];
 }
 
 // Dec 18: how often the same-day official report differs from the final one
