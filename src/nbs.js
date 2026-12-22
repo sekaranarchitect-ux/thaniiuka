@@ -5,12 +5,12 @@ import path from "node:path";
 const H = 3600e3, DIR = process.env.OM_CACHE || path.resolve(".omcache"), FILE = path.join(DIR, "nbs.json");
 const ts = s => Date.parse(String(s).trim().replace(" ", "T").replace(/(\+00(:?00)?|Z)?$/, "Z")), num = v => v == null || v.trim() === "" || isNaN(+v) || +v > 900 ? null : +v;
 /** CSV -> { KXXX: { run, rows: [[end ms, p06, q06]] } }, the newest run per airport */
-export function parseNbs(text) {
+export function parseNbs(text, station = null) {
   const L = String(text).trim().split(/\r?\n/).filter(l => !l.startsWith("#")), h = (L[0] || "").split(",").map(s => s.trim().toLowerCase()), ix = n => h.indexOf(n), out = {};
   const iS = ix("station"), iR = ix("runtime"), iF = ix("ftime"), i6 = ix("p06"), iQ = ix("q06");
-  if ([iS, iR, iF, i6].some(i => i < 0)) throw new Error("unexpected columns: " + (L[0] || "").slice(0, 120));
+  if ([iR, iF, i6].some(i => i < 0) || (iS < 0 && !station)) throw new Error("unexpected columns: " + (L[0] || "").slice(0, 120));
   for (const l of L.slice(1)) {
-    const c = l.split(","), s = String(c[iS]).trim(), r = ts(c[iR]), f = ts(c[iF]), p = num(c[i6]); if (!s || !r || !f || p == null || p > 100) continue;
+    const c = l.split(","), s = station || String(c[iS]).trim(), r = ts(c[iR]), f = ts(c[iF]), p = num(c[i6]); if (!s || !r || !f || p == null || p > 100) continue;
     if (!out[s] || r > out[s].run) out[s] = { run: r, rows: [] };
     if (r === out[s].run) out[s].rows.push([f, p, iQ >= 0 ? num(c[iQ]) : null]);
   }
@@ -27,18 +27,25 @@ export async function nbsLoad(stations, status, { now = Date.now(), fetchFn = fe
   if (process.env.NBS_DISABLE) return null;
   let c = {}; try { c = JSON.parse(fs.readFileSync(file, "utf8")); } catch (e) {}
   const want = Math.floor((now - 65 * 60e3) / (6 * H)) * 6 * H;                       // 00/06/12/18Z runs, out a little over an hour later
-  const have = c.data ? Math.min(...Object.values(c.data).map(x => x.run)) : 0;
-  if (have < want && now - (c.tried || 0) >= 5 * 60e3) {
-    c.tried = now;
-    try {
-      const r = await fetchFn(`https://mesonet.agron.iastate.edu/api/1/mos.txt?${stations.map(s => "station=" + s).join("&")}&model=NBS`, { signal: AbortSignal.timeout(25000), headers: { "User-Agent": "rain-paper-bot (research; contact via github)" } });
-      if (!r.ok) throw new Error("HTTP " + r.status);
-      const d = parseNbs(await r.text()); if (!Object.keys(d).length) throw new Error("no rows");
-      c.data = d; c.err = null; const nr = Math.max(...Object.values(d).map(x => x.run)); if (nr !== c.newest) { c.newest = nr; c.gotAt = now; }
-    } catch (e) { c.err = e.message; }
+  const miss = stations.filter(x => !(c.data && c.data[x] && c.data[x].run >= want) && !((c.none || {})[x] > now - 24 * H));
+  if (miss.length && now - (c.tried || 0) >= 5 * 60e3) {
+    c.tried = now; c.err = null; c.data ||= {}; c.none ||= {};
+    const q = [...miss], sts = new Date(now - 14 * H).toISOString().slice(0, 16) + "Z", ets = new Date(now + H).toISOString().slice(0, 16) + "Z", stop = Date.now() + 60e3;
+    await Promise.all(Array.from({ length: 4 }, async () => {                          // the archive address used by the history test, one airport per request
+      while (q.length && Date.now() < stop) {
+        const x = q.shift();
+        try {
+          const r = await fetchFn(`https://mesonet.agron.iastate.edu/cgi-bin/request/mos.py?station=${x}&model=NBS&sts=${sts}&ets=${ets}&format=csv`, { signal: AbortSignal.timeout(20000), headers: { "User-Agent": "rain-paper-bot (research; contact via github)" } });
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          const d = parseNbs(await r.text(), x)[x]; if (!d) { if (!c.data[x]) c.none[x] = now; continue; }
+          if (!c.data[x] || d.run > c.data[x].run) c.data[x] = d;
+        } catch (e) { c.err = `${x} ${e.message}`; }
+      }
+    }));
+    const rs = Object.values(c.data).map(x => x.run), nr = rs.length ? Math.max(...rs) : null; if (nr && nr !== c.newest) { c.newest = nr; c.gotAt = now; }
     try { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, JSON.stringify(c)); } catch (e) {}
   }
-  if (!c.data) { status.nbs = "unavailable" + (c.err ? ": " + c.err : ""); return null; }
-  status.nbs = `${Object.keys(c.data).length}/${stations.length}, run ${new Date(c.newest).toISOString().slice(5, 13)}Z arrived after ${Math.round((c.gotAt - c.newest) / 60e3)} min${c.err ? " (last try: " + c.err + ")" : ""}`;
+  if (!c.data || !Object.keys(c.data).length) { status.nbs = "unavailable" + (c.err ? ": " + c.err : ""); return null; }
+  status.nbs = `${Object.values(c.data).filter(x => x.run === c.newest).length}/${stations.length}, run ${new Date(c.newest).toISOString().slice(5, 13)}Z arrived after ${Math.round((c.gotAt - c.newest) / 60e3)} min${c.err ? " (last try: " + c.err + ")" : ""}`;
   return c.data;
 }
