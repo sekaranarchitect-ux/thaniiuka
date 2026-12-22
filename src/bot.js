@@ -547,6 +547,15 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
   // Live dashboard data (www/nowcast.json, every run, kept on the server only) and its small web server
   try { writeDashboard(seen, now, status, !!nearby); } catch (e) { status.dashboard = "failed: " + e.message; }
   await ensureWeb(status).catch(e => { status.web = "failed: " + e.message; });
+  // Dec 21: one-time history job (config "history_job": a new id starts it once, in the background)
+  if (cfg.history_job && state.historyJob !== cfg.history_job && !process.env.HISTORY_DISABLE) {
+    state.historyJob = cfg.history_job;
+    try {
+      const { spawn } = await import("node:child_process"), fsH = await import("node:fs"); fsH.mkdirSync(".omcache", { recursive: true });
+      const log = fsH.openSync(".omcache/history.log", "a");
+      spawn("nice", ["-n", "15", process.execPath, "server/rain_history.js"], { detached: true, stdio: ["ignore", log, log] }).unref(); status.history = "started " + cfg.history_job;
+    } catch (e) { status.history = "could not start: " + e.message; }
+  }
   // Dec 20: snow watch for Telluride and Santa Fe (prediction only, no market), config "snow_watch"
   if (!process.env.SNOW_WATCH_DISABLE) { try { await snowWatch({ state, cfg, now }); status.snow_watch = "ok"; } catch (e) { status.snow_watch = "error: " + e.message; } }
   // Dec 16 (moved Dec 17 so its messages are logged): picks for manual trading (🎯 buy / 💰 sell / 📋 morning list), config "picks"
