@@ -1,6 +1,6 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 21, 9:26 PM CT. Runs so far: 19876.
+Paper trading only: no real orders. Updated Dec 21, 9:32 PM CT. Runs so far: 19882.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
@@ -22,8 +22,8 @@ Paper trading only: no real orders. Updated Dec 21, 9:26 PM CT. Runs so far: 198
 | K_radar_swing_2m | 46 | 46 | 15 | 33% | $-56.11 | -13.3% | 0 ($0.00) | $0.00 |
 | L_fade_high | 11 | 11 | 2 | 18% | $-21.72 | -39.0% | 0 ($0.00) | $0.00 |
 | M_open | 7 | 7 | 1 | 14% | $-16.35 | -26.4% | 0 ($0.00) | $0.00 |
-| N_consensus | 24 | 17 | 17 | 100% | $27.77 | 18.5% | 7 ($57.92) | $-5.59 |
-| N_consensus_loose | 17 | 6 | 6 | 100% | $6.17 | 13.0% | 11 ($103.26) | $-9.13 |
+| N_consensus | 24 | 17 | 17 | 100% | $27.77 | 18.5% | 6 ($54.08) | $-5.27 |
+| N_consensus_loose | 17 | 6 | 6 | 100% | $6.17 | 13.0% | 11 ($103.26) | $-8.54 |
 | N_split | 8 | 0 | 0 | — | $0.00 | — | 8 ($35.96) | $-6.10 |
 | N_value | 6 | 0 | 0 | — | $0.00 | — | 6 ($53.92) | $-8.42 |
 | O_fade_dry | 9 | 9 | 4 | 44% | $-10.07 | -31.4% | 0 ($0.00) | $0.00 |
@@ -31,14 +31,13 @@ Paper trading only: no real orders. Updated Dec 21, 9:26 PM CT. Runs so far: 198
 | P_fade_nbm_tp | 24 | 24 | 17 | 71% | $-35.97 | -17.5% | 0 ($0.00) | $0.00 |
 | P_fade_trace_tp | 1 | 1 | 0 | 0% | $-10.04 | -100.0% | 0 ($0.00) | $0.00 |
 | Q_fade_nws | 11 | 10 | 6 | 60% | $-14.23 | -17.7% | 0 ($0.00) | $0.00 |
-| T_afternoon_trace | 6 | 3 | 1 | 33% | $-17.39 | -68.5% | 3 ($29.27) | $-2.39 |
-| X_nbm_dry | 1 | 0 | 0 | — | $0.00 | — | 1 ($9.85) | $-0.37 |
+| T_afternoon_trace | 6 | 3 | 1 | 33% | $-17.39 | -68.5% | 3 ($29.27) | $-1.45 |
+| X_nbm_dry | 1 | 0 | 0 | — | $0.00 | — | 1 ($9.85) | $-0.85 |
 
 ## Open positions
 
 | Book | City | Day | Side | Price | Contracts | Why |
 |---|---|---|---|---|---|---|
-| N_consensus | Miami | 2026-12-16 | NO | 83¢ | 4.57 | dry consensus: our model 1%, NWS 10%, NBM 5%, ensemble 6%, 0.00 in; NO only 83¢ |
 | N_consensus | Miami | 2026-12-17 | YES | 70¢ | 14 | wet consensus: our model 98%, NWS 100%, NBM 98%, ensemble 100%, up to 2.17 in; YES only 70¢ |
 | D_all | Miami | 2026-12-17 | YES | 80¢ | 1 | 9 AM research bet: v2 98% vs market 78% |
 | C_snipe | Miami | 2026-12-17 | YES | 95¢ | 10 | 0.97 in already measured at the airport |
@@ -208,14 +207,14 @@ No settled city-days yet (recording started Dec 21).
 
 When our model and the opening price differed by 10+ points (167 city-days): our model right 158, opening price right 107.
 
-## Data sources (last run, Dec 21, 9:26 PM CT)
+## Data sources (last run, Dec 21, 9:32 PM CT)
 
-- Kalshi: 77 city-day markets from 279 listed
+- Kalshi: 76 city-day markets from 274 listed
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 17 min ago
-- Synoptic: 5-minute (no 1-minute access): 53 stations, 38 readings this run; precip fields: metar weather_summary_set_1d
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 18 min ago
+- Synoptic: 5-minute (no 1-minute access): 53 stations, 86 readings this run; precip fields: metar weather_summary_set_1d
 - Synoptic weather phrases (last hour): clear / thin scattered / broken / overcast / scattered / light drizzle / light rain
-- Radar: cached: image 9 min old
+- Radar: ok: 51 airports, image 5 min old
 - MRMS rain rate: ok: 51 airports, grid 3 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
 - Order books: 27/27

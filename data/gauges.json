@@ -1,0 +1,911 @@
+{
+ "source": "https://www.weather.gov/media/asos/ASOS%20Sites%20by%20Equipment%20As%20Of%203_18_2025.xlsx",
+ "gauges": {
+  "KABQ": [
+   "AWPAG",
+   "AHTB"
+  ],
+  "KDEN": [
+   "AWPAG"
+  ],
+  "KBOS": [
+   "AWPAG"
+  ],
+  "KPVD": [
+   "AWPAG"
+  ],
+  "KCLE": [
+   "AWPAG",
+   "AHTB"
+  ],
+  "KDSM": [
+   "AWPAG"
+  ],
+  "KDTW": [
+   "AWPAG"
+  ],
+  "KSAT": [
+   "AWPAG"
+  ],
+  "KAUS": [
+   "AWPAG"
+  ],
+  "KATL": [
+   "AWPAG"
+  ],
+  "KDFW": [
+   "AWPAG"
+  ],
+  "KPWM": [
+   "AWPAG"
+  ],
+  "KHOU": [
+   "AHTB"
+  ],
+  "KCLL": [
+   "AHTB"
+  ],
+  "KICT": [
+   "AWPAG",
+   "AHTB"
+  ],
+  "KCVG": [
+   "AWPAG"
+  ],
+  "KCMH": [
+   "AWPAG"
+  ],
+  "KIND": [
+   "AWPAG",
+   "AHTB"
+  ],
+  "KJAX": [
+   "AWPAG",
+   "AHTB"
+  ],
+  "KLEX": [
+   "AWPAG"
+  ],
+  "KMSY": [
+   "AWPAG"
+  ],
+  "KSDF": [
+   "AWPAG"
+  ],
+  "KORD": [
+   "AWPAG"
+  ],
+  "KLAX": [
+   "AWPAG"
+  ],
+  "KSTL": [
+   "AWPAG"
+  ],
+  "KDCA": [
+   "AWPAG"
+  ],
+  "KMIA": [
+   "AWPAG"
+  ],
+  "KMSN": [
+   "AWPAG"
+  ],
+  "KMKE": [
+   "AWPAG"
+  ],
+  "KMCO": [
+   "AWPAG"
+  ],
+  "KPNS": [
+   "AWPAG"
+  ],
+  "KMSP": [
+   "AWPAG"
+  ],
+  "KSJC": [
+   "AHTB"
+  ],
+  "KSFO": [
+   "AWPAG"
+  ],
+  "KNYC": [
+   "AWPAG"
+  ],
+  "KEWR": [
+   "AWPAG"
+  ],
+  "KOKC": [
+   "AWPAG",
+   "AHTB"
+  ],
+  "KPIT": [
+   "AWPAG"
+  ],
+  "KTTN": [
+   "AHTB"
+  ],
+  "KPHL": [
+   "AWPAG",
+   "AHTB"
+  ],
+  "KSEA": [
+   "AWPAG"
+  ],
+  "KSGF": [
+   "AWPAG",
+   "AHTB"
+  ],
+  "KONT": [
+   "AHTB"
+  ],
+  "KSAN": [
+   "AWPAG"
+  ],
+  "KSAC": [
+   "AWPAG"
+  ],
+  "KAPC": [
+   "AHTB"
+  ],
+  "KTPA": [
+   "AWPAG"
+  ],
+  "KPIE": [
+   "AHTB"
+  ],
+  "KLAS": [
+   "AWPAG"
+  ]
+ },
+ "sheets": {
+  "xl/worksheets/sheet1.xml": {
+   "rows": 999,
+   "head": [
+    [
+     "REGION",
+     "WFO",
+     "SID",
+     "EQUIP",
+     "ACT_DATE",
+     "LOCATION",
+     "STATE",
+     "EQ_OWNER",
+     "849"
+    ],
+    [
+     "SR",
+     "ABQ",
+     "TCC",
+     "AACU",
+     "35235.0",
+     "TUCUMCARI(FAA)",
+     "NM",
+     "FAA",
+     "1.0"
+    ],
+    [
+     "SR",
+     "ABQ",
+     "RTN",
+     "AACU",
+     "35703.0",
+     "RATON",
+     "NM",
+     "NWS",
+     "1.0"
+    ]
+   ]
+  },
+  "xl/worksheets/sheet10.xml": {
+   "rows": 998,
+   "head": [
+    [
+     "REGION",
+     "WFO",
+     "EQSID",
+     "EQUIP",
+     "LOCATION",
+     "STATE",
+     "EQ_OWNER",
+     "WINDSCREEN",
+     "323"
+    ],
+    [
+     "AR",
+     "AETA2",
+     "TKA",
+     "AWPAG",
+     "TALKEETNA",
+     "AK",
+     "NWS",
+     "4'",
+     "1.0"
+    ],
+    [
+     "AR",
+     "AETA2",
+     "OME",
+     "AWPAG",
+     "NOME WSO",
+     "AK",
+     "NWS",
+     "8'",
+     "1.0"
+    ]
+   ]
+  },
+  "xl/worksheets/sheet11.xml": {
+   "rows": 998,
+   "head": [
+    [
+     "REGION",
+     "WFO",
+     "EQSID",
+     "EQUIP",
+     "SN",
+     "ACT_DATE",
+     "LOCATION",
+     "STATE",
+     "EQ_OWNER",
+     "683"
+    ],
+    [
+     "AR",
+     "AETA2",
+     "KVL",
+     "AZR",
+     "00782",
+     "07/24/1995",
+     "KIVALINA AIRPORT(FAA)",
+     "AK",
+     "FAA",
+     "1.0"
+    ],
+    [
+     "AR",
+     "AETA2",
+     "MCG",
+     "AZR",
+     "00616",
+     "07/15/1997",
+     "MCGRATH WSO",
+     "AK",
+     "NWS",
+     "1.0"
+    ]
+   ]
+  },
+  "xl/worksheets/sheet12.xml": {
+   "rows": 999,
+   "head": [
+    [
+     "REGION",
+     "WFO",
+     "EQSID",
+     "EQUIP",
+     "SN",
+     "ACT_DATE",
+     "LOCATION",
+     "STATE",
+     "EQ_OWNER",
+     "575"
+    ],
+    [
+     "SR",
+     "ABQ",
+     "LVS",
+     "AHTB",
+     "789.0",
+     "35325.0",
+     "LAS VEGAS(FAA)",
+     "NM",
+     "FAA",
+     "1.0"
+    ],
+    [
+     "SR",
+     "ABQ",
+     "SAF",
+     "AHTB",
+     "797.0",
+     "35325.0",
+     "SANTA FE(FAA)",
+     "NM",
+     "FAA",
+     "1.0"
+    ]
+   ]
+  },
+  "xl/worksheets/sheet13.xml": {
+   "rows": 999,
+   "head": [
+    [
+     "REGION",
+     "WFO",
+     "EQSID",
+     "LOCATION",
+     "STATE",
+     "ANEMOMETER HEIGHT, FT",
+     "882"
+    ],
+    [
+     "SR",
+     "MOB",
+     "0J4",
+     "FLORALA MUNICIPAL AIRPORT",
+     "AL",
+     "33.0",
+     "1.0"
+    ],
+    [
+     "ER",
+     "PHI",
+     "12N",
+     "ANDOVER",
+     "NJ",
+     "33.0",
+     "1.0"
+    ]
+   ]
+  },
+  "xl/worksheets/sheet14.xml": {
+   "rows": 1030,
+   "head": [
+    [
+     "REGION",
+     "WFO",
+     "EQSID",
+     "EQUIP",
+     "ACT_DATE",
+     "LOCATION",
+     "STATE",
+     "EQ_OWNER",
+     "879"
+    ],
+    [
+     "AR",
+     "AFG",
+     "SCC",
+     "NWS425",
+     "38953",
+     "DEADHORSE (FAA)",
+     "AK",
+     "FAA",
+     "1.0"
+    ],
+    [
+     "AR",
+     "AFG",
+     "KAL",
+     "NWS425",
+     "38883",
+     "KALTAG (FAA)",
+     "AK",
+     "FAA",
+     "1.0"
+    ]
+   ]
+  },
+  "xl/worksheets/sheet15.xml": {
+   "rows": 1000,
+   "head": [
+    [
+     "REGION",
+     "WFO",
+     "EQSID",
+     "EQUIP",
+     "ACT_DATE",
+     "LOCATION",
+     "STATE",
+     "EQ_OWNER",
+     "880"
+    ],
+    [
+     "SR",
+     "ABQ",
+     "GUP",
+     "NWS425",
+     "39217.0",
+     "GALLUP MUNICIPAL AP (FAA)",
+     "NM",
+     "FAA",
+     "1.0"
+    ],
+    [
+     "SR",
+     "ABQ",
+     "ROW",
+     "NWS425",
+     "39188.0",
+     "ROSWELL",
+     "NM",
+     "NWS",
+     "1.0"
+    ]
+   ]
+  },
+  "xl/worksheets/sheet16.xml": {
+   "rows": 995,
+   "head": [
+    [
+     "The T/Td sensor replacment as of 13 August 2025",
+     "882",
+     "319",
+     "563",
+     "63.8 % Complete"
+    ],
+    [
+     "Region",
+     "WFO",
+     "SID",
+     "Location:",
+     "STATE",
+     "Eqp. Owner",
+     "1088/DTS-1",
+     "HMP-155",
+     "HMP-155 Act. Date"
+    ],
+    [
+     "SR",
+     "ABQ",
+     "ABQ",
+     "ALBUQUERQUE (Synoptic)",
+     "NM",
+     "NWS",
+     "1.0",
+     "0.0"
+    ]
+   ]
+  },
+  "xl/worksheets/sheet17.xml": {
+   "rows": 881,
+   "head": [
+    [
+     "REGION",
+     "EQHID",
+     "EQSID",
+     "#OIDs",
+     "LOCATION",
+     "STATE",
+     "EQ_OWNER"
+    ],
+    [
+     "2.0",
+     "ABQ",
+     "GUP",
+     "#N/A",
+     "GALLUP MUNICIPAL AP (FAA)",
+     "NM",
+     "FAA"
+    ],
+    [
+     "2.0",
+     "ABQ",
+     "ROW",
+     "2.0",
+     "ROSWELL",
+     "NM",
+     "NWS"
+    ]
+   ]
+  },
+  "xl/worksheets/sheet18.xml": {
+   "rows": 881,
+   "head": [
+    [
+     "REGION",
+     "EQHID",
+     "EQSID",
+     "#VDUs",
+     "LOCATION",
+     "STATE",
+     "EQ_OWNER"
+    ],
+    [
+     "2.0",
+     "ABQ",
+     "GUP",
+     "1.0",
+     "GALLUP MUNICIPAL AP (FAA)",
+     "NM",
+     "FAA"
+    ],
+    [
+     "2.0",
+     "ABQ",
+     "ROW",
+     "#N/A",
+     "ROSWELL",
+     "NM",
+     "NWS"
+    ]
+   ]
+  },
+  "xl/worksheets/sheet19.xml": {
+   "rows": 0,
+   "head": []
+  },
+  "xl/worksheets/sheet2.xml": {
+   "rows": 999,
+   "head": [
+    [
+     "REGION",
+     "WFO",
+     "EQSID",
+     "EQUIP",
+     "SN",
+     "ACT_DATE",
+     "LOCATION",
+     "STATE",
+     "EQ_OWNER",
+     "905"
+    ],
+    [
+     "SR",
+     "ABQ",
+     "TCC",
+     "ADCP",
+     "1040.0",
+     "35235.0",
+     "TUCUMCARI(FAA)",
+     "NM",
+     "FAA",
+     "1.0"
+    ],
+    [
+     "SR",
+     "ABQ",
+     "RTN",
+     "ADCP",
+     "1237.0",
+     "35703.0",
+     "RATON",
+     "NM",
+     "NWS",
+     "1.0"
+    ]
+   ]
+  },
+  "xl/worksheets/sheet20.xml": {
+   "rows": 1,
+   "head": [
+    [
+     "Region",
+     "WFO",
+     "EQSID",
+     "EQUIP",
+     "ACT_DATE",
+     "LOCATION",
+     "STATE",
+     "EQ_OWNER"
+    ]
+   ]
+  },
+  "xl/worksheets/sheet21.xml": {
+   "rows": 1000,
+   "head": [
+    [],
+    [
+     "WFO",
+     "SID",
+     "Region"
+    ],
+    [
+     "ANCA2",
+     "ADQ",
+     "AR"
+    ]
+   ]
+  },
+  "xl/worksheets/sheet3.xml": {
+   "rows": 848,
+   "head": [
+    [
+     "REGION",
+     "WFO",
+     "EQSID",
+     "EQUIP",
+     "LOCATION",
+     "STATE",
+     "DCP 1",
+     "DCP 2",
+     "DCP 3",
+     "EQ_OWNER"
+    ],
+    [
+     "SR",
+     "ABQ",
+     "ABQ",
+     "ADCP",
+     "ALBUQUERQUE",
+     "NM",
+     "35.041895, -106.615448",
+     "N/A",
+     "N/A",
+     "NWS"
+    ],
+    [
+     "SR",
+     "ABQ",
+     "CAO",
+     "ADCP",
+     "CLAYTON",
+     "NM",
+     "36.448337, -103.153664",
+     "N/A",
+     "N/A",
+     "NWS"
+    ]
+   ]
+  },
+  "xl/worksheets/sheet4.xml": {
+   "rows": 998,
+   "head": [
+    [
+     "REGION",
+     "WFO",
+     "EQSID",
+     "EQUIP",
+     "ACT_DATE",
+     "LOCATION",
+     "STATE",
+     "EQ_OWNER",
+     "32"
+    ],
+    [
+     "SR",
+     "ABQ",
+     "CQC",
+     "ASCA",
+     "35703.0",
+     "CLINES CORNER",
+     "NM",
+     "NWS",
+     "1.0"
+    ],
+    [
+     "SR",
+     "AMA",
+     "GUY",
+     "ASCA",
+     "35703.0",
+     "GUYMON",
+     "OK",
+     "NWS",
+     "1.0"
+    ]
+   ]
+  },
+  "xl/worksheets/sheet5.xml": {
+   "rows": 997,
+   "head": [
+    [
+     "REGION",
+     "WFO",
+     "EQSID",
+     "EQUIP",
+     "LAT/LONG",
+     "LOCATION",
+     "STATE",
+     "EQ_OWNER",
+     "31"
+    ],
+    [
+     "SR",
+     "ABQ",
+     "CQC",
+     "ASCA",
+     "35.003199, -105.663010",
+     "CLINES CORNER",
+     "NM",
+     "NWS",
+     "1.0"
+    ],
+    [
+     "SR",
+     "AMA",
+     "GUY",
+     "ASCA",
+     "36.681841, -101.505170",
+     "GUYMON",
+     "OK",
+     "NWS",
+     "1.0"
+    ]
+   ]
+  },
+  "xl/worksheets/sheet6.xml": {
+   "rows": 998,
+   "head": [
+    [
+     "REGION",
+     "WFO",
+     "SID",
+     "LOCATION",
+     "STATE",
+     "EQ_OWNER",
+     "CMSH_DATE",
+     "NOTES",
+     "879",
+     "69.0"
+    ],
+    [
+     "SR",
+     "ABQ",
+     "TCC",
+     "TUCUMCARI(FAA)",
+     "NM",
+     "FAA",
+     "36775.0",
+     "1.0",
+     "948"
+    ],
+    [
+     "SR",
+     "ABQ",
+     "RTN",
+     "RATON",
+     "NM",
+     "NWS",
+     "36034.0",
+     "1.0"
+    ]
+   ]
+  },
+  "xl/worksheets/sheet7.xml": {
+   "rows": 998,
+   "head": [
+    [
+     "REGION",
+     "EQHID",
+     "EQSID",
+     "EQUIP",
+     "SN",
+     "ACT_DATE",
+     "LOCATION",
+     "STATE",
+     "EQ_OWNER",
+     "942"
+    ],
+    [
+     "SR",
+     "ABQ",
+     "ROW",
+     "ACL31",
+     "G0230880",
+     "10/24/2011",
+     "ROSWELL",
+     "NM",
+     "NWS",
+     "1.0"
+    ],
+    [
+     "SR",
+     "ABQ",
+     "FMN",
+     "ACL31",
+     "G0230905",
+     "10/25/2011",
+     "FARMINGTON",
+     "NM",
+     "NWS",
+     "1.0"
+    ]
+   ]
+  },
+  "xl/worksheets/sheet8.xml": {
+   "rows": 998,
+   "head": [
+    [
+     "REGION",
+     "WFO",
+     "EQSID",
+     "EQUIP",
+     "SN",
+     "ACT_DATE",
+     "LOCATION",
+     "STATE",
+     "EQ_OWNER",
+     "926"
+    ],
+    [
+     "SR",
+     "ABQ",
+     "CAO",
+     "AVIS",
+     "A0570",
+     "10/21/1994",
+     "CLAYTON",
+     "NM",
+     "NWS",
+     "1.0"
+    ],
+    [
+     "SR",
+     "ABQ",
+     "ABQ",
+     "AVIS",
+     "A1131",
+     "11/04/2005",
+     "ALBUQUERQUE",
+     "NM",
+     "NWS",
+     "1.0"
+    ]
+   ]
+  },
+  "xl/worksheets/sheet9.xml": {
+   "rows": 998,
+   "head": [
+    [
+     "REGION",
+     "WFO",
+     "EQSID",
+     "EQUIP",
+     "ACT_DATE",
+     "LOCATION",
+     "STATE",
+     "EQ_OWNER",
+     "857"
+    ],
+    [
+     "SR",
+     "ABQ",
+     "TCC",
+     "APWX",
+     "06/19/1996",
+     "TUCUMCARI(FAA)",
+     "NM",
+     "FAA",
+     "1.0"
+    ],
+    [
+     "SR",
+     "ABQ",
+     "CQC",
+     "APWX",
+     "09/30/1997",
+     "CLINES CORNER",
+     "NM",
+     "NWS",
+     "1.0"
+    ]
+   ]
+  }
+ },
+ "sample": {
+  "KABQ": [
+   "SR",
+   "ABQ",
+   "TCC",
+   "AACU",
+   "35235.0",
+   "TUCUMCARI(FAA)",
+   "NM",
+   "FAA",
+   "1.0"
+  ],
+  "KDEN": [
+   "CR",
+   "BOU",
+   "DEN",
+   "AACU",
+   "34215.0",
+   "DENVER INTL AP",
+   "CO",
+   "NWS",
+   "1.0"
+  ],
+  "KBOS": [
+   "ER",
+   "BOX",
+   "BOS",
+   "AACU",
+   "35039.0",
+   "BOSTON",
+   "MA",
+   "NWS",
+   "1.0"
+  ]
+ }
+}
