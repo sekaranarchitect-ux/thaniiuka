@@ -1,6 +1,6 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 22, 2:21 AM CT. Runs so far: 20170.
+Paper trading only: no real orders. Updated Dec 22, 2:26 AM CT. Runs so far: 20175.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
@@ -23,7 +23,7 @@ Paper trading only: no real orders. Updated Dec 22, 2:21 AM CT. Runs so far: 201
 | L_fade_high | 11 | 11 | 2 | 18% | $-21.72 | -39.0% | 0 ($0.00) | $0.00 |
 | M_open | 7 | 7 | 1 | 14% | $-16.35 | -26.4% | 0 ($0.00) | $0.00 |
 | N_consensus | 24 | 17 | 17 | 100% | $27.77 | 18.5% | 6 ($54.08) | $-6.35 |
-| N_consensus_loose | 18 | 10 | 9 | 90% | $0.80 | 0.9% | 8 ($73.24) | $-8.30 |
+| N_consensus_loose | 18 | 10 | 9 | 90% | $0.80 | 0.9% | 8 ($73.24) | $-8.08 |
 | N_split | 8 | 0 | 0 | — | $0.00 | — | 8 ($35.96) | $-6.21 |
 | N_value | 6 | 0 | 0 | — | $0.00 | — | 6 ($53.92) | $-8.45 |
 | O_fade_dry | 9 | 9 | 4 | 44% | $-10.07 | -31.4% | 0 ($0.00) | $0.00 |
@@ -202,15 +202,16 @@ No settled city-days yet (recording started Dec 21).
 
 When our model and the opening price differed by 10+ points (167 city-days): our model right 158, opening price right 107.
 
-## Data sources (last run, Dec 22, 2:21 AM CT)
+## Data sources (last run, Dec 22, 2:26 AM CT)
 
 - Kalshi: 40 city-day markets from 249 listed
 - Airport reports: 53/53
 - MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 16 min ago
-- Synoptic: 5-minute (no 1-minute access): 53 stations, 24 readings this run; precip fields: metar weather_summary_set_1d
+- Synoptic: 5-minute (no 1-minute access): 53 stations, 1 readings this run, 2 errors; precip fields: metar weather_summary_set_1d
+- Synoptic message: No stations found for this request, or your account does not have access to the requested station(s). Please contact sup
 - Synoptic weather phrases (last hour): thin scattered / overcast / broken / clear / scattered / mist / light rain
 - Radar: cached: image 3 min old
-- MRMS rain rate: cached: grid 3 min old
+- MRMS rain rate: cached: grid 5 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
 - Order books: 22/22
 
