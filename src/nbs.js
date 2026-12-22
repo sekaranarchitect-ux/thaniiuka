@@ -1,19 +1,27 @@
-// Dec 21: NBM station text guidance (NBS) from the Iowa State Mesonet: the same source as the July-December 2026 history test
-// (server/rain_history.js). Used by the paper books X_nbm_dry and X_morning_gap.
+// Dec 21: NBM station text guidance (NBS), read from NOAA. The July-December 2026 history test (server/rain_history.js) used the Iowa State
+// archive of the same bulletins. Used by the paper books X_nbm_dry and X_morning_gap.
 import fs from "node:fs";
 import path from "node:path";
-const H = 3600e3, DIR = process.env.OM_CACHE || path.resolve(".omcache"), FILE = path.join(DIR, "nbs.json");
-const ts = s => Date.parse(String(s).trim().replace(" ", "T").replace(/(\+00(:?00)?|Z)?$/, "Z")), num = v => v == null || v.trim() === "" || isNaN(+v) || +v > 900 ? null : +v;
-/** CSV -> { KXXX: { run, rows: [[end ms, p06, q06]] } }, the newest run per airport */
-export function parseNbs(text, station = null) {
-  const L = String(text).trim().split(/\r?\n/).filter(l => !l.startsWith("#")), h = (L[0] || "").split(",").map(s => s.trim().toLowerCase()), ix = n => h.indexOf(n), out = {};
-  const iS = ix("station"), iR = ix("runtime"), iF = ix("ftime"), i6 = ix("p06"), iQ = ix("q06");
-  if ([iR, iF, i6].some(i => i < 0) || (iS < 0 && !station)) throw new Error("unexpected columns: " + (L[0] || "").slice(0, 120));
-  for (const l of L.slice(1)) {
-    const c = l.split(","), s = station || String(c[iS]).trim(), r = ts(c[iR]), f = ts(c[iF]), p = num(c[i6]); if (!s || !r || !f || p == null || p > 100) continue;
-    if (!out[s] || r > out[s].run) out[s] = { run: r, rows: [] };
-    if (r === out[s].run) out[s].rows.push([f, p, iQ >= 0 ? num(c[iQ]) : null]);
+const H = 3600e3, DIR = process.env.OM_CACHE || path.resolve(".omcache"), FILE = path.join(DIR, "nbs2.json");
+/** NBS text file (all US stations) -> { KXXX: { run, rows: [[end ms, p06, q06 in 1/100 in]] } } for the wanted airports */
+export function parseNbs(text, wanted) {
+  const want = new Set(wanted), out = {}, S = String(text); let cur = null, cols = null, pos = 0;
+  while (pos < S.length) {
+    let e = S.indexOf("\n", pos); if (e < 0) e = S.length; const line = S.slice(pos, e); pos = e + 1;
+    if (line.includes("NBS GUIDANCE")) {
+      const h = /^\s*(\S+)\s+NBM.*GUIDANCE\s+(\d{1,2})\/(\d{1,2})\/(\d{4})\s+(\d{2})(\d{2})\s*UTC/.exec(line); cols = null;
+      cur = h && want.has(h[1]) ? (out[h[1]] = { run: Date.UTC(+h[4], +h[2] - 1, +h[3], +h[5], +h[6]), rows: [] }) : null; continue;
+    }
+    if (!cur) continue;
+    const lab = line.slice(1, 4);
+    if (lab === "FHR") { cols = []; const re = /\d+/g; re.lastIndex = 4; let m; while ((m = re.exec(line))) cols.push([m.index + m[0].length, +m[0]]); }
+    else if (cols && (lab === "P06" || lab === "Q06")) for (const [end, h] of cols) {
+      const v = line.slice(Math.max(4, end - 3), end).trim(); if (!/^\d{1,3}$/.test(v) || (lab === "P06" && +v > 100)) continue;
+      const t = cur.run + h * H, r = cur.rows.find(x => x[0] === t);
+      if (lab === "P06") cur.rows.push([t, +v, null]); else if (r && +v < 900) r[2] = +v;
+    }
   }
+  for (const k of Object.keys(out)) if (!out[k].rows.length) delete out[k];
   return out;
 }
 /** Same sum as the history test: 6-hour periods with at least 3 h inside [a, b), chances combined, amounts added (in). Needs 3 periods, or all of a short window. */
@@ -23,29 +31,22 @@ export function nbsWindow(x, a, b) {
   for (const [f, p, q6] of x.rows) { if (Math.min(f, b) - Math.max(f - 6 * H, a) < 3 * H) continue; q *= 1 - p / 100; n++; if (q6 != null) { amt += q6; any = true; } }
   return n < 3 ? null : { p: Math.round(1000 * (1 - q)) / 10, amt: any ? amt / 100 : null, run: x.run };
 }
-export async function nbsLoad(stations, status, { now = Date.now(), fetchFn = fetch, file = FILE, pause = 1200 } = {}) {
+export async function nbsLoad(stations, status, { now = Date.now(), fetchFn = fetch, file = FILE } = {}) {
   if (process.env.NBS_DISABLE) return null;
   let c = {}; try { c = JSON.parse(fs.readFileSync(file, "utf8")); } catch (e) {}
-  const want = Math.floor((now - 65 * 60e3) / (6 * H)) * 6 * H;                       // 00/06/12/18Z runs, out a little over an hour later
-  const miss = stations.filter(x => !(c.data && c.data[x] && c.data[x].run >= want) && !((c.none || {})[x] > now - 24 * H));
-  if (miss.length && now - (c.tried || 0) >= (c.err ? 3 * 60e3 : 0)) {
-    c.tried = now; c.err = null; c.data ||= {}; c.none ||= {};
-    const sts = new Date(now - 14 * H).toISOString().slice(0, 16) + "Z", ets = new Date(now + H).toISOString().slice(0, 16) + "Z";
-    // the archive address used by the history test: one airport at a time, up to 10 per minute (it refuses fast requests); airports not yet updated go last
-    const order = miss.sort((x, y) => ((c.asked || {})[x] || 0) - ((c.asked || {})[y] || 0)).slice(0, 10); c.asked ||= {};
-    for (const x of order) {
-      c.asked[x] = now;
-      try {
-        const r = await fetchFn(`https://mesonet.agron.iastate.edu/cgi-bin/request/mos.py?station=${x}&model=NBS&sts=${sts}&ets=${ets}&format=csv`, { signal: AbortSignal.timeout(15000), headers: { "User-Agent": "rain-paper-bot (research; contact via github)" } });
-        if (!r.ok) throw new Error("HTTP " + r.status);
-        const d = parseNbs(await r.text(), x)[x]; if (!d) { if (!c.data[x]) c.none[x] = now; } else if (!c.data[x] || d.run > c.data[x].run) c.data[x] = d;
-      } catch (e) { c.err = `${x} ${e.message}`; break; }
-      if (pause) await new Promise(r => setTimeout(r, pause));
-    }
-    const rs = Object.values(c.data).map(x => x.run), nr = rs.length ? Math.max(...rs) : null; if (nr && nr !== c.newest) { c.newest = nr; c.gotAt = now; }
+  const want = Math.floor((now - 60 * 60e3) / (6 * H)) * 6 * H;                       // 00/06/12/18Z runs, out a little over an hour later
+  if ((c.newest || 0) < want && now - (c.tried || 0) >= 4 * 60e3) {
+    c.tried = now;
+    const d = new Date(want), p2 = n => String(n).padStart(2, "0"), hh = p2(d.getUTCHours());
+    try {
+      const r = await fetchFn(`https://nomads.ncep.noaa.gov/pub/data/nccf/com/blend/prod/blend.${d.getUTCFullYear()}${p2(d.getUTCMonth() + 1)}${p2(d.getUTCDate())}/${hh}/text/blend_nbstx.t${hh}z`, { signal: AbortSignal.timeout(45000), headers: { "User-Agent": "thaniiuka rain bot (paper trading)" } });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const x = parseNbs(await r.text(), stations); if (!Object.keys(x).length) throw new Error("no airports read");
+      c = { data: x, newest: want, gotAt: now, tried: now, err: null };
+    } catch (e) { c.err = e.message; }
     try { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, JSON.stringify(c)); } catch (e) {}
   }
-  if (!c.data || !Object.keys(c.data).length) { status.nbs = "unavailable" + (c.err ? ": " + c.err : ""); return null; }
-  status.nbs = `${Object.values(c.data).filter(x => x.run === c.newest).length}/${stations.length}, run ${new Date(c.newest).toISOString().slice(5, 13)}Z arrived after ${Math.round((c.gotAt - c.newest) / 60e3)} min${c.err ? " (last try: " + c.err + ")" : ""}`;
+  if (!c.data || !c.newest || now - c.newest > 14 * H) { status.nbs = "unavailable" + (c.err ? ": " + c.err : ""); return null; }
+  status.nbs = `${Object.keys(c.data).length}/${stations.length}, run ${new Date(c.newest).toISOString().slice(5, 13)}Z, read ${Math.round((c.gotAt - c.newest) / 60e3)} min after${c.err ? " (last try: " + c.err + ")" : ""}`;
   return c.data;
 }

@@ -1,7 +1,12 @@
 import assert from "node:assert"; import fs from "node:fs"; import { parseNbs, nbsWindow, nbsLoad } from "../src/nbs.js"; import { decide } from "../src/strategy.js";
-const csv = "station,model,runtime,ftime,p06,q06\nKDEN,NBS,2026-12-22 06:00:00,2026-12-22 18:00:00,90,5\n" + [["18", 2], ["00", 3], ["06", 4]].map(([h, p], i) => `KDEN,NBS,2026-12-22 12:00:00,2026-12-2${i ? 3 : 2} ${h}:00:00,${p},0`).join("\n");
-const U = (d, h) => Date.UTC(2026, 11, d, h), d = parseNbs(csv); assert.equal(d.KDEN.run, U(22, 12)); assert.equal(d.KDEN.rows.length, 3);
-const w = nbsWindow(d.KDEN, U(22, 14), U(23, 7)); assert.equal(w.p, 8.7); assert.equal(w.amt, 0); assert.equal(nbsWindow(d.KDEN, U(23, 0), U(23, 7)), null); assert.throws(() => parseNbs("oops"));
+const L = (l, xs) => " " + l + " " + xs.map(x => String(x).padStart(3)).join("");
+const bul = id => [` ${id}    NBM V5.0 NBS GUIDANCE   12/22/2026  1200 UTC`, " DT /DEC  22/DEC  23", L("UTC", [18, 21, "00", "03", "06", "09", 12]), L("FHR", ["06", "09", 12, 15, 18, 21, 24]), L("TMP", [30, 30, 30, 30, 30, 30, 30]), L("P06", [2, "", 3, "", 4, "", 100]), L("P12", ["", "", 9, "", "", "", 50]), L("Q06", [0, "", 0, "", 0, "", 25]), ""].join("\n");
+const U = (d, h) => Date.UTC(2026, 11, d, h), txt = bul("KAAA") + "\n" + bul("KDEN"), d = parseNbs(txt, ["KDEN"]);
+assert.deepEqual(d, { KDEN: { run: U(22, 12), rows: [[U(22, 18), 2, 0], [U(23, 0), 3, 0], [U(23, 6), 4, 0], [U(23, 12), 100, 25]] } });
+// the example in NOAA's own format card (5/29/2019 KBWI)
+const card = " KBWI    NBM V3.2 NBS GUIDANCE    5/29/2019  0700 UTC\n UTC  12 15 18 21 00 03 06 09 12 15 18 21 00 03 06 09 12 15 18 21 00 03 06\n FHR  05 08 11 14 17 20 23 26 29 32 35 38 41 44 47 50 53 56 59 62 65 68 71\n P06         5    48    26     5    11    61    50    17     9    17";
+const kb = parseNbs(card, ["KBWI"]).KBWI.rows; assert.deepEqual(kb.slice(0, 3), [[Date.UTC(2019, 4, 29, 18), 5, null], [Date.UTC(2019, 4, 30, 0), 48, null], [Date.UTC(2019, 4, 30, 6), 26, null]]);
+const w = nbsWindow(d.KDEN, U(22, 14), U(23, 7)); assert.equal(w.p, 8.7); assert.equal(w.amt, 0); assert.equal(nbsWindow(d.KDEN, U(23, 0), U(23, 7)), null);
 const c = JSON.parse(fs.readFileSync("config.json")), B = Object.values(c).find(v => v && v.N_value), dry = B.X_nbm_dry, gap = B.X_morning_gap;
 const m = { yesBid: 20, yesAsk: 22, noAsk: 80, noBid: 78 }, f = { now: U(22, 14) + 60e3, nbs: w, hoursToEnd: 17 };
 assert.equal(decide(dry, m, f, { total: 0 }, true).side, "NO"); assert.equal(decide(gap, m, f, { total: 0 }, true).side, "NO");
@@ -9,8 +14,7 @@ assert.equal(decide(dry, m, f, { total: 0.01 }, true), null, "already measured")
 assert.equal(decide(dry, m, { ...f, nbs: { ...w, amt: 0.02 } }, null, true), null); assert.equal(decide(gap, { ...m, yesBid: 15 }, f, null, true), null, "gap too small");
 const e = { now: U(22, 1) + 1, hoursToEnd: 29, nbs: { p: 10, amt: 0, run: U(21, 18) } }; assert.equal(decide(dry, m, e, null, false).side, "NO"); assert.equal(decide(gap, m, e, null, false), null, "gap is morning only");
 assert.equal(decide(dry, m, { ...e, nbs: { ...e.nbs, run: U(21, 12) } }, null, false), null, "old run");
-const file = fs.mkdtempSync("/tmp/nbs-") + "/n.json", urls = [], st = {}, body = csv.split("\n").map(l => l.split(",").slice(1).join(",")).join("\n");
-const ff = async u => { urls.push(u); return { ok: true, text: async () => (/KDEN/.test(u) ? body : "model,runtime,ftime,p06,q06") }; };
-const got = await nbsLoad(["KDEN", "KDJT"], st, { now: U(22, 14), fetchFn: ff, file, pause: 0 }); assert.equal(got.KDEN.run, U(22, 12)); assert.equal(got.KDJT, undefined); assert.match(st.nbs, /1\/2, run 12-22T12Z/);
-await nbsLoad(["KDEN", "KDJT"], st, { now: U(22, 15), fetchFn: ff, file, pause: 0 }); assert.equal(urls.length, 2, "no repeat until the next run");
+const file = fs.mkdtempSync("/tmp/nbs-") + "/n.json", urls = [], st = {}, ff = async u => { urls.push(u); return { ok: true, text: async () => txt }; };
+const got = await nbsLoad(["KDEN", "KDJT"], st, { now: U(22, 14), fetchFn: ff, file }); assert.equal(got.KDEN.run, U(22, 12)); assert.match(urls[0], /blend\.20261222\/12\/text\/blend_nbstx\.t12z$/); assert.match(st.nbs, /1\/2, run 12-22T12Z/);
+await nbsLoad(["KDEN"], st, { now: U(22, 15), fetchFn: ff, file }); assert.equal(urls.length, 1, "no repeat until the next run");
 console.log("NBM STATION BOOK CHECKS PASSED");
