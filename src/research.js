@@ -116,7 +116,7 @@ export function lampLines(state) {
 // Dec 21: simple price rules followed on the 7 PM calls, one contract at the ask with the fee. Split at Dec 21 = the day the rule was written down.
 export function shadowLines(state) {
   const fee = p => 7 * p * (100 - p) / 10000, L = [];
-  const rules = [["NO when evening YES is 20-40¢", e => e.mid >= 20 && e.mid < 40, "NO"], ["YES when our evening model is 70%+ and YES costs 88¢ or less", e => e.v2 >= 70 && e.yesAsk <= 88, "YES"]];
+  const rules = [["NO when evening YES is 20-40¢", e => e.mid >= 20 && e.mid < 40, "NO"], ["YES when our evening model is 70%+ and YES costs 88¢ or less", e => e.v2 >= 70 && e.yesAsk <= 88, "YES"], ["YES when evening YES costs 80-97¢ (history: 337/361, +2.7¢)", e => e.yesAsk >= 80 && e.yesAsk <= 97, "YES"]];
   for (const [lab, ok, side] of rules) for (const [when, inn] of [["Dec 8-21 (looked at first)", d => d <= "2026-12-21"], ["Dec 22 on (new days)", d => d > "2026-12-21"]]) {
     let n = 0, w = 0, c = 0; const days = {};
     for (const [k, r] of Object.entries(state.calls || {})) {
