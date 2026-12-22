@@ -364,7 +364,7 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
       tempC: obs.air ? obs.air.tempC : null, dewC: obs.air ? obs.air.dewC : null, dewDep: obs.air ? obs.air.dewDep : null,
       cloudBaseFt: obs.air ? obs.air.cloudBaseFt : null, dryAir: obs.air ? (obs.dryAir ? 1 : 0) : null,
       mrmsRate: obs.mrms ? obs.mrms.rateInHr : null, mrmsMax10: obs.mrms ? obs.mrms.max10InHr : null, mrmsEst: obs.mrms ? obs.mrms.estIn : null,
-      ...ncCols(obs), lamp: f.lamp ?? null, hrrrWet: f.hrrrWet ?? null, hrrrN: f.hrrrN ?? null });
+      ...ncCols(obs), lamp: f.lamp ?? null, hrrrWet: f.hrrrWet ?? null, hrrrN: f.hrrrN ?? null, openInt: m.openInt ?? null, ensGefs: f.es ? f.es.gefs : null, ensEc: f.es ? f.es.ec : null, ens05: f.es ? f.es.p05 : null, ens10: f.es ? f.es.p10 : null, ensMed: f.es ? f.es.med : null, ensHi: f.es ? f.es.hi : null });
   }
 
   /* 2c. tick log: every minute, record any market still in play whose price or measured rain changed (shows who moves first) */

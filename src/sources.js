@@ -14,6 +14,9 @@ export function kalDate(m) {                       // event tickers end in -26DE
 }
 const cents = (m, k) => { const d = m[k + "_dollars"]; if (d != null && d !== "") return Math.round(parseFloat(d) * 100); const v = m[k]; return v == null ? null : +v; };
 
+// Dec 21: Kalshi now sends counts as text fields ending in _fp ("1234.00"); the old plain fields are empty
+export const count = (m, k) => { const v = m[k + "_fp"] ?? m[k]; return v == null || v === "" || isNaN(+v) ? null : Math.round(+v); };
+
 async function marketsOfSeries(series) {
   const out = []; let cursor = "";
   for (let page = 0; page < 10; page++) {
@@ -47,7 +50,7 @@ export async function kalshiMarkets(status) {
     if (noAsk == null && yesBid != null) noAsk = 100 - yesBid;
     if (noBid == null && yesAsk != null) noBid = 100 - yesAsk;
     const k = city + "|" + date;
-    if (!best[k] || strike < best[k].strike) best[k] = { city, date, ticker: m.ticker, strike, yesBid, yesAsk, noBid, noAsk, last: cents(m, "last_price"), volume: m.volume ?? null };
+    if (!best[k] || strike < best[k].strike) best[k] = { city, date, ticker: m.ticker, strike, yesBid, yesAsk, noBid, noAsk, last: cents(m, "last_price"), volume: count(m, "volume"), openInt: count(m, "open_interest") };
   }
   status.kalshi = `${Object.keys(best).length} city-day markets from ${raw.length} listed`;
   return best;

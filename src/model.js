@@ -31,6 +31,19 @@ function ensCount(h, a, b) {                   // members with 0.01 in (0.254 mm
   });
   return { n, k };
 }
+/** Dec 21, recorded only: rain totals (in) of every member over the window -> share at 0.01/0.05/0.10 in, median, 90th percentile */
+export function ensStats(sets, a, b) {
+  const tot = {}, all = [];
+  for (const [id, h] of Object.entries(sets)) {
+    if (!h) continue;
+    tot[id] = Object.keys(h).filter(k => /^precipitation(_member\d+)?/.test(k) && !/probability/.test(k)).map(k => sumWindow(omSeries(h, k), a, b)).filter(v => v != null).map(v => v / MM);
+    all.push(...tot[id]);
+  }
+  if (!all.length) return null;
+  all.sort((x, y) => x - y);
+  const share = (v, t) => v && v.length ? Math.round(100 * v.filter(x => x >= t - 1e-9).length / v.length) : null, q = p => +all[Math.min(all.length - 1, Math.floor(p * all.length))].toFixed(3);
+  return { gefs: share(tot.gefs, 0.01), ec: share(tot.ecens, 0.01), p05: share(all, 0.05), p10: share(all, 0.1), med: q(0.5), hi: q(0.9) };
+}
 const peakPop = (series, a, b) => { let m = null; series.forEach(x => { if (x.e > a && x.s < b && x.p != null) m = Math.max(m ?? 0, x.p); }); return m; };
 
 // Calibration from the dashboard log (Nov 28 - Dec 4, 306 city-days): bin -> [average raw chance, what actually happened (shrunk)]
@@ -80,6 +93,7 @@ export function assess({ city, a, b, isToday, grid, om, st }) {
   let n = 0, k = 0;
   for (const id of ["gefs", "ecens"]) { const h = om[id] && om[id][st]; if (!h) continue; const e = ensCount(h, a, b); n += e.n; k += e.k; }
   f.ens = n ? Math.round(100 * k / n) : null; f.ensN = n;
+  f.es = ensStats({ gefs: om.gefs && om.gefs[st], ecens: om.ecens && om.ecens[st] }, a, b);
 
   // v1: average of NWS, NBM, ensemble; amount adjustments; cap at NWS + 30 (+10 Hawaii/Florida)
   const probs = [f.nws, f.nbm, f.ens].filter(v => v != null);

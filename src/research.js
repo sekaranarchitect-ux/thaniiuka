@@ -22,7 +22,7 @@ export function recordCalls(state, seen, slot, now) {
     const k = x.c.city + "|" + x.m.date;
     const rec = state.calls[k] ||= { city: x.c.city, station: x.c.station, date: x.m.date };
     if (rec[slot]) continue;
-    rec[slot] = { at: now.toISOString(), v2: x.f.v2, v1: x.f.v1, nws: x.f.nws, ens: x.f.ens, nbm: x.f.nbm, lamp: x.f.lamp ?? null, hrrrWet: x.f.hrrrWet ?? null, hrrrAmt: x.f.hrrrAmt ?? null, mid: mid(x.m), yesBid: x.m.yesBid, yesAsk: x.m.yesAsk,
+    rec[slot] = { at: now.toISOString(), v2: x.f.v2, v1: x.f.v1, nws: x.f.nws, ens: x.f.ens, nbm: x.f.nbm, lamp: x.f.lamp ?? null, hrrrWet: x.f.hrrrWet ?? null, hrrrAmt: x.f.hrrrAmt ?? null, ensGefs: x.f.es ? x.f.es.gefs : null, ensEc: x.f.es ? x.f.es.ec : null, ens05: x.f.es ? x.f.es.p05 : null, mid: mid(x.m), yesBid: x.m.yesBid, yesAsk: x.m.yesAsk,
       midRisk: x.f.boundaryPop ?? null, measured: x.meas ? x.meas.total : null };
   }
 }
@@ -108,9 +108,9 @@ export function lampLines(state) {
     }
     if (!xs.length) continue;
     const b = key => { const v = xs.filter(x => x[key] != null); return v.length ? (v.reduce((s, x) => s + (x[key] / 100 - x.y) ** 2, 0) / v.length).toFixed(3) : "-"; };
-    L.push(`| ${lab}${mixed ? ", market 10-90¢" : ""} | ${xs.length} | ${b("lamp")} | ${b("hrrrWet")} | ${b("v2")} | ${b("nbm")} | ${b("nws")} | ${b("mid")} |`);
+    L.push(`| ${lab}${mixed ? ", market 10-90¢" : ""} | ${xs.length} | ${b("lamp")} | ${b("hrrrWet")} | ${b("ensEc")} | ${b("ensGefs")} | ${b("ens05")} | ${b("v2")} | ${b("nbm")} | ${b("nws")} | ${b("mid")} |`);
   }
-  return L.length ? ["Brier score, lower is better.", "", "| When | City-days | LAMP | HRRR runs wet | v2 | NBM | NWS | Market |", "|---|---|---|---|---|---|---|---|", ...L] : ["No settled city-days yet (recording started Dec 21)."];
+  return L.length ? ["Brier score, lower is better.", "", "| When | City-days | LAMP | HRRR runs wet | ECMWF 0.01+ | GEFS 0.01+ | Ensemble 0.05+ | v2 | NBM | NWS | Market |", "|---|---|---|---|---|---|---|---|---|---|---|", ...L] : ["No settled city-days yet (recording started Dec 21)."];
 }
 
 // Dec 18: how often the same-day official report differs from the final one
