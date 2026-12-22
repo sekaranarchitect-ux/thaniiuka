@@ -1,8 +1,10 @@
 {
  "started": "2026-12-22T01:46:46.321Z",
- "step": "forecasts",
- "errors": [],
- "at": "2026-12-22T02:04:18.538Z",
+ "step": "done",
+ "errors": [
+  "NBS KDJT: no rows: runtime,ftime,model,n_x,tmp,dpt,cld,wdr,wsp,p06,p12,q06,q12,t06_1,t06_2,t12_1,t12_2,snw,cig,vis,obv,poz,pos,typ,sky,gst,t03,pzr,psn,ppl,pra,s06,slv,i06,lcb,swh,"
+ ],
+ "at": "2026-12-22T02:05:55.982Z",
  "historical_markets": 2530,
  "settled_markets": 2236,
  "markets": 4342,
@@ -12,5 +14,6 @@
   "Phoenix": 106
  },
  "priced": 4342,
- "forecasts": "24/38"
+ "forecasts": "38/38",
+ "bytes": 1368274
 }
