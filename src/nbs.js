@@ -23,25 +23,25 @@ export function nbsWindow(x, a, b) {
   for (const [f, p, q6] of x.rows) { if (Math.min(f, b) - Math.max(f - 6 * H, a) < 3 * H) continue; q *= 1 - p / 100; n++; if (q6 != null) { amt += q6; any = true; } }
   return n < 3 ? null : { p: Math.round(1000 * (1 - q)) / 10, amt: any ? amt / 100 : null, run: x.run };
 }
-export async function nbsLoad(stations, status, { now = Date.now(), fetchFn = fetch, file = FILE } = {}) {
+export async function nbsLoad(stations, status, { now = Date.now(), fetchFn = fetch, file = FILE, pause = 1200 } = {}) {
   if (process.env.NBS_DISABLE) return null;
   let c = {}; try { c = JSON.parse(fs.readFileSync(file, "utf8")); } catch (e) {}
   const want = Math.floor((now - 65 * 60e3) / (6 * H)) * 6 * H;                       // 00/06/12/18Z runs, out a little over an hour later
   const miss = stations.filter(x => !(c.data && c.data[x] && c.data[x].run >= want) && !((c.none || {})[x] > now - 24 * H));
-  if (miss.length && now - (c.tried || 0) >= 5 * 60e3) {
+  if (miss.length && now - (c.tried || 0) >= (c.err ? 3 * 60e3 : 0)) {
     c.tried = now; c.err = null; c.data ||= {}; c.none ||= {};
-    const q = [...miss], sts = new Date(now - 14 * H).toISOString().slice(0, 16) + "Z", ets = new Date(now + H).toISOString().slice(0, 16) + "Z", stop = Date.now() + 60e3;
-    await Promise.all(Array.from({ length: 4 }, async () => {                          // the archive address used by the history test, one airport per request
-      while (q.length && Date.now() < stop) {
-        const x = q.shift();
-        try {
-          const r = await fetchFn(`https://mesonet.agron.iastate.edu/cgi-bin/request/mos.py?station=${x}&model=NBS&sts=${sts}&ets=${ets}&format=csv`, { signal: AbortSignal.timeout(20000), headers: { "User-Agent": "rain-paper-bot (research; contact via github)" } });
-          if (!r.ok) throw new Error("HTTP " + r.status);
-          const d = parseNbs(await r.text(), x)[x]; if (!d) { if (!c.data[x]) c.none[x] = now; continue; }
-          if (!c.data[x] || d.run > c.data[x].run) c.data[x] = d;
-        } catch (e) { c.err = `${x} ${e.message}`; }
-      }
-    }));
+    const sts = new Date(now - 14 * H).toISOString().slice(0, 16) + "Z", ets = new Date(now + H).toISOString().slice(0, 16) + "Z";
+    // the archive address used by the history test: one airport at a time, up to 10 per minute (it refuses fast requests); airports not yet updated go last
+    const order = miss.sort((x, y) => ((c.asked || {})[x] || 0) - ((c.asked || {})[y] || 0)).slice(0, 10); c.asked ||= {};
+    for (const x of order) {
+      c.asked[x] = now;
+      try {
+        const r = await fetchFn(`https://mesonet.agron.iastate.edu/cgi-bin/request/mos.py?station=${x}&model=NBS&sts=${sts}&ets=${ets}&format=csv`, { signal: AbortSignal.timeout(15000), headers: { "User-Agent": "rain-paper-bot (research; contact via github)" } });
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        const d = parseNbs(await r.text(), x)[x]; if (!d) { if (!c.data[x]) c.none[x] = now; } else if (!c.data[x] || d.run > c.data[x].run) c.data[x] = d;
+      } catch (e) { c.err = `${x} ${e.message}`; break; }
+      if (pause) await new Promise(r => setTimeout(r, pause));
+    }
     const rs = Object.values(c.data).map(x => x.run), nr = rs.length ? Math.max(...rs) : null; if (nr && nr !== c.newest) { c.newest = nr; c.gotAt = now; }
     try { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, JSON.stringify(c)); } catch (e) {}
   }

@@ -11,6 +11,6 @@ const e = { now: U(22, 1) + 1, hoursToEnd: 29, nbs: { p: 10, amt: 0, run: U(21, 
 assert.equal(decide(dry, m, { ...e, nbs: { ...e.nbs, run: U(21, 12) } }, null, false), null, "old run");
 const file = fs.mkdtempSync("/tmp/nbs-") + "/n.json", urls = [], st = {}, body = csv.split("\n").map(l => l.split(",").slice(1).join(",")).join("\n");
 const ff = async u => { urls.push(u); return { ok: true, text: async () => (/KDEN/.test(u) ? body : "model,runtime,ftime,p06,q06") }; };
-const got = await nbsLoad(["KDEN", "KDJT"], st, { now: U(22, 14), fetchFn: ff, file }); assert.equal(got.KDEN.run, U(22, 12)); assert.equal(got.KDJT, undefined); assert.match(st.nbs, /1\/2, run 12-22T12Z/);
-await nbsLoad(["KDEN", "KDJT"], st, { now: U(22, 15), fetchFn: ff, file }); assert.equal(urls.length, 2, "no repeat until the next run");
+const got = await nbsLoad(["KDEN", "KDJT"], st, { now: U(22, 14), fetchFn: ff, file, pause: 0 }); assert.equal(got.KDEN.run, U(22, 12)); assert.equal(got.KDJT, undefined); assert.match(st.nbs, /1\/2, run 12-22T12Z/);
+await nbsLoad(["KDEN", "KDJT"], st, { now: U(22, 15), fetchFn: ff, file, pause: 0 }); assert.equal(urls.length, 2, "no repeat until the next run");
 console.log("NBM STATION BOOK CHECKS PASSED");
