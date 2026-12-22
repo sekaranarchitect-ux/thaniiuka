@@ -11,7 +11,7 @@ process.env.NTFY_TOPIC = "test-topic";
 process.env.HF_DISABLE = "1"; process.env.RADAR_DISABLE = "1"; process.env.MRMS_DISABLE = "1"; process.env.ONSET_DISABLE = "1";
 process.env.GRID_MAX_AGE_MIN = "0.0001";                          // the test moves time forward, so never reuse a cached forecast grid
 process.env.OM_CACHE = path.join(tmp, "om");
-process.env.NEARBY_DISABLE = "1"; process.env.SNOW_WATCH_DISABLE = "1"; process.env.LAMP_DISABLE = "1"; process.env.TAF_DISABLE = "1"; process.env.HISTORY_DISABLE = "1"; process.env.KALSHI_RESULTS_DISABLE = "1"; process.env.WEB_DISABLE = "1"; process.env.WWW_DIR = path.join(tmp, "www");
+process.env.NEARBY_DISABLE = "1"; process.env.SNOW_WATCH_DISABLE = "1"; process.env.LAMP_DISABLE = "1"; process.env.TAF_DISABLE = "1"; process.env.HISTORY_DISABLE = "1"; process.env.NBS_DISABLE = "1"; process.env.KALSHI_RESULTS_DISABLE = "1"; process.env.WEB_DISABLE = "1"; process.env.WWW_DIR = path.join(tmp, "www");
 
 const NOW = new Date("2026-12-06T18:00:00Z");                  // noon Central
 const H = 3600e3;

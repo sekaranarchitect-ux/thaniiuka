@@ -1,0 +1,12 @@
+import assert from "node:assert"; import fs from "node:fs"; import { parseNbs, nbsWindow } from "../src/nbs.js"; import { decide } from "../src/strategy.js";
+const csv = "station,model,runtime,ftime,p06,q06\nKDEN,NBS,2026-12-22 06:00:00,2026-12-22 18:00:00,90,5\n" + [["18", 2], ["00", 3], ["06", 4]].map(([h, p], i) => `KDEN,NBS,2026-12-22 12:00:00,2026-12-2${i ? 3 : 2} ${h}:00:00,${p},0`).join("\n");
+const U = (d, h) => Date.UTC(2026, 11, d, h), d = parseNbs(csv); assert.equal(d.KDEN.run, U(22, 12)); assert.equal(d.KDEN.rows.length, 3);
+const w = nbsWindow(d.KDEN, U(22, 14), U(23, 7)); assert.equal(w.p, 8.7); assert.equal(w.amt, 0); assert.equal(nbsWindow(d.KDEN, U(23, 0), U(23, 7)), null); assert.throws(() => parseNbs("oops"));
+const c = JSON.parse(fs.readFileSync("config.json")), B = Object.values(c).find(v => v && v.N_value), dry = B.X_nbm_dry, gap = B.X_morning_gap;
+const m = { yesBid: 20, yesAsk: 22, noAsk: 80, noBid: 78 }, f = { now: U(22, 14) + 60e3, nbs: w, hoursToEnd: 17 };
+assert.equal(decide(dry, m, f, { total: 0 }, true).side, "NO"); assert.equal(decide(gap, m, f, { total: 0 }, true).side, "NO");
+assert.equal(decide(dry, m, f, { total: 0.01 }, true), null, "already measured"); assert.equal(decide(dry, m, { ...f, now: U(22, 18) }, null, true), null, "outside the hours");
+assert.equal(decide(dry, m, { ...f, nbs: { ...w, amt: 0.02 } }, null, true), null); assert.equal(decide(gap, { ...m, yesBid: 15 }, f, null, true), null, "gap too small");
+const e = { now: U(22, 1) + 1, hoursToEnd: 29, nbs: { p: 10, amt: 0, run: U(21, 18) } }; assert.equal(decide(dry, m, e, null, false).side, "NO"); assert.equal(decide(gap, m, e, null, false), null, "gap is morning only");
+assert.equal(decide(dry, m, { ...e, nbs: { ...e.nbs, run: U(21, 12) } }, null, false), null, "old run");
+console.log("NBM STATION BOOK CHECKS PASSED");

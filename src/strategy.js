@@ -14,6 +14,7 @@ export function decide(book, m, f, meas, isToday, obs = {}) {
     if (book.min_hours_to_end != null && (f.hoursToEnd ?? 0) < book.min_hours_to_end) return null;
     return consensusBook(book, m, f, meas, isToday);
   }
+  if (book.type === "nbsNo") return nbsNo(book, m, f, meas, isToday);
   if (book.type === "afterTrace") return afterTrace(book, m, f, meas, isToday, obs);
   // Guard for every other book: never bet against a full consensus (e.g. Houston Dec 12: every model wet, 0.36-1.74 in)
   const r0 = decideInner(book, m, f, meas, isToday, obs), k = consensus(f);
@@ -308,6 +309,19 @@ export function maybeNo(m, f, obs) {
 
 // Dec 19 (T_afternoon_trace): after the afternoon official report says T or 0.00, buy NO when nothing more is coming.
 // Pittsburgh Dec 18: report "T" at 4 PM, YES still 71c, final 0.00. Afternoon vs final crossed the 0.01 line 0 of 38 times.
+/** Dec 21: NO rules fixed in the July-December 2026 history test. Same clock and same forecast run as the test:
+ *  evening (01-03Z, the day before, 18Z run or newer) and morning (14-16Z, same day, 12Z run). */
+function nbsNo(book, m, f, meas, isToday) {
+  const n = f.nbs; if (!n || f.now == null || m.yesBid == null || m.noAsk == null || m.yesAsk == null || m.yesAsk - m.yesBid > 15) return null;
+  const h = new Date(f.now).getUTCHours(), age = (f.now - n.run) / 3600e3;
+  const eve = !isToday && h >= 1 && h < 4 && age <= 10 && f.hoursToEnd <= 33, morn = isToday && h >= 14 && h < 17 && new Date(n.run).getUTCHours() === 12 && age <= 5;
+  if (!((eve && book.evening) || (morn && book.morning)) || (meas && meas.total >= 0.005)) return null;
+  if (book.max_p != null && (n.p > book.max_p || n.amt)) return null;
+  if (book.min_gap != null && m.yesBid - n.p < book.min_gap) return null;
+  if (m.noAsk < book.min_ask || m.noAsk > book.max_ask) return null;
+  const fair = Math.round(100 - n.p);
+  return { side: "NO", priceC: m.noAsk, fair, edge: fair - m.noAsk, limit: m.noAsk, why: `NBM station forecast ${n.p}% and ${n.amt == null ? "?" : n.amt.toFixed(2)} in for the ${eve ? "day" : "rest of the day"} (run ${new Date(n.run).toISOString().slice(11, 13)}Z); YES bid ${m.yesBid}c, NO ${m.noAsk}c` };
+}
 function afterTrace(book, m, f, meas, isToday, obs = {}) {
   const p = obs.prelim; if (!isToday || !p || !(p.raw === "T" || p.raw === "0.00")) return null;
   // Dec 21: only a report valid as of 4 PM or later counts (Dec 20 Austin/San Antonio bets used the 7 AM report)

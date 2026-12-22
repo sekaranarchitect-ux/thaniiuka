@@ -7,6 +7,6 @@
   "engines": { "node": ">=20" },
   "scripts": {
     "start": "node src/bot.js",
-    "test": "node test/nowcast.js && node test/nearby.js && node test/hf.js && node test/syn.js && node test/radar.js && node test/mrms.js && node test/rules.js && node test/picks.js && node test/snow.js && node test/lamp.js && node test/results.js && node test/ens.js && node test/taf.js && node test/history.js && python3 test/onset_hist.py && node test/offline.js"
+    "test": "node test/nowcast.js && node test/nearby.js && node test/hf.js && node test/syn.js && node test/radar.js && node test/mrms.js && node test/rules.js && node test/picks.js && node test/snow.js && node test/lamp.js && node test/results.js && node test/ens.js && node test/taf.js && node test/history.js && node test/nbs.js && python3 test/onset_hist.py && node test/offline.js"
   }
 }

@@ -406,6 +406,26 @@
         "under_c": 9,
         "until_hours_to_end": 12
       }
+    },
+    "X_nbm_dry": {
+      "_what": "Dec 21, paper only: NO at 50-90c when the NBM station forecast is 15% or less with 0.00 in. Evening (7-10 PM CT) and morning (8-11 AM CT). History Jul 15-Dec 20 2026: evening 102/109, +7.9c a bet; morning 120/128, +8.4c.",
+      "enabled": true,
+      "type": "nbsNo",
+      "evening": true,
+      "morning": true,
+      "max_p": 15,
+      "min_ask": 50,
+      "max_ask": 90
+    },
+    "X_morning_gap": {
+      "_what": "Dec 21, paper only: NO in the morning (8-11 AM CT) when the YES bid is 10+ points above the NBM station chance for the rest of the day. History Jul 15-Dec 20 2026: 111/182 at about 46c, +13.6c a bet.",
+      "enabled": true,
+      "type": "nbsNo",
+      "evening": false,
+      "morning": true,
+      "min_gap": 10,
+      "min_ask": 4,
+      "max_ask": 90
     }
   },
   "test_alert": "dec10-4",
