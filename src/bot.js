@@ -556,7 +556,7 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
     try {
       const { spawn } = await import("node:child_process"), fsH = await import("node:fs"); fsH.mkdirSync(".omcache", { recursive: true });
       const log = fsH.openSync(".omcache/history.log", "a");
-      spawn("nice", ["-n", "15", process.execPath, "server/rain_history.js"], { detached: true, stdio: ["ignore", log, log] }).unref(); status.history = "started " + cfg.history_job;
+      spawn("nice", ["-n", "15", process.execPath, cfg.history_script || "server/rain_history.js"], { detached: true, stdio: ["ignore", log, log] }).unref(); status.history = "started " + cfg.history_job;
     } catch (e) { status.history = "could not start: " + e.message; }
   }
   // Dec 20: snow watch for Telluride and Santa Fe (prediction only, no market), config "snow_watch"
