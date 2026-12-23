@@ -1,6 +1,6 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 23, 11:25 AM CT. Runs so far: 22135.
+Paper trading only: no real orders. Updated Dec 23, 11:30 AM CT. Runs so far: 22140.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
@@ -201,9 +201,9 @@ Brier score, lower is better.
 
 When our model and the opening price differed by 10+ points (222 city-days): our model right 200, opening price right 145.
 
-## Data sources (last run, Dec 23, 11:25 AM CT)
+## Data sources (last run, Dec 23, 11:30 AM CT)
 
-- Kalshi: 79 city-day markets from 265 listed
+- Kalshi: 79 city-day markets from 262 listed
 - Airport reports: 53/53
 - MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 16 min ago
 - Synoptic: 1-minute: 53 stations, 0 readings this run, 4 errors; precip fields: none
@@ -211,8 +211,8 @@ When our model and the opening price differed by 10+ points (222 city-days): our
 - Synoptic message: HTTP 403
 - Synoptic weather phrases (last hour): none
 - Radar: ok: 51 airports, image 3 min old
-- MRMS rain rate: no newer grid (5 min old)
+- MRMS rain rate: ok: 51 airports, grid 4 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
-- Order books: 28/28
+- Order books: 29/29
 
 Full detail: data/trades.csv. Every Kalshi price the bot saw: data/prices/.
