@@ -1,0 +1,10 @@
+import assert from "node:assert"; import { cliDays, runs, stdOffset, periods, table } from "../server/rain_years.js";
+assert.deepEqual(cliDays(JSON.stringify({ results: [{ valid: "2024-07-02", precip: 0.13 }, { valid: "2024-07-03", precip: "T" }, { valid: "2024-07-04", precip: "M" }, { valid: "2024-07-05", precip: 0 }, { valid: "2024-07-06", precip: 0.0001 }, { valid: "2024-07-07", precip: null }] })), { "2024-07-02": 0.13, "2024-07-03": "T", "2024-07-05": 0, "2024-07-06": "T" });
+assert.equal(stdOffset("America/New_York"), -5 * 3600); assert.equal(stdOffset("America/Los_Angeles"), -8 * 3600);
+const row = (r, f, p, q, t, w, s) => ["KORD", "NBS", r, f, p, q, t, w, s].join(",");
+const L = ["station,model,runtime,ftime,p06,q06,tmp,wsp,psn"], run = "2024-07-01 19:00:00";
+for (const [f, p, t] of [["2024-07-02 03:00:00", "", 60], ["2024-07-02 06:00:00", 10, 62], ["2024-07-02 09:00:00", "", 64], ["2024-07-02 12:00:00", 20, 66], ["2024-07-02 18:00:00", 30, 70], ["2024-07-03 00:00:00", 40, 72], ["2024-07-03 06:00:00", 50, 74]]) L.push(row(run, f, p, p === "" ? "" : 2, t, 5, 0));
+const R = runs(L.join("\n")), z = Date.UTC(2024, 6, 2) / 1000; assert.equal(R.size, 1); assert.deepEqual([...R.values()][0][1], [z + 12 * 3600, 20, 2, 65, 5, 0]);
+const t = table({ "2024-07-02": 0.13 }, R, -6 * 3600); assert.equal(t.length, 1); assert.deepEqual(t[0][2].map(x => x[0]), [20, 30, 40, 50], "evening run covers the whole standard-time day"); assert.equal(t[0][3], null);
+assert.equal(periods([[z, 5]], z, z + 3600), null); assert.throws(() => runs("oops"));
+console.log("MULTI-YEAR TABLE CHECKS PASSED");
