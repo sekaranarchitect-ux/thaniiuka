@@ -1,6 +1,6 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 23, 8:23 AM CT. Runs so far: 21956.
+Paper trading only: no real orders. Updated Dec 23, 8:28 AM CT. Runs so far: 21961.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
@@ -23,9 +23,9 @@ Paper trading only: no real orders. Updated Dec 23, 8:23 AM CT. Runs so far: 219
 | L_fade_high | 11 | 11 | 2 | 18% | $-21.72 | -39.0% | 0 ($0.00) | $0.00 |
 | M_open | 7 | 7 | 1 | 14% | $-16.35 | -26.4% | 0 ($0.00) | $0.00 |
 | N_consensus | 27 | 23 | 21 | 91% | $18.04 | 8.9% | 2 ($10.72) | $0.87 |
-| N_consensus_loose | 26 | 21 | 16 | 76% | $-16.80 | -8.8% | 5 ($39.64) | $-1.41 |
-| N_split | 10 | 8 | 4 | 50% | $-14.96 | -41.6% | 2 ($5.15) | $-0.14 |
-| N_value | 8 | 6 | 3 | 50% | $-20.92 | -38.8% | 2 ($10.30) | $-0.25 |
+| N_consensus_loose | 26 | 21 | 16 | 76% | $-16.80 | -8.8% | 5 ($39.64) | $-1.06 |
+| N_split | 10 | 8 | 4 | 50% | $-14.96 | -41.6% | 2 ($5.15) | $-0.09 |
+| N_value | 8 | 6 | 3 | 50% | $-20.92 | -38.8% | 2 ($10.30) | $-0.14 |
 | O_fade_dry | 9 | 9 | 4 | 44% | $-10.07 | -31.4% | 0 ($0.00) | $0.00 |
 | P_fade_nbm_hold | 20 | 19 | 9 | 47% | $-40.01 | -24.1% | 0 ($0.00) | $0.00 |
 | P_fade_nbm_tp | 24 | 24 | 17 | 71% | $-35.97 | -17.5% | 0 ($0.00) | $0.00 |
@@ -168,8 +168,11 @@ No settled city-days yet (recording started Dec 21).
 | Rule | Days | Won | Per contract | Days in profit |
 |---|---|---|---|---|
 | NO when evening YES is 20-40¢ | Dec 8-21 (looked at first) | 32/41 | 5.2¢ | 8 of 13 |
+| NO when evening YES is 20-40¢ | Dec 22 on (new days) | 1/2 | -28.2¢ | 0 of 1 |
 | YES when our evening model is 70%+ and YES costs 88¢ or less | Dec 8-21 (looked at first) | 18/19 | 12.2¢ | 9 of 10 |
+| YES when our evening model is 70%+ and YES costs 88¢ or less | Dec 22 on (new days) | 2/3 | -11.9¢ | 0 of 1 |
 | YES when evening YES costs 80-97¢ (history: 337/361, +2.7¢) | Dec 8-21 (looked at first) | 25/26 | 7.4¢ | 10 of 11 |
+| YES when evening YES costs 80-97¢ (history: 337/361, +2.7¢) | Dec 22 on (new days) | 1/2 | -35.4¢ | 0 of 1 |
 
 ## Opening prices (first price after Kalshi lists the day, about 4:10 AM CT the day before)
 
@@ -184,17 +187,17 @@ No settled city-days yet (recording started Dec 21).
 
 When our model and the opening price differed by 10+ points (194 city-days): our model right 180, opening price right 127.
 
-## Data sources (last run, Dec 23, 8:23 AM CT)
+## Data sources (last run, Dec 23, 8:28 AM CT)
 
 - Kalshi: 79 city-day markets from 286 listed
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 13 min ago
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 18 min ago
 - Synoptic: 1-minute: 53 stations, 0 readings this run, 4 errors; precip fields: none
 - Synoptic regular stations (no 1-minute): KCLE KDTW KMCO KNYC
 - Synoptic message: HTTP 403
 - Synoptic weather phrases (last hour): none
 - Radar: cached: image 5 min old
-- MRMS rain rate: ok: 51 airports, grid 4 min old
+- MRMS rain rate: ok: 51 airports, grid 3 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
 - Order books: 32/32
 
