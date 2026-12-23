@@ -1,6 +1,6 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 23, 12:45 AM CT. Runs so far: 21501.
+Paper trading only: no real orders. Updated Dec 23, 12:51 AM CT. Runs so far: 21507.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
@@ -22,10 +22,10 @@ Paper trading only: no real orders. Updated Dec 23, 12:45 AM CT. Runs so far: 21
 | K_radar_swing_2m | 46 | 46 | 15 | 33% | $-56.11 | -13.3% | 0 ($0.00) | $0.00 |
 | L_fade_high | 11 | 11 | 2 | 18% | $-21.72 | -39.0% | 0 ($0.00) | $0.00 |
 | M_open | 7 | 7 | 1 | 14% | $-16.35 | -26.4% | 0 ($0.00) | $0.00 |
-| N_consensus | 27 | 18 | 17 | 94% | $18.32 | 11.5% | 7 ($55.00) | $-3.03 |
-| N_consensus_loose | 23 | 13 | 10 | 77% | $-17.47 | -15.0% | 10 ($85.06) | $-4.36 |
-| N_split | 9 | 3 | 0 | 0% | $-13.43 | -100.0% | 6 ($23.38) | $-1.66 |
-| N_value | 7 | 2 | 0 | 0% | $-19.30 | -100.0% | 5 ($35.47) | $-1.87 |
+| N_consensus | 27 | 18 | 17 | 94% | $18.32 | 11.5% | 7 ($55.00) | $-3.37 |
+| N_consensus_loose | 23 | 13 | 10 | 77% | $-17.47 | -15.0% | 10 ($85.06) | $-4.81 |
+| N_split | 9 | 3 | 0 | 0% | $-13.43 | -100.0% | 6 ($23.38) | $-1.58 |
+| N_value | 7 | 2 | 0 | 0% | $-19.30 | -100.0% | 5 ($35.47) | $-1.77 |
 | O_fade_dry | 9 | 9 | 4 | 44% | $-10.07 | -31.4% | 0 ($0.00) | $0.00 |
 | P_fade_nbm_hold | 20 | 19 | 9 | 47% | $-40.01 | -24.1% | 0 ($0.00) | $0.00 |
 | P_fade_nbm_tp | 24 | 24 | 17 | 71% | $-35.97 | -17.5% | 0 ($0.00) | $0.00 |
@@ -164,7 +164,7 @@ For city-days where the bot was watching before Kalshi's YES bid reached 90¢. N
 | Source | City-days | Median minutes vs market | Saw it first |
 |---|---|---|---|
 | Radar nowcast: 60%+ within 60 min (from Dec 15) | 32 | -67 | 25 of 32 |
-| Upwind airport reports rain (from Dec 15) | 38 | -188 | 32 of 38 |
+| Upwind airport reports rain (from Dec 15) | 39 | -188 | 32 of 39 |
 | Rain-start report (any feed) | 61 | -28 | 39 of 61 |
 | Radar 30+ dBZ over the airport | 48 | 1 | 24 of 48 |
 | Hourly reports (0.01 in) | 55 | 28 | 2 of 55 |
@@ -210,16 +210,16 @@ No settled city-days yet (recording started Dec 21).
 
 When our model and the opening price differed by 10+ points (194 city-days): our model right 180, opening price right 127.
 
-## Data sources (last run, Dec 23, 12:45 AM CT)
+## Data sources (last run, Dec 23, 12:51 AM CT)
 
-- Kalshi: 48 city-day markets from 257 listed
+- Kalshi: 48 city-day markets from 251 listed
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 15 min ago
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 11 min ago
 - Synoptic: 1-minute: 53 stations, 0 readings this run, 3 errors; precip fields: none
 - Synoptic regular stations (no 1-minute): KCLE KDTW KMCO KNYC
 - Synoptic message: HTTP 403
 - Synoptic weather phrases (last hour): none
-- Radar: cached: image 7 min old
+- Radar: ok: 51 airports, image 3 min old
 - MRMS rain rate: ok: 51 airports, grid 4 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
 - Order books: 19/19
