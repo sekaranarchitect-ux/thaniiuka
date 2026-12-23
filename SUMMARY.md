@@ -1,6 +1,6 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 23, 1:37 AM CT. Runs so far: 21552.
+Paper trading only: no real orders. Updated Dec 23, 1:42 AM CT. Runs so far: 21557.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
@@ -22,10 +22,10 @@ Paper trading only: no real orders. Updated Dec 23, 1:37 AM CT. Runs so far: 215
 | K_radar_swing_2m | 46 | 46 | 15 | 33% | $-56.11 | -13.3% | 0 ($0.00) | $0.00 |
 | L_fade_high | 11 | 11 | 2 | 18% | $-21.72 | -39.0% | 0 ($0.00) | $0.00 |
 | M_open | 7 | 7 | 1 | 14% | $-16.35 | -26.4% | 0 ($0.00) | $0.00 |
-| N_consensus | 27 | 21 | 20 | 95% | $22.86 | 12.2% | 4 ($26.54) | $-5.06 |
-| N_consensus_loose | 23 | 16 | 13 | 81% | $-5.58 | -3.8% | 7 ($55.94) | $-11.58 |
-| N_split | 9 | 6 | 3 | 50% | $-10.56 | -39.8% | 3 ($10.25) | $-4.39 |
-| N_value | 7 | 4 | 2 | 50% | $-16.10 | -42.3% | 3 ($16.67) | $-4.87 |
+| N_consensus | 27 | 22 | 20 | 91% | $16.49 | 8.5% | 3 ($20.17) | $0.98 |
+| N_consensus_loose | 23 | 17 | 13 | 76% | $-11.95 | -7.9% | 6 ($49.57) | $-5.54 |
+| N_split | 9 | 7 | 3 | 43% | $-15.66 | -49.5% | 2 ($5.15) | $0.71 |
+| N_value | 7 | 5 | 2 | 40% | $-22.47 | -50.5% | 2 ($10.30) | $1.50 |
 | O_fade_dry | 9 | 9 | 4 | 44% | $-10.07 | -31.4% | 0 ($0.00) | $0.00 |
 | P_fade_nbm_hold | 20 | 19 | 9 | 47% | $-40.01 | -24.1% | 0 ($0.00) | $0.00 |
 | P_fade_nbm_tp | 24 | 24 | 17 | 71% | $-35.97 | -17.5% | 0 ($0.00) | $0.00 |
@@ -43,10 +43,6 @@ Paper trading only: no real orders. Updated Dec 23, 1:37 AM CT. Runs so far: 215
 | N_consensus_loose | Albuquerque | 2026-12-22 | YES | 85¢ | 11 | wet consensus: our model 86%, NWS 89%, NBM 86%, up to 0.15 in; YES only 85¢ |
 | N_value | Albuquerque | 2026-12-22 | YES | 85¢ | 11 | wet consensus: our model 86%, NWS 89%, NBM 86%, up to 0.15 in; YES only 85¢ |
 | N_split | Albuquerque | 2026-12-22 | YES | 85¢ | 5 | wet consensus: our model 86%, NWS 89%, NBM 86%, up to 0.15 in; YES only 85¢ |
-| N_consensus | Denver | 2026-12-22 | YES | 62¢ | 10 | wet consensus: our model 83%, NWS 90%, NBM 73%, ensemble 94%, up to 0.15 in; YES only 62¢ |
-| N_consensus_loose | Denver | 2026-12-22 | YES | 62¢ | 10 | wet consensus: our model 83%, NWS 90%, NBM 73%, up to 0.15 in; YES only 62¢ |
-| N_value | Denver | 2026-12-22 | YES | 62¢ | 10 | wet consensus: our model 83%, NWS 90%, NBM 73%, up to 0.15 in; YES only 62¢ |
-| N_split | Denver | 2026-12-22 | YES | 62¢ | 8 | wet consensus: our model 83%, NWS 90%, NBM 73%, up to 0.15 in; YES only 62¢ |
 | N_consensus_loose | Tampa | 2026-12-22 | YES | 84¢ | 11 | wet consensus: our model 82%, NWS 89%, NBM 65%, up to 0.09 in; YES only 84¢ |
 | N_consensus_loose | Seattle | 2026-12-22 | NO | 90¢ | 11 | dry consensus: our model 4%, NWS 10%, NBM 15%, 0.00 in; NO only 90¢ |
 | N_consensus_loose | Trenton | 2026-12-23 | YES | 84¢ | 1 | wet consensus: our model 84%, NWS 88%, NBM 82%, up to 0.12 in; YES only 84¢ |
@@ -68,6 +64,10 @@ Paper trading only: no real orders. Updated Dec 23, 1:37 AM CT. Runs so far: 215
 
 | Book | City | Day | Side | Price | Official report | Result | Profit |
 |---|---|---|---|---|---|---|---|
+| N_split | Denver | 2026-12-22 | YES | 62¢ | T in | lost | $-5.10 |
+| N_value | Denver | 2026-12-22 | YES | 62¢ | T in | lost | $-6.37 |
+| N_consensus_loose | Denver | 2026-12-22 | YES | 62¢ | T in | lost | $-6.37 |
+| N_consensus | Denver | 2026-12-22 | YES | 62¢ | T in | lost | $-6.37 |
 | X_morning_gap | Oklahoma City | 2026-12-22 | NO | 8¢ | 0.20 in | lost | $-10.65 |
 | N_consensus | Orlando | 2026-12-22 | NO | 87¢ | T in | won | $1.34 |
 | T_afternoon_trace | Orlando | 2026-12-22 | NO | 94¢ | T in | won | $0.56 |
@@ -89,10 +89,6 @@ Paper trading only: no real orders. Updated Dec 23, 1:37 AM CT. Runs so far: 215
 | N_consensus_loose | Springfield, MO | 2026-12-22 | YES | 85¢ | T in | lost | $-9.45 |
 | N_consensus | Springfield, MO | 2026-12-22 | YES | 85¢ | T in | lost | $-9.45 |
 | F_radar_dry | Indianapolis | 2026-12-22 | NO | 59¢ | 0.01 in | lost | $-9.72 |
-| N_split | Chicago | 2026-12-22 | YES | 64¢ | 0.00 in | lost | $-4.60 |
-| N_value | Chicago | 2026-12-22 | YES | 64¢ | 0.00 in | lost | $-9.85 |
-| N_consensus_loose | Chicago | 2026-12-22 | YES | 64¢ | 0.00 in | lost | $-9.85 |
-| T_afternoon_trace | Louisville | 2026-12-22 | NO | 92¢ | T in | won | $0.74 |
 
 ## Scoreboard: our model vs NWS vs the market
 
@@ -154,7 +150,7 @@ For city-days where the bot was watching before Kalshi's YES bid reached 90¢. N
 | Rain-start report (any feed) | 61 | -28 | 39 of 61 |
 | Radar 30+ dBZ over the airport | 48 | 1 | 24 of 48 |
 | Hourly reports (0.01 in) | 56 | 32 | 2 of 56 |
-| MADIS 5-minute (0.01 in) | 57 | 21 | 1 of 57 |
+| MADIS 5-minute (0.01 in) | 58 | 22 | 1 of 58 |
 | Synoptic 5-minute (0.01 in) | 51 | 12 | 1 of 51 |
 
 ## Afternoon vs final official reports
@@ -196,17 +192,17 @@ No settled city-days yet (recording started Dec 21).
 
 When our model and the opening price differed by 10+ points (194 city-days): our model right 180, opening price right 127.
 
-## Data sources (last run, Dec 23, 1:37 AM CT)
+## Data sources (last run, Dec 23, 1:42 AM CT)
 
-- Kalshi: 46 city-day markets from 254 listed
+- Kalshi: 46 city-day markets from 247 listed
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 22 min ago
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 17 min ago
 - Synoptic: 1-minute: 53 stations, 0 readings this run, 3 errors; precip fields: none
 - Synoptic regular stations (no 1-minute): KCLE KDTW KMCO KNYC
 - Synoptic message: HTTP 403
 - Synoptic weather phrases (last hour): none
 - Radar: cached: image 4 min old
-- MRMS rain rate: ok: 51 airports, grid 3 min old
+- MRMS rain rate: ok: 51 airports, grid 4 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
 - Order books: 16/16
 
