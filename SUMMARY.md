@@ -1,6 +1,6 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 23, 1:14 AM CT. Runs so far: 21529.
+Paper trading only: no real orders. Updated Dec 23, 1:19 AM CT. Runs so far: 21534.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
@@ -22,8 +22,8 @@ Paper trading only: no real orders. Updated Dec 23, 1:14 AM CT. Runs so far: 215
 | K_radar_swing_2m | 46 | 46 | 15 | 33% | $-56.11 | -13.3% | 0 ($0.00) | $0.00 |
 | L_fade_high | 11 | 11 | 2 | 18% | $-21.72 | -39.0% | 0 ($0.00) | $0.00 |
 | M_open | 7 | 7 | 1 | 14% | $-16.35 | -26.4% | 0 ($0.00) | $0.00 |
-| N_consensus | 27 | 20 | 19 | 95% | $21.52 | 12.1% | 5 ($36.20) | $-6.47 |
-| N_consensus_loose | 23 | 15 | 12 | 80% | $-14.27 | -10.6% | 8 ($66.26) | $-7.80 |
+| N_consensus | 27 | 20 | 19 | 95% | $21.52 | 12.1% | 5 ($36.20) | $-6.69 |
+| N_consensus_loose | 23 | 15 | 12 | 80% | $-14.27 | -10.6% | 8 ($66.26) | $-8.02 |
 | N_split | 9 | 6 | 3 | 50% | $-10.56 | -39.8% | 3 ($10.25) | $-4.39 |
 | N_value | 7 | 4 | 2 | 50% | $-16.10 | -42.3% | 3 ($16.67) | $-4.87 |
 | O_fade_dry | 9 | 9 | 4 | 44% | $-10.07 | -31.4% | 0 ($0.00) | $0.00 |
@@ -200,11 +200,11 @@ No settled city-days yet (recording started Dec 21).
 
 When our model and the opening price differed by 10+ points (194 city-days): our model right 180, opening price right 127.
 
-## Data sources (last run, Dec 23, 1:14 AM CT)
+## Data sources (last run, Dec 23, 1:19 AM CT)
 
-- Kalshi: 46 city-day markets from 238 listed
+- Kalshi: 46 city-day markets from 247 listed
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 9 min ago
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 14 min ago
 - Synoptic: 1-minute: 53 stations, 0 readings this run, 3 errors; precip fields: none
 - Synoptic regular stations (no 1-minute): KCLE KDTW KMCO KNYC
 - Synoptic message: HTTP 403
