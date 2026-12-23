@@ -1,6 +1,6 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 23, 1:31 AM CT. Runs so far: 21546.
+Paper trading only: no real orders. Updated Dec 23, 1:37 AM CT. Runs so far: 21552.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
@@ -32,7 +32,7 @@ Paper trading only: no real orders. Updated Dec 23, 1:31 AM CT. Runs so far: 215
 | P_fade_trace_tp | 1 | 1 | 0 | 0% | $-10.04 | -100.0% | 0 ($0.00) | $0.00 |
 | Q_fade_nws | 11 | 10 | 6 | 60% | $-14.23 | -17.7% | 0 ($0.00) | $0.00 |
 | T_afternoon_trace | 9 | 8 | 5 | 63% | $-25.36 | -34.6% | 1 ($9.87) | $1.02 |
-| X_morning_gap | 5 | 1 | 0 | 0% | $-10.24 | -100.0% | 4 ($35.56) | $-17.74 |
+| X_morning_gap | 5 | 2 | 0 | 0% | $-20.89 | -100.0% | 3 ($24.91) | $-7.09 |
 | X_nbm_dry | 2 | 1 | 1 | 100% | $2.15 | 21.8% | 1 ($9.39) | $-9.39 |
 
 ## Open positions
@@ -55,7 +55,6 @@ Paper trading only: no real orders. Updated Dec 23, 1:31 AM CT. Runs so far: 215
 | N_consensus | Trenton | 2026-12-23 | YES | 84¢ | 1 | wet consensus: our model 84%, NWS 88%, NBM 82%, ensemble 90%, up to 0.12 in; YES only 84¢ |
 | X_morning_gap | San Antonio | 2026-12-22 | NO | 60¢ | 16 | NBM station forecast 28.9% and 0.00 in for the rest of the day (run 12Z); YES bid 40c, NO 60c |
 | X_morning_gap | Minneapolis | 2026-12-22 | NO | 63¢ | 8 | NBM station forecast 26.6% and 0.00 in for the rest of the day (run 12Z); YES bid 37c, NO 63c |
-| X_morning_gap | Oklahoma City | 2026-12-22 | NO | 8¢ | 125 | NBM station forecast 81.1% and 0.07 in for the rest of the day (run 12Z); YES bid 92c, NO 8c |
 | X_morning_gap | Austin | 2026-12-22 | NO | 53¢ | 18 | NBM station forecast 36.6% and 0.02 in for the rest of the day (run 12Z); YES bid 47c, NO 53c |
 | N_consensus_loose | Atlanta | 2026-12-22 | YES | 83¢ | 12 | wet consensus: our model 81%, NWS 82%, NBM 70%, up to 0.22 in; YES only 83¢ |
 | T_afternoon_trace | St. Louis | 2026-12-22 | NO | 89¢ | 11 | afternoon official report says 0.00 (as of 0400 PM); no rain now, nearest 57 km, nowcast 0%, forecasts 0.00 in, NWS 19%; NO 89c |
@@ -69,6 +68,7 @@ Paper trading only: no real orders. Updated Dec 23, 1:31 AM CT. Runs so far: 215
 
 | Book | City | Day | Side | Price | Official report | Result | Profit |
 |---|---|---|---|---|---|---|---|
+| X_morning_gap | Oklahoma City | 2026-12-22 | NO | 8¢ | 0.20 in | lost | $-10.65 |
 | N_consensus | Orlando | 2026-12-22 | NO | 87¢ | T in | won | $1.34 |
 | T_afternoon_trace | Orlando | 2026-12-22 | NO | 94¢ | T in | won | $0.56 |
 | N_consensus_loose | Orlando | 2026-12-22 | NO | 52.5¢ | T in | won | $8.69 |
@@ -93,7 +93,6 @@ Paper trading only: no real orders. Updated Dec 23, 1:31 AM CT. Runs so far: 215
 | N_value | Chicago | 2026-12-22 | YES | 64¢ | 0.00 in | lost | $-9.85 |
 | N_consensus_loose | Chicago | 2026-12-22 | YES | 64¢ | 0.00 in | lost | $-9.85 |
 | T_afternoon_trace | Louisville | 2026-12-22 | NO | 92¢ | T in | won | $0.74 |
-| N_consensus_loose | Seattle | 2026-12-21 | NO | 90¢ | 0.00 in | won | $1.03 |
 
 ## Scoreboard: our model vs NWS vs the market
 
@@ -197,18 +196,18 @@ No settled city-days yet (recording started Dec 21).
 
 When our model and the opening price differed by 10+ points (194 city-days): our model right 180, opening price right 127.
 
-## Data sources (last run, Dec 23, 1:31 AM CT)
+## Data sources (last run, Dec 23, 1:37 AM CT)
 
-- Kalshi: 45 city-day markets from 245 listed
+- Kalshi: 46 city-day markets from 254 listed
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 16 min ago
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 22 min ago
 - Synoptic: 1-minute: 53 stations, 0 readings this run, 3 errors; precip fields: none
 - Synoptic regular stations (no 1-minute): KCLE KDTW KMCO KNYC
 - Synoptic message: HTTP 403
 - Synoptic weather phrases (last hour): none
-- Radar: ok: 51 airports, image 3 min old
+- Radar: cached: image 4 min old
 - MRMS rain rate: ok: 51 airports, grid 3 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
-- Order books: 17/17
+- Order books: 16/16
 
 Full detail: data/trades.csv. Every Kalshi price the bot saw: data/prices/.
