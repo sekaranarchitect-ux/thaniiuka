@@ -1,6 +1,6 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 23, 4:27 AM CT. Runs so far: 21721.
+Paper trading only: no real orders. Updated Dec 23, 4:32 AM CT. Runs so far: 21726.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
@@ -22,10 +22,10 @@ Paper trading only: no real orders. Updated Dec 23, 4:27 AM CT. Runs so far: 217
 | K_radar_swing_2m | 46 | 46 | 15 | 33% | $-56.11 | -13.3% | 0 ($0.00) | $0.00 |
 | L_fade_high | 11 | 11 | 2 | 18% | $-21.72 | -39.0% | 0 ($0.00) | $0.00 |
 | M_open | 7 | 7 | 1 | 14% | $-16.35 | -26.4% | 0 ($0.00) | $0.00 |
-| N_consensus | 27 | 22 | 20 | 91% | $16.49 | 8.5% | 3 ($20.17) | $2.31 |
-| N_consensus_loose | 26 | 20 | 15 | 75% | $-18.35 | -10.1% | 6 ($49.09) | $-4.19 |
-| N_split | 10 | 7 | 3 | 43% | $-15.66 | -49.5% | 3 ($9.45) | $0.12 |
-| N_value | 8 | 5 | 2 | 40% | $-22.47 | -50.5% | 3 ($19.75) | $0.20 |
+| N_consensus | 27 | 23 | 21 | 91% | $18.04 | 8.9% | 2 ($10.72) | $0.87 |
+| N_consensus_loose | 26 | 21 | 16 | 76% | $-16.80 | -8.8% | 5 ($39.64) | $-4.33 |
+| N_split | 10 | 8 | 4 | 50% | $-14.96 | -41.6% | 2 ($5.15) | $-0.43 |
+| N_value | 8 | 6 | 3 | 50% | $-20.92 | -38.8% | 2 ($10.30) | $-1.02 |
 | O_fade_dry | 9 | 9 | 4 | 44% | $-10.07 | -31.4% | 0 ($0.00) | $0.00 |
 | P_fade_nbm_hold | 20 | 19 | 9 | 47% | $-40.01 | -24.1% | 0 ($0.00) | $0.00 |
 | P_fade_nbm_tp | 24 | 24 | 17 | 71% | $-35.97 | -17.5% | 0 ($0.00) | $0.00 |
@@ -39,10 +39,6 @@ Paper trading only: no real orders. Updated Dec 23, 4:27 AM CT. Runs so far: 217
 
 | Book | City | Day | Side | Price | Contracts | Why |
 |---|---|---|---|---|---|---|
-| N_consensus | Albuquerque | 2026-12-22 | YES | 85¢ | 11 | wet consensus: our model 86%, NWS 89%, NBM 86%, ensemble 100%, up to 0.15 in; YES only 85¢ |
-| N_consensus_loose | Albuquerque | 2026-12-22 | YES | 85¢ | 11 | wet consensus: our model 86%, NWS 89%, NBM 86%, up to 0.15 in; YES only 85¢ |
-| N_value | Albuquerque | 2026-12-22 | YES | 85¢ | 11 | wet consensus: our model 86%, NWS 89%, NBM 86%, up to 0.15 in; YES only 85¢ |
-| N_split | Albuquerque | 2026-12-22 | YES | 85¢ | 5 | wet consensus: our model 86%, NWS 89%, NBM 86%, up to 0.15 in; YES only 85¢ |
 | N_consensus_loose | Trenton | 2026-12-23 | YES | 84¢ | 1 | wet consensus: our model 84%, NWS 88%, NBM 82%, up to 0.12 in; YES only 84¢ |
 | N_value | Trenton | 2026-12-23 | YES | 84¢ | 1 | wet consensus: our model 84%, NWS 88%, NBM 82%, up to 0.12 in; YES only 84¢ |
 | N_split | Trenton | 2026-12-23 | YES | 84¢ | 1 | wet consensus: our model 84%, NWS 88%, NBM 82%, up to 0.12 in; YES only 84¢ |
@@ -60,6 +56,10 @@ Paper trading only: no real orders. Updated Dec 23, 4:27 AM CT. Runs so far: 217
 
 | Book | City | Day | Side | Price | Official report | Result | Profit |
 |---|---|---|---|---|---|---|---|
+| N_split | Albuquerque | 2026-12-22 | YES | 85¢ | 0.09 in | won | $0.70 |
+| N_value | Albuquerque | 2026-12-22 | YES | 85¢ | 0.09 in | won | $1.55 |
+| N_consensus_loose | Albuquerque | 2026-12-22 | YES | 85¢ | 0.09 in | won | $1.55 |
+| N_consensus | Albuquerque | 2026-12-22 | YES | 85¢ | 0.09 in | won | $1.55 |
 | N_consensus_loose | Tampa | 2026-12-22 | YES | 84¢ | T in | lost | $-9.35 |
 | N_consensus_loose | Seattle | 2026-12-22 | NO | 90¢ | T in | won | $1.03 |
 | N_consensus_loose | Atlanta | 2026-12-22 | YES | 83¢ | 0.13 in | won | $1.92 |
@@ -81,10 +81,6 @@ Paper trading only: no real orders. Updated Dec 23, 4:27 AM CT. Runs so far: 217
 | N_split | College Station | 2026-12-22 | YES | 85¢ | 0.05 in | won | $0.70 |
 | N_value | College Station | 2026-12-22 | YES | 85¢ | 0.05 in | won | $1.55 |
 | N_consensus_loose | College Station | 2026-12-22 | YES | 85¢ | 0.05 in | won | $1.55 |
-| N_consensus | College Station | 2026-12-22 | YES | 85¢ | 0.05 in | won | $1.55 |
-| N_split | Houston | 2026-12-22 | YES | 84¢ | 0.94 in | won | $0.75 |
-| N_value | Houston | 2026-12-22 | YES | 84¢ | 0.94 in | won | $1.65 |
-| N_consensus_loose | Houston | 2026-12-22 | YES | 84¢ | 0.94 in | won | $1.65 |
 
 ## Scoreboard: our model vs NWS vs the market
 
@@ -188,11 +184,11 @@ No settled city-days yet (recording started Dec 21).
 
 When our model and the opening price differed by 10+ points (194 city-days): our model right 180, opening price right 127.
 
-## Data sources (last run, Dec 23, 4:27 AM CT)
+## Data sources (last run, Dec 23, 4:32 AM CT)
 
-- Kalshi: 79 city-day markets from 286 listed
+- Kalshi: 79 city-day markets from 264 listed
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 13 min ago
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 18 min ago
 - Synoptic: 1-minute: 53 stations, 0 readings this run, 4 errors; precip fields: none
 - Synoptic regular stations (no 1-minute): KCLE KDTW KMCO KNYC
 - Synoptic message: HTTP 403
