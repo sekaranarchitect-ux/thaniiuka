@@ -1,6 +1,6 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 23, 12:12 AM CT. Runs so far: 21468.
+Paper trading only: no real orders. Updated Dec 23, 12:17 AM CT. Runs so far: 21473.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
@@ -174,9 +174,9 @@ For city-days where the bot was watching before Kalshi's YES bid reached 90¢. N
 
 | Source | City-days | Median minutes vs market | Saw it first |
 |---|---|---|---|
-| Radar nowcast: 60%+ within 60 min (from Dec 15) | 30 | -68 | 24 of 30 |
+| Radar nowcast: 60%+ within 60 min (from Dec 15) | 31 | -68 | 24 of 31 |
 | Upwind airport reports rain (from Dec 15) | 37 | -194 | 31 of 37 |
-| Rain-start report (any feed) | 59 | -29 | 39 of 59 |
+| Rain-start report (any feed) | 60 | -28 | 39 of 60 |
 | Radar 30+ dBZ over the airport | 47 | -4 | 24 of 47 |
 | Hourly reports (0.01 in) | 55 | 28 | 2 of 55 |
 | MADIS 5-minute (0.01 in) | 56 | 21 | 1 of 56 |
@@ -221,17 +221,17 @@ No settled city-days yet (recording started Dec 21).
 
 When our model and the opening price differed by 10+ points (194 city-days): our model right 180, opening price right 127.
 
-## Data sources (last run, Dec 23, 12:12 AM CT)
+## Data sources (last run, Dec 23, 12:17 AM CT)
 
-- Kalshi: 48 city-day markets from 256 listed
+- Kalshi: 48 city-day markets from 250 listed
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 17 min ago
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 22 min ago
 - Synoptic: 1-minute: 53 stations, 0 readings this run, 3 errors; precip fields: none
 - Synoptic regular stations (no 1-minute): KCLE KDTW KMCO KNYC
 - Synoptic message: HTTP 403
 - Synoptic weather phrases (last hour): none
-- Radar: cached: image 4 min old
-- MRMS rain rate: no newer grid (5 min old)
+- Radar: ok: 51 airports, image 4 min old
+- MRMS rain rate: ok: 51 airports, grid 4 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
 - Order books: 19/19
 
