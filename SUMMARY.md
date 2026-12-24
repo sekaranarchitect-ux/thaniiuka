@@ -1,36 +1,36 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 23, 10:56 PM CT. Runs so far: 22820.
+Paper trading only: no real orders. Updated Dec 23, 11:01 PM CT. Runs so far: 22825.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
-| A_careful | 69 | 68 | 30 | 44% | $-138.26 | -23.4% | 0 ($0.00) | $0.00 |
-| A_careful_exit | 69 | 68 | 31 | 46% | $-39.34 | -6.7% | 0 ($0.00) | $0.00 |
-| B_loose | 120 | 119 | 55 | 46% | $-320.95 | -28.7% | 0 ($0.00) | $0.00 |
-| B_loose_exit | 109 | 108 | 33 | 31% | $-218.47 | -21.7% | 0 ($0.00) | $0.00 |
-| C_snipe | 15 | 7 | 6 | 86% | $-5.80 | -8.4% | 0 ($0.00) | $0.00 |
-| D_all | 222 | 218 | 116 | 53% | $-51.33 | -27.5% | 0 ($0.00) | $0.00 |
-| E_rainstart | 32 | 30 | 4 | 13% | $-148.06 | -52.3% | 0 ($0.00) | $0.00 |
-| F_radar_dry | 8 | 7 | 6 | 86% | $0.19 | 0.3% | 0 ($0.00) | $0.00 |
-| G_agree_eve | 28 | 27 | 10 | 37% | $-88.45 | -39.2% | 0 ($0.00) | $0.00 |
-| G_agree_eve_exit | 28 | 27 | 10 | 37% | $-43.72 | -19.4% | 0 ($0.00) | $0.00 |
+| A_careful | 69 | 69 | 30 | 43% | $-148.83 | -24.8% | 0 ($0.00) | $0.00 |
+| A_careful_exit | 69 | 69 | 31 | 45% | $-49.91 | -8.3% | 0 ($0.00) | $0.00 |
+| B_loose | 120 | 120 | 55 | 46% | $-331.62 | -29.4% | 0 ($0.00) | $0.00 |
+| B_loose_exit | 109 | 109 | 33 | 30% | $-229.14 | -22.5% | 0 ($0.00) | $0.00 |
+| C_snipe | 15 | 8 | 7 | 88% | $-5.34 | -6.8% | 0 ($0.00) | $0.00 |
+| D_all | 222 | 222 | 118 | 53% | $-52.99 | -27.9% | 0 ($0.00) | $0.00 |
+| E_rainstart | 32 | 32 | 4 | 13% | $-169.28 | -55.6% | 0 ($0.00) | $0.00 |
+| F_radar_dry | 8 | 8 | 6 | 75% | $-10.13 | -13.1% | 0 ($0.00) | $0.00 |
+| G_agree_eve | 28 | 28 | 10 | 36% | $-99.03 | -42.0% | 0 ($0.00) | $0.00 |
+| G_agree_eve_exit | 28 | 28 | 10 | 36% | $-54.30 | -23.0% | 0 ($0.00) | $0.00 |
 | H_radar_incoming | 15 | 15 | 3 | 20% | $-58.15 | -39.5% | 0 ($0.00) | $0.00 |
-| I_fade_yes | 68 | 67 | 33 | 49% | $-112.55 | -19.3% | 0 ($0.00) | $0.00 |
+| I_fade_yes | 68 | 68 | 33 | 49% | $-123.08 | -20.8% | 0 ($0.00) | $0.00 |
 | K_momentum | 43 | 43 | 12 | 28% | $-73.32 | -17.8% | 0 ($0.00) | $0.00 |
 | K_momentum_2m | 31 | 31 | 15 | 48% | $-16.77 | -5.9% | 0 ($0.00) | $0.00 |
 | K_radar_swing | 50 | 50 | 14 | 28% | $-54.45 | -12.9% | 0 ($0.00) | $0.00 |
 | K_radar_swing_2m | 46 | 46 | 15 | 33% | $-56.11 | -13.3% | 0 ($0.00) | $0.00 |
 | L_fade_high | 11 | 11 | 2 | 18% | $-21.72 | -39.0% | 0 ($0.00) | $0.00 |
 | M_open | 7 | 7 | 1 | 14% | $-16.35 | -26.4% | 0 ($0.00) | $0.00 |
-| N_consensus | 29 | 23 | 21 | 91% | $18.04 | 8.9% | 4 ($29.68) | $0.13 |
-| N_consensus_loose | 28 | 21 | 16 | 76% | $-16.80 | -8.8% | 7 ($58.60) | $4.76 |
-| N_split | 12 | 8 | 4 | 50% | $-14.96 | -41.6% | 4 ($14.21) | $-0.20 |
-| N_value | 10 | 6 | 3 | 50% | $-20.92 | -38.8% | 4 ($29.26) | $-0.55 |
+| N_consensus | 29 | 25 | 22 | 88% | $18.19 | 8.4% | 4 ($29.68) | $0.24 |
+| N_consensus_loose | 28 | 21 | 16 | 76% | $-16.80 | -8.8% | 7 ($58.60) | $4.87 |
+| N_split | 12 | 8 | 4 | 50% | $-14.96 | -41.6% | 4 ($14.21) | $-0.15 |
+| N_value | 10 | 6 | 3 | 50% | $-20.92 | -38.8% | 4 ($29.26) | $-0.44 |
 | O_fade_dry | 9 | 9 | 4 | 44% | $-10.07 | -31.4% | 0 ($0.00) | $0.00 |
-| P_fade_nbm_hold | 20 | 19 | 9 | 47% | $-40.01 | -24.1% | 0 ($0.00) | $0.00 |
+| P_fade_nbm_hold | 20 | 20 | 9 | 45% | $-45.19 | -26.4% | 0 ($0.00) | $0.00 |
 | P_fade_nbm_tp | 24 | 24 | 17 | 71% | $-35.97 | -17.5% | 0 ($0.00) | $0.00 |
 | P_fade_trace_tp | 1 | 1 | 0 | 0% | $-10.04 | -100.0% | 0 ($0.00) | $0.00 |
-| Q_fade_nws | 11 | 10 | 6 | 60% | $-14.23 | -17.7% | 0 ($0.00) | $0.00 |
+| Q_fade_nws | 11 | 11 | 6 | 55% | $-22.37 | -25.3% | 0 ($0.00) | $0.00 |
 | T_afternoon_trace | 9 | 9 | 6 | 67% | $-24.23 | -29.1% | 0 ($0.00) | $0.00 |
 | X_morning_gap | 5 | 5 | 1 | 20% | $-27.80 | -60.7% | 0 ($0.00) | $0.00 |
 | X_nbm_dry | 2 | 1 | 1 | 100% | $2.15 | 21.8% | 1 ($9.39) | $-9.39 |
@@ -64,31 +64,31 @@ Paper trading only: no real orders. Updated Dec 23, 10:56 PM CT. Runs so far: 22
 
 | Book | City | Day | Side | Price | Official report | Result | Profit |
 |---|---|---|---|---|---|---|---|
+| C_snipe | Miami | 2026-12-17 | YES | 95¢ | undefined in | won | $0.46 |
+| D_all | Miami | 2026-12-17 | YES | 80¢ | undefined in | won | $0.18 |
+| N_consensus | Miami | 2026-12-17 | YES | 70¢ | undefined in | won | $3.99 |
+| N_consensus | Miami | 2026-12-16 | NO | 83¢ | undefined in | lost | $-3.84 |
+| D_all | Miami | 2026-12-17 | YES | 95¢ | undefined in | won | $0.04 |
+| F_radar_dry | Miami | 2026-12-16 | NO | 52.5¢ | undefined in | lost | $-10.32 |
+| Q_fade_nws | Miami | 2026-12-16 | NO | 66¢ | undefined in | lost | $-8.14 |
+| D_all | Miami | 2026-12-16 | NO | 39¢ | undefined in | lost | $-0.82 |
+| P_fade_nbm_hold | Miami | 2026-12-16 | NO | 50¢ | undefined in | lost | $-5.18 |
+| I_fade_yes | Miami | 2026-12-16 | NO | 25¢ | undefined in | lost | $-10.53 |
+| E_rainstart | Miami | 2026-12-16 | NO | 5¢ | undefined in | lost | $-10.67 |
+| B_loose_exit | Miami | 2026-12-16 | NO | 5¢ | undefined in | lost | $-10.67 |
+| B_loose | Miami | 2026-12-16 | NO | 5¢ | undefined in | lost | $-10.67 |
+| G_agree_eve_exit | Miami | 2026-12-16 | NO | 5.8¢ | undefined in | lost | $-10.58 |
+| G_agree_eve | Miami | 2026-12-16 | NO | 5.8¢ | undefined in | lost | $-10.58 |
+| A_careful_exit | Miami | 2026-12-16 | NO | 5.9¢ | undefined in | lost | $-10.57 |
+| A_careful | Miami | 2026-12-16 | NO | 5.9¢ | undefined in | lost | $-10.57 |
+| D_all | Miami | 2026-12-16 | NO | 4.5¢ | undefined in | lost | $-1.06 |
+| E_rainstart | Miami | 2026-12-15 | NO | 6¢ | undefined in | lost | $-10.55 |
 | N_split | Albuquerque | 2026-12-22 | YES | 85¢ | 0.09 in | won | $0.70 |
 | N_value | Albuquerque | 2026-12-22 | YES | 85¢ | 0.09 in | won | $1.55 |
 | N_consensus_loose | Albuquerque | 2026-12-22 | YES | 85¢ | 0.09 in | won | $1.55 |
 | N_consensus | Albuquerque | 2026-12-22 | YES | 85¢ | 0.09 in | won | $1.55 |
 | N_consensus_loose | Tampa | 2026-12-22 | YES | 84¢ | T in | lost | $-9.35 |
 | N_consensus_loose | Seattle | 2026-12-22 | NO | 90¢ | T in | won | $1.03 |
-| N_consensus_loose | Atlanta | 2026-12-22 | YES | 83¢ | 0.13 in | won | $1.92 |
-| X_morning_gap | Austin | 2026-12-22 | NO | 53¢ | T in | won | $8.14 |
-| X_morning_gap | San Antonio | 2026-12-22 | NO | 60¢ | 0.01 in | lost | $-9.87 |
-| F_radar_dry | St. Louis | 2026-12-22 | NO | 84¢ | 0.00 in | won | $1.65 |
-| T_afternoon_trace | St. Louis | 2026-12-22 | NO | 89¢ | 0.00 in | won | $1.13 |
-| F_radar_dry | Milwaukee | 2026-12-22 | NO | 91¢ | 0.00 in | won | $0.84 |
-| X_morning_gap | Minneapolis | 2026-12-22 | NO | 63¢ | 0.01 in | lost | $-5.18 |
-| N_split | Denver | 2026-12-22 | YES | 62¢ | T in | lost | $-5.10 |
-| N_value | Denver | 2026-12-22 | YES | 62¢ | T in | lost | $-6.37 |
-| N_consensus_loose | Denver | 2026-12-22 | YES | 62¢ | T in | lost | $-6.37 |
-| N_consensus | Denver | 2026-12-22 | YES | 62¢ | T in | lost | $-6.37 |
-| X_morning_gap | Oklahoma City | 2026-12-22 | NO | 8¢ | 0.20 in | lost | $-10.65 |
-| N_consensus | Orlando | 2026-12-22 | NO | 87¢ | T in | won | $1.34 |
-| T_afternoon_trace | Orlando | 2026-12-22 | NO | 94¢ | T in | won | $0.56 |
-| N_consensus_loose | Orlando | 2026-12-22 | NO | 52.5¢ | T in | won | $8.69 |
-| N_split | College Station | 2026-12-22 | YES | 75¢ | 0.05 in | won | $1.42 |
-| N_split | College Station | 2026-12-22 | YES | 85¢ | 0.05 in | won | $0.70 |
-| N_value | College Station | 2026-12-22 | YES | 85¢ | 0.05 in | won | $1.55 |
-| N_consensus_loose | College Station | 2026-12-22 | YES | 85¢ | 0.05 in | won | $1.55 |
 
 ## Scoreboard: our model vs NWS vs the market
 
@@ -120,13 +120,13 @@ Every city, recorded at 7 PM Central the evening before and 9 AM Central on the 
 
 | Group | Bets | Won | Profit | Return |
 |---|---|---|---|---|
-| All | 218 | 116 | $-51.33 | -27.5% |
-| 7 PM evening before | 133 | 67 | $-32.83 | -29.0% |
-| 9 AM same day | 85 | 49 | $-18.50 | -25.3% |
-| Bought YES | 50 | 20 | $-19.00 | -45.5% |
-| Bought NO | 168 | 96 | $-32.33 | -22.3% |
-| Edge under 10 pts | 132 | 74 | $-32.07 | -27.8% |
-| Edge 10+ pts | 86 | 42 | $-19.26 | -27.1% |
+| All | 222 | 118 | $-52.99 | -27.9% |
+| 7 PM evening before | 135 | 68 | $-33.85 | -29.4% |
+| 9 AM same day | 87 | 50 | $-19.14 | -25.6% |
+| Bought YES | 52 | 22 | $-18.78 | -43.1% |
+| Bought NO | 170 | 96 | $-34.21 | -23.3% |
+| Edge under 10 pts | 133 | 75 | $-32.03 | -27.5% |
+| Edge 10+ pts | 89 | 43 | $-20.96 | -28.4% |
 
 Best cities: Lexington $6.07, Pittsburgh $2.23, Philadelphia $1.17, Houston $0.82, Washington DC $0.79. Worst: St. Louis $-6.84, Atlanta $-6.49, Orlando $-5.48, Indianapolis $-4.37, Austin $-3.85.
 
@@ -136,8 +136,8 @@ Minutes between an airport reading and the bot receiving it (median across stati
 
 | Feed | Runs | Typical delay | Slow runs (90th percentile) |
 |---|---|---|---|
-| MADIS 5-minute | 9708 | 14 min | 18 min |
-| Synoptic (5-minute) | 9366 | 8 min | 13 min |
+| MADIS 5-minute | 9709 | 14 min | 18 min |
+| Synoptic (5-minute) | 9362 | 8 min | 13 min |
 
 ## Speed race: first 0.01 in vs Kalshi
 
@@ -169,6 +169,9 @@ Crossed the 0.01 in line: 6:
 Settlement source in Kalshi's rules: The Weather Company. Paper trades are graded with Kalshi's own result.
 
 City-days with both results: 563. Same side: 563. Different: 0.
+- Miami|2026-12-17: NWS missing (M), Kalshi YES (1.30)
+- Miami|2026-12-16: NWS missing (M), Kalshi YES (0.20)
+- Miami|2026-12-15: NWS missing (M), Kalshi YES (1.30)
 
 ## New inputs under test: LAMP and HRRR steadiness (recorded only, no bets)
 
@@ -193,7 +196,7 @@ No settled city-days yet.
 | NO when evening YES is 20-40¢ | Dec 22 on (new days) | 2/3 | -6.7¢ | 0 of 1 |
 | YES when our evening model is 70%+ and YES costs 88¢ or less | Dec 8-21 (looked at first) | 18/19 | 12.2¢ | 9 of 10 |
 | YES when our evening model is 70%+ and YES costs 88¢ or less | Dec 22 on (new days) | 3/4 | -4.2¢ | 0 of 1 |
-| YES when evening YES costs 80-97¢ (history: 337/361, +2.7¢) | Dec 8-21 (looked at first) | 25/26 | 7.4¢ | 10 of 11 |
+| YES when evening YES costs 80-97¢ (history: 337/361, +2.7¢) | Dec 8-21 (looked at first) | 27/28 | 7.2¢ | 10 of 11 |
 | YES when evening YES costs 80-97¢ (history: 337/361, +2.7¢) | Dec 22 on (new days) | 2/3 | -17.3¢ | 0 of 1 |
 
 ## Opening prices (first price after Kalshi lists the day, about 4:10 AM CT the day before)
@@ -209,19 +212,19 @@ No settled city-days yet.
 
 When our model and the opening price differed by 10+ points (222 city-days): our model right 200, opening price right 145.
 
-## Data sources (last run, Dec 23, 10:56 PM CT)
+## Data sources (last run, Dec 23, 11:01 PM CT)
 
-- Kalshi: 79 city-day markets from 284 listed
+- Kalshi: 59 city-day markets from 259 listed
 - REFS ensemble (recorded only): not ready (last error: no 6-hour 0.01 in field at hour 6; list has: 5-6 hour acc fcst prob >12.7; 5-6 hour acc fcst prob >25.4; 5-6 hour acc fcst prob >50.8; 5-6 hour acc fcst prob >76.2)
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 16 min ago
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 17 min ago
 - Synoptic: 1-minute: 53 stations, 0 readings this run, 6 errors; precip fields: none
 - Synoptic regular stations (no 1-minute): KCLE KDTW KMCO KNYC
 - Synoptic message: HTTP 403
 - Synoptic weather phrases (last hour): none
-- Radar: cached: image 3 min old
-- MRMS rain rate: ok: 51 airports, grid 3 min old
+- Radar: ok: 51 airports, image 4 min old
+- MRMS rain rate: no newer grid (4 min old)
 - Rain-start history: table ready (39 airports, built 2026-12-10)
-- Order books: 19/19
+- Order books: 17/17
 
 Full detail: data/trades.csv. Every Kalshi price the bot saw: data/prices/.
