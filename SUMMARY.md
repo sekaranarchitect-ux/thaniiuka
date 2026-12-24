@@ -1,6 +1,6 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 24, 1:56 AM CT. Runs so far: 22999.
+Paper trading only: no real orders. Updated Dec 24, 2:02 AM CT. Runs so far: 23004.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
@@ -22,10 +22,10 @@ Paper trading only: no real orders. Updated Dec 24, 1:56 AM CT. Runs so far: 229
 | K_radar_swing_2m | 46 | 46 | 15 | 33% | $-56.11 | -13.3% | 0 ($0.00) | $0.00 |
 | L_fade_high | 11 | 11 | 2 | 18% | $-21.72 | -39.0% | 0 ($0.00) | $0.00 |
 | M_open | 7 | 7 | 1 | 14% | $-16.35 | -26.4% | 0 ($0.00) | $0.00 |
-| N_consensus | 29 | 27 | 24 | 89% | $19.47 | 8.5% | 2 ($18.96) | $1.41 |
-| N_consensus_loose | 29 | 25 | 20 | 80% | $-10.99 | -5.0% | 4 ($29.27) | $2.82 |
-| N_split | 12 | 9 | 5 | 56% | $-14.81 | -40.2% | 3 ($13.36) | $1.28 |
-| N_value | 10 | 7 | 4 | 57% | $-20.77 | -37.9% | 3 ($28.41) | $2.85 |
+| N_consensus | 30 | 27 | 24 | 89% | $19.47 | 8.5% | 3 ($28.41) | $-0.70 |
+| N_consensus_loose | 29 | 25 | 20 | 80% | $-10.99 | -5.0% | 4 ($29.27) | $1.13 |
+| N_split | 12 | 9 | 5 | 56% | $-14.81 | -40.2% | 3 ($13.36) | $0.44 |
+| N_value | 10 | 7 | 4 | 57% | $-20.77 | -37.9% | 3 ($28.41) | $1.17 |
 | O_fade_dry | 9 | 9 | 4 | 44% | $-10.07 | -31.4% | 0 ($0.00) | $0.00 |
 | P_fade_nbm_hold | 20 | 20 | 9 | 45% | $-45.19 | -26.4% | 0 ($0.00) | $0.00 |
 | P_fade_nbm_tp | 24 | 24 | 17 | 71% | $-35.97 | -17.5% | 0 ($0.00) | $0.00 |
@@ -52,6 +52,7 @@ Paper trading only: no real orders. Updated Dec 24, 1:56 AM CT. Runs so far: 229
 | N_value | Miami | 2026-12-24 | YES | 78¢ | 12 | wet consensus: our model 86%, NWS 95%, NBM 74%, up to 0.46 in; YES only 78¢ |
 | N_split | Miami | 2026-12-24 | YES | 78¢ | 6 | wet consensus: our model 86%, NWS 95%, NBM 74%, up to 0.46 in; YES only 78¢ |
 | N_consensus_loose | West Palm Beach | 2026-12-24 | YES | 85¢ | 1 | wet consensus: our model 83%, NWS 89%, NBM 68%, up to 0.17 in; YES only 85¢ |
+| N_consensus | West Palm Beach | 2026-12-24 | YES | 85¢ | 11 | wet consensus: our model 84%, NWS 90%, NBM 71%, ensemble 100%, up to 0.17 in; YES only 85¢ |
 
 ## Last settled trades
 
@@ -130,7 +131,7 @@ Minutes between an airport reading and the bot receiving it (median across stati
 | Feed | Runs | Typical delay | Slow runs (90th percentile) |
 |---|---|---|---|
 | MADIS 5-minute | 9712 | 14 min | 18 min |
-| Synoptic (5-minute) | 9191 | 8 min | 13 min |
+| Synoptic (5-minute) | 9186 | 8 min | 13 min |
 
 ## Speed race: first 0.01 in vs Kalshi
 
@@ -205,9 +206,9 @@ No settled city-days yet.
 
 When our model and the opening price differed by 10+ points (222 city-days): our model right 200, opening price right 145.
 
-## Data sources (last run, Dec 24, 1:56 AM CT)
+## Data sources (last run, Dec 24, 2:02 AM CT)
 
-- Kalshi: 46 city-day markets from 249 listed
+- Kalshi: 46 city-day markets from 252 listed
 - REFS ensemble (recorded only): 51 airports, run 12-24T00Z, read 5.2 h after
 - Airport reports: 53/53
 - MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 17 min ago
@@ -216,7 +217,7 @@ When our model and the opening price differed by 10+ points (222 city-days): our
 - Synoptic message: HTTP 403
 - Synoptic weather phrases (last hour): none
 - Radar: cached: image 4 min old
-- MRMS rain rate: ok: 51 airports, grid 4 min old
+- MRMS rain rate: cached: grid 5 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
 - Order books: 12/12
 
