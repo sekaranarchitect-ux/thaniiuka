@@ -1,16 +1,17 @@
 // Dec 24: REFS, NOAA's new high-resolution ensemble (replaced HREF Nov 3, 2026; 14 member forecasts). RECORDED ONLY: no book reads it.
-// Uses the chance of 0.01 in+ in each 6-hour period, from the "prob" files; only that one field is downloaded (byte range from the .idx list).
+// Uses the chance of 0.01 in+ in each 6-hour period, from the "eas" files (ensemble agreement scale: share of the 14 forecasts, smoothed over nearby points
+// where they disagree; the "prob" files only hold 0.5 in+ neighbourhood chances); only that one field is downloaded (byte range from the .idx list).
 import fs from "node:fs";
 import path from "node:path";
 const H = 3600e3, DIR = process.env.OM_CACHE || path.resolve(".omcache"), FILE = path.join(DIR, "refs.json");
 const BASES = ["https://noaa-rrfs-ops-pds.s3.amazonaws.com", "https://nomads.ncep.noaa.gov/pub/data/nccf/com/refs/prod"];
 export const HOURS = [6, 12, 18, 24, 30, 36, 42, 48, 54];
 
-/** .idx list -> { from, to } bytes of the 6-hour "0.01 in+" chance ending at forecast hour h (point chance, not the neighbourhood one) */
+/** .idx list -> { from, to } bytes of the 6-hour "0.01 in+" chance ending at forecast hour h (a neighbourhood field only if there is no other) */
 export function findField(idx, h) {
   const L = String(idx).split("\n").map(s => s.trim()).filter(Boolean).map(s => ({ s, at: +s.split(":")[1] }));
-  const i = L.findIndex(({ s }) => { const m = /:APCP:surface:(\d+)-(\d+) hour acc fcst:prob >0?\.254:/.exec(s); return m && +m[2] === h && +m[2] - +m[1] === 6 && !/neighbo/i.test(s); });
-  if (i < 0) return null;
+  const at = nb => L.findIndex(({ s }) => { const m = /:APCP:surface:(\d+)-(\d+) hour acc fcst:prob >0?\.254:/.exec(s); return m && +m[2] === h && +m[2] - +m[1] === 6 && (nb || !/neighbo/i.test(s)); });
+  const i = at(false) >= 0 ? at(false) : at(true); if (i < 0) return null;
   const next = L.slice(i + 1).find(x => x.at > L[i].at);
   return { from: L[i].at, to: next ? next.at - 1 : null, line: L[i].s };
 }
@@ -79,7 +80,7 @@ export function valueAt(g, lat, lon) {
 }
 
 const p2 = n => String(n).padStart(2, "0");
-const urlOf = (base, run, h) => { const d = new Date(run), hh = p2(d.getUTCHours()); return `${base}/refs.${d.toISOString().slice(0, 10).replace(/-/g, "")}/${hh}/ensprod/refs.t${hh}z.prob.f${p2(h)}.conus.grib2`; };
+const urlOf = (base, run, h) => { const d = new Date(run), hh = p2(d.getUTCHours()); return `${base}/refs.${d.toISOString().slice(0, 10).replace(/-/g, "")}/${hh}/ensprod/refs.t${hh}z.eas.f${p2(h)}.conus.grib2`; };
 /** Reads the newest complete run (00/06/12/18Z), three periods per bot run so no run gets slow. Returns { KXXX: { run, rows: [[end ms, chance, null]] } } */
 export async function refsLoad(points, status, { now = Date.now(), fetchFn = fetch, file = FILE } = {}) {
   if (process.env.REFS_DISABLE) return null;
@@ -95,7 +96,7 @@ export async function refsLoad(points, status, { now = Date.now(), fetchFn = fet
     }
     for (let k = 0; c.next && k < 3; k++) {
       const n = c.next, h = HOURS[n.done], url = urlOf(n.base, n.run, h), idx = await (await get(url + ".idx")).text(), f = findField(idx, h);
-      if (!f && process.env.BOT_DATA == null) try { fs.writeFileSync(path.resolve("data", "refs_fields.txt"), url + "\n" + String(idx).split("\n").filter(s => /APCP|TPRATE|PRATE|WEASD/.test(s)).join("\n")); } catch (e) {}   // public NOAA list, for finding the right field
+      if (!f && process.env.BOT_DATA == null && file === FILE) try { fs.writeFileSync(path.resolve("data", "refs_fields.txt"), url + "\n" + String(idx).split("\n").filter(s => /APCP|TPRATE|PRATE|WEASD/.test(s)).join("\n")); } catch (e) {}   // public NOAA list, for finding the right field
       if (!f) throw new Error(`no 6-hour 0.01 in field at hour ${h}; list has: ` + (String(idx).split("\n").filter(s => /APCP/.test(s)).slice(0, 4).map(s => s.split(":").slice(5, 7).join(" ")).join("; ") || "no APCP"));
       const r = await get(url, { headers: { Range: `bytes=${f.from}-${f.to ?? ""}` } });
       if (r.status !== 206) throw new Error("byte range not honoured (" + r.status + ")");

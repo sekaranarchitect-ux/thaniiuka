@@ -51,20 +51,23 @@ export function applyResults(state, pnlOf, now) {
 export async function resultsLoad(state, status, now) {
   if (process.env.KALSHI_RESULTS_DISABLE) return;
   state.kalshiResults ||= {};
-  if (state.kalshiPartialRead && now - (state.kalshiResultsAt || 0) < HOUR) { status.kalshi_results = Object.keys(state.kalshiResults).length + " saved"; return; }
-  const first = !Object.keys(state.kalshiResults).length, reread = first || !state.kalshiPartialRead, minTs = Math.floor((now - (reread ? 21 : 4) * 86400e3) / 1000);
+  if (state.kalshiPartialRead === 2 && now - (state.kalshiResultsAt || 0) < HOUR) { status.kalshi_results = Object.keys(state.kalshiResults).length + " saved"; return; }
+  const first = !Object.keys(state.kalshiResults).length, reread = first || state.kalshiPartialRead !== 2, minTs = Math.floor((now - (reread ? 21 : 4) * 86400e3) / 1000);
   const all = []; let cursor = "";
   for (let p = 0; p < 10; p++) {
     const j = await getJson(`${KALSHI}/markets?series_ticker=KXRAIN&status=settled&min_close_ts=${minTs}&limit=1000${cursor ? "&cursor=" + encodeURIComponent(cursor) : ""}`);
     all.push(...(j.markets || [])); cursor = j.cursor; if (!cursor || !(j.markets || []).length) break;
   }
   Object.assign(state.kalshiResults, readResults(all));
+  // markets that ended without YES or NO, as Kalshi sent them (last 30), so an unread kind of result is visible
+  const odd = all.filter(m => !/^(yes|no)$/i.test(m.result || "")).map(m => ({ t: m.ticker, status: m.status, result: m.result ?? null, v: m.settlement_value_dollars ?? null, v0: m.settlement_value ?? null, ev: m.expiration_value ?? null, close: m.close_time ?? null })).slice(0, 30);
+  state.kalshiOdd = { at: now.toISOString(), read: all.length, odd };
   const newest = all.filter(m => kalDate(m)).sort((a, b) => kalDate(b).localeCompare(kalDate(a)))[0], src = newest ? ruleSource(newest) : null;
   if (src) {
     if (state.kalshiRules && state.kalshiRules.source !== src) status.kalshi_rules_changed = `${state.kalshiRules.source} -> ${src}`;
     state.kalshiRules = { source: src, date: kalDate(newest), primary: String(newest.rules_primary || "").slice(0, 600), secondary: String(newest.rules_secondary || "").slice(0, 900) };
   }
-  state.kalshiResultsAt = now.getTime(); state.kalshiPartialRead = 1;
+  state.kalshiResultsAt = now.getTime(); state.kalshiPartialRead = 2;
   status.kalshi_results = `${Object.keys(state.kalshiResults).length} saved, source ${src || "unknown"}`;
 }
 /** SUMMARY lines: how often Kalshi and the final NWS report disagree */
