@@ -52,7 +52,7 @@ export async function resultsLoad(state, status, now) {
   if (process.env.KALSHI_RESULTS_DISABLE) return;
   state.kalshiResults ||= {};
   if (state.kalshiPartialRead === 2 && now - (state.kalshiResultsAt || 0) < HOUR) { status.kalshi_results = Object.keys(state.kalshiResults).length + " saved"; return; }
-  // always 21 days: Miami Dec 15-17 was settled about a week late, and a 4-day look-back missed it (Dec 24)
+  // always 21 days: Miami Dec 15-17 was settled more than 4 days late, and a 4-day look-back missed it (Dec 24)
   const minTs = Math.floor((now - 21 * 86400e3) / 1000);
   const all = []; let cursor = "";
   for (let p = 0; p < 10; p++) {
