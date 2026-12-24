@@ -51,7 +51,7 @@ export function applyResults(state, pnlOf, now) {
 export async function resultsLoad(state, status, now) {
   if (process.env.KALSHI_RESULTS_DISABLE) return;
   state.kalshiResults ||= {};
-  if (now - (state.kalshiResultsAt || 0) < HOUR) { status.kalshi_results = Object.keys(state.kalshiResults).length + " saved"; return; }
+  if (state.kalshiPartialRead && now - (state.kalshiResultsAt || 0) < HOUR) { status.kalshi_results = Object.keys(state.kalshiResults).length + " saved"; return; }
   const first = !Object.keys(state.kalshiResults).length, reread = first || !state.kalshiPartialRead, minTs = Math.floor((now - (reread ? 21 : 4) * 86400e3) / 1000);
   const all = []; let cursor = "";
   for (let p = 0; p < 10; p++) {

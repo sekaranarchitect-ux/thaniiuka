@@ -95,6 +95,7 @@ export async function refsLoad(points, status, { now = Date.now(), fetchFn = fet
     }
     for (let k = 0; c.next && k < 3; k++) {
       const n = c.next, h = HOURS[n.done], url = urlOf(n.base, n.run, h), idx = await (await get(url + ".idx")).text(), f = findField(idx, h);
+      if (!f && process.env.BOT_DATA == null) try { fs.writeFileSync(path.resolve("data", "refs_fields.txt"), url + "\n" + String(idx).split("\n").filter(s => /APCP|TPRATE|PRATE|WEASD/.test(s)).join("\n")); } catch (e) {}   // public NOAA list, for finding the right field
       if (!f) throw new Error(`no 6-hour 0.01 in field at hour ${h}; list has: ` + (String(idx).split("\n").filter(s => /APCP/.test(s)).slice(0, 4).map(s => s.split(":").slice(5, 7).join(" ")).join("; ") || "no APCP"));
       const r = await get(url, { headers: { Range: `bytes=${f.from}-${f.to ?? ""}` } });
       if (r.status !== 206) throw new Error("byte range not honoured (" + r.status + ")");
