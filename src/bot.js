@@ -272,7 +272,7 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
       {
         const rd = obs.radar, mn = maybeNo(m, f, obs), gap = mn && mn.gap;
         if (topicNow && state.alertsArmed && isToday && !quietNow &&
-            mn && !al[k + "|maybeNo"] && !process.env.ALERTS_DISABLE) {
+            mn && !BLIND_GAUGE.has(c.station) && !al[k + "|maybeNo"] && !process.env.ALERTS_DISABLE) {
           al[k + "|maybeNo"] = at;
           await notify(topicNow, `🔻 Possible NO: ${c.city}`,
             `Kalshi YES ${m.yesBid}-${m.yesAsk}¢, so NO costs ${m.noAsk}¢ (pays 100¢ if it stays under 0.01 in).` +
