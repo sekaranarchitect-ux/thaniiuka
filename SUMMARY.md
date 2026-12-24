@@ -1,6 +1,6 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 24, 2:57 AM CT. Runs so far: 23059.
+Paper trading only: no real orders. Updated Dec 24, 3:03 AM CT. Runs so far: 23065.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
@@ -33,13 +33,12 @@ Paper trading only: no real orders. Updated Dec 24, 2:57 AM CT. Runs so far: 230
 | Q_fade_nws | 11 | 11 | 6 | 55% | $-22.37 | -25.3% | 0 ($0.00) | $0.00 |
 | T_afternoon_trace | 9 | 9 | 6 | 67% | $-24.23 | -29.1% | 0 ($0.00) | $0.00 |
 | X_morning_gap | 5 | 5 | 1 | 20% | $-27.80 | -60.7% | 0 ($0.00) | $0.00 |
-| X_nbm_dry | 2 | 1 | 1 | 100% | $2.15 | 21.8% | 1 ($9.39) | $-9.39 |
+| X_nbm_dry | 2 | 2 | 1 | 50% | $-7.24 | -37.6% | 0 ($0.00) | $0.00 |
 
 ## Open positions
 
 | Book | City | Day | Side | Price | Contracts | Why |
 |---|---|---|---|---|---|---|
-| X_nbm_dry | San Antonio | 2026-12-23 | NO | 77¢ | 12 | NBM station forecast 11% and 0.00 in for the day (run 18Z); YES bid 23c, NO 77c |
 | N_consensus_loose | Detroit | 2026-12-24 | YES | 85¢ | 11 | wet consensus: our model 80%, NWS 83%, NBM 66%, up to 0.05 in; YES only 85¢ |
 | N_value | Detroit | 2026-12-24 | YES | 85¢ | 11 | wet consensus: our model 80%, NWS 83%, NBM 66%, up to 0.05 in; YES only 85¢ |
 | N_split | Detroit | 2026-12-24 | YES | 85¢ | 5 | wet consensus: our model 80%, NWS 83%, NBM 66%, up to 0.05 in; YES only 85¢ |
@@ -58,6 +57,7 @@ Paper trading only: no real orders. Updated Dec 24, 2:57 AM CT. Runs so far: 230
 
 | Book | City | Day | Side | Price | Official report | Result | Profit |
 |---|---|---|---|---|---|---|---|
+| X_nbm_dry | San Antonio | 2026-12-23 | NO | 77¢ | 0.13 in | lost | $-9.39 |
 | N_consensus_loose | Houston | 2026-12-23 | YES | 81¢ | 0.01 in | won | $2.15 |
 | N_consensus_loose | Dallas | 2026-12-23 | NO | 89¢ | T in | won | $1.13 |
 | N_consensus | Dallas | 2026-12-23 | NO | 89¢ | T in | won | $1.13 |
@@ -82,7 +82,6 @@ Paper trading only: no real orders. Updated Dec 24, 2:57 AM CT. Runs so far: 230
 | G_agree_eve_exit | Miami | 2026-12-16 | NO | 5.8¢ | undefined in | lost | $-10.58 |
 | G_agree_eve | Miami | 2026-12-16 | NO | 5.8¢ | undefined in | lost | $-10.58 |
 | A_careful_exit | Miami | 2026-12-16 | NO | 5.9¢ | undefined in | lost | $-10.57 |
-| A_careful | Miami | 2026-12-16 | NO | 5.9¢ | undefined in | lost | $-10.57 |
 
 ## Scoreboard: our model vs NWS vs the market
 
@@ -131,7 +130,7 @@ Minutes between an airport reading and the bot receiving it (median across stati
 | Feed | Runs | Typical delay | Slow runs (90th percentile) |
 |---|---|---|---|
 | MADIS 5-minute | 9712 | 14 min | 18 min |
-| Synoptic (5-minute) | 9131 | 8 min | 13 min |
+| Synoptic (5-minute) | 9125 | 8 min | 13 min |
 
 ## Speed race: first 0.01 in vs Kalshi
 
@@ -206,18 +205,18 @@ No settled city-days yet.
 
 When our model and the opening price differed by 10+ points (222 city-days): our model right 200, opening price right 145.
 
-## Data sources (last run, Dec 24, 2:57 AM CT)
+## Data sources (last run, Dec 24, 3:03 AM CT)
 
-- Kalshi: 46 city-day markets from 252 listed
+- Kalshi: 46 city-day markets from 255 listed
 - REFS ensemble (recorded only): 51 airports, run 12-24T00Z, read 5.2 h after
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 17 min ago
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 18 min ago
 - Synoptic: 1-minute: 53 stations, 0 readings this run, 6 errors; precip fields: none
 - Synoptic regular stations (no 1-minute): KCLE KDTW KMCO KNYC
 - Synoptic message: HTTP 403
 - Synoptic weather phrases (last hour): none
-- Radar: ok: 51 airports, image 4 min old
-- MRMS rain rate: ok: 51 airports, grid 4 min old
+- Radar: cached: image 5 min old
+- MRMS rain rate: cached: grid 6 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
 - Order books: 12/12
 
