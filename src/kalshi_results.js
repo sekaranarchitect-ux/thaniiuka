@@ -52,7 +52,8 @@ export async function resultsLoad(state, status, now) {
   if (process.env.KALSHI_RESULTS_DISABLE) return;
   state.kalshiResults ||= {};
   if (state.kalshiPartialRead === 2 && now - (state.kalshiResultsAt || 0) < HOUR) { status.kalshi_results = Object.keys(state.kalshiResults).length + " saved"; return; }
-  const first = !Object.keys(state.kalshiResults).length, reread = first || state.kalshiPartialRead !== 2, minTs = Math.floor((now - (reread ? 21 : 4) * 86400e3) / 1000);
+  // always 21 days: Miami Dec 15-17 was settled about a week late, and a 4-day look-back missed it (Dec 24)
+  const minTs = Math.floor((now - 21 * 86400e3) / 1000);
   const all = []; let cursor = "";
   for (let p = 0; p < 10; p++) {
     const j = await getJson(`${KALSHI}/markets?series_ticker=KXRAIN&status=settled&min_close_ts=${minTs}&limit=1000${cursor ? "&cursor=" + encodeURIComponent(cursor) : ""}`);
