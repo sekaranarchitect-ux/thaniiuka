@@ -6,14 +6,15 @@ import { CITIES, cityByName } from "./cities.js";
 import { dateKeyOf, addDays, dayWindow, fmtCT, localParts, pool } from "./util.js";
 import { hourlyDisputes, kalshiMarkets, nwsGrids, openMeteo, metars, measuredSince, getCLIs, orderBook, hfLoad, hfMeasured } from "./sources.js";
 import { assess } from "./model.js";
-import { decide, feeFor, contractsFor, wins, pnlOf, exitCheck, fillBuy, fillSell } from "./strategy.js";
+import { decide, feeFor, contractsFor, wins, pnlOf, exitCheck, fillBuy, fillSell, blindNo } from "./strategy.js";
 import { loadState, saveAll, bookStats } from "./ledger.js";
-import { researchSlot, recordCalls, researchTrades, fetchOutcomes } from "./research.js";
+import { researchSlot, recordCalls, researchTrades, fetchOutcomes, recordLate } from "./research.js";
 import { synopticLoad, synMeasured, synMode } from "./synoptic.js";
 import { pickMessages } from "./picks.js";
 import { snowWatch } from "./snowwatch.js";
 import { resultsLoad, applyResults } from "./kalshi_results.js";
 import { nbsLoad, nbsWindow } from "./nbs.js";
+import { refsLoad } from "./refs.js";
 import { tafLoad, tafWindow, wetHours, windKt } from "./taf.js";
 import { lampLoad, lampChance, hrrrRuns } from "./lamp.js";
 import { sumWindow } from "./model.js";
@@ -31,6 +32,8 @@ import { nowcastIngest, nowcastFor } from "./nowcast.js";
 import { nearbyLoad, upwind } from "./nearby.js";
 import { nowcastAlert, dailyRundown, writeDashboard, ensureWeb } from "./nowcast_msgs.js";
 
+// Dec 23 check: 48 Orlando (KMCO) reports, none with a rain amount, and no 5-minute feed
+const BLIND_GAUGE = new Set(["KMCO"]);
 // Nowcast columns for the logs and live.json
 const ncCols = obs => ({ ncEta: obs.nc ? obs.nc.etaMin : null, ncPct: obs.nc ? obs.nc.pct : null, ncAmt: obs.nc ? obs.nc.amtIn : null,
   ncSpeed: obs.nc && obs.nc.motion ? obs.nc.motion.speedKmh : null, ncFrom: obs.nc && obs.nc.motion ? obs.nc.motion.fromDeg : null, upRain: obs.near ? obs.near.upRain : null });
@@ -64,6 +67,7 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
   // radar near every airport (positions from the NWS lookup kept in state.cache.grid)
   const radar = await radarLoad(Object.fromEntries(CITIES.map(c => [c.station, state.cache.grid[c.station]])), status).catch(e => { status.radar = "failed: " + e.message; return null; });
   const points = Object.fromEntries(CITIES.map(c => [c.station, state.cache.grid[c.station]]));
+  const refs = await refsLoad(points, status, { now: now.getTime() }).catch(e => { status.refs = "failed: " + e.message; return null; });   // recorded only
   // MRMS every 2 minutes; each new grid also feeds the radar nowcast (storm motion and arrival time at every airport)
   const mrms = await mrmsLoad(points, status, Date.now(), process.env.NOWCAST_DISABLE ? null : (g, valid) => nowcastIngest(g, points, valid, status)).catch(e => { status.mrms = "failed: " + e.message; return null; });
   const nearby = await nearbyLoad(points, status).catch(e => { status.nearby = "failed: " + e.message; return null; });   // every airport's latest report
@@ -109,6 +113,7 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
     // Dec 21: recorded only (no book reads these): LAMP chance, and how many of the last hourly HRRR downloads give 0.01 in+
     f.taf = taf ? tafWindow(taf[c.station], a, e) : null;
     f.nbs = nbs ? nbsWindow(nbs[c.station], a, e) : null;
+    f.refs = refs ? nbsWindow(refs[c.station], a, e) : null;   // Dec 24, recorded only: same way of adding up the 6-hour periods
     f.lamp = lamp ? lampChance(lamp[c.station], a, e) : null;
     { const v = hruns.map(r => r.data[c.station] ? sumWindow(omSeries(r.data[c.station], "precipitation"), a, e) : null).filter(x => x != null);
       f.hrrrN = v.length; f.hrrrWet = v.length ? Math.round(100 * v.filter(x => x >= 0.254).length / v.length) : null; }
@@ -254,8 +259,10 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
           !(obs.radar.etaMin != null && obs.radar.etaMin < f.hoursLeft * 60) && !process.env.ALERTS_DISABLE) {
         al[k + "|ended"] = at; delete al[k + "|start"]; delete al[k + "|radar"]; delete al[k + "|nowcast"]; al[k + "|rounds"] = (al[k + "|rounds"] || 0) + 1;   // re-arm for new rain
         const rd = obs.radar;
-        await notify(topicNow, `☀️ Rain ended without 0.01 in: ${c.city}`,
-          `No precipitation reported at ${c.station} for ${obs.rain.minsSince} min, and nothing measurable: ${(meas ? meas.total : 0).toFixed(2)} in so far${meas && meas.trace ? " (trace)" : ""} by every feed. ${synTxt}` +
+        const blind = BLIND_GAUGE.has(c.station);
+        await notify(topicNow, blind ? `🌦️ Rain stopped, amount unknown: ${c.city}` : `☀️ Rain ended without 0.01 in: ${c.city}`,
+          (blind ? `No precipitation reported at ${c.station} for ${obs.rain.minsSince} min. This airport's reports carry no rain amounts, so we can't see how much fell: it may already be 0.01 in or more. Don't read this as a NO signal.`
+            : `No precipitation reported at ${c.station} for ${obs.rain.minsSince} min, and nothing measurable: ${(meas ? meas.total : 0).toFixed(2)} in so far${meas && meas.trace ? " (trace)" : ""} by every feed. ${synTxt}`) +
           `\nRadar: no rain over the airport; ${rd.nearestKm != null ? `nearest rain ${rd.nearestKm} km away` : "no rain within 150 km"}, nothing moving in.` +
           `\nKalshi YES ${m.yesAsk ?? "?"}¢ to buy (bid ${m.yesBid ?? "?"}¢), NO ${m.noAsk ?? "?"}¢ to buy (bid ${m.noBid ?? "?"}¢). ${f.hoursLeft.toFixed(1)} h left: more rain later would still count.`, "max");
       }
@@ -373,7 +380,7 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
       mrmsRate: obs.mrms ? obs.mrms.rateInHr : null, mrmsMax10: obs.mrms ? obs.mrms.max10InHr : null, mrmsEst: obs.mrms ? obs.mrms.estIn : null,
       ...ncCols(obs), lamp: f.lamp ?? null, hrrrWet: f.hrrrWet ?? null, hrrrN: f.hrrrN ?? null, openInt: m.openInt ?? null, ensGefs: f.es ? f.es.gefs : null, ensEc: f.es ? f.es.ec : null, ens05: f.es ? f.es.p05 : null, ens10: f.es ? f.es.p10 : null, ensMed: f.es ? f.es.med : null, ensHi: f.es ? f.es.hi : null,
       tafCov: f.taf ? f.taf.cov : null, tafMain: f.taf ? f.taf.main : null, tafMaybe: f.taf ? f.taf.maybe : null, tafWx: f.taf ? f.taf.wx : null,
-      windKt: obs.wind ?? null, wetHrs: obs.wet ? obs.wet.hours : null, wetLight: obs.wet && obs.wet.light != null ? (obs.wet.light ? 1 : 0) : null, nbsP: f.nbs ? f.nbs.p : null, nbsAmt: f.nbs ? f.nbs.amt : null });
+      windKt: obs.wind ?? null, wetHrs: obs.wet ? obs.wet.hours : null, wetLight: obs.wet && obs.wet.light != null ? (obs.wet.light ? 1 : 0) : null, nbsP: f.nbs ? f.nbs.p : null, nbsAmt: f.nbs ? f.nbs.amt : null, refsP: f.refs ? f.refs.p : null });
   }
 
   /* 2c. tick log: every minute, record any market still in play whose price or measured rain changed (shows who moves first) */
@@ -398,6 +405,7 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
   const todayCT = dateKeyOf(now, "America/Chicago");
   const slot = researchSlot(now);
   if (slot) recordCalls(state, seen, slot, now);
+  recordLate(state, seen, now);
   for (const [book, rules] of Object.entries(cfg.books)) {
     if (!rules.enabled) continue;
     if (rules.type === "research") {
@@ -409,7 +417,7 @@ export async function run({ now = new Date(), configPath = path.resolve("config.
     const cands = [];
     for (const x of seen) {
       if (already.has(x.c.city + "|" + x.m.date)) continue;                 // one position per city-day per book
-      const d = decide(rules, x.m, x.f, x.meas, x.isToday, x.obs);
+      let d = decide(rules, x.m, x.f, x.meas, x.isToday, x.obs); if (blindNo(rules, x.c.city, d)) d = null;
       if (rules.delay_min) {                     // "+N minutes" books: the signal must still hold N minutes later (a person buying by hand)
         const sk = book + "|" + x.c.city + "|" + x.m.date; state.sig ||= {};
         if (!d) { delete state.sig[sk]; continue; }

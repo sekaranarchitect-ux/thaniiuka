@@ -21,6 +21,8 @@ export function decide(book, m, f, meas, isToday, obs = {}) {
   if (r0 && ((k === "wet" && r0.side === "NO") || (k === "dry" && r0.side === "YES"))) return null;
   return r0;
 }
+// Dec 24: airports whose reports carry no rain amounts (Orlando KMCO): a book can list them so it never bets NO there on a "dry" gauge
+export const blindNo = (book, city, d) => !!d && d.side === "NO" && (book.skip_no_cities || []).includes(city);
 function decideInner(book, m, f, meas, isToday, obs) {
   if (book.type === "onset") return onsetRule(book, m, f, meas, isToday, obs);
   if (book.type === "radar_in") return radarIn(book, m, f, meas, isToday, obs);

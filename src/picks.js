@@ -68,7 +68,7 @@ export async function pickMessages({ state, cfg, fresh, sold, settled = [], seen
   // 3. results (once per pick)
   for (const t of settled) {
     const p = P[`${t.city}|${t.market_date}|${t.side}`];
-    if (p && !p.result) p.result = t.status === "won" ? "won" : "lost";
+    if (p && !p.result) p.result = t.status === "partial" ? "partial" : t.status === "won" ? "won" : "lost";
   }
 
   // 4. morning list (once a day at cfg.picks.morning_ct, default 7), only picks from the books currently in cfg.picks.books.

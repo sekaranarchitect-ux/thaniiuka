@@ -7,6 +7,7 @@ import { localParts, dateKeyOf, fmtCT, pool } from "./util.js";
 import { cityByName } from "./cities.js";
 import { getCLIs } from "./sources.js";
 import { fillBuy, feeFor } from "./strategy.js";
+import { recalFor, applyLogit, rained } from "./recal.js";
 
 export function researchSlot(now) {
   const h = localParts(now, "America/Chicago").h;
@@ -16,15 +17,36 @@ const mid = m => (m.yesBid != null && m.yesAsk != null ? (m.yesBid + m.yesAsk) /
 const inSlot = (x, slot) => (slot === "eve" ? !x.isToday : x.isToday);
 
 export function recordCalls(state, seen, slot, now) {
-  state.calls ||= {};
+  state.calls ||= {}; const fits = {};
   for (const x of seen) {
     if (!inSlot(x, slot) || x.f.v2 == null) continue;
     const k = x.c.city + "|" + x.m.date;
     const rec = state.calls[k] ||= { city: x.c.city, station: x.c.station, date: x.m.date };
     if (rec[slot]) continue;
-    rec[slot] = { at: now.toISOString(), v2: x.f.v2, v1: x.f.v1, nws: x.f.nws, ens: x.f.ens, nbm: x.f.nbm, taf: x.f.taf ?? null, lamp: x.f.lamp ?? null, hrrrWet: x.f.hrrrWet ?? null, hrrrAmt: x.f.hrrrAmt ?? null, ensGefs: x.f.es ? x.f.es.gefs : null, ensEc: x.f.es ? x.f.es.ec : null, ens05: x.f.es ? x.f.es.p05 : null, mid: mid(x.m), yesBid: x.m.yesBid, yesAsk: x.m.yesAsk,
+    const nb = x.f.nbs, w = nb ? (fits[x.m.date] === undefined ? (fits[x.m.date] = recalFor(state, x.m.date, slot)) : fits[x.m.date]) : null;
+    rec[slot] = { nbs: nb ? nb.p : null, nbsHi: nb ? nb.hi ?? null : null, nbsCal: w ? applyLogit(w, nb.p, nb.hi ?? nb.p) : null, refs: x.f.refs ? x.f.refs.p : null, at: now.toISOString(), v2: x.f.v2, v1: x.f.v1, nws: x.f.nws, ens: x.f.ens, nbm: x.f.nbm, taf: x.f.taf ?? null, lamp: x.f.lamp ?? null, hrrrWet: x.f.hrrrWet ?? null, hrrrAmt: x.f.hrrrAmt ?? null, ensGefs: x.f.es ? x.f.es.gefs : null, ensEc: x.f.es ? x.f.es.ec : null, ens05: x.f.es ? x.f.es.p05 : null, mid: mid(x.m), yesBid: x.m.yesBid, yesAsk: x.m.yesAsk,
       midRisk: x.f.boundaryPop ?? null, measured: x.meas ? x.meas.total : null };
   }
+}
+
+/** Dec 24: price about 6 hours before the market day ends, once per city-day (first run inside the 5-6 h window) */
+export function recordLate(state, seen, now) {
+  for (const x of seen) {
+    const h = x.f.hoursToEnd; if (!x.isToday || !(h > 5 && h <= 6) || x.m.yesBid == null || x.m.yesAsk == null) continue;
+    const rec = (state.calls ||= {})[x.c.city + "|" + x.m.date] ||= { city: x.c.city, station: x.c.station, date: x.m.date };
+    rec.late6 ||= { at: now.toISOString(), yesBid: x.m.yesBid, yesAsk: x.m.yesAsk, measured: x.meas ? x.meas.total : null };
+  }
+}
+/** Brier scores on the same city-days: REFS, NBM station, NBM corrected with the last 60 days, market */
+export function newInputLines(state) {
+  const L = [];
+  for (const [slot, lab] of [["eve", "7 PM evening before"], ["morn", "9 AM same day"]]) for (const mixed of [false, true]) for (const [need, nm] of [[["refs"], "REFS"], [["nbsCal"], "Corrected NBM"]]) {
+    const xs = Object.entries(state.calls || {}).map(([k, r]) => ({ ...(r[slot] || {}), y: rained(state, k) })).filter(c => c.y != null && c.mid != null && c.nbs != null && need.every(n => c[n] != null) && !(c.measured >= 0.005) && !(mixed && (c.mid < 10 || c.mid > 90)));
+    if (!xs.length) continue;
+    const b = key => (xs.reduce((s, x) => s + (x[key] / 100 - x.y) ** 2, 0) / xs.length).toFixed(3);
+    L.push(`| ${nm}, ${lab}${mixed ? ", market 10-90¢" : ""} | ${xs.length} | ${b(need[0])} | ${b("nbs")} | ${b("mid")} |`);
+  }
+  return L.length ? ["Brier score, lower is better.", "", "| Input and time | City-days | New input | NBM station | Market |", "|---|---|---|---|---|", ...L] : ["No settled city-days yet."];
 }
 
 export function researchTrades(book, rules, seen, slot, state, now, cfg) {
@@ -120,12 +142,21 @@ export function shadowLines(state) {
   for (const [lab, ok, side] of rules) for (const [when, inn] of [["Dec 8-21 (looked at first)", d => d <= "2026-12-21"], ["Dec 22 on (new days)", d => d > "2026-12-21"]]) {
     let n = 0, w = 0, c = 0; const days = {};
     for (const [k, r] of Object.entries(state.calls || {})) {
-      const e = r.eve, kr = (state.kalshiResults || {})[k], o = kr ? kr.result === "yes" : state.outcomes && state.outcomes[k] != null ? state.outcomes[k] >= 0.005 : null;
+      const e = r.eve, o = rained(state, k);
       if (o == null || !e || e.yesAsk == null || e.yesBid == null || e.mid == null || !inn(r.date) || !ok(e)) continue;
       const p = side === "YES" ? e.yesAsk : 100 - e.yesBid, win = side === "YES" ? o : !o, x = (win ? 100 : 0) - p - fee(p);
       n++; w += win ? 1 : 0; c += x; days[r.date] = (days[r.date] || 0) + x;
     }
     if (n) L.push(`| ${lab} | ${when} | ${w}/${n} | ${(c / n).toFixed(1)}¢ | ${Object.values(days).filter(x => x > 0).length} of ${Object.keys(days).length} |`);
+  }
+  // Dec 24: cheap YES about 6 hours before the end. History Jul 15-Dec 20 (hourly prices): 3-9¢ 265/269, +3.3¢; 10-29¢ 165/188, +4.1¢
+  for (const [lab, lo, hi] of [["NO with ~6 h left when YES bid is 3-9¢ (history: 265/269, +3.3¢)", 3, 10], ["NO with ~6 h left when YES bid is 10-29¢ (history: 165/188, +4.1¢)", 10, 30]]) {
+    let n = 0, w = 0, c = 0; const days = {};
+    for (const [k, r] of Object.entries(state.calls || {})) {
+      const e = r.late6, o = e && r.date >= "2026-12-24" ? rained(state, k) : null; if (o == null || !(e.yesBid >= lo && e.yesBid < hi)) continue;
+      const p = 100 - e.yesBid, x = (o ? 0 : 100) - p - fee(p); n++; w += o ? 0 : 1; c += x; days[r.date] = (days[r.date] || 0) + x;
+    }
+    if (n) L.push(`| ${lab} | Dec 24 on (new days) | ${w}/${n} | ${(c / n).toFixed(1)}¢ | ${Object.values(days).filter(x => x > 0).length} of ${Object.keys(days).length} |`);
   }
   return L.length ? ["| Rule | Days | Won | Per contract | Days in profit |", "|---|---|---|---|---|", ...L] : ["No settled days yet."];
 }

@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fmtCT } from "./util.js";
 import { resultLines } from "./kalshi_results.js";
-import { scoreboard, cliCompareLines, lampLines, shadowLines } from "./research.js";
+import { scoreboard, cliCompareLines, lampLines, shadowLines, newInputLines } from "./research.js";
 
 export const DATA = process.env.BOT_DATA || path.resolve("data");
 const f = p => path.join(DATA, p);
@@ -16,7 +16,7 @@ const csvCell = v => v == null ? "" : /[",\n]/.test(String(v)) ? `"${String(v).r
 const toCsv = (cols, rows) => [cols.join(","), ...rows.map(r => cols.map(c => csvCell(r[c])).join(","))].join("\n") + "\n";
 
 const TRADE_COLS = ["id", "book", "status", "opened_utc", "opened_ct", "city", "station", "market_date", "ticker", "side", "priceC", "contracts", "fill",
-  "cost", "fee", "fair", "edge", "v2", "v1", "nws", "ens", "qpf", "hours_left", "why", "cli", "settled_utc", "sold_ct", "sold_bidC", "sell_fee", "sell_why", "pnl", "mark_bidC", "mark_pnl"];
+  "cost", "fee", "fair", "edge", "v2", "v1", "nws", "ens", "qpf", "hours_left", "why", "cli", "settled_utc", "sold_ct", "sold_bidC", "sell_fee", "sell_why", "payC", "pnl", "mark_bidC", "mark_pnl"];
 
 export function saveAll(state, snapRows, now, ticks = []) {
   fs.mkdirSync(f("prices"), { recursive: true });
@@ -33,7 +33,7 @@ export function saveAll(state, snapRows, now, ticks = []) {
   fs.writeFileSync(f("trades.csv"), toCsv(TRADE_COLS, state.trades));
   if (snapRows.length) {
     const cols = ["run_utc", "city", "market_date", "hours_left", "yesBid", "yesAsk", "noBid", "noAsk", "last", "volume", "v2", "v1", "nws", "nbm", "nbmAmt", "hrrrAmt", "ens", "ensN", "qpf", "boundaryPop", "measured", "measured5", "measured1", "trace", "yesAskQty", "noAskQty", "yesDepth5", "noDepth5", "book", "ticker",
-      "rainNow", "wx", "radarDbz", "radarKm", "radarEta", "radarMax100", "onsetPct", "dryPct", "tempC", "dewC", "dewDep", "cloudBaseFt", "dryAir", "mrmsRate", "mrmsMax10", "mrmsEst", "ncEta", "ncPct", "ncAmt", "ncSpeed", "ncFrom", "upRain", "lamp", "hrrrWet", "hrrrN", "openInt", "ensGefs", "ensEc", "ens05", "ens10", "ensMed", "ensHi", "tafCov", "tafMain", "tafMaybe", "tafWx", "windKt", "wetHrs", "wetLight", "nbsP", "nbsAmt"];
+      "rainNow", "wx", "radarDbz", "radarKm", "radarEta", "radarMax100", "onsetPct", "dryPct", "tempC", "dewC", "dewDep", "cloudBaseFt", "dryAir", "mrmsRate", "mrmsMax10", "mrmsEst", "ncEta", "ncPct", "ncAmt", "ncSpeed", "ncFrom", "upRain", "lamp", "hrrrWet", "hrrrN", "openInt", "ensGefs", "ensEc", "ens05", "ens10", "ensMed", "ensHi", "tafCov", "tafMain", "tafMaybe", "tafWx", "windKt", "wetHrs", "wetLight", "nbsP", "nbsAmt", "refsP"];
     // If the columns changed (new bot version), use the next file (-v2, -v3, ...) whose header matches, so layouts never mix
     const base = f(`prices/${now.toISOString().slice(0, 10)}`);
     let file = base + ".csv";
@@ -46,10 +46,10 @@ export function saveAll(state, snapRows, now, ticks = []) {
 
 export function bookStats(trades, book) {
   const t = trades.filter(x => x.book === book);
-  const done = t.filter(x => x.status === "won" || x.status === "lost" || x.status === "sold");
+  const done = t.filter(x => x.status === "won" || x.status === "lost" || x.status === "sold" || x.status === "partial");
   const staked = done.reduce((s, x) => s + x.cost + x.fee, 0), pnl = done.reduce((s, x) => s + x.pnl, 0);
   const open = t.filter(x => x.status === "open");
-  return { n: t.length, done: done.length, won: done.filter(x => x.status === "won" || (x.status === "sold" && x.pnl > 0)).length, pnl: Math.round(pnl * 100) / 100,
+  return { n: t.length, done: done.length, won: done.filter(x => x.status === "won" || ((x.status === "sold" || x.status === "partial") && x.pnl > 0)).length, pnl: Math.round(pnl * 100) / 100,
     roi: staked ? pnl / staked : null, open: open.length, openCost: Math.round(open.reduce((s, x) => s + x.cost + x.fee, 0) * 100) / 100,
     openMark: Math.round(open.reduce((s, x) => s + (x.mark_pnl ?? 0), 0) * 100) / 100 };
 }
@@ -68,11 +68,11 @@ export function summaryMd(state, now) {
   if (!open.length) L.push(`None.`);
   else { L.push(`| Book | City | Day | Side | Price | Contracts | Why |`, `|---|---|---|---|---|---|---|`);
     open.forEach(t => L.push(`| ${t.book} | ${t.city} | ${t.market_date} | ${t.side} | ${t.priceC}¢ | ${t.contracts} | ${t.why} |`)); }
-  const last = state.trades.filter(t => t.status === "won" || t.status === "lost" || t.status === "sold").sort((a, b) => String(a.settled_utc || a.sold_utc).localeCompare(String(b.settled_utc || b.sold_utc))).slice(-25).reverse();
+  const last = state.trades.filter(t => t.status === "won" || t.status === "lost" || t.status === "sold" || t.status === "partial").sort((a, b) => String(a.settled_utc || a.sold_utc).localeCompare(String(b.settled_utc || b.sold_utc))).slice(-25).reverse();
   L.push(``, `## Last settled trades`, ``);
   if (!last.length) L.push(`None yet. Trades settle the morning after their market day, from the official NWS climate report.`);
   else { L.push(`| Book | City | Day | Side | Price | Official report | Result | Profit |`, `|---|---|---|---|---|---|---|---|`);
-    last.forEach(t => L.push(`| ${t.book} | ${t.city} | ${t.market_date} | ${t.side} | ${t.priceC}¢ | ${t.status === "sold" ? "sold early at " + t.sold_bidC + "¢" : t.cli + " in"} | ${t.status} | $${t.pnl.toFixed(2)} |`)); }
+    last.forEach(t => L.push(`| ${t.book} | ${t.city} | ${t.market_date} | ${t.side} | ${t.priceC}¢ | ${t.status === "sold" ? "sold early at " + t.sold_bidC + "¢" : t.status === "partial" ? "none; paid " + t.payC + "¢" : t.cli + " in"} | ${t.status} | $${t.pnl.toFixed(2)} |`)); }
   // Scoreboard: is our model more accurate than NWS and the market price?
   const sb = scoreboard(state);
   L.push(``, `## Scoreboard: our model vs NWS vs the market`, ``,
@@ -129,7 +129,7 @@ export function summaryMd(state, now) {
   // Dec 18: same-day (afternoon) official report vs the final one
   L.push(``, `## Afternoon vs final official reports`, ``, ...cliCompareLines(state));
   L.push(``, `## Kalshi results vs NWS reports`, ``, ...resultLines(state));
-  L.push(``, `## New inputs under test: LAMP and HRRR steadiness (recorded only, no bets)`, ``, ...lampLines(state), ``, `### Price rules watched without betting`, ``, ...shadowLines(state));
+  L.push(``, `## New inputs under test: LAMP and HRRR steadiness (recorded only, no bets)`, ``, ...lampLines(state), ``, `### REFS and corrected NBM (recorded from Dec 24, no bets)`, ``, ...newInputLines(state), ``, `### Price rules watched without betting`, ``, ...shadowLines(state));
   // Opening prices: how good is Kalshi's first price (about 4:10 AM CT the day before) compared with our forecasts then?
   const opened = Object.values(state.opens || {}).filter(o => !o.late && state.outcomes && state.outcomes[o.city + "|" + o.date] != null);
   L.push(``, `## Opening prices (first price after Kalshi lists the day, about 4:10 AM CT the day before)`, ``);
@@ -157,7 +157,7 @@ export function summaryMd(state, now) {
   const ls = state.lastStatus;
   if (ls) {
     L.push(``, `## Data sources (last run, ${fmtCT(ls.at)})`, ``);
-    for (const [k, lab] of [["kalshi", "Kalshi"], ["metar", "Airport reports"], ["hf", "MADIS 5-minute"], ["synoptic", "Synoptic"], ["synoptic_regular", "Synoptic regular stations (no 1-minute)"], ["synoptic_msg", "Synoptic message"], ["synoptic_wx", "Synoptic weather phrases (last hour)"], ["radar", "Radar"], ["mrms", "MRMS rain rate"], ["onset", "Rain-start history"], ["orderbooks", "Order books"]])
+    for (const [k, lab] of [["kalshi", "Kalshi"], ["refs", "REFS ensemble (recorded only)"], ["metar", "Airport reports"], ["hf", "MADIS 5-minute"], ["synoptic", "Synoptic"], ["synoptic_regular", "Synoptic regular stations (no 1-minute)"], ["synoptic_msg", "Synoptic message"], ["synoptic_wx", "Synoptic weather phrases (last hour)"], ["radar", "Radar"], ["mrms", "MRMS rain rate"], ["onset", "Rain-start history"], ["orderbooks", "Order books"]])
       if (ls[k] != null) L.push(`- ${lab}: ${String(ls[k]).replace(/\|/g, "/")}`);
   }
   L.push(``, `Full detail: data/trades.csv. Every Kalshi price the bot saw: data/prices/.`);

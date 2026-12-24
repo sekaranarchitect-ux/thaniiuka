@@ -27,9 +27,9 @@ export function parseNbs(text, wanted) {
 /** Same sum as the history test: 6-hour periods with at least 3 h inside [a, b), chances combined, amounts added (in). Needs 3 periods, or all of a short window. */
 export function nbsWindow(x, a, b) {
   if (!x) return null;
-  let q = 1, n = 0, amt = 0, any = false;
-  for (const [f, p, q6] of x.rows) { if (Math.min(f, b) - Math.max(f - 6 * H, a) < 3 * H) continue; q *= 1 - p / 100; n++; if (q6 != null) { amt += q6; any = true; } }
-  return n < 3 ? null : { p: Math.round(1000 * (1 - q)) / 10, amt: any ? amt / 100 : null, run: x.run };
+  let q = 1, n = 0, amt = 0, any = false, hi = 0;
+  for (const [f, p, q6] of x.rows) { if (Math.min(f, b) - Math.max(f - 6 * H, a) < 3 * H) continue; q *= 1 - p / 100; n++; hi = Math.max(hi, p); if (q6 != null) { amt += q6; any = true; } }
+  return n < 3 ? null : { p: Math.round(1000 * (1 - q)) / 10, amt: any ? amt / 100 : null, run: x.run, hi };
 }
 export async function nbsLoad(stations, status, { now = Date.now(), fetchFn = fetch, file = FILE } = {}) {
   if (process.env.NBS_DISABLE) return null;
