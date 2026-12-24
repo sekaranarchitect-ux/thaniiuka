@@ -1,6 +1,6 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 24, 8:19 AM CT. Runs so far: 23380.
+Paper trading only: no real orders. Updated Dec 24, 8:24 AM CT. Runs so far: 23385.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
@@ -32,7 +32,7 @@ Paper trading only: no real orders. Updated Dec 24, 8:19 AM CT. Runs so far: 233
 | P_fade_trace_tp | 1 | 1 | 0 | 0% | $-10.04 | -100.0% | 0 ($0.00) | $0.00 |
 | Q_fade_nws | 11 | 11 | 6 | 55% | $-22.37 | -25.3% | 0 ($0.00) | $0.00 |
 | T_afternoon_trace | 9 | 9 | 6 | 67% | $-24.23 | -29.1% | 0 ($0.00) | $0.00 |
-| X_morning_gap | 6 | 5 | 1 | 20% | $-27.80 | -60.7% | 1 ($9.51) | $-0.15 |
+| X_morning_gap | 7 | 5 | 1 | 20% | $-27.80 | -60.7% | 2 ($14.33) | $-0.07 |
 | X_nbm_dry | 4 | 2 | 1 | 50% | $-7.24 | -37.6% | 2 ($19.56) | $-1.20 |
 
 ## Open positions
@@ -56,6 +56,7 @@ Paper trading only: no real orders. Updated Dec 24, 8:19 AM CT. Runs so far: 233
 | X_nbm_dry | Milwaukee | 2026-12-24 | NO | 78.7¢ | 12 | NBM station forecast 13.5% and 0.00 in for the rest of the day (run 12Z); YES bid 21c, NO 79c |
 | X_nbm_dry | Chicago | 2026-12-24 | NO | 82¢ | 12 | NBM station forecast 7.9% and 0.00 in for the rest of the day (run 12Z); YES bid 17c, NO 83c |
 | X_morning_gap | Chicago | 2026-12-24 | NO | 78¢ | 12 | NBM station forecast 7.9% and 0.00 in for the rest of the day (run 12Z); YES bid 19c, NO 81c |
+| X_morning_gap | Milwaukee | 2026-12-24 | NO | 75¢ | 6.31 | NBM station forecast 13.5% and 0.00 in for the rest of the day (run 12Z); YES bid 25c, NO 75c |
 
 ## Last settled trades
 
@@ -134,7 +135,7 @@ Minutes between an airport reading and the bot receiving it (median across stati
 | Feed | Runs | Typical delay | Slow runs (90th percentile) |
 |---|---|---|---|
 | MADIS 5-minute | 9711 | 14 min | 18 min |
-| Synoptic (5-minute) | 8809 | 8 min | 13 min |
+| Synoptic (5-minute) | 8804 | 8 min | 13 min |
 
 ## Speed race: first 0.01 in vs Kalshi
 
@@ -209,18 +210,18 @@ No settled city-days yet.
 
 When our model and the opening price differed by 10+ points (222 city-days): our model right 200, opening price right 145.
 
-## Data sources (last run, Dec 24, 8:19 AM CT)
+## Data sources (last run, Dec 24, 8:24 AM CT)
 
-- Kalshi: 78 city-day markets from 285 listed
+- Kalshi: 79 city-day markets from 281 listed
 - REFS ensemble (recorded only): 51 airports, run 12-24T06Z, read 4.4 h after
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 14 min ago
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 15 min ago
 - Synoptic: 1-minute: 53 stations, 0 readings this run, 6 errors; precip fields: none
 - Synoptic regular stations (no 1-minute): KCLE KDTW KMCO KNYC
 - Synoptic message: HTTP 403
 - Synoptic weather phrases (last hour): none
-- Radar: cached: image 1 min old
-- MRMS rain rate: cached: grid 4 min old
+- Radar: cached: image 2 min old
+- MRMS rain rate: ok: 51 airports, grid 3 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
 - Order books: 27/27
 
