@@ -1,6 +1,6 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 25, 1:40 AM CT. Runs so far: 24415.
+Paper trading only: no real orders. Updated Dec 25, 1:46 AM CT. Runs so far: 24421.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
@@ -32,8 +32,8 @@ Paper trading only: no real orders. Updated Dec 25, 1:40 AM CT. Runs so far: 244
 | P_fade_trace_tp | 1 | 1 | 0 | 0% | $-10.04 | -100.0% | 0 ($0.00) | $0.00 |
 | Q_fade_nws | 11 | 11 | 6 | 55% | $-22.37 | -25.3% | 0 ($0.00) | $0.00 |
 | T_afternoon_trace | 9 | 9 | 6 | 67% | $-24.23 | -29.1% | 0 ($0.00) | $0.00 |
-| X_morning_gap | 7 | 6 | 2 | 33% | $-25.31 | -45.8% | 1 ($4.82) | $1.42 |
-| X_nbm_dry | 4 | 3 | 2 | 67% | $-5.21 | -17.8% | 1 ($9.59) | $2.29 |
+| X_morning_gap | 7 | 7 | 3 | 43% | $-23.82 | -39.6% | 0 ($0.00) | $0.00 |
+| X_nbm_dry | 4 | 4 | 3 | 75% | $-2.80 | -7.2% | 0 ($0.00) | $0.00 |
 
 ## Open positions
 
@@ -46,14 +46,14 @@ Paper trading only: no real orders. Updated Dec 25, 1:40 AM CT. Runs so far: 244
 | N_consensus_loose | West Palm Beach | 2026-12-24 | YES | 85¢ | 1 | wet consensus: our model 83%, NWS 89%, NBM 68%, up to 0.17 in; YES only 85¢ |
 | N_consensus | West Palm Beach | 2026-12-24 | YES | 85¢ | 11 | wet consensus: our model 84%, NWS 90%, NBM 71%, ensemble 100%, up to 0.17 in; YES only 85¢ |
 | N_split | Miami | 2026-12-24 | YES | 69¢ | 7 | resting limit 69c filled (second half): wet consensus: our model 86%, NWS 95%, NBM 74%, up to 0.46 in; YES only 78¢ |
-| X_nbm_dry | Milwaukee | 2026-12-24 | NO | 78.7¢ | 12 | NBM station forecast 13.5% and 0.00 in for the rest of the day (run 12Z); YES bid 21c, NO 79c |
-| X_morning_gap | Milwaukee | 2026-12-24 | NO | 75¢ | 6.31 | NBM station forecast 13.5% and 0.00 in for the rest of the day (run 12Z); YES bid 25c, NO 75c |
 | N_consensus_loose | Tampa | 2026-12-25 | NO | 89¢ | 11 | dry consensus: our model 1%, NWS 7%, NBM 0%, 0.00 in; NO only 89¢ |
 
 ## Last settled trades
 
 | Book | City | Day | Side | Price | Official report | Result | Profit |
 |---|---|---|---|---|---|---|---|
+| X_morning_gap | Milwaukee | 2026-12-24 | NO | 75¢ | T in | won | $1.49 |
+| X_nbm_dry | Milwaukee | 2026-12-24 | NO | 78.7¢ | T in | won | $2.41 |
 | N_split | Detroit | 2026-12-24 | YES | 85¢ | 0.01 in | won | $0.70 |
 | N_value | Detroit | 2026-12-24 | YES | 85¢ | 0.01 in | won | $1.55 |
 | N_consensus_loose | Detroit | 2026-12-24 | YES | 85¢ | 0.01 in | won | $1.55 |
@@ -77,8 +77,6 @@ Paper trading only: no real orders. Updated Dec 25, 1:40 AM CT. Runs so far: 244
 | N_consensus | Miami | 2026-12-17 | YES | 70¢ | undefined in | won | $3.99 |
 | N_consensus | Miami | 2026-12-16 | NO | 83¢ | undefined in | lost | $-3.84 |
 | D_all | Miami | 2026-12-17 | YES | 95¢ | undefined in | won | $0.04 |
-| F_radar_dry | Miami | 2026-12-16 | NO | 52.5¢ | undefined in | lost | $-10.32 |
-| Q_fade_nws | Miami | 2026-12-16 | NO | 66¢ | undefined in | lost | $-8.14 |
 
 ## Scoreboard: our model vs NWS vs the market
 
@@ -127,7 +125,7 @@ Minutes between an airport reading and the bot receiving it (median across stati
 | Feed | Runs | Typical delay | Slow runs (90th percentile) |
 |---|---|---|---|
 | MADIS 5-minute | 9712 | 14 min | 18 min |
-| Synoptic (5-minute) | 7775 | 8 min | 13 min |
+| Synoptic (5-minute) | 7769 | 8 min | 13 min |
 
 ## Speed race: first 0.01 in vs Kalshi
 
@@ -204,17 +202,17 @@ No settled city-days yet.
 
 When our model and the opening price differed by 10+ points (228 city-days): our model right 203, opening price right 149.
 
-## Data sources (last run, Dec 25, 1:40 AM CT)
+## Data sources (last run, Dec 25, 1:46 AM CT)
 
-- Kalshi: 46 city-day markets from 254 listed
+- Kalshi: 46 city-day markets from 248 listed
 - REFS ensemble (recorded only): 51 airports, run 12-25T00Z, read 3.7 h after
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 16 min ago
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 17 min ago
 - Synoptic: 1-minute: 53 stations, 0 readings this run, 6 errors; precip fields: none
 - Synoptic regular stations (no 1-minute): KCLE KDTW KMCO KNYC
 - Synoptic message: HTTP 403
 - Synoptic weather phrases (last hour): none
-- Radar: cached: image 3 min old
+- Radar: ok: 51 airports, image 4 min old
 - MRMS rain rate: ok: 51 airports, grid 3 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
 - Order books: 6/6
