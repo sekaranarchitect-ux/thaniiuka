@@ -1,6 +1,6 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 25, 9:14 AM CT. Runs so far: 24868.
+Paper trading only: no real orders. Updated Dec 25, 9:19 AM CT. Runs so far: 24873.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
@@ -118,7 +118,7 @@ Minutes between an airport reading and the bot receiving it (median across stati
 | Feed | Runs | Typical delay | Slow runs (90th percentile) |
 |---|---|---|---|
 | MADIS 5-minute | 9712 | 14 min | 18 min |
-| Synoptic (5-minute) | 7322 | 8 min | 13 min |
+| Synoptic (5-minute) | 7317 | 8 min | 13 min |
 
 ## Speed race: first 0.01 in vs Kalshi
 
@@ -152,7 +152,7 @@ Crossed the 0.01 in line: 9:
 
 Settlement source in Kalshi's rules: The Weather Company. Paper trades are graded with Kalshi's own result.
 
-City-days with both results: 601. Same side: 601. Different: 0.
+City-days with both results: 634. Same side: 634. Different: 0.
 - Miami|2026-12-17: NWS missing (M), Kalshi YES (1.30)
 - Miami|2026-12-16: NWS missing (M), Kalshi YES (0.20)
 - Miami|2026-12-15: NWS missing (M), Kalshi YES (1.30)
@@ -197,19 +197,19 @@ No settled city-days yet.
 
 When our model and the opening price differed by 10+ points (233 city-days): our model right 207, opening price right 154.
 
-## Data sources (last run, Dec 25, 9:14 AM CT)
+## Data sources (last run, Dec 25, 9:19 AM CT)
 
 - Kalshi: 79 city-day markets from 269 listed
 - REFS ensemble (recorded only): 51 airports, run 12-25T06Z, read 3.2 h after
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 20 min ago
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 10 min ago
 - Synoptic: 1-minute: 53 stations, 0 readings this run, 6 errors; precip fields: none
 - Synoptic regular stations (no 1-minute): KCLE KDTW KMCO KNYC
 - Synoptic message: HTTP 403
 - Synoptic weather phrases (last hour): none
-- Radar: cached: image 2 min old
-- MRMS rain rate: ok: 51 airports, grid 4 min old
+- Radar: cached: image 7 min old
+- MRMS rain rate: ok: 51 airports, grid 3 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
-- Order books: 26/26
+- Order books: 27/27
 
 Full detail: data/trades.csv. Every Kalshi price the bot saw: data/prices/.
