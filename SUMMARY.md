@@ -1,6 +1,6 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 26, 2:31 PM CT. Runs so far: 26622.
+Paper trading only: no real orders. Updated Dec 26, 2:37 PM CT. Runs so far: 26628.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
@@ -32,8 +32,8 @@ Paper trading only: no real orders. Updated Dec 26, 2:31 PM CT. Runs so far: 266
 | P_fade_trace_tp | 1 | 1 | 0 | 0% | $-10.04 | -100.0% | 0 ($0.00) | $0.00 |
 | Q_fade_nws | 11 | 11 | 6 | 55% | $-22.37 | -25.3% | 0 ($0.00) | $0.00 |
 | T_afternoon_trace | 9 | 9 | 6 | 67% | $-24.23 | -29.1% | 0 ($0.00) | $0.00 |
-| X_morning_gap | 8 | 7 | 3 | 43% | $-23.82 | -39.6% | 1 ($9.95) | $-9.75 |
-| X_nbm_dry | 5 | 4 | 3 | 75% | $-2.80 | -7.2% | 1 ($9.74) | $-1.34 |
+| X_morning_gap | 8 | 7 | 3 | 43% | $-23.82 | -39.6% | 1 ($9.95) | $-9.95 |
+| X_nbm_dry | 5 | 4 | 3 | 75% | $-2.80 | -7.2% | 1 ($9.74) | $-2.42 |
 
 ## Open positions
 
@@ -128,7 +128,7 @@ Minutes between an airport reading and the bot receiving it (median across stati
 | Feed | Runs | Typical delay | Slow runs (90th percentile) |
 |---|---|---|---|
 | MADIS 5-minute | 9787 | 14 min | 18 min |
-| Synoptic (5-minute) | 5643 | 8 min | 12 min |
+| Synoptic (5-minute) | 5637 | 8 min | 12 min |
 
 ## Speed race: first 0.01 in vs Kalshi
 
@@ -215,17 +215,17 @@ Brier score, lower is better.
 
 When our model and the opening price differed by 10+ points (259 city-days): our model right 233, opening price right 169.
 
-## Data sources (last run, Dec 26, 2:31 PM CT)
+## Data sources (last run, Dec 26, 2:37 PM CT)
 
-- Kalshi: 78 city-day markets from 490 listed
+- Kalshi: 79 city-day markets from 475 listed
 - REFS ensemble (recorded only): 51 airports, run 12-26T12Z, read 3.8 h after
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 17 min ago
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 13 min ago
 - Synoptic: 1-minute: 53 stations, 0 readings this run, 6 errors; precip fields: none
 - Synoptic regular stations (no 1-minute): KCLE KDTW KMCO KNYC
 - Synoptic message: HTTP 403
 - Synoptic weather phrases (last hour): none
-- Radar: cached: image 4 min old
+- Radar: ok: 51 airports, image 5 min old
 - MRMS rain rate: ok: 51 airports, grid 3 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
 - Order books: 29/29
