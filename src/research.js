@@ -24,7 +24,8 @@ export function recordCalls(state, seen, slot, now) {
     const rec = state.calls[k] ||= { city: x.c.city, station: x.c.station, date: x.m.date };
     if (rec[slot]) continue;
     const nb = x.f.nbs, w = nb ? (fits[x.m.date] === undefined ? (fits[x.m.date] = recalFor(state, x.m.date, slot)) : fits[x.m.date]) : null;
-    rec[slot] = { nbs: nb ? nb.p : null, nbsHi: nb ? nb.hi ?? null : null, nbsCal: w ? applyLogit(w, nb.p, nb.hi ?? nb.p) : null, refs: x.f.refs ? x.f.refs.p : null, at: now.toISOString(), v2: x.f.v2, v1: x.f.v1, nws: x.f.nws, ens: x.f.ens, nbm: x.f.nbm, taf: x.f.taf ?? null, lamp: x.f.lamp ?? null, hrrrWet: x.f.hrrrWet ?? null, hrrrAmt: x.f.hrrrAmt ?? null, ensGefs: x.f.es ? x.f.es.gefs : null, ensEc: x.f.es ? x.f.es.ec : null, ens05: x.f.es ? x.f.es.p05 : null, mid: mid(x.m), yesBid: x.m.yesBid, yesAsk: x.m.yesAsk,
+    const air = x.obs && x.obs.air, dg = air && air.dewDep != null ? Math.round(air.dewDep * 18) / 10 : null;   // Dec 27: temperature minus dew point now, F (recorded only)
+    rec[slot] = { dewGapF: dg, nbs: nb ? nb.p : null, nbsHi: nb ? nb.hi ?? null : null, nbsCal: w ? applyLogit(w, nb.p, nb.hi ?? nb.p) : null, refs: x.f.refs ? x.f.refs.p : null, at: now.toISOString(), v2: x.f.v2, v1: x.f.v1, nws: x.f.nws, ens: x.f.ens, nbm: x.f.nbm, taf: x.f.taf ?? null, lamp: x.f.lamp ?? null, hrrrWet: x.f.hrrrWet ?? null, hrrrAmt: x.f.hrrrAmt ?? null, ensGefs: x.f.es ? x.f.es.gefs : null, ensEc: x.f.es ? x.f.es.ec : null, ens05: x.f.es ? x.f.es.p05 : null, mid: mid(x.m), yesBid: x.m.yesBid, yesAsk: x.m.yesAsk,
       midRisk: x.f.boundaryPop ?? null, measured: x.meas ? x.meas.total : null };
   }
 }
@@ -149,6 +150,17 @@ export function shadowLines(state) {
     }
     if (n) L.push(`| ${lab} | ${when} | ${w}/${n} | ${(c / n).toFixed(1)}¢ | ${Object.values(days).filter(x => x > 0).length} of ${Object.keys(days).length} |`);
   }
+  // Dec 27 (no bets): two price rules from the five-month history, counted only on days not seen when they were chosen
+  const ready = e => e && e.yesAsk != null && e.yesBid != null && e.yesAsk - e.yesBid <= 15 && !(e.measured >= 0.005);
+  for (const [lab, slot, side, ok] of [["YES when evening YES costs 86-97¢ (history: 238/246, +4.1¢)", "eve", "YES", e => e.yesAsk >= 86 && e.yesAsk <= 97],
+    ["NO at 9 AM when YES bid is 10-90¢, outside the morning gap rule (history: 450/728, -0.1¢)", "morn", "NO", e => e.nbs != null && e.yesBid >= 10 && e.yesBid <= 90 && e.yesBid - e.nbs < 10]]) {
+    let n = 0, w = 0, c = 0; const days = {};
+    for (const [k, r] of Object.entries(state.calls || {})) {
+      const e = r[slot], o = r.date >= "2026-12-27" && ready(e) && ok(e) ? rained(state, k) : null; if (o == null) continue;
+      const p = side === "YES" ? e.yesAsk : 100 - e.yesBid, win = side === "YES" ? o : !o, x = (win ? 100 : 0) - p - fee(p); n++; w += win ? 1 : 0; c += x; days[r.date] = (days[r.date] || 0) + x;
+    }
+    if (n) L.push(`| ${lab} | Dec 27 on (new days) | ${w}/${n} | ${(c / n).toFixed(1)}¢ | ${Object.values(days).filter(x => x > 0).length} of ${Object.keys(days).length} |`);
+  }
   // Dec 24: cheap YES about 6 hours before the end. History Jul 15-Dec 20 (hourly prices): 3-9¢ 265/269, +3.3¢; 10-29¢ 165/188, +4.1¢
   for (const [lab, lo, hi] of [["NO with ~6 h left when YES bid is 3-9¢ (history: 265/269, +3.3¢)", 3, 10], ["NO with ~6 h left when YES bid is 10-29¢ (history: 165/188, +4.1¢)", 10, 30]]) {
     let n = 0, w = 0, c = 0; const days = {};
@@ -159,6 +171,16 @@ export function shadowLines(state) {
     if (n) L.push(`| ${lab} | Dec 24 on (new days) | ${w}/${n} | ${(c / n).toFixed(1)}¢ | ${Object.values(days).filter(x => x > 0).length} of ${Object.keys(days).length} |`);
   }
   return L.length ? ["| Rule | Days | Won | Per contract | Days in profit |", "|---|---|---|---|---|", ...L] : ["No settled days yet."];
+}
+
+/** Dec 27, recorded only: evening dew point gap on days when NBM says 80%+ but YES costs 60-85c (Muse: median 6 F when it rained, 22 F when dry, 9 cases) */
+export function dewLines(state) {
+  const L = [];
+  for (const [lab, inn] of [["under 15°F", g => g < 15], ["15°F or more", g => g >= 15]]) {
+    const xs = Object.entries(state.calls || {}).map(([k, r]) => ({ ...(r.eve || {}), y: rained(state, k) })).filter(e => e.y != null && e.dewGapF != null && e.nbs >= 80 && e.yesAsk >= 60 && e.yesAsk <= 85 && inn(e.dewGapF));
+    if (xs.length) L.push(`| ${lab} | ${xs.length} | ${xs.filter(x => x.y).length} |`);
+  }
+  return L.length ? ["| Evening dew point gap | City-days | Rained |", "|---|---|---|", ...L] : ["No settled city-days yet."];
 }
 
 // Dec 18: how often the same-day official report differs from the final one

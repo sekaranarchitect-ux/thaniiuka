@@ -466,11 +466,9 @@
   },
   "dashboard_url": "http://198.199.80.112:8080",
   "picks": {
-    "_what": "Dec 16: phone picks copying the proven paper books. BUY when a book opens a trade (limit = bot price + 2c), SELL when the take-profit book sells, morning list at 7 AM CT. Quiet 10 PM-7 AM CT (held for the morning list). Dec 17: picks only from N_consensus and F_radar_dry (the only winning books); fades stay paper-only until the Dec 24 review. Dec 20: picks from N_value, N_split (both prices shown) and F_radar_dry; limit = bot price (no +2c).",
+    "_what": "Dec 16: phone picks copying the proven paper books. BUY when a book opens a trade (limit = bot price + 2c), SELL when the take-profit book sells, morning list at 7 AM CT. Quiet 10 PM-7 AM CT (held for the morning list). Dec 17: picks only from N_consensus and F_radar_dry (the only winning books); fades stay paper-only until the Dec 24 review. Dec 20: picks from N_value, N_split (both prices shown) and F_radar_dry; limit = bot price (no +2c). Dec 27: N_value and N_split stopped sending picks (YES at 60-85c showed no edge in five months); both keep trading on paper.",
     "enabled": true,
     "books": [
-      "N_value",
-      "N_split",
       "F_radar_dry"
     ],
     "take_profit_books": [

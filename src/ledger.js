@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fmtCT } from "./util.js";
 import { resultLines } from "./kalshi_results.js";
-import { scoreboard, cliCompareLines, lampLines, shadowLines, newInputLines } from "./research.js";
+import { scoreboard, cliCompareLines, lampLines, shadowLines, newInputLines, dewLines } from "./research.js";
 
 export const DATA = process.env.BOT_DATA || path.resolve("data");
 const f = p => path.join(DATA, p);
@@ -129,7 +129,7 @@ export function summaryMd(state, now) {
   // Dec 18: same-day (afternoon) official report vs the final one
   L.push(``, `## Afternoon vs final official reports`, ``, ...cliCompareLines(state));
   L.push(``, `## Kalshi results vs NWS reports`, ``, ...resultLines(state));
-  L.push(``, `## New inputs under test: LAMP and HRRR steadiness (recorded only, no bets)`, ``, ...lampLines(state), ``, `### REFS and corrected NBM (recorded from Dec 24, no bets)`, ``, ...newInputLines(state), ``, `### Price rules watched without betting`, ``, ...shadowLines(state));
+  L.push(``, `## New inputs under test: LAMP and HRRR steadiness (recorded only, no bets)`, ``, ...lampLines(state), ``, `### REFS and corrected NBM (recorded from Dec 24, no bets)`, ``, ...newInputLines(state), ``, `### Dry air on high-forecast, cheap YES days (recorded from Dec 27, no bets)`, ``, ...dewLines(state), ``, `### Price rules watched without betting`, ``, ...shadowLines(state));
   // Opening prices: how good is Kalshi's first price (about 4:10 AM CT the day before) compared with our forecasts then?
   const opened = Object.values(state.opens || {}).filter(o => !o.late && state.outcomes && state.outcomes[o.city + "|" + o.date] != null);
   L.push(``, `## Opening prices (first price after Kalshi lists the day, about 4:10 AM CT the day before)`, ``);
