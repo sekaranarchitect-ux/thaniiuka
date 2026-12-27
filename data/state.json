@@ -38753,8 +38753,8 @@
    "qpf": 0.03,
    "hours_left": 24,
    "why": "wet consensus: our model 78%, NWS 85%, NBM 72%, up to 0.08 in; YES only 73¢",
-   "mark_bidC": 71,
-   "mark_pnl": -0.44
+   "mark_bidC": 72,
+   "mark_pnl": -0.31
   },
   {
    "id": "N_value-KSEA-2026-12-27",
@@ -38782,8 +38782,8 @@
    "qpf": 0.03,
    "hours_left": 24,
    "why": "wet consensus: our model 78%, NWS 85%, NBM 72%, up to 0.08 in; YES only 73¢",
-   "mark_bidC": 71,
-   "mark_pnl": -0.44
+   "mark_bidC": 72,
+   "mark_pnl": -0.31
   },
   {
    "id": "N_split-KSEA-2026-12-27",
@@ -38812,8 +38812,8 @@
    "hours_left": 24,
    "why": "wet consensus: our model 78%, NWS 85%, NBM 72%, up to 0.08 in; YES only 73¢",
    "restingLimitC": 64,
-   "mark_bidC": 71,
-   "mark_pnl": -0.21
+   "mark_bidC": 72,
+   "mark_pnl": -0.15
   },
   {
    "id": "N_consensus-KDCA-2026-12-27",
@@ -39262,7 +39262,7 @@
   }
  },
  "lastSummary": "2026-12-10",
- "runs": 27177,
+ "runs": 27182,
  "lastSnapSlot": "2026-12-27T05:30",
  "metarSeen": {
   "KSFO": {
@@ -39805,11 +39805,6 @@
    }
   },
   "KBOS": {
-   "1798178040": {
-    "obsTime": 1798178040,
-    "rawOb": "METAR KBOS 250554Z 17016KT 2 1/2SM +RA BR FEW025 OVC034 16/15 A2947 RMK AO2 SLP979 P0018 60079 T01560150 10172 20144 56029",
-    "metarType": "METAR"
-   },
    "1798179540": {
     "obsTime": 1798179540,
     "rawOb": "SPECI KBOS 250619Z 17012KT 4SMSM -RABR BKN036 OVC048 15/14 A2946 RMK AO2 P0009 T01500144",
@@ -40117,11 +40112,6 @@
    }
   },
   "KPHL": {
-   "1798178040": {
-    "obsTime": 1798178040,
-    "rawOb": "METAR KPHL 250554Z 33013KT 10SM -RA BKN012 OVC019 08/06 A2965 RMK AO2 SLP039 P0001 60028 T00780056 10172 20078 53012 $",
-    "metarType": "METAR"
-   },
    "1798178760": {
     "obsTime": 1798178760,
     "rawOb": "SPECI KPHL 250606Z 32010KT 6SM RA BR OVC014 07/06 A2968 RMK AO2 PRESRR P0001 T00720056 $",
@@ -40404,11 +40394,6 @@
    }
   },
   "KLEX": {
-   "1798178040": {
-    "obsTime": 1798178040,
-    "rawOb": "METAR KLEX 250554Z 21009KT 10SM OVC075 M02/M07 A2996 RMK AO2 SLP154 60000 T10221072 11006 21028 58002 $",
-    "metarType": "METAR"
-   },
    "1798181640": {
     "obsTime": 1798181640,
     "rawOb": "METAR KLEX 250654Z 23009G20KT 10SM OVC075 M02/M08 A2997 RMK AO2 SLP155 T10171083 $",
@@ -40646,11 +40631,6 @@
    }
   },
   "KDTW": {
-   "1798177980": {
-    "obsTime": 1798177980,
-    "rawOb": "METAR KDTW 250553Z 22016G23KT 9SM -SN SCT035 OVC045 M03/M09 A2972 RMK AO2 PK WND 23026/0509 SNB0455 SLP072 P0000 60000 T10281089 11022 21033 58011 $",
-    "metarType": "METAR"
-   },
    "1798180380": {
     "obsTime": 1798180380,
     "rawOb": "SPECI KDTW 250633Z 22014KT 10SM FEW035 OVC050 M03/M09 A2972 RMK AO2 SNE33 P0000 T10281089 $",
@@ -40908,11 +40888,6 @@
    }
   },
   "KTTN": {
-   "1798177980": {
-    "obsTime": 1798177980,
-    "rawOb": "METAR KTTN 250553Z AUTO 30009G20KT 10SM BKN032 OVC041 07/05 A2960 RMK AO2 RAE51 SLP017 P0001 60027 T00720050 10178 20072 50013 $",
-    "metarType": "METAR"
-   },
    "1798181580": {
     "obsTime": 1798181580,
     "rawOb": "METAR KTTN 250653Z AUTO 31006G18KT 7SM -RA FEW016 BKN080 OVC110 06/04 A2961 RMK AO2 RAB00 SLP019 P0008 T00560044 $",
@@ -41160,11 +41135,6 @@
    }
   },
   "KMIA": {
-   "1798177980": {
-    "obsTime": 1798177980,
-    "rawOb": "METAR KMIA 250553Z 33017G28KT 10SM BKN015 BKN028 OVC110 16/14 A3006 RMK AO2 PK WND 32028/0530 RAE14 SLP179 P0000 60000 T01610139 10272 20161 51035 $",
-    "metarType": "METAR"
-   },
    "1798181580": {
     "obsTime": 1798181580,
     "rawOb": "METAR KMIA 250653Z 31013G24KT 10SM -RA BKN015 OVC028 16/14 A3011 RMK AO2 RAB51 SLP194 P0000 T01560139 $",
@@ -41402,11 +41372,6 @@
    }
   },
   "KMCO": {
-   "1798177980": {
-    "obsTime": 1798177980,
-    "rawOb": "METAR KMCO 250553Z COR 31009G19KT 10SM FEW008 SCT015 BKN060 BKN110 10/09 A3012 RMK RAE0456",
-    "metarType": "METAR"
-   },
    "1798181580": {
     "obsTime": 1798181580,
     "rawOb": "METAR KMCO 250653Z 31012G20KT 10SM FEW009 OVC120 11/08 A3014",
@@ -41644,11 +41609,6 @@
    }
   },
   "KSEA": {
-   "1798177980": {
-    "obsTime": 1798177980,
-    "rawOb": "METAR KSEA 250553Z 14005KT 10SM SCT040 BKN070 05/04 A2981 RMK AO2 SLP102 T00500039 10067 20039 55000 $",
-    "metarType": "METAR"
-   },
    "1798181580": {
     "obsTime": 1798181580,
     "rawOb": "METAR KSEA 250653Z 15009KT 5SM -RA BR FEW013 FEW028 OVC032 05/04 A2981 RMK AO2 RAB25 SLP104 P0003 T00500039 $",
@@ -41926,11 +41886,6 @@
    }
   },
   "KMSP": {
-   "1798177980": {
-    "obsTime": 1798177980,
-    "rawOb": "METAR KMSP 250553Z COR 27007KT 10SM OVC026 M11/M16 A2971 RMK AO2 SLP077 4/005 60000 T11061156 11106 21122 410891122 53013",
-    "metarType": "METAR"
-   },
    "1798181580": {
     "obsTime": 1798181580,
     "rawOb": "METAR KMSP 250653Z 23009KT 10SM OVC024 M12/M16 A2971 RMK AO2 SLP077 T11171156",
@@ -42173,11 +42128,6 @@
    }
   },
   "KAUS": {
-   "1798177980": {
-    "obsTime": 1798177980,
-    "rawOb": "METAR KAUS 250553Z 00000KT 10SM CLR M03/M06 A3035 RMK AO2 SLP285 T10281056 10072 21028 401281028 51012",
-    "metarType": "METAR"
-   },
    "1798181580": {
     "obsTime": 1798181580,
     "rawOb": "METAR KAUS 250653Z 00000KT 10SM CLR M03/M05 A3034 RMK AO2 SLP283 T10331050",
@@ -42415,11 +42365,6 @@
    }
   },
   "KMSY": {
-   "1798177980": {
-    "obsTime": 1798177980,
-    "rawOb": "METAR KMSY 250553Z 29005KT 10SM CLR 04/M03 A3035 RMK AO2 SLP281 T00391033 10072 20039 401060039 51019 $",
-    "metarType": "METAR"
-   },
    "1798181580": {
     "obsTime": 1798181580,
     "rawOb": "METAR KMSY 250653Z 27006KT 10SM CLR 02/M03 A3036 RMK AO2 SLP282 T00221033 $",
@@ -42667,11 +42612,6 @@
    }
   },
   "KLAX": {
-   "1798177980": {
-    "obsTime": 1798177980,
-    "rawOb": "METAR KLAX 250553Z 02004KT 10SM FEW110 SCT150 BKN250 13/01 A3020 RMK AO2 SLP224 T01330006 10172 20128 53001 $",
-    "metarType": "METAR"
-   },
    "1798181580": {
     "obsTime": 1798181580,
     "rawOb": "METAR KLAX 250653Z VRB03KT 10SM FEW110 SCT150 13/M01 A3020 RMK AO2 SLP226 T01281006 $",
@@ -42909,11 +42849,6 @@
    }
   },
   "KDEN": {
-   "1798177980": {
-    "obsTime": 1798177980,
-    "rawOb": "METAR KDEN 250553Z 22009KT 10SM FEW130 SCT220 02/M09 A2988 RMK AO2 SLP112 T00221094 10044 20000 53003 $",
-    "metarType": "METAR"
-   },
    "1798181580": {
     "obsTime": 1798181580,
     "rawOb": "METAR KDEN 250653Z 21014KT 10SM FEW120 SCT220 02/M09 A2987 RMK AO2 SLP108 T00171094 400671128 $",
@@ -43146,11 +43081,6 @@
    }
   },
   "KDFW": {
-   "1798177980": {
-    "obsTime": 1798177980,
-    "rawOb": "METAR KDFW 250553Z 22009KT 10SM CLR 02/M06 A3025 RMK AO2 SLP246 T00221061 10061 20017 400781017 51010",
-    "metarType": "METAR"
-   },
    "1798181580": {
     "obsTime": 1798181580,
     "rawOb": "METAR KDFW 250653Z 21007KT 10SM CLR 01/M06 A3024 RMK AO2 SLP239 T00061061",
@@ -43388,11 +43318,6 @@
    }
   },
   "KHOU": {
-   "1798177980": {
-    "obsTime": 1798177980,
-    "rawOb": "METAR KHOU 250553Z 35003KT 8SM CLR 02/M02 A3037 RMK AO1 SLP291 T00221022 10078 20022 401060022 51016",
-    "metarType": "METAR"
-   },
    "1798181580": {
     "obsTime": 1798181580,
     "rawOb": "METAR KHOU 250653Z 00000KT 10SM CLR 03/M03 A3037 RMK AO1 SLP290 T00331028",
@@ -43630,11 +43555,6 @@
    }
   },
   "KMKE": {
-   "1798177920": {
-    "obsTime": 1798177920,
-    "rawOb": "METAR KMKE 250552Z 25020G31KT 9SM BKN028 OVC150 M07/M13 A2965 RMK AO2 PK WND 25031/0551 SNE48 SLP053 P0000 60000 T10671128 11061 21072 410281072 58004 $",
-    "metarType": "METAR"
-   },
    "1798179240": {
     "obsTime": 1798179240,
     "rawOb": "SPECI KMKE 250614Z 26011G26KT 10SM FEW026 BKN140 M07/M13 A2965 RMK AO2 PK WND 25027/0600 T10671128 $",
@@ -43879,14 +43799,14 @@
     "obsTime": 1798347120,
     "rawOb": "METAR KMKE 270452Z 00000KT 10SM OVC160 M01/M04 A3021 RMK AO2 SLP238 T10111039 $",
     "metarType": "METAR"
+   },
+   "1798350720": {
+    "obsTime": 1798350720,
+    "rawOb": "METAR KMKE 270552Z 32005KT 10SM OVC160 M01/M03 A3021 RMK AO2 SLP236 T10061033 10028 21017 400721017 50001 $",
+    "metarType": "METAR"
    }
   },
   "KOKC": {
-   "1798177920": {
-    "obsTime": 1798177920,
-    "rawOb": "METAR KOKC 250552Z 18005KT 10SM CLR M04/M09 A3011 RMK AO2 SLP207 T10391094 10022 21056 400561078 58008",
-    "metarType": "METAR"
-   },
    "1798181520": {
     "obsTime": 1798181520,
     "rawOb": "METAR KOKC 250652Z 19006KT 10SM CLR M03/M11 A3010 RMK AO2 SLP203 T10331106",
@@ -44121,14 +44041,14 @@
     "obsTime": 1798347120,
     "rawOb": "METAR KOKC 270452Z 32013KT 10SM FEW250 05/02 A3034 RMK AO2 SLP278 T00500017",
     "metarType": "METAR"
+   },
+   "1798350720": {
+    "obsTime": 1798350720,
+    "rawOb": "METAR KOKC 270552Z 33015KT 10SM FEW250 04/01 A3035 RMK AO2 SLP280 T00390011 10078 20039 401280033 51022",
+    "metarType": "METAR"
    }
   },
   "KDCA": {
-   "1798177920": {
-    "obsTime": 1798177920,
-    "rawOb": "METAR KDCA 250552Z 34014G22KT 5SM RA BR BKN014 OVC023 04/03 A2972 RMK AO2 SLP065 P0008 60047 T00440028 10117 20044 51006",
-    "metarType": "METAR"
-   },
    "1798178460": {
     "obsTime": 1798178460,
     "rawOb": "SPECI KDCA 250601Z 35014KT 4SM RA BR BKN015 OVC023 04/03 A2972 RMK AO2 P0001 T00440028",
@@ -44408,14 +44328,14 @@
     "obsTime": 1798347120,
     "rawOb": "METAR KDCA 270452Z 00000KT 10SM BKN250 05/M04 A3036 RMK AO2 SLP278 T00501039 401001006",
     "metarType": "METAR"
+   },
+   "1798350720": {
+    "obsTime": 1798350720,
+    "rawOb": "METAR KDCA 270552Z 00000KT 10SM BKN250 04/M04 A3034 RMK AO2 SLP273 T00441039 10061 20044 58008",
+    "metarType": "METAR"
    }
   },
   "KATL": {
-   "1798177920": {
-    "obsTime": 1798177920,
-    "rawOb": "METAR KATL 250552Z 29009KT 10SM FEW050 00/M07 A3011 RMK AO2 SLP203 T00001067 10022 20000 53020 $",
-    "metarType": "METAR"
-   },
    "1798181520": {
     "obsTime": 1798181520,
     "rawOb": "METAR KATL 250652Z 30013G21KT 10SM FEW050 M01/M07 A3013 RMK AO2 SLP212 T10061072 $",
@@ -44650,14 +44570,14 @@
     "obsTime": 1798347120,
     "rawOb": "METAR KATL 270452Z 10003KT 10SM FEW120 BKN150 OVC200 06/M03 A3030 RMK AO2 SLP265 VIRGA OHD-ALQDS ACC OHD-ALQDS T00611028 401221022 $",
     "metarType": "METAR"
+   },
+   "1798350720": {
+    "obsTime": 1798350720,
+    "rawOb": "METAR KATL 270552Z 00000KT 10SM FEW140 BKN170 BKN200 06/M02 A3030 RMK AO2 SLP266 VIRGA NE-S NW ACC OHD-ALQDS T00561017 10089 20056 58013 $",
+    "metarType": "METAR"
    }
   },
   "KNYC": {
-   "1798177860": {
-    "obsTime": 1798177860,
-    "rawOb": "METAR KNYC 250551Z AUTO VRB05G18KT 9SM -RA SCT011 OVC100 11/09 A2958 RMK AO2 SLP007 P0005 60053 T01060094 10172 20106 53005",
-    "metarType": "METAR"
-   },
    "1798179000": {
     "obsTime": 1798179000,
     "rawOb": "SPECI KNYC 250610Z AUTO 32008KT 10SM -RA BKN015 OVC100 11/09 A2957 RMK AO2 P0001 T01060089 ",
@@ -44957,14 +44877,14 @@
     "obsTime": 1798347060,
     "rawOb": "METAR KNYC 270451Z AUTO 26004KT 10SM CLR 07/M08 A3037 RMK AO2 SLP275 T00671078 400830011 $",
     "metarType": "METAR"
+   },
+   "1798350660": {
+    "obsTime": 1798350660,
+    "rawOb": "METAR KNYC 270551Z AUTO 00000KT 10SM CLR 06/M08 A3036 RMK AO2 SLP273 T00611078 10083 20061 50006 $",
+    "metarType": "METAR"
    }
   },
   "KORD": {
-   "1798177860": {
-    "obsTime": 1798177860,
-    "rawOb": "METAR KORD 250551Z 24014G23KT 10SM FEW026 M06/M12 A2975 RMK AO2 PK WND 25027/0459 SNE41 SLP083 P0000 60000 T10611117 11050 21067 410331067 56003 $",
-    "metarType": "METAR"
-   },
    "1798181460": {
     "obsTime": 1798181460,
     "rawOb": "METAR KORD 250651Z 23014KT 10SM FEW030 FEW150 M07/M11 A2975 RMK AO2 SLP084 T10671111 $",
@@ -45199,14 +45119,14 @@
     "obsTime": 1798347060,
     "rawOb": "METAR KORD 270451Z 35006KT 10SM BKN036 BKN055 OVC110 04/M02 A3019 RMK AO2 SLP226 T00391017 $",
     "metarType": "METAR"
+   },
+   "1798350660": {
+    "obsTime": 1798350660,
+    "rawOb": "METAR KORD 270551Z 35007KT 10SM BKN060 BKN075 OVC090 03/M01 A3018 RMK AO2 SLP223 T00331011 10050 20033 400670022 58003 $",
+    "metarType": "METAR"
    }
   },
   "KSAT": {
-   "1798177860": {
-    "obsTime": 1798177860,
-    "rawOb": "METAR KSAT 250551Z 31003KT 10SM CLR 01/M07 A3034 RMK AO2 SLP269 T00111072 10100 20006 401441022 51008",
-    "metarType": "METAR"
-   },
    "1798181460": {
     "obsTime": 1798181460,
     "rawOb": "METAR KSAT 250651Z 33003KT 10SM CLR 00/M07 A3034 RMK AO2 SLP267 T00001067",
@@ -45451,14 +45371,14 @@
     "obsTime": 1798347060,
     "rawOb": "METAR KSAT 270451Z 30004KT 10SM CLR 13/M04 A3036 RMK AO2 SLP269 T01281039 $",
     "metarType": "METAR"
+   },
+   "1798350660": {
+    "obsTime": 1798350660,
+    "rawOb": "METAR KSAT 270551Z 30003KT 10SM CLR 11/M03 A3037 RMK AO2 SLP274 T01061033 10183 20100 402330067 51020 $",
+    "metarType": "METAR"
    }
   },
   "KEWR": {
-   "1798177860": {
-    "obsTime": 1798177860,
-    "rawOb": "METAR KEWR 250551Z 31012KT 10SM -RA SCT013 BKN033 OVC100 11/09 A2957 RMK AO2 SLP013 P0004 60038 T01110089 10183 20111 53004 $",
-    "metarType": "METAR"
-   },
    "1798181460": {
     "obsTime": 1798181460,
     "rawOb": "METAR KEWR 250651Z 27011KT 7SM -RA SCT020 BKN035 OVC080 10/08 A2960 RMK AO2 SLP023 P0001 T01000078 $",
@@ -45727,6 +45647,11 @@
    "1798347060": {
     "obsTime": 1798347060,
     "rawOb": "METAR KEWR 270451Z 20006KT 10SM SCT250 03/M07 A3036 RMK AO2 SLP278 T00331067 400891006 $",
+    "metarType": "METAR"
+   },
+   "1798350660": {
+    "obsTime": 1798350660,
+    "rawOb": "METAR KEWR 270551Z 00000KT 10SM SCT250 04/M06 A3034 RMK AO2 SLP275 T00441056 10072 20033 50002 $",
     "metarType": "METAR"
    }
   },
@@ -46215,11 +46140,6 @@
    }
   },
   "KIND": {
-   "1798178040": {
-    "obsTime": 1798178040,
-    "rawOb": "METAR KIND 250554Z 26013KT 9SM -SN OVC048 M02/M11 A2988 RMK AO2 SNB45 SLP127 P0000 60000 T10221106 11017 21022 50001",
-    "metarType": "METAR"
-   },
    "1798181640": {
     "obsTime": 1798181640,
     "rawOb": "METAR KIND 250654Z 25020G25KT 9SM -SN OVC042 M03/M11 A2989 RMK AO2 SLP130 P0000 T10281111",
@@ -46462,11 +46382,6 @@
    }
   },
   "KDSM": {
-   "1798178040": {
-    "obsTime": 1798178040,
-    "rawOb": "METAR KDSM 250554Z 27007KT 10SM CLR M09/M14 A2985 RMK AO2 SLP124 4/009 T10891144 11078 21106 410501106 53009",
-    "metarType": "METAR"
-   },
    "1798181640": {
     "obsTime": 1798181640,
     "rawOb": "METAR KDSM 250654Z 27004KT 10SM CLR M09/M14 A2985 RMK AO2 SLP123 T10941144",
@@ -46704,11 +46619,6 @@
    }
   },
   "KAPC": {
-   "1798178040": {
-    "obsTime": 1798178040,
-    "rawOb": "METAR KAPC 250554Z AUTO 15012KT 9SM -RA FEW025 BKN034 OVC042 12/09 A3005 RMK AO2 RAB13 SLP166 P0002 60002 T01170094 10128 20094 56014",
-    "metarType": "METAR"
-   },
    "1798180320": {
     "obsTime": 1798180320,
     "rawOb": "SPECI KAPC 250632Z AUTO 15010KT 8SM -RA BKN024 OVC031 11/09 A3003 RMK AO2 P0005 T01110094",
@@ -47151,11 +47061,6 @@
    }
   },
   "KCLL": {
-   "1798177980": {
-    "obsTime": 1798177980,
-    "rawOb": "METAR KCLL 250553Z AUTO 00000KT CLR 01/M07 A3035 RMK AO2 SLP278 T00061067 10072 20000 401001028 51012 $",
-    "metarType": "METAR"
-   },
    "1798181580": {
     "obsTime": 1798181580,
     "rawOb": "METAR KCLL 250653Z AUTO 20003KT 10SM CLR 01/M06 A3035 RMK AO2 SLP276 T00061061 $",
@@ -47393,11 +47298,6 @@
    }
   },
   "KSJC": {
-   "1798177980": {
-    "obsTime": 1798177980,
-    "rawOb": "METAR KSJC 250553Z 15012G20KT 10SM SCT040 BKN050 OVC070 13/07 A3012 RMK AO2 SLP197 T01280067 10144 20128 58001 $",
-    "metarType": "METAR"
-   },
    "1798181580": {
     "obsTime": 1798181580,
     "rawOb": "METAR KSJC 250653Z 14015KT 10SM -RA BKN034 BKN050 12/07 A3009 RMK AO2 RAB43 SLP187 P0000 T01170072 $",
@@ -47710,11 +47610,6 @@
    }
   },
   "KDJT": {
-   "1798177980": {
-    "obsTime": 1798177980,
-    "rawOb": "METAR KDJT 250553Z 33014G23KT 10SM -RA BKN026CB BKN045 OVC065 14/13 A3007 RMK AO2 PK WND 31031/0501 SLP182 CB NE-SE MOV E P0004 60004 T01440128 10261 20144 51041 $",
-    "metarType": "METAR"
-   },
    "1798181580": {
     "obsTime": 1798181580,
     "rawOb": "METAR KDJT 250653Z COR 31013G26KT 10SM SCT010 BKN021 OVC031 14/12 A3009 RMK AO2 PK WND 30026/0648 RAE01B31RAE48 SLP189 P0000 T01390117 $",
@@ -47957,11 +47852,6 @@
    }
   },
   "KSAC": {
-   "1798177980": {
-    "obsTime": 1798177980,
-    "rawOb": "METAR KSAC 250553Z AUTO 15010G17KT 10SM BKN060 OVC075 09/02 A3009 RMK AO2 SLP187 T00940022 10111 20094 58009",
-    "metarType": "METAR"
-   },
    "1798181580": {
     "obsTime": 1798181580,
     "rawOb": "METAR KSAC 250653Z AUTO 14012G20KT 10SM -RA OVC050 09/03 A3006 RMK AO2 RAB24 SLP180 P0001 T00890033",
@@ -48374,11 +48264,6 @@
    }
   },
   "KPIE": {
-   "1798177980": {
-    "obsTime": 1798177980,
-    "rawOb": "METAR KPIE 250553Z AUTO 33014G22KT 10SM FEW034 13/07 A3016 RMK AO2 RAE37 SLP212 P0001 60018 T01280072 10133 20117 51020",
-    "metarType": "METAR"
-   },
    "1798181580": {
     "obsTime": 1798181580,
     "rawOb": "METAR KPIE 250653Z AUTO 34016G26KT 10SM CLR 12/04 A3017 RMK AO2 PK WND 33028/0616 SLP217 T01220039",
@@ -48616,11 +48501,6 @@
    }
   },
   "KMSN": {
-   "1798177980": {
-    "obsTime": 1798177980,
-    "rawOb": "METAR KMSN 250553Z AUTO 10SM BKN022 OVC027 M08/M12 A2967 RMK AO2 SNE01 SLP062 P0000 60000 T10831122 11078 21083 410501083 50003",
-    "metarType": "METAR"
-   },
    "1798181580": {
     "obsTime": 1798181580,
     "rawOb": "METAR KMSN 250653Z AUTO 26007KT 220V300 10SM OVC020 M08/M12 A2968 RMK AO2 SLP064 T10831117",
@@ -48868,11 +48748,6 @@
    }
   },
   "KONT": {
-   "1798177980": {
-    "obsTime": 1798177980,
-    "rawOb": "METAR KONT 250553Z VRB03KT 10SM SCT250 08/M06 A3019 RMK AO2 SLP224 T00831056 10167 20078 56004 $",
-    "metarType": "METAR"
-   },
    "1798181580": {
     "obsTime": 1798181580,
     "rawOb": "METAR KONT 250653Z 03003KT 10SM SCT230 BKN250 08/M04 A3019 RMK AO2 SLP226 T00781044 $",
@@ -49110,11 +48985,6 @@
    }
   },
   "PHNL": {
-   "1798177980": {
-    "obsTime": 1798177980,
-    "rawOb": "METAR PHNL 250553Z 02004KT 10SM FEW025 SCT045 23/18 A3011 RMK AO2 SLP196 T02330178 10278 20233 53019 $",
-    "metarType": "METAR"
-   },
    "1798181580": {
     "obsTime": 1798181580,
     "rawOb": "METAR PHNL 250653Z 02005KT 10SM FEW025 FEW045 23/18 A3012 RMK AO2 SLP198 T02330183 $",
@@ -49357,11 +49227,6 @@
    }
   },
   "KPNS": {
-   "1798177980": {
-    "obsTime": 1798177980,
-    "rawOb": "METAR KPNS 250553Z AUTO 32009KT 10SM CLR 03/M05 A3029 RMK AO2 SLP261 T00331050 10050 20028 401560028 51031",
-    "metarType": "METAR"
-   },
    "1798181580": {
     "obsTime": 1798181580,
     "rawOb": "METAR KPNS 250653Z AUTO 31005KT 10SM CLR 01/M04 A3032 RMK AO2 SLP269 T00111044",
@@ -49599,11 +49464,6 @@
    }
   },
   "KTPA": {
-   "1798177980": {
-    "obsTime": 1798177980,
-    "rawOb": "METAR KTPA 250553Z 32005KT 10SM SCT027 BKN033 BKN110 12/09 A3016 RMK AO2 RAB10E48 SLP213 P0000 60026 T01170094 10128 20111 53013",
-    "metarType": "METAR"
-   },
    "1798181580": {
     "obsTime": 1798181580,
     "rawOb": "METAR KTPA 250653Z 33010KT 10SM FEW027 SCT033 BKN250 11/07 A3018 RMK AO2 SLP218 T01110072",
@@ -49841,11 +49701,6 @@
    }
   },
   "PANC": {
-   "1798177980": {
-    "obsTime": 1798177980,
-    "rawOb": "METAR PANC 250553Z COR 00000KT 10SM CLR M07/M07 A2916 RMK AO2 SLP878 4/016 60000 I6000 T10671067 11033 21078 53017 $",
-    "metarType": "METAR"
-   },
    "1798181580": {
     "obsTime": 1798181580,
     "rawOb": "METAR PANC 250653Z 00000KT 10SM FEW080 M06/M07 A2918 RMK AO2 SLP882 I1000 T10611067 $",
@@ -50088,11 +49943,6 @@
    }
   },
   "KABQ": {
-   "1798177920": {
-    "obsTime": 1798177920,
-    "rawOb": "METAR KABQ 250552Z 00000KT 10SM CLR M02/M16 A3025 RMK AO2 SLP266 T10171156 10017 21050 58001 $",
-    "metarType": "METAR"
-   },
    "1798181520": {
     "obsTime": 1798181520,
     "rawOb": "METAR KABQ 250652Z 02005KT 10SM CLR M02/M16 A3023 RMK AO2 SLP258 T10171156 400331089 $",
@@ -50327,14 +50177,14 @@
     "obsTime": 1798347120,
     "rawOb": "METAR KABQ 270452Z 13003KT 10SM CLR 00/M12 A3047 RMK AO2 SLP329 T00001117 $",
     "metarType": "METAR"
+   },
+   "1798350720": {
+    "obsTime": 1798350720,
+    "rawOb": "METAR KABQ 270552Z 05005KT 10SM CLR M01/M11 A3046 RMK AO2 SLP323 T10111111 10072 21022 50005 $",
+    "metarType": "METAR"
    }
   },
   "KSGF": {
-   "1798177920": {
-    "obsTime": 1798177920,
-    "rawOb": "METAR KSGF 250552Z 24006KT 10SM CLR M05/M12 A3005 RMK AO2 SLP187 T10501117 11006 21056 400171061 51009 $",
-    "metarType": "METAR"
-   },
    "1798181520": {
     "obsTime": 1798181520,
     "rawOb": "METAR KSGF 250652Z 24007KT 10SM CLR M05/M12 A3005 RMK AO2 SLP188 T10501117 $",
@@ -50594,14 +50444,14 @@
     "obsTime": 1798347120,
     "rawOb": "METAR KSGF 270452Z 35014KT 10SM OVC055 07/M02 A3011 RMK AO2 PK WND 34026/0443 SLP199 T00671017 $",
     "metarType": "METAR"
+   },
+   "1798350720": {
+    "obsTime": 1798350720,
+    "rawOb": "METAR KSGF 270552Z 34013KT 10SM SCT055 OVC075 06/M02 A3013 RMK AO2 PK WND 34026/0536 SLP207 T00561022 10106 20056 401440028 53023 $",
+    "metarType": "METAR"
    }
   },
   "KSAN": {
-   "1798177860": {
-    "obsTime": 1798177860,
-    "rawOb": "METAR KSAN 250551Z 00000KT 10SM CLR 09/03 A3020 RMK AO2 SLP227 T00940028 10172 20094 58003 $",
-    "metarType": "METAR"
-   },
    "1798181460": {
     "obsTime": 1798181460,
     "rawOb": "METAR KSAN 250651Z 00000KT 10SM CLR 09/02 A3020 RMK AO2 SLP226 T00940022 $",
@@ -50836,14 +50686,14 @@
     "obsTime": 1798347060,
     "rawOb": "METAR KSAN 270451Z 00000KT 10SM CLR 13/07 A3026 RMK AO2 SLP244 T01280072 $",
     "metarType": "METAR"
+   },
+   "1798350660": {
+    "obsTime": 1798350660,
+    "rawOb": "METAR KSAN 270551Z 00000KT 10SM CLR 12/07 A3026 RMK AO2 SLP245 T01170067 10200 20117 51003 $",
+    "metarType": "METAR"
    }
   },
   "KSTL": {
-   "1798177860": {
-    "obsTime": 1798177860,
-    "rawOb": "METAR KSTL 250551Z COR 23010KT 10SM CLR M03/M11 A2999 RMK AO2 SLP166 T10281111 11006 21033 400281033 50004 $",
-    "metarType": "METAR"
-   },
    "1798181460": {
     "obsTime": 1798181460,
     "rawOb": "METAR KSTL 250651Z COR 25013KT 10SM CLR M03/M11 A2999 RMK AO2 SLP167 T10281111 $",
@@ -51078,14 +50928,14 @@
     "obsTime": 1798347060,
     "rawOb": "METAR KSTL 270451Z COR 04004KT 10SM BKN090 05/02 A3010 RMK AO2 SLP198 T00500022 $",
     "metarType": "METAR"
+   },
+   "1798350660": {
+    "obsTime": 1798350660,
+    "rawOb": "METAR KSTL 270551Z AUTO 36006KT 10SM OVC090 04/02 A3012 RMK AO2 SLP204 T00440017 10067 20033 401110000 55005 $",
+    "metarType": "METAR"
    }
   },
   "KCMH": {
-   "1798177860": {
-    "obsTime": 1798177860,
-    "rawOb": "METAR KCMH 250551Z 22012G17KT 10SM OVC070 M02/M09 A2986 RMK AO2 SLP120 60000 T10171089 11011 21022 58003 $",
-    "metarType": "METAR"
-   },
    "1798181460": {
     "obsTime": 1798181460,
     "rawOb": "METAR KCMH 250651Z 22011G20KT 10SM OVC070 M02/M09 A2985 RMK AO2 SLP117 T10171089 $",
@@ -51360,14 +51210,14 @@
     "obsTime": 1798347060,
     "rawOb": "METAR KCMH 270451Z 15003KT 10SM FEW043 BKN200 BKN250 02/M04 A3025 RMK AO2 SLP248 T00221044 401001006 $",
     "metarType": "METAR"
+   },
+   "1798350660": {
+    "obsTime": 1798350660,
+    "rawOb": "METAR KCMH 270551Z 13003KT 10SM SCT045 SCT200 BKN250 03/M05 A3023 RMK AO2 SLP243 T00281050 10067 20011 58009 $",
+    "metarType": "METAR"
    }
   },
   "KPVD": {
-   "1798177860": {
-    "obsTime": 1798177860,
-    "rawOb": "METAR KPVD 250551Z 16008KT 3SM -RA BR BKN031 OVC041 14/14 A2951 RMK AO2 SLP992 P0013 60151 T01440144 10172 20144 58029 $",
-    "metarType": "METAR"
-   },
    "1798179060": {
     "obsTime": 1798179060,
     "rawOb": "SPECI KPVD 250611Z 19008KT 4SM RA BR FEW005 BKN031 OVC040 15/15 A2950 RMK AO2 P0003 T01500150 $",
@@ -51677,14 +51527,14 @@
     "obsTime": 1798347060,
     "rawOb": "METAR KPVD 270451Z 25005KT 10SM SCT110 05/M05 A3032 RMK AO2 SLP266 T00501050 400830000 $",
     "metarType": "METAR"
+   },
+   "1798350660": {
+    "obsTime": 1798350660,
+    "rawOb": "METAR KPVD 270551Z AUTO 25005KT 10SM CLR 06/M04 A3032 RMK AO2 SLP266 T00561044 10056 20039 51002 $",
+    "metarType": "METAR"
    }
   },
   "KPWM": {
-   "1798177860": {
-    "obsTime": 1798177860,
-    "rawOb": "METAR KPWM 250551Z AUTO 17019G34KT 9SM OVC004 13/13 A2945 RMK AO2 PK WND 14034/0551 RAE32 SLP972 P0002 60081 T01330128 10139 20128 58056",
-    "metarType": "METAR"
-   },
    "1798179600": {
     "obsTime": 1798179600,
     "rawOb": "SPECI KPWM 250620Z AUTO 19016G31KT 10SM OVC005 14/13 A2946 RMK AO2 PK WND 17039/0554 T01390128",
@@ -51989,14 +51839,14 @@
     "obsTime": 1798347060,
     "rawOb": "METAR KPWM 270451Z 23006KT 10SM CLR 03/M05 A3022 RMK AO2 SLP235 LAST T00281050 400670000 $",
     "metarType": "METAR"
+   },
+   "1798350660": {
+    "obsTime": 1798350660,
+    "rawOb": "METAR KPWM 270551Z 25003KT 10SM CLR 02/M05 A3023 RMK AO2 SLP239 T00221050 10061 20022 53010 $",
+    "metarType": "METAR"
    }
   },
   "KPIT": {
-   "1798177860": {
-    "obsTime": 1798177860,
-    "rawOb": "METAR KPIT 250551Z 25005G15KT 10SM BKN039 OVC050 M02/M09 A2980 RMK AO2 SNE49 SLP108 P0000 60000 T10171094 10011 21017 50004",
-    "metarType": "METAR"
-   },
    "1798181460": {
     "obsTime": 1798181460,
     "rawOb": "METAR KPIT 250651Z 23008G19KT 10SM SCT036 OVC055 M02/M08 A2980 RMK AO2 SLP108 T10171083",
@@ -52301,14 +52151,14 @@
     "obsTime": 1798347060,
     "rawOb": "METAR KPIT 270451Z 00000KT 10SM BKN230 01/M05 A3028 RMK AO2 SLP272 T00061050 400721011",
     "metarType": "METAR"
+   },
+   "1798350660": {
+    "obsTime": 1798350660,
+    "rawOb": "METAR KPIT 270551Z 11003KT 10SM FEW180 BKN240 00/M05 A3026 RMK AO2 SLP266 T00001050 10050 20000 58001",
+    "metarType": "METAR"
    }
   },
   "KCLE": {
-   "1798177860": {
-    "obsTime": 1798177860,
-    "rawOb": "METAR KCLE 250551Z 22010G20KT 9SM -SN OVC055 M02/M10 A2977 RMK AO2 SLP107 P0000 60000 T10221100 11011 21028 58005 $",
-    "metarType": "METAR"
-   },
    "1798178220": {
     "obsTime": 1798178220,
     "rawOb": "SPECI KCLE 250557Z 22012KT 9SM OVC055 M02/M10 A2977 RMK AO2 SNE57 P0000 T10221100 $",
@@ -52583,14 +52433,14 @@
     "obsTime": 1798347060,
     "rawOb": "METAR KCLE 270451Z 00000KT 10SM BKN200 02/M04 A3024 RMK AO2 SLP262 T00221039 400720000 $",
     "metarType": "METAR"
+   },
+   "1798350660": {
+    "obsTime": 1798350660,
+    "rawOb": "METAR KCLE 270551Z 00000KT 10SM BKN150 BKN250 01/M04 A3023 RMK AO2 SLP260 T00061039 10039 20006 50005 $",
+    "metarType": "METAR"
    }
   },
   "KICT": {
-   "1798177980": {
-    "obsTime": 1798177980,
-    "rawOb": "METAR KICT 250553Z COR 21008KT 10SM CLR M05/M09 A3000 RMK AO2 4/001 SLP175 T10501089 11039 21072 400001083 56008 $",
-    "metarType": "METAR"
-   },
    "1798181580": {
     "obsTime": 1798181580,
     "rawOb": "METAR KICT 250653Z 21007KT 10SM CLR M05/M09 A3000 RMK AO2 SLP171 T10501089 $",
@@ -52828,11 +52678,6 @@
    }
   },
   "KGNV": {
-   "1798177980": {
-    "obsTime": 1798177980,
-    "rawOb": "METAR KGNV 250553Z AUTO 31009KT 10SM SCT015 07/05 A3020 RMK AO2 SLP225 60003 T00720050 10094 20072 53020",
-    "metarType": "METAR"
-   },
    "1798179000": {
     "obsTime": 1798179000,
     "rawOb": "SPECI KGNV 250610Z AUTO 31005G15KT 10SM BKN017 07/05 A3020 RMK AO2 T00720050",
@@ -53080,11 +52925,6 @@
    }
   },
   "KCVG": {
-   "1798177920": {
-    "obsTime": 1798177920,
-    "rawOb": "METAR KCVG 250552Z 22010KT 9SM -SN OVC070 M02/M07 A2990 RMK AO2 SNB34 SLP131 P0000 60000 T10221067 11011 21022 56004 $",
-    "metarType": "METAR"
-   },
    "1798181040": {
     "obsTime": 1798181040,
     "rawOb": "SPECI KCVG 250644Z 22010G19KT 9SM FEW040 BKN070 M02/M07 A2989 RMK AO2 SNE44 P0000 T10221067 $",
@@ -53328,6 +53168,11 @@
    "1798347120": {
     "obsTime": 1798347120,
     "rawOb": "METAR KCVG 270452Z 18007KT 10SM OVC055 06/M05 A3021 RMK AO2 SLP232 T00611050 401111006 $",
+    "metarType": "METAR"
+   },
+   "1798350720": {
+    "obsTime": 1798350720,
+    "rawOb": "METAR KCVG 270552Z 17006KT 10SM BKN060 05/M05 A3018 RMK AO2 SLP222 T00501050 10072 20044 58017 $",
     "metarType": "METAR"
    }
   }
@@ -86888,71 +86733,41 @@
   "St. Louis|2026-12-26": "0,1,0,0,,1,5,0,,6,,0,0",
   "Springfield, MO|2026-12-26": "0,1,0,0,,1,3,0,,,,0,0",
   "Indianapolis|2026-12-26": "0,1,0,0,,1,2,0,,8,,0,0",
-  "Chicago|2026-12-26": "99,100,0.01,0.01,,6,51,0,21.5,1,,0,0",
+  "Chicago|2026-12-26": "98,100,0.01,0.01,,6,51,0,23.5,0,,0,0",
   "Milwaukee|2026-12-26": "0,1,0,0,,1,0,0,,67,,0,0",
   "Detroit|2026-12-26": "0,1,0,0,,1,2,0,,34,,0,0",
   "Columbus, OH|2026-12-26": "0,1,0,0,,1,1,0,,58,,0,0",
   "Lexington|2026-12-26": "0,1,0,0,,1,0,0,,26,,0,0",
   "Cleveland|2026-12-26": "0,1,0,0,,1,1,0,,12,,0,0",
-  "New Orleans|2026-12-26": "0,1,0,0,,2,42,0,,77,,0,0",
+  "New Orleans|2026-12-26": "0,1,0,0,,2,42,0,,75,,0,1",
   "Louisville|2026-12-26": "0,1,0,0,,1,1,0,,61,,0,0",
-  "Houston|2026-12-26": "0,1,0,0,,1,0,0,,81,,0,0",
-  "West Palm Beach|2026-12-27": "30,31,0,0,,43,50,0,,47,,,0",
-  "Trenton|2026-12-27": "6,7,0,0,,14,41,0,,48,,,0",
-  "Tampa|2026-12-27": "48,49,0,0,,22,37,0,,73,,0,0",
+  "Houston|2026-12-26": "0,1,0,0,,1,0,0,,103,,0,0",
+  "West Palm Beach|2026-12-27": "29,31,0,0,,43,50,0,,59,,0,0",
+  "Trenton|2026-12-27": "6,7,0,0,,12,41,0,,63,,,0",
+  "Tampa|2026-12-27": "48,49,0,0,,22,37,0,,74,,0,0",
   "Springfield, MO|2026-12-27": "0,2,,,,2,5,,,,,,",
-  "Seattle|2026-12-27": "71,74,,,,49,85,,,3,,,",
-  "Louisville|2026-12-27": "31,34,0,0,,24,61,0,,44,,0,1",
+  "Seattle|2026-12-27": "72,75,,,,49,85,,26.5,1,,,",
+  "Louisville|2026-12-27": "31,36,0,0,,22,61,0,,41,,0,0",
   "Providence|2026-12-27": "3,4,0,0,,5,14,0,,11,,,0",
-  "Pittsburgh|2026-12-27": "54,56,0,0,,51,68,0,,34,,0,0",
-  "Philadelphia|2026-12-27": "23,25,0,0,,17,66,0,,49,,,0",
-  "New York City|2026-12-27": "6,7,0,,,8,24,,,22,,,0",
-  "New Orleans|2026-12-27": "91,93,,,,84,93,,,77,,,",
-  "Miami|2026-12-27": "33,34,0,0,,43,50,0,,70,,,0",
-  "Lexington|2026-12-27": "65,67,0,0,,28,43,0,,5,,0,0",
-  "Newark|2026-12-27": "7,8,0,0,,8,25,0,,4,,,0",
-  "Detroit|2026-12-27": "74,75,0,0,,59,94,0,,43,,0,0",
-  "Columbus, OH|2026-12-27": "19,21,0,0,,17,40,0,,59,,0,0",
-  "Cleveland|2026-12-27": "27,28,0,0,,44,60,0,,12,,0,0",
-  "Chicago|2026-12-27": "66,71,,,,54,66,,21.5,1,,,",
+  "Pittsburgh|2026-12-27": "56,58,0,0,,50,68,0,,34,,0,0",
+  "Philadelphia|2026-12-27": "25,26,0,0,,15,66,0,,88,,,0",
+  "New York City|2026-12-27": "6,7,0,,,7,24,0,,14,,,0",
+  "New Orleans|2026-12-27": "89,92,,,,84,93,,,75,,,",
+  "Miami|2026-12-27": "32,33,0,0,,43,50,0,,16,,0,0",
+  "Lexington|2026-12-27": "64,66,0,0,,28,43,0,,4,,0,0",
+  "Newark|2026-12-27": "7,8,0,0,,7,25,0,,10,,,0",
+  "Detroit|2026-12-27": "74,75,0,0,,53,94,0,,40,,0,0",
+  "Columbus, OH|2026-12-27": "19,21,0,0,,16,40,0,,95,,0,0",
+  "Cleveland|2026-12-27": "32,34,0,0,,34,60,0,,12,,0,0",
+  "Chicago|2026-12-27": "64,69,,,,51,66,,23.5,0,,,",
   "Boston|2026-12-27": "0,1,0,0,,1,10,0,,49,,,0",
-  "Washington DC|2026-12-27": "79,80,0,0,,82,94,0,,75,,,0",
-  "Indianapolis|2026-12-27": "98,99,0,0,,97,96,0,,19,,0,2",
-  "San Francisco|2026-12-27": "4,5,,,,1,1,,,70,,,",
-  "Orlando|2026-12-27": "30,31,0,,,34,49,,,79,,,0",
-  "St. Louis|2026-12-27": "3,4,,,,1,9,,,6,,,"
+  "Washington DC|2026-12-27": "79,80,0,0,,80,94,0,,55,,,0",
+  "Indianapolis|2026-12-27": "98,99,0,0,,97,96,0,,18,,11,2",
+  "San Francisco|2026-12-27": "4,5,,,,1,1,,,75,,,",
+  "Orlando|2026-12-27": "30,31,0,,,34,49,,,78,,0,0",
+  "St. Louis|2026-12-27": "0,1,,,,1,9,,,6,,,"
  },
  "delays": [
-  {
-   "t": "2026-12-20T05:49:36.635Z",
-   "madis5": 19,
-   "synoptic": 9,
-   "synMode": "5min"
-  },
-  {
-   "t": "2026-12-20T05:50:36.855Z",
-   "madis5": 19,
-   "synoptic": 9,
-   "synMode": "5min"
-  },
-  {
-   "t": "2026-12-20T05:51:36.631Z",
-   "madis5": 19,
-   "synoptic": 9,
-   "synMode": "5min"
-  },
-  {
-   "t": "2026-12-20T05:52:37.158Z",
-   "madis5": 19,
-   "synoptic": 9,
-   "synMode": "5min"
-  },
-  {
-   "t": "2026-12-20T05:53:36.608Z",
-   "madis5": 14,
-   "synoptic": 9,
-   "synMode": "5min"
-  },
   {
    "t": "2026-12-20T05:54:37.178Z",
    "madis5": 14,
@@ -145794,21 +145609,51 @@
    "madis5": 15,
    "synoptic": null,
    "synMode": "5min"
+  },
+  {
+   "t": "2026-12-27T05:50:12.996Z",
+   "madis5": 15,
+   "synoptic": null,
+   "synMode": "5min"
+  },
+  {
+   "t": "2026-12-27T05:51:13.016Z",
+   "madis5": 15,
+   "synoptic": null,
+   "synMode": "5min"
+  },
+  {
+   "t": "2026-12-27T05:52:12.647Z",
+   "madis5": 15,
+   "synoptic": null,
+   "synMode": "5min"
+  },
+  {
+   "t": "2026-12-27T05:53:12.290Z",
+   "madis5": 15,
+   "synoptic": null,
+   "synMode": "5min"
+  },
+  {
+   "t": "2026-12-27T05:54:13.055Z",
+   "madis5": 15,
+   "synoptic": null,
+   "synMode": "5min"
   }
  ],
  "lastStatus": {
-  "at": "2026-12-27T05:49:12.989Z",
+  "at": "2026-12-27T05:54:13.055Z",
   "nws": "53/53",
-  "kalshi": "60 city-day markets from 495 listed",
+  "kalshi": "60 city-day markets from 470 listed",
   "nbm": "cached",
   "hrrr": "cached",
   "gefs": "cached",
   "ecens": "cached",
-  "lamp": "53/53, 20 min old",
+  "lamp": "53/53, 25 min old",
   "taf": "52/53",
   "nbs": "52/53, run 12-27T00Z, read 76 min after",
   "metar": "53/53",
-  "hf": "hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 14 min ago",
+  "hf": "hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 19 min ago",
   "hf_delay_min": 15,
   "synoptic_msg": "HTTP 403",
   "synoptic_regular": "KCLE KDTW KMCO KNYC",
@@ -145816,11 +145661,12 @@
   "synoptic": "1-minute: 53 stations, 0 readings this run, 6 errors; precip fields: none",
   "radar": "ok: 51 airports, image 1 min old",
   "refs": "51 airports, run 12-27T00Z, read 3.7 h after",
-  "mrms": "no newer grid (4 min old)",
-  "nearby": "cached 80 s",
+  "nowcast": "ok: 51 airports, 12 tracked, 750 ms",
+  "mrms": "ok: 51 airports, grid 3 min old",
+  "nearby": "ok: 4919 reports",
   "onset": "table ready (39 airports, built 2026-12-10)",
   "prelim_cli": 110,
-  "orderbooks": "25/25",
+  "orderbooks": "24/24",
   "kalshi_results": "978 saved",
   "dashboard": "38 markets",
   "web": "up on 8080",
@@ -157891,31 +157737,6 @@
   ],
   "St. Louis|2026-12-26": [
    [
-    1798348179921,
-    0,
-    1
-   ],
-   [
-    1798348240110,
-    0,
-    1
-   ],
-   [
-    1798348300173,
-    0,
-    1
-   ],
-   [
-    1798348359479,
-    0,
-    1
-   ],
-   [
-    1798348419597,
-    0,
-    1
-   ],
-   [
     1798348479560,
     0,
     1
@@ -158087,37 +157908,37 @@
    ],
    [
     1798350552989,
+    0,
+    1
+   ],
+   [
+    1798350612996,
+    0,
+    1
+   ],
+   [
+    1798350673016,
+    0,
+    1
+   ],
+   [
+    1798350732647,
+    0,
+    1
+   ],
+   [
+    1798350792290,
+    0,
+    1
+   ],
+   [
+    1798350853055,
     0,
     1
    ]
   ],
   "Springfield, MO|2026-12-26": [
    [
-    1798348179921,
-    0,
-    1
-   ],
-   [
-    1798348240110,
-    0,
-    1
-   ],
-   [
-    1798348300173,
-    0,
-    1
-   ],
-   [
-    1798348359479,
-    0,
-    1
-   ],
-   [
-    1798348419597,
-    0,
-    1
-   ],
-   [
     1798348479560,
     0,
     1
@@ -158289,37 +158110,37 @@
    ],
    [
     1798350552989,
+    0,
+    1
+   ],
+   [
+    1798350612996,
+    0,
+    1
+   ],
+   [
+    1798350673016,
+    0,
+    1
+   ],
+   [
+    1798350732647,
+    0,
+    1
+   ],
+   [
+    1798350792290,
+    0,
+    1
+   ],
+   [
+    1798350853055,
     0,
     1
    ]
   ],
   "San Antonio|2026-12-26": [
    [
-    1798348179921,
-    0,
-    1
-   ],
-   [
-    1798348240110,
-    0,
-    1
-   ],
-   [
-    1798348300173,
-    0,
-    1
-   ],
-   [
-    1798348359479,
-    0,
-    1
-   ],
-   [
-    1798348419597,
-    0,
-    1
-   ],
-   [
     1798348479560,
     0,
     1
@@ -158491,37 +158312,37 @@
    ],
    [
     1798350552989,
+    0,
+    1
+   ],
+   [
+    1798350612996,
+    0,
+    1
+   ],
+   [
+    1798350673016,
+    0,
+    1
+   ],
+   [
+    1798350732647,
+    0,
+    1
+   ],
+   [
+    1798350792290,
+    0,
+    1
+   ],
+   [
+    1798350853055,
     0,
     1
    ]
   ],
   "Oklahoma City|2026-12-26": [
    [
-    1798348179921,
-    0,
-    1
-   ],
-   [
-    1798348240110,
-    0,
-    1
-   ],
-   [
-    1798348300173,
-    0,
-    1
-   ],
-   [
-    1798348359479,
-    0,
-    1
-   ],
-   [
-    1798348419597,
-    0,
-    1
-   ],
-   [
     1798348479560,
     0,
     1
@@ -158693,37 +158514,37 @@
    ],
    [
     1798350552989,
+    0,
+    1
+   ],
+   [
+    1798350612996,
+    0,
+    1
+   ],
+   [
+    1798350673016,
+    0,
+    1
+   ],
+   [
+    1798350732647,
+    0,
+    1
+   ],
+   [
+    1798350792290,
+    0,
+    1
+   ],
+   [
+    1798350853055,
     0,
     1
    ]
   ],
   "New Orleans|2026-12-26": [
    [
-    1798348179921,
-    2,
-    3
-   ],
-   [
-    1798348240110,
-    2,
-    3
-   ],
-   [
-    1798348300173,
-    2,
-    3
-   ],
-   [
-    1798348359479,
-    2,
-    3
-   ],
-   [
-    1798348419597,
-    2,
-    3
-   ],
-   [
     1798348479560,
     1,
     2
@@ -158895,37 +158716,37 @@
    ],
    [
     1798350552989,
+    0,
+    1
+   ],
+   [
+    1798350612996,
+    0,
+    1
+   ],
+   [
+    1798350673016,
+    0,
+    1
+   ],
+   [
+    1798350732647,
+    0,
+    1
+   ],
+   [
+    1798350792290,
+    0,
+    1
+   ],
+   [
+    1798350853055,
     0,
     1
    ]
   ],
   "Milwaukee|2026-12-26": [
    [
-    1798348179921,
-    0,
-    1
-   ],
-   [
-    1798348240110,
-    0,
-    1
-   ],
-   [
-    1798348300173,
-    0,
-    1
-   ],
-   [
-    1798348359479,
-    0,
-    1
-   ],
-   [
-    1798348419597,
-    0,
-    1
-   ],
-   [
     1798348479560,
     0,
     1
@@ -159097,37 +158918,37 @@
    ],
    [
     1798350552989,
+    0,
+    1
+   ],
+   [
+    1798350612996,
+    0,
+    1
+   ],
+   [
+    1798350673016,
+    0,
+    1
+   ],
+   [
+    1798350732647,
+    0,
+    1
+   ],
+   [
+    1798350792290,
+    0,
+    1
+   ],
+   [
+    1798350853055,
     0,
     1
    ]
   ],
   "Minneapolis|2026-12-26": [
    [
-    1798348179921,
-    0,
-    1
-   ],
-   [
-    1798348240110,
-    0,
-    1
-   ],
-   [
-    1798348300173,
-    0,
-    1
-   ],
-   [
-    1798348359479,
-    0,
-    1
-   ],
-   [
-    1798348419597,
-    0,
-    1
-   ],
-   [
     1798348479560,
     0,
     1
@@ -159299,37 +159120,37 @@
    ],
    [
     1798350552989,
+    0,
+    1
+   ],
+   [
+    1798350612996,
+    0,
+    1
+   ],
+   [
+    1798350673016,
+    0,
+    1
+   ],
+   [
+    1798350732647,
+    0,
+    1
+   ],
+   [
+    1798350792290,
+    0,
+    1
+   ],
+   [
+    1798350853055,
     0,
     1
    ]
   ],
   "Houston|2026-12-26": [
    [
-    1798348179921,
-    0,
-    1
-   ],
-   [
-    1798348240110,
-    0,
-    1
-   ],
-   [
-    1798348300173,
-    0,
-    1
-   ],
-   [
-    1798348359479,
-    0,
-    1
-   ],
-   [
-    1798348419597,
-    0,
-    1
-   ],
-   [
     1798348479560,
     0,
     1
@@ -159501,37 +159322,37 @@
    ],
    [
     1798350552989,
+    0,
+    1
+   ],
+   [
+    1798350612996,
+    0,
+    1
+   ],
+   [
+    1798350673016,
+    0,
+    1
+   ],
+   [
+    1798350732647,
+    0,
+    1
+   ],
+   [
+    1798350792290,
+    0,
+    1
+   ],
+   [
+    1798350853055,
     0,
     1
    ]
   ],
   "Dallas|2026-12-26": [
    [
-    1798348179921,
-    0,
-    1
-   ],
-   [
-    1798348240110,
-    0,
-    1
-   ],
-   [
-    1798348300173,
-    0,
-    1
-   ],
-   [
-    1798348359479,
-    0,
-    1
-   ],
-   [
-    1798348419597,
-    0,
-    1
-   ],
-   [
     1798348479560,
     0,
     1
@@ -159703,37 +159524,37 @@
    ],
    [
     1798350552989,
+    0,
+    1
+   ],
+   [
+    1798350612996,
+    0,
+    1
+   ],
+   [
+    1798350673016,
+    0,
+    1
+   ],
+   [
+    1798350732647,
+    0,
+    1
+   ],
+   [
+    1798350792290,
+    0,
+    1
+   ],
+   [
+    1798350853055,
     0,
     1
    ]
   ],
   "College Station|2026-12-26": [
    [
-    1798348179921,
-    0,
-    1
-   ],
-   [
-    1798348240110,
-    0,
-    1
-   ],
-   [
-    1798348300173,
-    0,
-    1
-   ],
-   [
-    1798348359479,
-    0,
-    1
-   ],
-   [
-    1798348419597,
-    0,
-    1
-   ],
-   [
     1798348479560,
     0,
     1
@@ -159905,37 +159726,37 @@
    ],
    [
     1798350552989,
+    0,
+    1
+   ],
+   [
+    1798350612996,
+    0,
+    1
+   ],
+   [
+    1798350673016,
+    0,
+    1
+   ],
+   [
+    1798350732647,
+    0,
+    1
+   ],
+   [
+    1798350792290,
+    0,
+    1
+   ],
+   [
+    1798350853055,
     0,
     1
    ]
   ],
   "Chicago|2026-12-26": [
    [
-    1798348179921,
-    98,
-    99
-   ],
-   [
-    1798348240110,
-    98,
-    99
-   ],
-   [
-    1798348300173,
-    98,
-    99
-   ],
-   [
-    1798348359479,
-    98,
-    99
-   ],
-   [
-    1798348419597,
-    98,
-    99
-   ],
-   [
     1798348479560,
     98,
     99
@@ -160108,36 +159929,36 @@
    [
     1798350552989,
     99,
+    100
+   ],
+   [
+    1798350612996,
+    99,
+    100
+   ],
+   [
+    1798350673016,
+    99,
+    100
+   ],
+   [
+    1798350732647,
+    98,
+    100
+   ],
+   [
+    1798350792290,
+    98,
+    100
+   ],
+   [
+    1798350853055,
+    98,
     100
    ]
   ],
   "Austin|2026-12-26": [
    [
-    1798348179921,
-    0,
-    1
-   ],
-   [
-    1798348240110,
-    0,
-    1
-   ],
-   [
-    1798348300173,
-    0,
-    1
-   ],
-   [
-    1798348359479,
-    0,
-    1
-   ],
-   [
-    1798348419597,
-    0,
-    1
-   ],
-   [
     1798348479560,
     0,
     1
@@ -160309,37 +160130,37 @@
    ],
    [
     1798350552989,
+    0,
+    1
+   ],
+   [
+    1798350612996,
+    0,
+    1
+   ],
+   [
+    1798350673016,
+    0,
+    1
+   ],
+   [
+    1798350732647,
+    0,
+    1
+   ],
+   [
+    1798350792290,
+    0,
+    1
+   ],
+   [
+    1798350853055,
     0,
     1
    ]
   ],
   "Denver|2026-12-26": [
    [
-    1798348179921,
-    0,
-    1
-   ],
-   [
-    1798348240110,
-    0,
-    1
-   ],
-   [
-    1798348300173,
-    0,
-    1
-   ],
-   [
-    1798348359479,
-    0,
-    1
-   ],
-   [
-    1798348419597,
-    0,
-    1
-   ],
-   [
     1798348479560,
     0,
     1
@@ -160511,37 +160332,37 @@
    ],
    [
     1798350552989,
+    0,
+    1
+   ],
+   [
+    1798350612996,
+    0,
+    1
+   ],
+   [
+    1798350673016,
+    0,
+    1
+   ],
+   [
+    1798350732647,
+    0,
+    1
+   ],
+   [
+    1798350792290,
+    0,
+    1
+   ],
+   [
+    1798350853055,
     0,
     1
    ]
   ],
   "Albuquerque|2026-12-26": [
    [
-    1798348179921,
-    0,
-    1
-   ],
-   [
-    1798348240110,
-    0,
-    1
-   ],
-   [
-    1798348300173,
-    0,
-    1
-   ],
-   [
-    1798348359479,
-    0,
-    1
-   ],
-   [
-    1798348419597,
-    0,
-    1
-   ],
-   [
     1798348479560,
     0,
     1
@@ -160713,37 +160534,37 @@
    ],
    [
     1798350552989,
+    0,
+    1
+   ],
+   [
+    1798350612996,
+    0,
+    1
+   ],
+   [
+    1798350673016,
+    0,
+    1
+   ],
+   [
+    1798350732647,
+    0,
+    1
+   ],
+   [
+    1798350792290,
+    0,
+    1
+   ],
+   [
+    1798350853055,
     0,
     1
    ]
   ],
   "San Francisco|2026-12-26": [
    [
-    1798348179921,
-    99,
-    100
-   ],
-   [
-    1798348240110,
-    99,
-    100
-   ],
-   [
-    1798348300173,
-    99,
-    100
-   ],
-   [
-    1798348359479,
-    99,
-    100
-   ],
-   [
-    1798348419597,
-    99,
-    100
-   ],
-   [
     1798348479560,
     99,
     100
@@ -160915,37 +160736,37 @@
    ],
    [
     1798350552989,
+    99,
+    100
+   ],
+   [
+    1798350612996,
+    99,
+    100
+   ],
+   [
+    1798350673016,
+    99,
+    100
+   ],
+   [
+    1798350732647,
+    99,
+    100
+   ],
+   [
+    1798350792290,
+    99,
+    100
+   ],
+   [
+    1798350853055,
     99,
     100
    ]
   ],
   "Seattle|2026-12-26": [
    [
-    1798348179921,
-    99,
-    100
-   ],
-   [
-    1798348240110,
-    99,
-    100
-   ],
-   [
-    1798348300173,
-    99,
-    100
-   ],
-   [
-    1798348359479,
-    99,
-    100
-   ],
-   [
-    1798348419597,
-    99,
-    100
-   ],
-   [
     1798348479560,
     99,
     100
@@ -161117,37 +160938,37 @@
    ],
    [
     1798350552989,
+    99,
+    100
+   ],
+   [
+    1798350612996,
+    99,
+    100
+   ],
+   [
+    1798350673016,
+    99,
+    100
+   ],
+   [
+    1798350732647,
+    99,
+    100
+   ],
+   [
+    1798350792290,
+    99,
+    100
+   ],
+   [
+    1798350853055,
     99,
     100
    ]
   ],
   "San Diego|2026-12-26": [
    [
-    1798348179921,
-    0,
-    1
-   ],
-   [
-    1798348240110,
-    0,
-    1
-   ],
-   [
-    1798348300173,
-    0,
-    1
-   ],
-   [
-    1798348359479,
-    0,
-    1
-   ],
-   [
-    1798348419597,
-    0,
-    1
-   ],
-   [
     1798348479560,
     0,
     1
@@ -161319,37 +161140,37 @@
    ],
    [
     1798350552989,
+    0,
+    1
+   ],
+   [
+    1798350612996,
+    0,
+    1
+   ],
+   [
+    1798350673016,
+    0,
+    1
+   ],
+   [
+    1798350732647,
+    0,
+    1
+   ],
+   [
+    1798350792290,
+    0,
+    1
+   ],
+   [
+    1798350853055,
     0,
     1
    ]
   ],
   "Las Vegas|2026-12-26": [
    [
-    1798348179921,
-    0,
-    1
-   ],
-   [
-    1798348240110,
-    0,
-    1
-   ],
-   [
-    1798348300173,
-    0,
-    1
-   ],
-   [
-    1798348359479,
-    0,
-    1
-   ],
-   [
-    1798348419597,
-    0,
-    1
-   ],
-   [
     1798348479560,
     0,
     1
@@ -161521,37 +161342,37 @@
    ],
    [
     1798350552989,
+    0,
+    1
+   ],
+   [
+    1798350612996,
+    0,
+    1
+   ],
+   [
+    1798350673016,
+    0,
+    1
+   ],
+   [
+    1798350732647,
+    0,
+    1
+   ],
+   [
+    1798350792290,
+    0,
+    1
+   ],
+   [
+    1798350853055,
     0,
     1
    ]
   ],
   "Los Angeles|2026-12-26": [
    [
-    1798348179921,
-    0,
-    1
-   ],
-   [
-    1798348240110,
-    0,
-    1
-   ],
-   [
-    1798348300173,
-    0,
-    1
-   ],
-   [
-    1798348359479,
-    0,
-    1
-   ],
-   [
-    1798348419597,
-    0,
-    1
-   ],
-   [
     1798348479560,
     0,
     1
@@ -161725,34 +161546,34 @@
     1798350552989,
     0,
     1
+   ],
+   [
+    1798350612996,
+    0,
+    1
+   ],
+   [
+    1798350673016,
+    0,
+    1
+   ],
+   [
+    1798350732647,
+    0,
+    1
+   ],
+   [
+    1798350792290,
+    0,
+    1
+   ],
+   [
+    1798350853055,
+    0,
+    1
    ]
   ],
   "West Palm Beach|2026-12-27": [
-   [
-    1798348179921,
-    23,
-    24
-   ],
-   [
-    1798348240110,
-    23,
-    24
-   ],
-   [
-    1798348300173,
-    23,
-    24
-   ],
-   [
-    1798348359479,
-    23,
-    25
-   ],
-   [
-    1798348419597,
-    23,
-    25
-   ],
    [
     1798348479560,
     23,
@@ -161927,34 +161748,34 @@
     1798350552989,
     30,
     31
+   ],
+   [
+    1798350612996,
+    30,
+    31
+   ],
+   [
+    1798350673016,
+    30,
+    31
+   ],
+   [
+    1798350732647,
+    30,
+    31
+   ],
+   [
+    1798350792290,
+    30,
+    31
+   ],
+   [
+    1798350853055,
+    29,
+    31
    ]
   ],
   "Trenton|2026-12-27": [
-   [
-    1798348179921,
-    5,
-    6
-   ],
-   [
-    1798348240110,
-    5,
-    6
-   ],
-   [
-    1798348300173,
-    5,
-    6
-   ],
-   [
-    1798348359479,
-    5,
-    6
-   ],
-   [
-    1798348419597,
-    5,
-    6
-   ],
    [
     1798348479560,
     5,
@@ -162127,37 +161948,37 @@
    ],
    [
     1798350552989,
+    6,
+    7
+   ],
+   [
+    1798350612996,
+    6,
+    7
+   ],
+   [
+    1798350673016,
+    6,
+    7
+   ],
+   [
+    1798350732647,
+    6,
+    7
+   ],
+   [
+    1798350792290,
+    6,
+    7
+   ],
+   [
+    1798350853055,
     6,
     7
    ]
   ],
   "Tampa|2026-12-27": [
    [
-    1798348179921,
-    51,
-    52
-   ],
-   [
-    1798348240110,
-    51,
-    52
-   ],
-   [
-    1798348300173,
-    50,
-    51
-   ],
-   [
-    1798348359479,
-    50,
-    51
-   ],
-   [
-    1798348419597,
-    49,
-    50
-   ],
-   [
     1798348479560,
     48,
     49
@@ -162331,34 +162152,34 @@
     1798350552989,
     48,
     49
+   ],
+   [
+    1798350612996,
+    48,
+    49
+   ],
+   [
+    1798350673016,
+    48,
+    49
+   ],
+   [
+    1798350732647,
+    48,
+    49
+   ],
+   [
+    1798350792290,
+    48,
+    49
+   ],
+   [
+    1798350853055,
+    48,
+    49
    ]
   ],
   "Louisville|2026-12-27": [
-   [
-    1798348179921,
-    34,
-    36
-   ],
-   [
-    1798348240110,
-    34,
-    36
-   ],
-   [
-    1798348300173,
-    34,
-    36
-   ],
-   [
-    1798348359479,
-    34,
-    36
-   ],
-   [
-    1798348419597,
-    34,
-    36
-   ],
    [
     1798348479560,
     34,
@@ -162533,34 +162354,34 @@
     1798350552989,
     31,
     34
+   ],
+   [
+    1798350612996,
+    31,
+    35
+   ],
+   [
+    1798350673016,
+    31,
+    35
+   ],
+   [
+    1798350732647,
+    31,
+    35
+   ],
+   [
+    1798350792290,
+    33,
+    37
+   ],
+   [
+    1798350853055,
+    31,
+    36
    ]
   ],
   "Providence|2026-12-27": [
-   [
-    1798348179921,
-    3,
-    4
-   ],
-   [
-    1798348240110,
-    3,
-    4
-   ],
-   [
-    1798348300173,
-    3,
-    4
-   ],
-   [
-    1798348359479,
-    3,
-    4
-   ],
-   [
-    1798348419597,
-    3,
-    4
-   ],
    [
     1798348479560,
     3,
@@ -162735,34 +162556,34 @@
     1798350552989,
     3,
     4
+   ],
+   [
+    1798350612996,
+    3,
+    4
+   ],
+   [
+    1798350673016,
+    3,
+    4
+   ],
+   [
+    1798350732647,
+    3,
+    4
+   ],
+   [
+    1798350792290,
+    3,
+    4
+   ],
+   [
+    1798350853055,
+    3,
+    4
    ]
   ],
   "Pittsburgh|2026-12-27": [
-   [
-    1798348179921,
-    50,
-    51
-   ],
-   [
-    1798348240110,
-    50,
-    51
-   ],
-   [
-    1798348300173,
-    49,
-    50
-   ],
-   [
-    1798348359479,
-    49,
-    50
-   ],
-   [
-    1798348419597,
-    49,
-    51
-   ],
    [
     1798348479560,
     51,
@@ -162937,34 +162758,34 @@
     1798350552989,
     54,
     56
+   ],
+   [
+    1798350612996,
+    54,
+    56
+   ],
+   [
+    1798350673016,
+    54,
+    56
+   ],
+   [
+    1798350732647,
+    54,
+    56
+   ],
+   [
+    1798350792290,
+    55,
+    57
+   ],
+   [
+    1798350853055,
+    56,
+    58
    ]
   ],
   "Philadelphia|2026-12-27": [
-   [
-    1798348179921,
-    18,
-    19
-   ],
-   [
-    1798348240110,
-    18,
-    19
-   ],
-   [
-    1798348300173,
-    18,
-    19
-   ],
-   [
-    1798348359479,
-    18,
-    19
-   ],
-   [
-    1798348419597,
-    18,
-    19
-   ],
    [
     1798348479560,
     18,
@@ -163139,34 +162960,34 @@
     1798350552989,
     23,
     25
+   ],
+   [
+    1798350612996,
+    23,
+    25
+   ],
+   [
+    1798350673016,
+    23,
+    25
+   ],
+   [
+    1798350732647,
+    23,
+    24
+   ],
+   [
+    1798350792290,
+    25,
+    26
+   ],
+   [
+    1798350853055,
+    25,
+    26
    ]
   ],
   "Orlando|2026-12-27": [
-   [
-    1798348179921,
-    27,
-    31
-   ],
-   [
-    1798348240110,
-    28,
-    32
-   ],
-   [
-    1798348300173,
-    29,
-    32
-   ],
-   [
-    1798348359479,
-    26,
-    30
-   ],
-   [
-    1798348419597,
-    26,
-    29
-   ],
    [
     1798348479560,
     28,
@@ -163339,37 +163160,37 @@
    ],
    [
     1798350552989,
+    30,
+    31
+   ],
+   [
+    1798350612996,
+    30,
+    31
+   ],
+   [
+    1798350673016,
+    30,
+    31
+   ],
+   [
+    1798350732647,
+    30,
+    31
+   ],
+   [
+    1798350792290,
+    30,
+    31
+   ],
+   [
+    1798350853055,
     30,
     31
    ]
   ],
   "New York City|2026-12-27": [
    [
-    1798348179921,
-    6,
-    7
-   ],
-   [
-    1798348240110,
-    6,
-    7
-   ],
-   [
-    1798348300173,
-    6,
-    7
-   ],
-   [
-    1798348359479,
-    6,
-    7
-   ],
-   [
-    1798348419597,
-    6,
-    7
-   ],
-   [
     1798348479560,
     6,
     7
@@ -163543,34 +163364,34 @@
     1798350552989,
     6,
     7
+   ],
+   [
+    1798350612996,
+    6,
+    7
+   ],
+   [
+    1798350673016,
+    6,
+    7
+   ],
+   [
+    1798350732647,
+    6,
+    7
+   ],
+   [
+    1798350792290,
+    6,
+    7
+   ],
+   [
+    1798350853055,
+    6,
+    7
    ]
   ],
   "Miami|2026-12-27": [
-   [
-    1798348179921,
-    27,
-    28
-   ],
-   [
-    1798348240110,
-    27,
-    28
-   ],
-   [
-    1798348300173,
-    27,
-    28
-   ],
-   [
-    1798348359479,
-    27,
-    28
-   ],
-   [
-    1798348419597,
-    27,
-    28
-   ],
    [
     1798348479560,
     27,
@@ -163745,34 +163566,34 @@
     1798350552989,
     33,
     34
+   ],
+   [
+    1798350612996,
+    33,
+    34
+   ],
+   [
+    1798350673016,
+    33,
+    34
+   ],
+   [
+    1798350732647,
+    33,
+    34
+   ],
+   [
+    1798350792290,
+    32,
+    33
+   ],
+   [
+    1798350853055,
+    32,
+    33
    ]
   ],
   "Lexington|2026-12-27": [
-   [
-    1798348179921,
-    64,
-    65
-   ],
-   [
-    1798348240110,
-    64,
-    65
-   ],
-   [
-    1798348300173,
-    65,
-    66
-   ],
-   [
-    1798348359479,
-    65,
-    66
-   ],
-   [
-    1798348419597,
-    65,
-    66
-   ],
    [
     1798348479560,
     62,
@@ -163947,34 +163768,34 @@
     1798350552989,
     65,
     67
+   ],
+   [
+    1798350612996,
+    65,
+    67
+   ],
+   [
+    1798350673016,
+    64,
+    66
+   ],
+   [
+    1798350732647,
+    64,
+    66
+   ],
+   [
+    1798350792290,
+    64,
+    66
+   ],
+   [
+    1798350853055,
+    64,
+    66
    ]
   ],
   "Indianapolis|2026-12-27": [
-   [
-    1798348179921,
-    98,
-    99
-   ],
-   [
-    1798348240110,
-    98,
-    99
-   ],
-   [
-    1798348300173,
-    98,
-    99
-   ],
-   [
-    1798348359479,
-    98,
-    99
-   ],
-   [
-    1798348419597,
-    98,
-    99
-   ],
    [
     1798348479560,
     98,
@@ -164147,37 +163968,37 @@
    ],
    [
     1798350552989,
+    98,
+    99
+   ],
+   [
+    1798350612996,
+    98,
+    99
+   ],
+   [
+    1798350673016,
+    98,
+    99
+   ],
+   [
+    1798350732647,
+    98,
+    99
+   ],
+   [
+    1798350792290,
+    98,
+    99
+   ],
+   [
+    1798350853055,
     98,
     99
    ]
   ],
   "Newark|2026-12-27": [
    [
-    1798348179921,
-    7,
-    8
-   ],
-   [
-    1798348240110,
-    7,
-    8
-   ],
-   [
-    1798348300173,
-    7,
-    8
-   ],
-   [
-    1798348359479,
-    7,
-    8
-   ],
-   [
-    1798348419597,
-    7,
-    8
-   ],
-   [
     1798348479560,
     7,
     8
@@ -164349,37 +164170,37 @@
    ],
    [
     1798350552989,
+    7,
+    8
+   ],
+   [
+    1798350612996,
+    7,
+    8
+   ],
+   [
+    1798350673016,
+    7,
+    8
+   ],
+   [
+    1798350732647,
+    7,
+    8
+   ],
+   [
+    1798350792290,
+    7,
+    8
+   ],
+   [
+    1798350853055,
     7,
     8
    ]
   ],
   "Detroit|2026-12-27": [
    [
-    1798348179921,
-    74,
-    75
-   ],
-   [
-    1798348240110,
-    74,
-    75
-   ],
-   [
-    1798348300173,
-    74,
-    75
-   ],
-   [
-    1798348359479,
-    74,
-    75
-   ],
-   [
-    1798348419597,
-    74,
-    75
-   ],
-   [
     1798348479560,
     74,
     75
@@ -164551,37 +164372,37 @@
    ],
    [
     1798350552989,
+    74,
+    75
+   ],
+   [
+    1798350612996,
+    74,
+    75
+   ],
+   [
+    1798350673016,
+    74,
+    75
+   ],
+   [
+    1798350732647,
+    74,
+    75
+   ],
+   [
+    1798350792290,
+    74,
+    75
+   ],
+   [
+    1798350853055,
     74,
     75
    ]
   ],
   "Washington DC|2026-12-27": [
    [
-    1798348179921,
-    73,
-    76
-   ],
-   [
-    1798348240110,
-    73,
-    76
-   ],
-   [
-    1798348300173,
-    74,
-    78
-   ],
-   [
-    1798348359479,
-    74,
-    78
-   ],
-   [
-    1798348419597,
-    76,
-    78
-   ],
-   [
     1798348479560,
     76,
     78
@@ -164753,37 +164574,37 @@
    ],
    [
     1798350552989,
+    79,
+    80
+   ],
+   [
+    1798350612996,
+    79,
+    80
+   ],
+   [
+    1798350673016,
+    79,
+    80
+   ],
+   [
+    1798350732647,
+    79,
+    80
+   ],
+   [
+    1798350792290,
+    79,
+    80
+   ],
+   [
+    1798350853055,
     79,
     80
    ]
   ],
   "Columbus, OH|2026-12-27": [
    [
-    1798348179921,
-    18,
-    19
-   ],
-   [
-    1798348240110,
-    18,
-    19
-   ],
-   [
-    1798348300173,
-    18,
-    19
-   ],
-   [
-    1798348359479,
-    18,
-    19
-   ],
-   [
-    1798348419597,
-    19,
-    20
-   ],
-   [
     1798348479560,
     19,
     20
@@ -164955,37 +164776,37 @@
    ],
    [
     1798350552989,
+    19,
+    21
+   ],
+   [
+    1798350612996,
+    19,
+    21
+   ],
+   [
+    1798350673016,
+    19,
+    21
+   ],
+   [
+    1798350732647,
+    19,
+    21
+   ],
+   [
+    1798350792290,
+    19,
+    21
+   ],
+   [
+    1798350853055,
     19,
     21
    ]
   ],
   "Cleveland|2026-12-27": [
    [
-    1798348179921,
-    27,
-    28
-   ],
-   [
-    1798348240110,
-    27,
-    28
-   ],
-   [
-    1798348300173,
-    27,
-    28
-   ],
-   [
-    1798348359479,
-    27,
-    28
-   ],
-   [
-    1798348419597,
-    27,
-    28
-   ],
-   [
     1798348479560,
     27,
     28
@@ -165159,35 +164980,35 @@
     1798350552989,
     27,
     28
+   ],
+   [
+    1798350612996,
+    27,
+    28
+   ],
+   [
+    1798350673016,
+    27,
+    28
+   ],
+   [
+    1798350732647,
+    27,
+    28
+   ],
+   [
+    1798350792290,
+    32,
+    35
+   ],
+   [
+    1798350853055,
+    32,
+    34
    ]
   ],
   "Boston|2026-12-27": [
    [
-    1798348179921,
-    0,
-    1
-   ],
-   [
-    1798348240110,
-    0,
-    1
-   ],
-   [
-    1798348300173,
-    0,
-    1
-   ],
-   [
-    1798348359479,
-    0,
-    1
-   ],
-   [
-    1798348419597,
-    0,
-    1
-   ],
-   [
     1798348479560,
     0,
     1
@@ -165359,37 +165180,37 @@
    ],
    [
     1798350552989,
+    0,
+    1
+   ],
+   [
+    1798350612996,
+    0,
+    1
+   ],
+   [
+    1798350673016,
+    0,
+    1
+   ],
+   [
+    1798350732647,
+    0,
+    1
+   ],
+   [
+    1798350792290,
+    0,
+    1
+   ],
+   [
+    1798350853055,
     0,
     1
    ]
   ],
   "Atlanta|2026-12-27": [
    [
-    1798348179921,
-    99,
-    100
-   ],
-   [
-    1798348240110,
-    99,
-    100
-   ],
-   [
-    1798348300173,
-    99,
-    100
-   ],
-   [
-    1798348359479,
-    99,
-    100
-   ],
-   [
-    1798348419597,
-    99,
-    100
-   ],
-   [
     1798348479560,
     99,
     100
@@ -165561,6 +165382,31 @@
    ],
    [
     1798350552989,
+    99,
+    100
+   ],
+   [
+    1798350612996,
+    99,
+    100
+   ],
+   [
+    1798350673016,
+    99,
+    100
+   ],
+   [
+    1798350732647,
+    99,
+    100
+   ],
+   [
+    1798350792290,
+    99,
+    100
+   ],
+   [
+    1798350853055,
     99,
     100
    ]
@@ -185003,7 +184849,7 @@
   "KAUS": 1798325126245,
   "KATL": 1798323325694,
   "KDEN": 1798328757788,
-  "KABQ": 1798348963245,
+  "KABQ": 1798350792290,
   "KSFO": 1798334200284,
   "KSEA": 1798339719581,
   "KSAN": 1798332398903,
@@ -185130,7 +184976,7 @@
     "depth": null
    }
   },
-  "last": 1798350358225,
+  "last": 1798350673016,
   "outlookAt": "2026-12-27T01:01:39.146Z",
   "sentNow": "dec20-first",
   "outlookDay": "2026-12-26"
