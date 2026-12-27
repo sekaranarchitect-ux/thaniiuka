@@ -1,6 +1,6 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 27, 7:24 AM CT. Runs so far: 27631.
+Paper trading only: no real orders. Updated Dec 27, 7:30 AM CT. Runs so far: 27637.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
@@ -134,8 +134,8 @@ Minutes between an airport reading and the bot receiving it (median across stati
 
 | Feed | Runs | Typical delay | Slow runs (90th percentile) |
 |---|---|---|---|
-| MADIS 5-minute | 9833 | 14 min | 18 min |
-| Synoptic (5-minute) | 4680 | 7 min | 12 min |
+| MADIS 5-minute | 9834 | 14 min | 18 min |
+| Synoptic (5-minute) | 4675 | 7 min | 12 min |
 
 ## Speed race: first 0.01 in vs Kalshi
 
@@ -192,22 +192,22 @@ Brier score, lower is better.
 
 | Input and time | City-days | New input | NBM station | Market |
 |---|---|---|---|---|
-| REFS, 7 PM evening before | 37 | 0.025 | 0.012 | 0.013 |
-| Corrected NBM, 7 PM evening before | 37 | 0.008 | 0.012 | 0.013 |
-| REFS, 7 PM evening before, market 10-90¢ | 6 | 0.146 | 0.069 | 0.080 |
-| Corrected NBM, 7 PM evening before, market 10-90¢ | 6 | 0.050 | 0.069 | 0.080 |
+| REFS, 7 PM evening before | 66 | 0.026 | 0.019 | 0.013 |
+| Corrected NBM, 7 PM evening before | 66 | 0.014 | 0.019 | 0.013 |
+| REFS, 7 PM evening before, market 10-90¢ | 9 | 0.173 | 0.101 | 0.097 |
+| Corrected NBM, 7 PM evening before, market 10-90¢ | 9 | 0.087 | 0.101 | 0.097 |
 
 ### Price rules watched without betting
 
 | Rule | Days | Won | Per contract | Days in profit |
 |---|---|---|---|---|
 | NO when evening YES is 20-40¢ | Dec 8-21 (looked at first) | 32/41 | 5.2¢ | 8 of 13 |
-| NO when evening YES is 20-40¢ | Dec 22 on (new days) | 9/11 | 7.9¢ | 2 of 4 |
+| NO when evening YES is 20-40¢ | Dec 22 on (new days) | 11/13 | 11.1¢ | 3 of 5 |
 | YES when our evening model is 70%+ and YES costs 88¢ or less | Dec 8-21 (looked at first) | 18/19 | 12.2¢ | 9 of 10 |
 | YES when our evening model is 70%+ and YES costs 88¢ or less | Dec 22 on (new days) | 5/7 | -9.5¢ | 0 of 2 |
 | YES when evening YES costs 80-97¢ (history: 337/361, +2.7¢) | Dec 8-21 (looked at first) | 27/28 | 7.2¢ | 10 of 11 |
 | YES when evening YES costs 80-97¢ (history: 337/361, +2.7¢) | Dec 22 on (new days) | 11/12 | 1.6¢ | 3 of 4 |
-| NO with ~6 h left when YES bid is 3-9¢ (history: 265/269, +3.3¢) | Dec 24 on (new days) | 3/3 | 6.2¢ | 1 of 1 |
+| NO with ~6 h left when YES bid is 3-9¢ (history: 265/269, +3.3¢) | Dec 24 on (new days) | 6/6 | 4.7¢ | 2 of 2 |
 
 ## Opening prices (first price after Kalshi lists the day, about 4:10 AM CT the day before)
 
@@ -222,17 +222,17 @@ Brier score, lower is better.
 
 When our model and the opening price differed by 10+ points (259 city-days): our model right 233, opening price right 169.
 
-## Data sources (last run, Dec 27, 7:24 AM CT)
+## Data sources (last run, Dec 27, 7:30 AM CT)
 
-- Kalshi: 80 city-day markets from 492 listed
+- Kalshi: 80 city-day markets from 515 listed
 - REFS ensemble (recorded only): 51 airports, run 12-27T06Z, read 3.3 h after
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 15 min ago
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 21 min ago
 - Synoptic: 1-minute: 53 stations, 0 readings this run, 6 errors; precip fields: none
 - Synoptic regular stations (no 1-minute): KCLE KDTW KMCO KNYC
 - Synoptic message: HTTP 403
 - Synoptic weather phrases (last hour): none
-- Radar: cached: image 2 min old
+- Radar: cached: image 8 min old
 - MRMS rain rate: ok: 51 airports, grid 3 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
 - Order books: 31/31
