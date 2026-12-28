@@ -1,6 +1,6 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 28, 8:56 AM CT. Runs so far: 29156.
+Paper trading only: no real orders. Updated Dec 28, 9:02 AM CT. Runs so far: 29161.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
@@ -32,8 +32,8 @@ Paper trading only: no real orders. Updated Dec 28, 8:56 AM CT. Runs so far: 291
 | P_fade_trace_tp | 1 | 1 | 0 | 0% | $-10.04 | -100.0% | 0 ($0.00) | $0.00 |
 | Q_fade_nws | 11 | 11 | 6 | 55% | $-22.37 | -25.3% | 0 ($0.00) | $0.00 |
 | T_afternoon_trace | 12 | 12 | 7 | 58% | $-42.97 | -38.4% | 0 ($0.00) | $0.00 |
-| X_morning_gap | 15 | 12 | 5 | 42% | $-17.80 | -17.4% | 3 ($29.90) | $-4.38 |
-| X_nbm_dry | 6 | 5 | 4 | 80% | $-0.54 | -1.1% | 1 ($9.70) | $0.96 |
+| X_morning_gap | 15 | 12 | 5 | 42% | $-17.80 | -17.4% | 3 ($29.90) | $-5.10 |
+| X_nbm_dry | 6 | 5 | 4 | 80% | $-0.54 | -1.1% | 1 ($9.70) | $0.18 |
 
 ## Open positions
 
@@ -87,25 +87,25 @@ Every city, recorded at 7 PM Central the evening before and 9 AM Central on the 
 
 | When | City-days | Brier v2 | Brier NWS | Brier market | Hit v2 | Hit NWS | Hit market |
 |---|---|---|---|---|---|---|---|
-| 7 PM evening before | 714 | 0.052 | 0.064 | 0.046 | 93% | 91% | 94% |
-| 9 AM same day | 714 | 0.089 | 0.085 | 0.025 | 89% | 88% | 97% |
-| Both | 1428 | 0.071 | 0.075 | 0.035 | 91% | 90% | 95% |
+| 7 PM evening before | 750 | 0.055 | 0.067 | 0.048 | 93% | 90% | 94% |
+| 9 AM same day | 750 | 0.095 | 0.090 | 0.029 | 88% | 87% | 96% |
+| Both | 1500 | 0.075 | 0.078 | 0.039 | 90% | 89% | 95% |
 
 **Where our model beats the market most** (positive = v2 better than the market price):
 
 | City | City-days | Brier v2 | Brier market | v2 better by |
 |---|---|---|---|---|
-| Oklahoma City | 38 | 0.029 | 0.030 | +0.001 |
-| Las Vegas | 38 | 0.000 | 0.000 | -0.000 |
-| Seattle | 38 | 0.032 | 0.030 | -0.001 |
-| San Diego | 36 | 0.003 | 0.001 | -0.002 |
-| Denver | 38 | 0.010 | 0.007 | -0.003 |
+| Oklahoma City | 40 | 0.027 | 0.028 | +0.001 |
+| Las Vegas | 40 | 0.000 | 0.000 | -0.000 |
+| San Diego | 38 | 0.003 | 0.001 | -0.002 |
+| Denver | 40 | 0.009 | 0.007 | -0.003 |
+| Albuquerque | 40 | 0.006 | 0.002 | -0.004 |
 | … | | | | |
-| Cleveland | 38 | 0.107 | 0.036 | -0.071 |
-| Miami | 24 | 0.180 | 0.106 | -0.075 |
-| Atlanta | 38 | 0.174 | 0.082 | -0.092 |
-| San Antonio | 38 | 0.220 | 0.121 | -0.099 |
-| West Palm Beach | 38 | 0.136 | 0.032 | -0.104 |
+| Miami | 26 | 0.173 | 0.108 | -0.065 |
+| Cleveland | 40 | 0.105 | 0.037 | -0.068 |
+| Atlanta | 40 | 0.166 | 0.078 | -0.088 |
+| West Palm Beach | 40 | 0.133 | 0.043 | -0.090 |
+| San Antonio | 40 | 0.209 | 0.115 | -0.094 |
 
 ## Research bets (D_all, $1 each)
 
@@ -127,8 +127,8 @@ Minutes between an airport reading and the bot receiving it (median across stati
 
 | Feed | Runs | Typical delay | Slow runs (90th percentile) |
 |---|---|---|---|
-| MADIS 5-minute | 9846 | 14 min | 18 min |
-| Synoptic (5-minute) | 3168 | 7 min | 11 min |
+| MADIS 5-minute | 9847 | 14 min | 18 min |
+| Synoptic (5-minute) | 3164 | 7 min | 11 min |
 
 ## Speed race: first 0.01 in vs Kalshi
 
@@ -146,8 +146,8 @@ For city-days where the bot was watching before Kalshi's YES bid reached 90¢. N
 
 ## Afternoon vs final official reports
 
-City-days with both reports: 327. Same amount: 279. Final higher (more rain after the afternoon report): 45. Final lower (corrected down): 1.
-Crossed the 0.01 in line: 10:
+City-days with both reports: 361. Same amount: 308. Final higher (more rain after the afternoon report): 50. Final lower (corrected down): 1.
+Crossed the 0.01 in line: 14:
 - San Antonio|2026-12-20 afternoon T (as of 0500 PM) → final 0.02
 - Austin|2026-12-20 afternoon 0.00 (as of 0500 PM) → final 0.02
 - Orlando|2026-12-21 afternoon 0.00 (as of 0500 PM) → final 0.01
@@ -158,12 +158,16 @@ Crossed the 0.01 in line: 10:
 - Philadelphia|2026-12-23 afternoon 0.00 (as of 0400 PM) → final 0.14
 - San Francisco|2026-12-24 afternoon 0.00 (as of 0400 PM) → final 0.20
 - Pittsburgh|2026-12-25 afternoon 0.01 (as of 0400 PM) → final T
+- San Francisco|2026-12-27 afternoon T (as of 0400 PM) → final 0.01
+- Louisville|2026-12-27 afternoon 0.00 (as of 0725 PM) → final 0.02
+- Washington DC|2026-12-27 afternoon T (as of 0400 PM) → final 0.15
+- Columbus, OH|2026-12-27 afternoon 0.00 (as of 0400 PM) → final 0.06
 
 ## Kalshi results vs NWS reports
 
 Settlement source in Kalshi's rules: The Weather Company. Paper trades are graded with Kalshi's own result.
 
-City-days with both results: 714. Same side: 713. Different: 1.
+City-days with both results: 744. Same side: 743. Different: 1.
 - Pittsburgh|2026-12-25: Kalshi YES (Yes), NWS 0 in
 - Miami|2026-12-17: NWS missing (M), Kalshi YES (1.30)
 - Miami|2026-12-16: NWS missing (M), Kalshi YES (0.20)
@@ -175,10 +179,10 @@ Brier score, lower is better.
 
 | When | City-days | LAMP | HRRR runs wet | ECMWF 0.01+ | GEFS 0.01+ | Ensemble 0.05+ | v2 | NBM | NWS | Market |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 7 PM evening before | 188 | 0.069 | 0.143 | 0.111 | 0.108 | 0.069 | 0.058 | 0.065 | 0.083 | 0.048 |
-| 7 PM evening before, market 10-90¢ | 48 | 0.221 | 0.501 | 0.419 | 0.362 | 0.251 | 0.217 | 0.204 | 0.299 | 0.187 |
-| 9 AM same day | 140 | 0.041 | 0.064 | 0.117 | 0.096 | 0.054 | 0.044 | 0.036 | 0.070 | 0.038 |
-| 9 AM same day, market 10-90¢ | 31 | 0.144 | 0.262 | 0.474 | 0.420 | 0.239 | 0.195 | 0.153 | 0.265 | 0.168 |
+| 7 PM evening before | 224 | 0.077 | 0.145 | 0.118 | 0.107 | 0.080 | 0.068 | 0.071 | 0.089 | 0.056 |
+| 7 PM evening before, market 10-90¢ | 63 | 0.219 | 0.452 | 0.387 | 0.321 | 0.254 | 0.216 | 0.196 | 0.279 | 0.183 |
+| 9 AM same day | 171 | 0.061 | 0.083 | 0.127 | 0.099 | 0.075 | 0.061 | 0.055 | 0.085 | 0.054 |
+| 9 AM same day, market 10-90¢ | 43 | 0.189 | 0.271 | 0.434 | 0.358 | 0.249 | 0.204 | 0.177 | 0.267 | 0.189 |
 
 ### REFS and corrected NBM (recorded from Dec 24, no bets)
 
@@ -186,10 +190,10 @@ Brier score, lower is better.
 
 | Input and time | City-days | New input | NBM station | Market |
 |---|---|---|---|---|
-| REFS, 7 PM evening before | 105 | 0.049 | 0.053 | 0.048 |
-| Corrected NBM, 7 PM evening before | 105 | 0.051 | 0.053 | 0.048 |
-| REFS, 7 PM evening before, market 10-90¢ | 25 | 0.194 | 0.201 | 0.199 |
-| Corrected NBM, 7 PM evening before, market 10-90¢ | 25 | 0.203 | 0.201 | 0.199 |
+| REFS, 7 PM evening before | 111 | 0.055 | 0.059 | 0.054 |
+| Corrected NBM, 7 PM evening before | 111 | 0.057 | 0.059 | 0.054 |
+| REFS, 7 PM evening before, market 10-90¢ | 26 | 0.187 | 0.194 | 0.194 |
+| Corrected NBM, 7 PM evening before, market 10-90¢ | 26 | 0.196 | 0.194 | 0.194 |
 
 ### Dry air on high-forecast, cheap YES days (recorded from Dec 27, no bets)
 
@@ -202,7 +206,7 @@ No settled city-days yet.
 | NO when evening YES is 20-40¢ | Dec 8-21 (looked at first) | 32/41 | 5.2¢ | 8 of 13 |
 | NO when evening YES is 20-40¢ | Dec 22 on (new days) | 13/20 | -7.4¢ | 1 of 6 |
 | YES when our evening model is 70%+ and YES costs 88¢ or less | Dec 8-21 (looked at first) | 18/19 | 12.2¢ | 9 of 10 |
-| YES when our evening model is 70%+ and YES costs 88¢ or less | Dec 22 on (new days) | 6/8 | -5.3¢ | 1 of 3 |
+| YES when our evening model is 70%+ and YES costs 88¢ or less | Dec 22 on (new days) | 7/9 | -1.9¢ | 1 of 3 |
 | YES when evening YES costs 80-97¢ (history: 337/361, +2.7¢) | Dec 8-21 (looked at first) | 27/28 | 7.2¢ | 10 of 11 |
 | YES when evening YES costs 80-97¢ (history: 337/361, +2.7¢) | Dec 22 on (new days) | 12/14 | -4.3¢ | 3 of 5 |
 | YES when evening YES costs 86-97¢ (history: 238/246, +4.1¢) | Dec 27 on (new days) | 1/1 | 2.8¢ | 1 of 1 |
@@ -213,27 +217,27 @@ No settled city-days yet.
 
 | Source | City-days | Right (50% line) | Brier (lower = better) |
 |---|---|---|---|
-| Kalshi opening price | 532 | 79% | 0.146 |
-| Kalshi 2 hours later | 532 | 93% | 0.045 |
-| Our model (v2) at the open | 532 | 92% | 0.050 |
-| NWS at the open | 532 | 91% | 0.059 |
-| NBM at the open | 532 | 91% | 0.056 |
-| Ensemble at the open | 532 | 91% | 0.073 |
+| Kalshi opening price | 568 | 79% | 0.152 |
+| Kalshi 2 hours later | 568 | 93% | 0.049 |
+| Our model (v2) at the open | 568 | 91% | 0.056 |
+| NWS at the open | 568 | 89% | 0.066 |
+| NBM at the open | 568 | 90% | 0.060 |
+| Ensemble at the open | 568 | 90% | 0.077 |
 
-When our model and the opening price differed by 10+ points (285 city-days): our model right 257, opening price right 192.
+When our model and the opening price differed by 10+ points (315 city-days): our model right 282, opening price right 213.
 
-## Data sources (last run, Dec 28, 8:56 AM CT)
+## Data sources (last run, Dec 28, 9:02 AM CT)
 
-- Kalshi: 80 city-day markets from 506 listed
+- Kalshi: 81 city-day markets from 488 listed
 - REFS ensemble (recorded only): 51 airports, run 12-28T06Z, read 3.2 h after
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 17 min ago
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 18 min ago
 - Synoptic: 1-minute: 53 stations, 0 readings this run, 3 errors; precip fields: none
 - Synoptic regular stations (no 1-minute): KCLE KDTW KMCO KNYC
 - Synoptic message: HTTP 403
 - Synoptic weather phrases (last hour): none
-- Radar: cached: image 4 min old
-- MRMS rain rate: ok: 51 airports, grid 4 min old
+- Radar: ok: 51 airports, image 5 min old
+- MRMS rain rate: ok: 51 airports, grid 3 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
 - Order books: 28/28
 
