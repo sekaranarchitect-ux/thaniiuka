@@ -1,6 +1,6 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 29, 4:15 AM CT. Runs so far: 30307.
+Paper trading only: no real orders. Updated Dec 29, 4:21 AM CT. Runs so far: 30313.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
@@ -22,10 +22,10 @@ Paper trading only: no real orders. Updated Dec 29, 4:15 AM CT. Runs so far: 303
 | K_radar_swing_2m | 46 | 46 | 15 | 33% | $-56.11 | -13.3% | 0 ($0.00) | $0.00 |
 | L_fade_high | 11 | 11 | 2 | 18% | $-21.72 | -39.0% | 0 ($0.00) | $0.00 |
 | M_open | 7 | 7 | 1 | 14% | $-16.35 | -26.4% | 0 ($0.00) | $0.00 |
-| N_consensus | 34 | 34 | 29 | 85% | $9.13 | 3.1% | 0 ($0.00) | $0.00 |
-| N_consensus_loose | 38 | 37 | 30 | 81% | $-7.57 | -2.3% | 1 ($8.50) | $0.10 |
-| N_split | 19 | 19 | 12 | 63% | $-19.83 | -23.9% | 0 ($0.00) | $0.00 |
-| N_value | 15 | 15 | 10 | 67% | $-23.95 | -18.2% | 0 ($0.00) | $0.00 |
+| N_consensus | 35 | 34 | 29 | 85% | $9.13 | 3.1% | 1 ($10.09) | $-1.08 |
+| N_consensus_loose | 39 | 37 | 30 | 81% | $-7.57 | -2.3% | 2 ($18.59) | $-0.98 |
+| N_split | 20 | 19 | 12 | 63% | $-19.83 | -23.9% | 1 ($5.05) | $-0.54 |
+| N_value | 16 | 15 | 10 | 67% | $-23.95 | -18.2% | 1 ($10.09) | $-1.08 |
 | O_fade_dry | 9 | 9 | 4 | 44% | $-10.07 | -31.4% | 0 ($0.00) | $0.00 |
 | P_fade_nbm_hold | 20 | 20 | 9 | 45% | $-45.19 | -26.4% | 0 ($0.00) | $0.00 |
 | P_fade_nbm_tp | 24 | 24 | 17 | 71% | $-35.97 | -17.5% | 0 ($0.00) | $0.00 |
@@ -42,6 +42,10 @@ Paper trading only: no real orders. Updated Dec 29, 4:15 AM CT. Runs so far: 303
 | X_nbm_dry | San Diego | 2026-12-28 | NO | 73.2¢ | 13 | NBM station forecast 15% and 0.00 in for the day (run 00Z); YES bid 23c, NO 77c |
 | X_morning_gap | San Diego | 2026-12-28 | NO | 80¢ | 12 | NBM station forecast 10% and 0.00 in for the rest of the day (run 12Z); YES bid 20c, NO 80c |
 | N_consensus_loose | Washington DC | 2026-12-29 | YES | 84¢ | 10 | wet consensus: our model 80%, NWS 82%, NBM 76%, up to 0.06 in; YES only 84¢ |
+| N_consensus | San Diego | 2026-12-30 | YES | 83¢ | 12.01 | wet consensus: our model 95%, NWS 92%, NBM 94%, ensemble 96%, up to 0.12 in; YES only 83¢ |
+| N_consensus_loose | San Diego | 2026-12-30 | YES | 83¢ | 12.01 | wet consensus: our model 95%, NWS 92%, NBM 94%, up to 0.12 in; YES only 83¢ |
+| N_value | San Diego | 2026-12-30 | YES | 83¢ | 12.01 | wet consensus: our model 95%, NWS 92%, NBM 94%, up to 0.12 in; YES only 83¢ |
+| N_split | San Diego | 2026-12-30 | YES | 83¢ | 6.01 | wet consensus: our model 95%, NWS 92%, NBM 94%, up to 0.12 in; YES only 83¢ |
 
 ## Last settled trades
 
@@ -120,7 +124,7 @@ Minutes between an airport reading and the bot receiving it (median across stati
 | Feed | Runs | Typical delay | Slow runs (90th percentile) |
 |---|---|---|---|
 | MADIS 5-minute | 10023 | 14 min | 18 min |
-| Synoptic (5-minute) | 2194 | 7 min | 9 min |
+| Synoptic (5-minute) | 2188 | 7 min | 9 min |
 
 ## Speed race: first 0.01 in vs Kalshi
 
@@ -218,19 +222,19 @@ No settled city-days yet.
 
 When our model and the opening price differed by 10+ points (315 city-days): our model right 282, opening price right 213.
 
-## Data sources (last run, Dec 29, 4:15 AM CT)
+## Data sources (last run, Dec 29, 4:21 AM CT)
 
-- Kalshi: 81 city-day markets from 504 listed
+- Kalshi: 81 city-day markets from 518 listed
 - REFS ensemble (recorded only): 51 airports, run 12-29T06Z, read 3.3 h after
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 10 min ago
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 2 (still to backfill 0), stations 51, newest obs 16 min ago
 - Synoptic: 1-minute: 53 stations, 0 readings this run, 6 errors; precip fields: none
 - Synoptic regular stations (no 1-minute): KCLE KDTW KMCO KNYC
 - Synoptic message: HTTP 403
 - Synoptic weather phrases (last hour): none
-- Radar: ok: 51 airports, image 2 min old
-- MRMS rain rate: ok: 51 airports, grid 4 min old
+- Radar: cached: image 3 min old
+- MRMS rain rate: no newer grid (4 min old)
 - Rain-start history: table ready (39 airports, built 2026-12-10)
-- Order books: 30/30
+- Order books: 24/24
 
 Full detail: data/trades.csv. Every Kalshi price the bot saw: data/prices/.
