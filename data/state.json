@@ -39847,8 +39847,8 @@
    "qpf": 0,
    "hours_left": 15,
    "why": "NBM station forecast 39.5% and 0.02 in for the rest of the day (run 12Z); YES bid 54c, NO 46c",
-   "mark_bidC": 84,
-   "mark_pnl": 9.26
+   "mark_bidC": 86,
+   "mark_pnl": 9.72
   },
   {
    "id": "T_afternoon_trace-KNYC-2026-12-29",
@@ -39934,8 +39934,37 @@
    "qpf": 0,
    "hours_left": 5.5,
    "why": "afternoon official report says 0.00 (as of 0400 PM); no rain now, nearest 54 km, nowcast 0%, forecasts 0.00 in, NWS 17%; NO 78c",
-   "mark_bidC": 84,
-   "mark_pnl": 1.61
+   "mark_bidC": 86,
+   "mark_pnl": 1.89
+  },
+  {
+   "id": "N_consensus_loose-KPIT-2026-12-29",
+   "book": "N_consensus_loose",
+   "status": "open",
+   "opened_utc": "2026-12-30T01:03:02.679Z",
+   "opened_ct": "Dec 29, 7:03 PM CT",
+   "opened_ct_date": "2026-12-29",
+   "city": "Pittsburgh",
+   "station": "KPIT",
+   "market_date": "2026-12-29",
+   "ticker": "KXRAIN-26DEC29-PIT",
+   "side": "NO",
+   "priceC": 87,
+   "contracts": 11,
+   "fill": "11@87",
+   "cost": 9.57,
+   "fee": 0.09,
+   "fair": 98,
+   "edge": 11,
+   "v2": 8,
+   "v1": 18,
+   "nws": 15,
+   "ens": 54,
+   "qpf": 0,
+   "hours_left": 3.9,
+   "why": "dry consensus: our model 8%, NWS 15%, NBM 4%, 0.00 in; NO only 87¢",
+   "mark_bidC": 86,
+   "mark_pnl": -0.2
   }
  ],
  "cache": {
@@ -40208,8 +40237,8 @@
   }
  },
  "lastSummary": "2026-12-10",
- "runs": 31182,
- "lastSnapSlot": "2026-12-30T00:30",
+ "runs": 31188,
+ "lastSnapSlot": "2026-12-30T01:00",
  "metarSeen": {
   "KSFO": {
    "1798422960": {
@@ -46352,11 +46381,6 @@
    }
   },
   "KATL": {
-   "1798419780": {
-    "obsTime": 1798419780,
-    "rawOb": "SPECI KATL 280103Z 30013KT 1 1/2SM BR OVC005 06/04 A3007 RMK AO2 SFC VIS 5 T00560044 $",
-    "metarType": "SPECI"
-   },
    "1798422720": {
     "obsTime": 1798422720,
     "rawOb": "METAR KATL 280152Z 31012KT 3SM BKN008 BKN015 06/04 A3008 RMK AO2 SFC VIS 10 SLP191 CIG 006V010 T00560044 $",
@@ -48221,6 +48245,11 @@
     "obsTime": 1798588560,
     "rawOb": "METAR KSDF 292356Z 32007KT 10SM FEW050 04/M04 A3012 RMK AO2 SLP201 T00391039 10078 20039 53017 $",
     "metarType": "METAR"
+   },
+   "1798592160": {
+    "obsTime": 1798592160,
+    "rawOb": "METAR KSDF 300056Z 32005KT 10SM CLR 03/M03 A3012 RMK AO2 SLP205 T00331028 $",
+    "metarType": "METAR"
    }
   },
   "KJAX": {
@@ -48502,6 +48531,11 @@
    "1798588560": {
     "obsTime": 1798588560,
     "rawOb": "METAR KJAX 292356Z 28006KT 10SM FEW250 09/01 A3008 RMK AO2 SLP185 60000 T00890011 10156 20089 53021",
+    "metarType": "METAR"
+   },
+   "1798592160": {
+    "obsTime": 1798592160,
+    "rawOb": "METAR KJAX 300056Z 26003KT 10SM CLR 06/02 A3011 RMK AO2 SLP195 T00610022",
     "metarType": "METAR"
    }
   },
@@ -54122,11 +54156,6 @@
    }
   },
   "KCMH": {
-   "1798419720": {
-    "obsTime": 1798419720,
-    "rawOb": "SPECI KCMH 280102Z 01006KT 10SM -DZ OVC029 03/02 A3014 RMK AO2 P0000 T00330017 $",
-    "metarType": "SPECI"
-   },
    "1798420320": {
     "obsTime": 1798420320,
     "rawOb": "SPECI KCMH 280112Z 02006KT 10SM -DZ OVC030 03/02 A3015 RMK AO2 P0000 T00330017 $",
@@ -92873,6 +92902,12 @@
     "yesAsk": 1,
     "midRisk": 0,
     "measured": 0
+   },
+   "late6": {
+    "at": "2026-12-30T01:00:02.712Z",
+    "yesBid": 0,
+    "yesAsk": 1,
+    "measured": 0
    }
   },
   "Washington DC|2026-12-29": {
@@ -93577,6 +93612,1372 @@
     "yesAsk": 1,
     "midRisk": 0,
     "measured": 0
+   },
+   "late6": {
+    "at": "2026-12-30T01:00:02.712Z",
+    "yesBid": 0,
+    "yesAsk": 1,
+    "measured": 0
+   }
+  },
+  "West Palm Beach|2026-12-30": {
+   "city": "West Palm Beach",
+   "station": "KDJT",
+   "date": "2026-12-30",
+   "eve": {
+    "dewGapF": 12.1,
+    "nbs": null,
+    "nbsHi": null,
+    "nbsCal": null,
+    "refs": 23.5,
+    "at": "2026-12-30T01:00:02.712Z",
+    "v2": 12,
+    "v1": 32,
+    "nws": 22,
+    "ens": 65,
+    "nbm": 28,
+    "taf": {
+     "cov": 79,
+     "main": 0,
+     "maybe": 0,
+     "wx": null
+    },
+    "lamp": 29,
+    "hrrrWet": 0,
+    "hrrrAmt": 0,
+    "ensGefs": 48,
+    "ensEc": 75,
+    "ens05": 39,
+    "mid": 64.5,
+    "yesBid": 64,
+    "yesAsk": 65,
+    "midRisk": 10,
+    "measured": null
+   }
+  },
+  "Trenton|2026-12-30": {
+   "city": "Trenton",
+   "station": "KTTN",
+   "date": "2026-12-30",
+   "eve": {
+    "dewGapF": 9.9,
+    "nbs": 87.4,
+    "nbsHi": 87,
+    "nbsCal": 95,
+    "refs": 100,
+    "at": "2026-12-30T01:00:02.712Z",
+    "v2": 87,
+    "v1": 93,
+    "nws": 92,
+    "ens": 100,
+    "nbm": 80,
+    "taf": {
+     "cov": 79,
+     "main": 5,
+     "maybe": 3,
+     "wx": "light rain/light snow"
+    },
+    "lamp": 96,
+    "hrrrWet": 100,
+    "hrrrAmt": 0.07086614173228346,
+    "ensGefs": 100,
+    "ensEc": 100,
+    "ens05": 91,
+    "mid": 96.5,
+    "yesBid": 96,
+    "yesAsk": 97,
+    "midRisk": 78,
+    "measured": null
+   }
+  },
+  "Tampa|2026-12-30": {
+   "city": "Tampa",
+   "station": "KTPA",
+   "date": "2026-12-30",
+   "eve": {
+    "dewGapF": 5.9,
+    "nbs": 0,
+    "nbsHi": 0,
+    "nbsCal": 0.3,
+    "refs": 0,
+    "at": "2026-12-30T01:00:02.712Z",
+    "v2": 1,
+    "v1": 1,
+    "nws": 0,
+    "ens": 0,
+    "nbm": 0,
+    "taf": {
+     "cov": 100,
+     "main": 0,
+     "maybe": 0,
+     "wx": null
+    },
+    "lamp": 0,
+    "hrrrWet": 0,
+    "hrrrAmt": 0,
+    "ensGefs": 0,
+    "ensEc": 0,
+    "ens05": 0,
+    "mid": 0.5,
+    "yesBid": 0,
+    "yesAsk": 1,
+    "midRisk": 0,
+    "measured": null
+   }
+  },
+  "St. Louis|2026-12-30": {
+   "city": "St. Louis",
+   "station": "KSTL",
+   "date": "2026-12-30",
+   "eve": {
+    "dewGapF": 11,
+    "nbs": 0,
+    "nbsHi": 0,
+    "nbsCal": 0.3,
+    "refs": 0,
+    "at": "2026-12-30T01:00:02.712Z",
+    "v2": 1,
+    "v1": 1,
+    "nws": 0,
+    "ens": 0,
+    "nbm": 0,
+    "taf": {
+     "cov": 100,
+     "main": 0,
+     "maybe": 0,
+     "wx": null
+    },
+    "lamp": 1,
+    "hrrrWet": 0,
+    "hrrrAmt": 0,
+    "ensGefs": 0,
+    "ensEc": 0,
+    "ens05": 0,
+    "mid": 0.5,
+    "yesBid": 0,
+    "yesAsk": 1,
+    "midRisk": 0,
+    "measured": null
+   }
+  },
+  "Springfield, MO|2026-12-30": {
+   "city": "Springfield, MO",
+   "station": "KSGF",
+   "date": "2026-12-30",
+   "eve": {
+    "dewGapF": 7.9,
+    "nbs": 1,
+    "nbsHi": 1,
+    "nbsCal": 0.3,
+    "refs": 0,
+    "at": "2026-12-30T01:00:02.712Z",
+    "v2": 1,
+    "v1": 1,
+    "nws": 0,
+    "ens": 0,
+    "nbm": 1,
+    "taf": {
+     "cov": 75,
+     "main": 0,
+     "maybe": 0,
+     "wx": null
+    },
+    "lamp": 4,
+    "hrrrWet": 0,
+    "hrrrAmt": 0,
+    "ensGefs": 0,
+    "ensEc": 0,
+    "ens05": 0,
+    "mid": 0.5,
+    "yesBid": 0,
+    "yesAsk": 1,
+    "midRisk": 0,
+    "measured": null
+   }
+  },
+  "San Francisco|2026-12-30": {
+   "city": "San Francisco",
+   "station": "KSFO",
+   "date": "2026-12-30",
+   "eve": {
+    "dewGapF": 4,
+    "nbs": 100,
+    "nbsHi": 100,
+    "nbsCal": 99.8,
+    "refs": 100,
+    "at": "2026-12-30T01:00:02.712Z",
+    "v2": 98,
+    "v1": 99,
+    "nws": 100,
+    "ens": 100,
+    "nbm": 98,
+    "taf": {
+     "cov": 92,
+     "main": 6,
+     "maybe": 0,
+     "wx": "light rain"
+    },
+    "lamp": 99,
+    "hrrrWet": 100,
+    "hrrrAmt": 0.6771653543307086,
+    "ensGefs": 100,
+    "ensEc": 100,
+    "ens05": 100,
+    "mid": 99,
+    "yesBid": 98,
+    "yesAsk": 100,
+    "midRisk": 87,
+    "measured": null
+   }
+  },
+  "Seattle|2026-12-30": {
+   "city": "Seattle",
+   "station": "KSEA",
+   "date": "2026-12-30",
+   "eve": {
+    "dewGapF": 7.9,
+    "nbs": 82.3,
+    "nbsHi": 50,
+    "nbsCal": 76.6,
+    "refs": 96.9,
+    "at": "2026-12-30T01:00:02.712Z",
+    "v2": 80,
+    "v1": 86,
+    "nws": 70,
+    "ens": 100,
+    "nbm": 72,
+    "taf": {
+     "cov": 92,
+     "main": 15,
+     "maybe": 0,
+     "wx": "light rain"
+    },
+    "lamp": 96,
+    "hrrrWet": 100,
+    "hrrrAmt": 0.015748031496062995,
+    "ensGefs": 100,
+    "ensEc": 100,
+    "ens05": 98,
+    "mid": 86.5,
+    "yesBid": 86,
+    "yesAsk": 87,
+    "midRisk": 62,
+    "measured": null
+   }
+  },
+  "Louisville|2026-12-30": {
+   "city": "Louisville",
+   "station": "KSDF",
+   "date": "2026-12-30",
+   "eve": {
+    "dewGapF": 11,
+    "nbs": 0,
+    "nbsHi": 0,
+    "nbsCal": 0.3,
+    "refs": 0,
+    "at": "2026-12-30T01:00:02.712Z",
+    "v2": 1,
+    "v1": 1,
+    "nws": 0,
+    "ens": 0,
+    "nbm": 0,
+    "taf": {
+     "cov": 100,
+     "main": 0,
+     "maybe": 0,
+     "wx": null
+    },
+    "lamp": 0,
+    "hrrrWet": 0,
+    "hrrrAmt": 0,
+    "ensGefs": 0,
+    "ensEc": 0,
+    "ens05": 0,
+    "mid": 0.5,
+    "yesBid": 0,
+    "yesAsk": 1,
+    "midRisk": 0,
+    "measured": null
+   }
+  },
+  "San Antonio|2026-12-30": {
+   "city": "San Antonio",
+   "station": "KSAT",
+   "date": "2026-12-30",
+   "eve": {
+    "dewGapF": 22,
+    "nbs": 2,
+    "nbsHi": 1,
+    "nbsCal": 0.5,
+    "refs": 0,
+    "at": "2026-12-30T01:00:02.712Z",
+    "v2": 1,
+    "v1": 1,
+    "nws": 1,
+    "ens": 0,
+    "nbm": 1,
+    "taf": {
+     "cov": 100,
+     "main": 0,
+     "maybe": 0,
+     "wx": null
+    },
+    "lamp": 3,
+    "hrrrWet": 0,
+    "hrrrAmt": 0,
+    "ensGefs": 0,
+    "ensEc": 0,
+    "ens05": 0,
+    "mid": 0.5,
+    "yesBid": 0,
+    "yesAsk": 1,
+    "midRisk": 0,
+    "measured": null
+   }
+  },
+  "San Diego|2026-12-30": {
+   "city": "San Diego",
+   "station": "KSAN",
+   "date": "2026-12-30",
+   "eve": {
+    "dewGapF": 14,
+    "nbs": 71.8,
+    "nbsHi": 39,
+    "nbsCal": 62.6,
+    "refs": 64.3,
+    "at": "2026-12-30T01:00:02.712Z",
+    "v2": 81,
+    "v1": 87,
+    "nws": 90,
+    "ens": 99,
+    "nbm": 57,
+    "taf": {
+     "cov": 92,
+     "main": 9,
+     "maybe": 0,
+     "wx": "light rain"
+    },
+    "lamp": 69,
+    "hrrrWet": 100,
+    "hrrrAmt": 0.07086614173228346,
+    "ensGefs": 100,
+    "ensEc": 98,
+    "ens05": 91,
+    "mid": 83.5,
+    "yesBid": 83,
+    "yesAsk": 84,
+    "midRisk": 60,
+    "measured": null
+   }
+  },
+  "Providence|2026-12-30": {
+   "city": "Providence",
+   "station": "KPVD",
+   "date": "2026-12-30",
+   "eve": {
+    "dewGapF": 7,
+    "nbs": 49.7,
+    "nbsHi": 36,
+    "nbsCal": 48.4,
+    "refs": 92.3,
+    "at": "2026-12-30T01:00:02.712Z",
+    "v2": 44,
+    "v1": 51,
+    "nws": 43,
+    "ens": 70,
+    "nbm": 41,
+    "taf": {
+     "cov": 79,
+     "main": 5,
+     "maybe": 3,
+     "wx": "light snow"
+    },
+    "lamp": 88,
+    "hrrrWet": 100,
+    "hrrrAmt": 0.07086614173228346,
+    "ensGefs": 42,
+    "ensEc": 86,
+    "ens05": 15,
+    "mid": 47,
+    "yesBid": 46,
+    "yesAsk": 48,
+    "midRisk": 5,
+    "measured": null
+   }
+  },
+  "Pittsburgh|2026-12-30": {
+   "city": "Pittsburgh",
+   "station": "KPIT",
+   "date": "2026-12-30",
+   "eve": {
+    "dewGapF": 14.9,
+    "nbs": 10.9,
+    "nbsHi": 10,
+    "nbsCal": 8,
+    "refs": 5.1,
+    "at": "2026-12-30T01:00:02.712Z",
+    "v2": 1,
+    "v1": 6,
+    "nws": 11,
+    "ens": 5,
+    "nbm": 2,
+    "taf": {
+     "cov": 100,
+     "main": 0,
+     "maybe": 0,
+     "wx": null
+    },
+    "lamp": 7,
+    "hrrrWet": 8,
+    "hrrrAmt": 0,
+    "ensGefs": 10,
+    "ensEc": 2,
+    "ens05": 0,
+    "mid": 1.5,
+    "yesBid": 1,
+    "yesAsk": 2,
+    "midRisk": 15,
+    "measured": null
+   }
+  },
+  "Philadelphia|2026-12-30": {
+   "city": "Philadelphia",
+   "station": "KPHL",
+   "date": "2026-12-30",
+   "eve": {
+    "dewGapF": 13,
+    "nbs": 84.3,
+    "nbsHi": 84,
+    "nbsCal": 93.2,
+    "refs": 99.5,
+    "at": "2026-12-30T01:00:02.712Z",
+    "v2": 80,
+    "v1": 86,
+    "nws": 89,
+    "ens": 98,
+    "nbm": 55,
+    "taf": {
+     "cov": 100,
+     "main": 5,
+     "maybe": 3,
+     "wx": "light rain"
+    },
+    "lamp": 94,
+    "hrrrWet": 100,
+    "hrrrAmt": 0.15748031496062992,
+    "ensGefs": 94,
+    "ensEc": 100,
+    "ens05": 66,
+    "mid": 98.5,
+    "yesBid": 98,
+    "yesAsk": 99,
+    "midRisk": 78,
+    "measured": null
+   }
+  },
+  "Orlando|2026-12-30": {
+   "city": "Orlando",
+   "station": "KMCO",
+   "date": "2026-12-30",
+   "eve": {
+    "dewGapF": 10.8,
+    "nbs": 0,
+    "nbsHi": 0,
+    "nbsCal": 0.3,
+    "refs": 0,
+    "at": "2026-12-30T01:00:02.712Z",
+    "v2": 1,
+    "v1": 1,
+    "nws": 0,
+    "ens": 0,
+    "nbm": 0,
+    "taf": {
+     "cov": 100,
+     "main": 0,
+     "maybe": 0,
+     "wx": null
+    },
+    "lamp": 0,
+    "hrrrWet": 0,
+    "hrrrAmt": 0,
+    "ensGefs": 0,
+    "ensEc": 0,
+    "ens05": 0,
+    "mid": 0.5,
+    "yesBid": 0,
+    "yesAsk": 1,
+    "midRisk": 0,
+    "measured": null
+   }
+  },
+  "Oklahoma City|2026-12-30": {
+   "city": "Oklahoma City",
+   "station": "KOKC",
+   "date": "2026-12-30",
+   "eve": {
+    "dewGapF": 15.1,
+    "nbs": 2,
+    "nbsHi": 1,
+    "nbsCal": 0.5,
+    "refs": 1,
+    "at": "2026-12-30T01:00:02.712Z",
+    "v2": 1,
+    "v1": 1,
+    "nws": 1,
+    "ens": 0,
+    "nbm": 2,
+    "taf": {
+     "cov": 75,
+     "main": 0,
+     "maybe": 0,
+     "wx": null
+    },
+    "lamp": 2,
+    "hrrrWet": 0,
+    "hrrrAmt": 0,
+    "ensGefs": 0,
+    "ensEc": 0,
+    "ens05": 0,
+    "mid": 0.5,
+    "yesBid": 0,
+    "yesAsk": 1,
+    "midRisk": 0,
+    "measured": null
+   }
+  },
+  "New York City|2026-12-30": {
+   "city": "New York City",
+   "station": "KNYC",
+   "date": "2026-12-30",
+   "eve": {
+    "dewGapF": 11,
+    "nbs": 79.5,
+    "nbsHi": 77,
+    "nbsCal": 88.9,
+    "refs": 90,
+    "at": "2026-12-30T01:00:02.712Z",
+    "v2": 74,
+    "v1": 80,
+    "nws": 82,
+    "ens": 96,
+    "nbm": 63,
+    "taf": null,
+    "lamp": 81,
+    "hrrrWet": 92,
+    "hrrrAmt": 0.015748031496062995,
+    "ensGefs": 90,
+    "ensEc": 100,
+    "ens05": 87,
+    "mid": 94.5,
+    "yesBid": 94,
+    "yesAsk": 95,
+    "midRisk": 69,
+    "measured": null
+   }
+  },
+  "New Orleans|2026-12-30": {
+   "city": "New Orleans",
+   "station": "KMSY",
+   "date": "2026-12-30",
+   "eve": {
+    "dewGapF": 10.1,
+    "nbs": 1,
+    "nbsHi": 1,
+    "nbsCal": 0.3,
+    "refs": 0,
+    "at": "2026-12-30T01:00:02.712Z",
+    "v2": 1,
+    "v1": 2,
+    "nws": 0,
+    "ens": 7,
+    "nbm": 0,
+    "taf": {
+     "cov": 100,
+     "main": 0,
+     "maybe": 0,
+     "wx": null
+    },
+    "lamp": 9,
+    "hrrrWet": 0,
+    "hrrrAmt": 0,
+    "ensGefs": 0,
+    "ensEc": 12,
+    "ens05": 0,
+    "mid": 0.5,
+    "yesBid": 0,
+    "yesAsk": 1,
+    "midRisk": 0,
+    "measured": null
+   }
+  },
+  "Napa|2026-12-30": {
+   "city": "Napa",
+   "station": "KAPC",
+   "date": "2026-12-30",
+   "eve": {
+    "dewGapF": 3.1,
+    "nbs": 100,
+    "nbsHi": 100,
+    "nbsCal": 99.8,
+    "refs": 100,
+    "at": "2026-12-30T01:00:02.712Z",
+    "v2": 98,
+    "v1": 99,
+    "nws": 100,
+    "ens": 100,
+    "nbm": 99,
+    "taf": {
+     "cov": 67,
+     "main": 16,
+     "maybe": 0,
+     "wx": "light rain"
+    },
+    "lamp": 100,
+    "hrrrWet": 100,
+    "hrrrAmt": 0.3582677165354331,
+    "ensGefs": 100,
+    "ensEc": 100,
+    "ens05": 100,
+    "mid": 99,
+    "yesBid": 98,
+    "yesAsk": 100,
+    "midRisk": 85,
+    "measured": null
+   }
+  },
+  "Milwaukee|2026-12-30": {
+   "city": "Milwaukee",
+   "station": "KMKE",
+   "date": "2026-12-30",
+   "eve": {
+    "dewGapF": 4.1,
+    "nbs": 2,
+    "nbsHi": 1,
+    "nbsCal": 0.5,
+    "refs": 0,
+    "at": "2026-12-30T01:00:02.712Z",
+    "v2": 1,
+    "v1": 1,
+    "nws": 0,
+    "ens": 0,
+    "nbm": 1,
+    "taf": {
+     "cov": 100,
+     "main": 0,
+     "maybe": 0,
+     "wx": null
+    },
+    "lamp": 1,
+    "hrrrWet": 0,
+    "hrrrAmt": 0,
+    "ensGefs": 0,
+    "ensEc": 0,
+    "ens05": 0,
+    "mid": 0.5,
+    "yesBid": 0,
+    "yesAsk": 1,
+    "midRisk": 0,
+    "measured": null
+   }
+  },
+  "Minneapolis|2026-12-30": {
+   "city": "Minneapolis",
+   "station": "KMSP",
+   "date": "2026-12-30",
+   "eve": {
+    "dewGapF": 5,
+    "nbs": 0,
+    "nbsHi": 0,
+    "nbsCal": 0.3,
+    "refs": 0,
+    "at": "2026-12-30T01:00:02.712Z",
+    "v2": 1,
+    "v1": 1,
+    "nws": 0,
+    "ens": 0,
+    "nbm": 0,
+    "taf": {
+     "cov": 100,
+     "main": 0,
+     "maybe": 0,
+     "wx": null
+    },
+    "lamp": 0,
+    "hrrrWet": 0,
+    "hrrrAmt": 0,
+    "ensGefs": 0,
+    "ensEc": 0,
+    "ens05": 0,
+    "mid": 0.5,
+    "yesBid": 0,
+    "yesAsk": 1,
+    "midRisk": 0,
+    "measured": null
+   }
+  },
+  "Miami|2026-12-30": {
+   "city": "Miami",
+   "station": "KMIA",
+   "date": "2026-12-30",
+   "eve": {
+    "dewGapF": 12.1,
+    "nbs": 34.2,
+    "nbsHi": 16,
+    "nbsCal": 21.8,
+    "refs": 69.6,
+    "at": "2026-12-30T01:00:02.712Z",
+    "v2": 23,
+    "v1": 48,
+    "nws": 38,
+    "ens": 88,
+    "nbm": 59,
+    "taf": {
+     "cov": 100,
+     "main": 0,
+     "maybe": 0,
+     "wx": null
+    },
+    "lamp": 39,
+    "hrrrWet": 50,
+    "hrrrAmt": 0.015748031496062995,
+    "ensGefs": 68,
+    "ensEc": 100,
+    "ens05": 68,
+    "mid": 71,
+    "yesBid": 69,
+    "yesAsk": 73,
+    "midRisk": 22,
+    "measured": null
+   }
+  },
+  "Las Vegas|2026-12-30": {
+   "city": "Las Vegas",
+   "station": "KLAS",
+   "date": "2026-12-30",
+   "eve": {
+    "dewGapF": 25.9,
+    "nbs": 14.2,
+    "nbsHi": 6,
+    "nbsCal": 6,
+    "refs": 23,
+    "at": "2026-12-30T01:00:02.712Z",
+    "v2": 2,
+    "v1": 12,
+    "nws": 25,
+    "ens": 6,
+    "nbm": 15,
+    "taf": {
+     "cov": 92,
+     "main": 0,
+     "maybe": 0,
+     "wx": null
+    },
+    "lamp": 34,
+    "hrrrWet": 0,
+    "hrrrAmt": 0,
+    "ensGefs": 10,
+    "ensEc": 4,
+    "ens05": 1,
+    "mid": 2.5,
+    "yesBid": 2,
+    "yesAsk": 3,
+    "midRisk": 27,
+    "measured": null
+   }
+  },
+  "Lexington|2026-12-30": {
+   "city": "Lexington",
+   "station": "KLEX",
+   "date": "2026-12-30",
+   "eve": {
+    "dewGapF": 8.1,
+    "nbs": 0,
+    "nbsHi": 0,
+    "nbsCal": 0.3,
+    "refs": 0,
+    "at": "2026-12-30T01:00:02.712Z",
+    "v2": 1,
+    "v1": 1,
+    "nws": 0,
+    "ens": 0,
+    "nbm": 0,
+    "taf": {
+     "cov": 79,
+     "main": 0,
+     "maybe": 0,
+     "wx": null
+    },
+    "lamp": 0,
+    "hrrrWet": 0,
+    "hrrrAmt": 0,
+    "ensGefs": 0,
+    "ensEc": 0,
+    "ens05": 0,
+    "mid": 0.5,
+    "yesBid": 0,
+    "yesAsk": 1,
+    "midRisk": 0,
+    "measured": null
+   }
+  },
+  "Los Angeles|2026-12-30": {
+   "city": "Los Angeles",
+   "station": "KLAX",
+   "date": "2026-12-30",
+   "eve": {
+    "dewGapF": 10.1,
+    "nbs": 99.4,
+    "nbsHi": 86,
+    "nbsCal": 98.5,
+    "refs": 98.5,
+    "at": "2026-12-30T01:00:02.712Z",
+    "v2": 98,
+    "v1": 99,
+    "nws": 100,
+    "ens": 100,
+    "nbm": 97,
+    "taf": {
+     "cov": 92,
+     "main": 22,
+     "maybe": 0,
+     "wx": "light rain"
+    },
+    "lamp": 98,
+    "hrrrWet": 100,
+    "hrrrAmt": 0.22047244094488191,
+    "ensGefs": 100,
+    "ensEc": 100,
+    "ens05": 100,
+    "mid": 98.5,
+    "yesBid": 98,
+    "yesAsk": 99,
+    "midRisk": 93,
+    "measured": null
+   }
+  },
+  "Indianapolis|2026-12-30": {
+   "city": "Indianapolis",
+   "station": "KIND",
+   "date": "2026-12-30",
+   "eve": {
+    "dewGapF": 2,
+    "nbs": 0,
+    "nbsHi": 0,
+    "nbsCal": 0.3,
+    "refs": 0,
+    "at": "2026-12-30T01:00:02.712Z",
+    "v2": 1,
+    "v1": 1,
+    "nws": 0,
+    "ens": 0,
+    "nbm": 0,
+    "taf": {
+     "cov": 100,
+     "main": 0,
+     "maybe": 0,
+     "wx": null
+    },
+    "lamp": 0,
+    "hrrrWet": 0,
+    "hrrrAmt": 0,
+    "ensGefs": 0,
+    "ensEc": 0,
+    "ens05": 0,
+    "mid": 0.5,
+    "yesBid": 0,
+    "yesAsk": 1,
+    "midRisk": 0,
+    "measured": null
+   }
+  },
+  "Houston|2026-12-30": {
+   "city": "Houston",
+   "station": "KHOU",
+   "date": "2026-12-30",
+   "eve": {
+    "dewGapF": 20,
+    "nbs": 3,
+    "nbsHi": 1,
+    "nbsCal": 0.6,
+    "refs": 1.4,
+    "at": "2026-12-30T01:00:02.712Z",
+    "v2": 1,
+    "v1": 2,
+    "nws": 2,
+    "ens": 1,
+    "nbm": 2,
+    "taf": {
+     "cov": 75,
+     "main": 0,
+     "maybe": 0,
+     "wx": null
+    },
+    "lamp": 11,
+    "hrrrWet": 0,
+    "hrrrAmt": 0,
+    "ensGefs": 0,
+    "ensEc": 2,
+    "ens05": 0,
+    "mid": 0.5,
+    "yesBid": 0,
+    "yesAsk": 1,
+    "midRisk": 0,
+    "measured": null
+   }
+  },
+  "Newark|2026-12-30": {
+   "city": "Newark",
+   "station": "KEWR",
+   "date": "2026-12-30",
+   "eve": {
+    "dewGapF": 13.1,
+    "nbs": 81.2,
+    "nbsHi": 80,
+    "nbsCal": 90.7,
+    "refs": 88.9,
+    "at": "2026-12-30T01:00:02.712Z",
+    "v2": 79,
+    "v1": 85,
+    "nws": 84,
+    "ens": 95,
+    "nbm": 61,
+    "taf": {
+     "cov": 100,
+     "main": 4,
+     "maybe": 0,
+     "wx": "light snow"
+    },
+    "lamp": 83,
+    "hrrrWet": 92,
+    "hrrrAmt": 0.05511811023622047,
+    "ensGefs": 87,
+    "ensEc": 100,
+    "ens05": 85,
+    "mid": 92.5,
+    "yesBid": 91,
+    "yesAsk": 94,
+    "midRisk": 71,
+    "measured": null
+   }
+  },
+  "Detroit|2026-12-30": {
+   "city": "Detroit",
+   "station": "KDTW",
+   "date": "2026-12-30",
+   "eve": {
+    "dewGapF": 9,
+    "nbs": 0,
+    "nbsHi": 0,
+    "nbsCal": 0.3,
+    "refs": 0,
+    "at": "2026-12-30T01:00:02.712Z",
+    "v2": 1,
+    "v1": 1,
+    "nws": 0,
+    "ens": 0,
+    "nbm": 0,
+    "taf": {
+     "cov": 100,
+     "main": 0,
+     "maybe": 0,
+     "wx": null
+    },
+    "lamp": 4,
+    "hrrrWet": 0,
+    "hrrrAmt": 0,
+    "ensGefs": 0,
+    "ensEc": 0,
+    "ens05": 0,
+    "mid": 0.5,
+    "yesBid": 0,
+    "yesAsk": 1,
+    "midRisk": 0,
+    "measured": null
+   }
+  },
+  "Denver|2026-12-30": {
+   "city": "Denver",
+   "station": "KDEN",
+   "date": "2026-12-30",
+   "eve": {
+    "dewGapF": 25.9,
+    "nbs": 0,
+    "nbsHi": 0,
+    "nbsCal": 0.3,
+    "refs": 1.5,
+    "at": "2026-12-30T01:00:02.712Z",
+    "v2": 1,
+    "v1": 1,
+    "nws": 0,
+    "ens": 0,
+    "nbm": 0,
+    "taf": {
+     "cov": 96,
+     "main": 0,
+     "maybe": 0,
+     "wx": null
+    },
+    "lamp": 0,
+    "hrrrWet": 0,
+    "hrrrAmt": 0,
+    "ensGefs": 0,
+    "ensEc": 0,
+    "ens05": 0,
+    "mid": 0.5,
+    "yesBid": 0,
+    "yesAsk": 1,
+    "midRisk": 0,
+    "measured": null
+   }
+  },
+  "Washington DC|2026-12-30": {
+   "city": "Washington DC",
+   "station": "KDCA",
+   "date": "2026-12-30",
+   "eve": {
+    "dewGapF": 8.1,
+    "nbs": 7.9,
+    "nbsHi": 6,
+    "nbsCal": 4.4,
+    "refs": 12.1,
+    "at": "2026-12-30T01:00:02.712Z",
+    "v2": 20,
+    "v1": 35,
+    "nws": 57,
+    "ens": 68,
+    "nbm": 15,
+    "taf": {
+     "cov": 100,
+     "main": 1,
+     "maybe": 0,
+     "wx": "light rain"
+    },
+    "lamp": 35,
+    "hrrrWet": 0,
+    "hrrrAmt": 0,
+    "ensGefs": 55,
+    "ensEc": 76,
+    "ens05": 1,
+    "mid": 21.5,
+    "yesBid": 21,
+    "yesAsk": 22,
+    "midRisk": 99,
+    "measured": null
+   }
+  },
+  "Dallas|2026-12-30": {
+   "city": "Dallas",
+   "station": "KDFW",
+   "date": "2026-12-30",
+   "eve": {
+    "dewGapF": 23.9,
+    "nbs": 2,
+    "nbsHi": 1,
+    "nbsCal": 0.5,
+    "refs": 1.7,
+    "at": "2026-12-30T01:00:02.712Z",
+    "v2": 2,
+    "v1": 12,
+    "nws": 19,
+    "ens": 23,
+    "nbm": 4,
+    "taf": {
+     "cov": 100,
+     "main": 0,
+     "maybe": 0,
+     "wx": null
+    },
+    "lamp": 19,
+    "hrrrWet": 0,
+    "hrrrAmt": 0,
+    "ensGefs": 0,
+    "ensEc": 37,
+    "ens05": 0,
+    "mid": 0.5,
+    "yesBid": 0,
+    "yesAsk": 1,
+    "midRisk": 10,
+    "measured": null
+   }
+  },
+  "Columbus, OH|2026-12-30": {
+   "city": "Columbus, OH",
+   "station": "KCMH",
+   "date": "2026-12-30",
+   "eve": {
+    "dewGapF": 4,
+    "nbs": 0,
+    "nbsHi": 0,
+    "nbsCal": 0.3,
+    "refs": 0.1,
+    "at": "2026-12-30T01:00:02.712Z",
+    "v2": 1,
+    "v1": 1,
+    "nws": 0,
+    "ens": 0,
+    "nbm": 0,
+    "taf": {
+     "cov": 79,
+     "main": 0,
+     "maybe": 0,
+     "wx": null
+    },
+    "lamp": 2,
+    "hrrrWet": 0,
+    "hrrrAmt": 0,
+    "ensGefs": 0,
+    "ensEc": 0,
+    "ens05": 0,
+    "mid": 0.5,
+    "yesBid": 0,
+    "yesAsk": 1,
+    "midRisk": 0,
+    "measured": null
+   }
+  },
+  "College Station|2026-12-30": {
+   "city": "College Station",
+   "station": "KCLL",
+   "date": "2026-12-30",
+   "eve": {
+    "dewGapF": 20,
+    "nbs": 5.9,
+    "nbsHi": 4,
+    "nbsCal": 2.7,
+    "refs": 0,
+    "at": "2026-12-30T01:00:02.712Z",
+    "v2": 2,
+    "v1": 3,
+    "nws": 2,
+    "ens": 5,
+    "nbm": 3,
+    "taf": {
+     "cov": 75,
+     "main": 0,
+     "maybe": 0,
+     "wx": null
+    },
+    "lamp": 11,
+    "hrrrWet": 0,
+    "hrrrAmt": 0,
+    "ensGefs": 0,
+    "ensEc": 8,
+    "ens05": 0,
+    "mid": 0.5,
+    "yesBid": 0,
+    "yesAsk": 1,
+    "midRisk": 0,
+    "measured": null
+   }
+  },
+  "Cleveland|2026-12-30": {
+   "city": "Cleveland",
+   "station": "KCLE",
+   "date": "2026-12-30",
+   "eve": {
+    "dewGapF": 10.1,
+    "nbs": 4,
+    "nbsHi": 2,
+    "nbsCal": 1.2,
+    "refs": 0,
+    "at": "2026-12-30T01:00:02.712Z",
+    "v2": 1,
+    "v1": 2,
+    "nws": 2,
+    "ens": 0,
+    "nbm": 4,
+    "taf": {
+     "cov": 100,
+     "main": 0,
+     "maybe": 0,
+     "wx": null
+    },
+    "lamp": 9,
+    "hrrrWet": 0,
+    "hrrrAmt": 0,
+    "ensGefs": 0,
+    "ensEc": 0,
+    "ens05": 0,
+    "mid": 0.5,
+    "yesBid": 0,
+    "yesAsk": 1,
+    "midRisk": 0,
+    "measured": null
+   }
+  },
+  "Chicago|2026-12-30": {
+   "city": "Chicago",
+   "station": "KORD",
+   "date": "2026-12-30",
+   "eve": {
+    "dewGapF": 8.1,
+    "nbs": 0,
+    "nbsHi": 0,
+    "nbsCal": 0.3,
+    "refs": 0,
+    "at": "2026-12-30T01:00:02.712Z",
+    "v2": 1,
+    "v1": 1,
+    "nws": 0,
+    "ens": 0,
+    "nbm": 0,
+    "taf": {
+     "cov": 100,
+     "main": 0,
+     "maybe": 0,
+     "wx": null
+    },
+    "lamp": 0,
+    "hrrrWet": 0,
+    "hrrrAmt": 0,
+    "ensGefs": 0,
+    "ensEc": 0,
+    "ens05": 0,
+    "mid": 0.5,
+    "yesBid": 0,
+    "yesAsk": 1,
+    "midRisk": 0,
+    "measured": null
+   }
+  },
+  "Boston|2026-12-30": {
+   "city": "Boston",
+   "station": "KBOS",
+   "date": "2026-12-30",
+   "eve": {
+    "dewGapF": 13,
+    "nbs": 39.7,
+    "nbsHi": 27,
+    "nbsCal": 35.1,
+    "refs": 72.6,
+    "at": "2026-12-30T01:00:02.712Z",
+    "v2": 44,
+    "v1": 51,
+    "nws": 55,
+    "ens": 56,
+    "nbm": 43,
+    "taf": {
+     "cov": 100,
+     "main": 3,
+     "maybe": 2,
+     "wx": "light snow"
+    },
+    "lamp": 79,
+    "hrrrWet": 100,
+    "hrrrAmt": 0.04724409448818898,
+    "ensGefs": 45,
+    "ensEc": 63,
+    "ens05": 6,
+    "mid": 38.5,
+    "yesBid": 38,
+    "yesAsk": 39,
+    "midRisk": 2,
+    "measured": null
+   }
+  },
+  "Austin|2026-12-30": {
+   "city": "Austin",
+   "station": "KAUS",
+   "date": "2026-12-30",
+   "eve": {
+    "dewGapF": 27,
+    "nbs": 3,
+    "nbsHi": 1,
+    "nbsCal": 0.6,
+    "refs": 0,
+    "at": "2026-12-30T01:00:02.712Z",
+    "v2": 1,
+    "v1": 1,
+    "nws": 3,
+    "ens": 0,
+    "nbm": 1,
+    "taf": {
+     "cov": 100,
+     "main": 0,
+     "maybe": 0,
+     "wx": null
+    },
+    "lamp": 6,
+    "hrrrWet": 0,
+    "hrrrAmt": 0,
+    "ensGefs": 0,
+    "ensEc": 0,
+    "ens05": 0,
+    "mid": 0.5,
+    "yesBid": 0,
+    "yesAsk": 1,
+    "midRisk": 1,
+    "measured": null
+   }
+  },
+  "Atlanta|2026-12-30": {
+   "city": "Atlanta",
+   "station": "KATL",
+   "date": "2026-12-30",
+   "eve": {
+    "dewGapF": 10.1,
+    "nbs": 0,
+    "nbsHi": 0,
+    "nbsCal": 0.3,
+    "refs": 0,
+    "at": "2026-12-30T01:00:02.712Z",
+    "v2": 1,
+    "v1": 1,
+    "nws": 0,
+    "ens": 0,
+    "nbm": 0,
+    "taf": {
+     "cov": 100,
+     "main": 0,
+     "maybe": 0,
+     "wx": null
+    },
+    "lamp": 0,
+    "hrrrWet": 0,
+    "hrrrAmt": 0,
+    "ensGefs": 0,
+    "ensEc": 0,
+    "ens05": 0,
+    "mid": 0.5,
+    "yesBid": 0,
+    "yesAsk": 1,
+    "midRisk": 0,
+    "measured": null
+   }
+  },
+  "Albuquerque|2026-12-30": {
+   "city": "Albuquerque",
+   "station": "KABQ",
+   "date": "2026-12-30",
+   "eve": {
+    "dewGapF": 32,
+    "nbs": 1,
+    "nbsHi": 1,
+    "nbsCal": 0.3,
+    "refs": 0,
+    "at": "2026-12-30T01:00:02.712Z",
+    "v2": 1,
+    "v1": 1,
+    "nws": 0,
+    "ens": 0,
+    "nbm": 0,
+    "taf": {
+     "cov": 71,
+     "main": 0,
+     "maybe": 0,
+     "wx": null
+    },
+    "lamp": 1,
+    "hrrrWet": 0,
+    "hrrrAmt": 0,
+    "ensGefs": 0,
+    "ensEc": 0,
+    "ens05": 0,
+    "mid": 0.5,
+    "yesBid": 0,
+    "yesAsk": 1,
+    "midRisk": 0,
+    "measured": null
    }
   }
  },
@@ -96996,71 +98397,35 @@
   "Cleveland|2026-12-28": "0,1,0,0,,1,0,0,,12,,0,0",
   "Napa|2026-12-28": "99,100,0.95,0.93,,7,61,0,,22,,0,1",
   "Springfield, MO|2026-12-28": "0,1,0,0,,1,0,0,,46,,0,0",
-  "Trenton|2026-12-29": "7,8,0,0,,17,24,0,,40,,0,0",
-  "Pittsburgh|2026-12-29": "14,16,0,0,,9,17,0,,16,,0,2",
-  "Philadelphia|2026-12-29": "31,32,0,0,,45,46,0,,10,,0,3",
-  "New York City|2026-12-29": "2,3,0,,,3,9,0,,126,,0,0",
-  "Los Angeles|2026-12-29": "99,100,0.1,0.1,,57,73,0,,17,,0,0",
-  "Newark|2026-12-29": "1,2,0,0,,8,17,0,,111,,0,0",
-  "Washington DC|2026-12-29": "99,100,0.01,0,,95,99,1,30,0,0,100,9",
+  "Trenton|2026-12-29": "7,8,0,0,,17,24,0,,35,,0,0",
+  "Pittsburgh|2026-12-29": "13,14,0,0,,8,15,0,,22,,0,2",
+  "Philadelphia|2026-12-29": "33,34,0,0,,45,46,0,,15,,0,3",
+  "New York City|2026-12-29": "2,3,0,,,3,9,0,,59,,0,0",
+  "Los Angeles|2026-12-29": "99,100,0.1,0.1,,57,73,0,,16,,0,0",
+  "Newark|2026-12-29": "1,2,0,0,,8,17,0,,78,,0,0",
+  "Washington DC|2026-12-29": "99,100,0.01,0,,95,99,1,35.5,0,1,100,10",
   "Providence|2026-12-29": "99,100,0.06,0.06,,1,1,0,,11,,0,0",
-  "Boston|2026-12-29": "99,100,0.18,0.17,,1,0,0,,76,,0,0",
-  "San Diego|2026-12-29": "99,100,0.32,0.32,,12,26,0,,13,,0,0",
-  "Louisville|2026-12-29": "0,1,0,0,,1,0,0,,49,,0,0",
-  "Lexington|2026-12-29": "0,1,0,0,,1,0,0,,46,,0,0",
-  "St. Louis|2026-12-29": "0,1,0,0,,1,0,0,,8,,,0",
-  "Las Vegas|2026-12-29": "0,1,0,0,,2,4,0,,139,,0,0",
-  "Trenton|2026-12-30": "96,97,,,,87,92,,,40,,,",
-  "San Diego|2026-12-30": "83,84,,,,81,90,,,13,,,",
+  "Boston|2026-12-29": "99,100,0.18,0.17,,1,0,0,,40,,0,0",
+  "San Diego|2026-12-29": "99,100,0.32,0.32,,12,26,0,,12,,0,0",
+  "Louisville|2026-12-29": "0,1,0,0,,1,0,0,,28,,0,0",
+  "Lexington|2026-12-29": "0,1,0,0,,1,0,0,,25,,0,0",
+  "St. Louis|2026-12-29": "0,1,0,0,,1,0,0,,6,,,0",
+  "Las Vegas|2026-12-29": "0,1,0,0,,2,4,0,,18,,0,0",
+  "Trenton|2026-12-30": "96,97,,,,87,92,,,35,,,",
+  "San Diego|2026-12-30": "83,84,,,,81,90,,,12,,,",
   "Providence|2026-12-30": "46,48,,,,44,43,,,11,,,",
-  "Philadelphia|2026-12-30": "98,99,,,,80,89,,,10,,,",
-  "New York City|2026-12-30": "92,95,,,,74,82,,,126,,,",
-  "Miami|2026-12-30": "69,73,,,,23,38,,,39,,,",
-  "Newark|2026-12-30": "90,94,,,,79,84,,,111,,,",
-  "Washington DC|2026-12-30": "21,22,,,,20,57,,30,0,,,",
-  "Boston|2026-12-30": "38,39,,,,44,55,,,76,,,",
-  "Seattle|2026-12-30": "86,87,,,,80,70,,27.5,0,,,",
-  "West Palm Beach|2026-12-30": "64,65,,,,12,22,,,66,,,",
-  "Las Vegas|2026-12-30": "2,3,,,,2,25,,,139,,,",
-  "Pittsburgh|2026-12-30": "1,2,,,,1,11,,,16,,,"
+  "Philadelphia|2026-12-30": "98,99,,,,80,89,,,15,,,",
+  "New York City|2026-12-30": "95,96,,,,74,82,,,59,,,",
+  "Miami|2026-12-30": "71,73,,,,23,38,,,45,,,",
+  "Newark|2026-12-30": "93,94,,,,79,84,,,78,,,",
+  "Washington DC|2026-12-30": "21,22,,,,20,57,,35.5,0,,,",
+  "Boston|2026-12-30": "38,39,,,,44,55,,,40,,,",
+  "Seattle|2026-12-30": "86,87,,,,80,70,,34.5,0,,,",
+  "West Palm Beach|2026-12-30": "64,65,,,,12,22,,,119,,,",
+  "Las Vegas|2026-12-30": "2,3,,,,2,25,,,18,,,",
+  "Pittsburgh|2026-12-30": "1,2,,,,1,11,,,22,,,"
  },
  "delays": [
-  {
-   "t": "2026-12-23T00:59:27.970Z",
-   "madis5": 14,
-   "synoptic": 7,
-   "synMode": "5min"
-  },
-  {
-   "t": "2026-12-23T01:00:27.831Z",
-   "madis5": 14,
-   "synoptic": 7,
-   "synMode": "5min"
-  },
-  {
-   "t": "2026-12-23T01:01:27.963Z",
-   "madis5": 14,
-   "synoptic": 7,
-   "synMode": "5min"
-  },
-  {
-   "t": "2026-12-23T01:02:28.023Z",
-   "madis5": 14,
-   "synoptic": 7,
-   "synMode": "5min"
-  },
-  {
-   "t": "2026-12-23T01:03:27.583Z",
-   "madis5": 14,
-   "synoptic": 7,
-   "synMode": "5min"
-  },
-  {
-   "t": "2026-12-23T01:04:27.445Z",
-   "madis5": 14,
-   "synoptic": 7,
-   "synMode": "5min"
-  },
   {
    "t": "2026-12-23T01:05:27.993Z",
    "madis5": 16,
@@ -157174,31 +158539,67 @@
    "madis5": 15,
    "synoptic": null,
    "synMode": "5min"
+  },
+  {
+   "t": "2026-12-30T01:00:02.712Z",
+   "madis5": 15,
+   "synoptic": null,
+   "synMode": "5min"
+  },
+  {
+   "t": "2026-12-30T01:01:03.112Z",
+   "madis5": 15,
+   "synoptic": null,
+   "synMode": "5min"
+  },
+  {
+   "t": "2026-12-30T01:02:02.670Z",
+   "madis5": 15,
+   "synoptic": null,
+   "synMode": "5min"
+  },
+  {
+   "t": "2026-12-30T01:03:02.679Z",
+   "madis5": 15,
+   "synoptic": null,
+   "synMode": "5min"
+  },
+  {
+   "t": "2026-12-30T01:04:03.271Z",
+   "madis5": 15,
+   "synoptic": null,
+   "synMode": "5min"
+  },
+  {
+   "t": "2026-12-30T01:05:03.224Z",
+   "madis5": 15,
+   "synoptic": null,
+   "synMode": "5min"
   }
  ],
  "lastStatus": {
-  "at": "2026-12-30T00:58:36.334Z",
+  "at": "2026-12-30T01:05:03.224Z",
   "nws": "53/53",
-  "kalshi": "81 city-day markets from 506 listed",
+  "kalshi": "81 city-day markets from 496 listed",
   "nbm": "cached",
   "hrrr": "cached",
   "gefs": "cached",
   "ecens": "cached",
-  "lamp": "53/53, 29 min old",
+  "lamp": "53/53, 35 min old",
   "taf": "52/53",
-  "nbs": "52/53, run 12-29T18Z, read 60 min after",
+  "nbs": "52/53, run 12-29T18Z, read 60 min after (last try: HTTP 404)",
   "metar": "53/53",
-  "hf": "hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 14 min ago",
+  "hf": "hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 15 min ago",
   "hf_delay_min": 15,
   "synoptic_msg": "HTTP 403",
   "synoptic_regular": "KCLE KDTW KMCO KNYC",
   "synoptic_wx": "none",
   "synoptic": "1-minute: 53 stations, 0 readings this run, 6 errors; precip fields: none",
-  "radar": "cached: image 6 min old",
+  "radar": "ok: 51 airports, image 2 min old",
   "refs": "51 airports, run 12-29T18Z, read 3.2 h after",
-  "nowcast": "ok: 51 airports, 15 tracked, 900 ms",
+  "nowcast": "ok: 51 airports, 15 tracked, 871 ms",
   "mrms": "ok: 51 airports, grid 4 min old",
-  "nearby": "ok: 4934 reports",
+  "nearby": "ok: 5064 reports",
   "onset": "table ready (39 airports, built 2026-12-10)",
   "prelim_cli": 111,
   "orderbooks": "18/18",
@@ -165575,36 +166976,6 @@
   ],
   "West Palm Beach|2026-12-29": [
    [
-    1798589972439,
-    0,
-    1
-   ],
-   [
-    1798590032667,
-    0,
-    1
-   ],
-   [
-    1798590092547,
-    0,
-    1
-   ],
-   [
-    1798590152875,
-    0,
-    1
-   ],
-   [
-    1798590213105,
-    0,
-    1
-   ],
-   [
-    1798590272317,
-    0,
-    1
-   ],
-   [
     1798590332341,
     0,
     1
@@ -165771,42 +167142,42 @@
    ],
    [
     1798592316334,
+    0,
+    1
+   ],
+   [
+    1798592402712,
+    0,
+    1
+   ],
+   [
+    1798592463112,
+    0,
+    1
+   ],
+   [
+    1798592522670,
+    0,
+    1
+   ],
+   [
+    1798592582679,
+    0,
+    1
+   ],
+   [
+    1798592643271,
+    0,
+    1
+   ],
+   [
+    1798592703224,
     0,
     1
    ]
   ],
   "Trenton|2026-12-29": [
    [
-    1798589972439,
-    13,
-    14
-   ],
-   [
-    1798590032667,
-    13,
-    14
-   ],
-   [
-    1798590092547,
-    13,
-    14
-   ],
-   [
-    1798590152875,
-    13,
-    14
-   ],
-   [
-    1798590213105,
-    12,
-    14
-   ],
-   [
-    1798590272317,
-    12,
-    13
-   ],
-   [
     1798590332341,
     12,
     13
@@ -165973,42 +167344,42 @@
    ],
    [
     1798592316334,
+    7,
+    8
+   ],
+   [
+    1798592402712,
+    8,
+    9
+   ],
+   [
+    1798592463112,
+    7,
+    8
+   ],
+   [
+    1798592522670,
+    7,
+    8
+   ],
+   [
+    1798592582679,
+    7,
+    8
+   ],
+   [
+    1798592643271,
+    7,
+    8
+   ],
+   [
+    1798592703224,
     7,
     8
    ]
   ],
   "Tampa|2026-12-29": [
    [
-    1798589972439,
-    0,
-    1
-   ],
-   [
-    1798590032667,
-    0,
-    1
-   ],
-   [
-    1798590092547,
-    0,
-    1
-   ],
-   [
-    1798590152875,
-    0,
-    1
-   ],
-   [
-    1798590213105,
-    0,
-    1
-   ],
-   [
-    1798590272317,
-    0,
-    1
-   ],
-   [
     1798590332341,
     0,
     1
@@ -166175,42 +167546,42 @@
    ],
    [
     1798592316334,
+    0,
+    1
+   ],
+   [
+    1798592402712,
+    0,
+    1
+   ],
+   [
+    1798592463112,
+    0,
+    1
+   ],
+   [
+    1798592522670,
+    0,
+    1
+   ],
+   [
+    1798592582679,
+    0,
+    1
+   ],
+   [
+    1798592643271,
+    0,
+    1
+   ],
+   [
+    1798592703224,
     0,
     1
    ]
   ],
   "Louisville|2026-12-29": [
    [
-    1798589972439,
-    0,
-    1
-   ],
-   [
-    1798590032667,
-    0,
-    1
-   ],
-   [
-    1798590092547,
-    0,
-    1
-   ],
-   [
-    1798590152875,
-    0,
-    1
-   ],
-   [
-    1798590213105,
-    0,
-    1
-   ],
-   [
-    1798590272317,
-    0,
-    1
-   ],
-   [
     1798590332341,
     0,
     1
@@ -166377,42 +167748,42 @@
    ],
    [
     1798592316334,
+    0,
+    1
+   ],
+   [
+    1798592402712,
+    0,
+    1
+   ],
+   [
+    1798592463112,
+    0,
+    1
+   ],
+   [
+    1798592522670,
+    0,
+    1
+   ],
+   [
+    1798592582679,
+    0,
+    1
+   ],
+   [
+    1798592643271,
+    0,
+    1
+   ],
+   [
+    1798592703224,
     0,
     1
    ]
   ],
   "Providence|2026-12-29": [
    [
-    1798589972439,
-    99,
-    100
-   ],
-   [
-    1798590032667,
-    99,
-    100
-   ],
-   [
-    1798590092547,
-    99,
-    100
-   ],
-   [
-    1798590152875,
-    99,
-    100
-   ],
-   [
-    1798590213105,
-    99,
-    100
-   ],
-   [
-    1798590272317,
-    99,
-    100
-   ],
-   [
     1798590332341,
     99,
     100
@@ -166581,39 +167952,39 @@
     1798592316334,
     99,
     100
+   ],
+   [
+    1798592402712,
+    99,
+    100
+   ],
+   [
+    1798592463112,
+    99,
+    100
+   ],
+   [
+    1798592522670,
+    99,
+    100
+   ],
+   [
+    1798592582679,
+    99,
+    100
+   ],
+   [
+    1798592643271,
+    99,
+    100
+   ],
+   [
+    1798592703224,
+    99,
+    100
    ]
   ],
   "Pittsburgh|2026-12-29": [
-   [
-    1798589972439,
-    12,
-    14
-   ],
-   [
-    1798590032667,
-    12,
-    14
-   ],
-   [
-    1798590092547,
-    12,
-    14
-   ],
-   [
-    1798590152875,
-    12,
-    14
-   ],
-   [
-    1798590213105,
-    12,
-    14
-   ],
-   [
-    1798590272317,
-    12,
-    13
-   ],
    [
     1798590332341,
     12,
@@ -166783,39 +168154,39 @@
     1798592316334,
     14,
     16
+   ],
+   [
+    1798592402712,
+    14,
+    16
+   ],
+   [
+    1798592463112,
+    9,
+    12
+   ],
+   [
+    1798592522670,
+    14,
+    19
+   ],
+   [
+    1798592582679,
+    13,
+    17
+   ],
+   [
+    1798592643271,
+    13,
+    16
+   ],
+   [
+    1798592703224,
+    13,
+    14
    ]
   ],
   "Philadelphia|2026-12-29": [
-   [
-    1798589972439,
-    37,
-    39
-   ],
-   [
-    1798590032667,
-    35,
-    38
-   ],
-   [
-    1798590092547,
-    36,
-    38
-   ],
-   [
-    1798590152875,
-    36,
-    38
-   ],
-   [
-    1798590213105,
-    37,
-    39
-   ],
-   [
-    1798590272317,
-    37,
-    39
-   ],
    [
     1798590332341,
     37,
@@ -166985,39 +168356,39 @@
     1798592316334,
     31,
     32
+   ],
+   [
+    1798592402712,
+    31,
+    32
+   ],
+   [
+    1798592463112,
+    30,
+    31
+   ],
+   [
+    1798592522670,
+    30,
+    32
+   ],
+   [
+    1798592582679,
+    31,
+    33
+   ],
+   [
+    1798592643271,
+    33,
+    34
+   ],
+   [
+    1798592703224,
+    33,
+    34
    ]
   ],
   "Orlando|2026-12-29": [
-   [
-    1798589972439,
-    0,
-    1
-   ],
-   [
-    1798590032667,
-    0,
-    1
-   ],
-   [
-    1798590092547,
-    0,
-    1
-   ],
-   [
-    1798590152875,
-    0,
-    1
-   ],
-   [
-    1798590213105,
-    0,
-    1
-   ],
-   [
-    1798590272317,
-    0,
-    1
-   ],
    [
     1798590332341,
     0,
@@ -167185,42 +168556,42 @@
    ],
    [
     1798592316334,
+    0,
+    1
+   ],
+   [
+    1798592402712,
+    0,
+    1
+   ],
+   [
+    1798592463112,
+    0,
+    1
+   ],
+   [
+    1798592522670,
+    0,
+    1
+   ],
+   [
+    1798592582679,
+    0,
+    1
+   ],
+   [
+    1798592643271,
+    0,
+    1
+   ],
+   [
+    1798592703224,
     0,
     1
    ]
   ],
   "New York City|2026-12-29": [
    [
-    1798589972439,
-    6,
-    7
-   ],
-   [
-    1798590032667,
-    6,
-    7
-   ],
-   [
-    1798590092547,
-    6,
-    7
-   ],
-   [
-    1798590152875,
-    6,
-    7
-   ],
-   [
-    1798590213105,
-    6,
-    7
-   ],
-   [
-    1798590272317,
-    4,
-    5
-   ],
-   [
     1798590332341,
     4,
     5
@@ -167387,42 +168758,42 @@
    ],
    [
     1798592316334,
+    2,
+    3
+   ],
+   [
+    1798592402712,
+    2,
+    3
+   ],
+   [
+    1798592463112,
+    2,
+    3
+   ],
+   [
+    1798592522670,
+    2,
+    3
+   ],
+   [
+    1798592582679,
+    2,
+    3
+   ],
+   [
+    1798592643271,
+    2,
+    3
+   ],
+   [
+    1798592703224,
     2,
     3
    ]
   ],
   "Miami|2026-12-29": [
    [
-    1798589972439,
-    0,
-    1
-   ],
-   [
-    1798590032667,
-    0,
-    1
-   ],
-   [
-    1798590092547,
-    0,
-    1
-   ],
-   [
-    1798590152875,
-    0,
-    1
-   ],
-   [
-    1798590213105,
-    0,
-    1
-   ],
-   [
-    1798590272317,
-    0,
-    1
-   ],
-   [
     1798590332341,
     0,
     1
@@ -167589,42 +168960,42 @@
    ],
    [
     1798592316334,
+    0,
+    1
+   ],
+   [
+    1798592402712,
+    0,
+    1
+   ],
+   [
+    1798592463112,
+    0,
+    1
+   ],
+   [
+    1798592522670,
+    0,
+    1
+   ],
+   [
+    1798592582679,
+    0,
+    1
+   ],
+   [
+    1798592643271,
+    0,
+    1
+   ],
+   [
+    1798592703224,
     0,
     1
    ]
   ],
   "Lexington|2026-12-29": [
    [
-    1798589972439,
-    0,
-    1
-   ],
-   [
-    1798590032667,
-    0,
-    1
-   ],
-   [
-    1798590092547,
-    0,
-    1
-   ],
-   [
-    1798590152875,
-    0,
-    1
-   ],
-   [
-    1798590213105,
-    0,
-    1
-   ],
-   [
-    1798590272317,
-    0,
-    1
-   ],
-   [
     1798590332341,
     0,
     1
@@ -167791,42 +169162,42 @@
    ],
    [
     1798592316334,
+    0,
+    1
+   ],
+   [
+    1798592402712,
+    0,
+    1
+   ],
+   [
+    1798592463112,
+    0,
+    1
+   ],
+   [
+    1798592522670,
+    0,
+    1
+   ],
+   [
+    1798592582679,
+    0,
+    1
+   ],
+   [
+    1798592643271,
+    0,
+    1
+   ],
+   [
+    1798592703224,
     0,
     1
    ]
   ],
   "Indianapolis|2026-12-29": [
    [
-    1798589972439,
-    0,
-    1
-   ],
-   [
-    1798590032667,
-    0,
-    1
-   ],
-   [
-    1798590092547,
-    0,
-    1
-   ],
-   [
-    1798590152875,
-    0,
-    1
-   ],
-   [
-    1798590213105,
-    0,
-    1
-   ],
-   [
-    1798590272317,
-    0,
-    1
-   ],
-   [
     1798590332341,
     0,
     1
@@ -167993,42 +169364,42 @@
    ],
    [
     1798592316334,
+    0,
+    1
+   ],
+   [
+    1798592402712,
+    0,
+    1
+   ],
+   [
+    1798592463112,
+    0,
+    1
+   ],
+   [
+    1798592522670,
+    0,
+    1
+   ],
+   [
+    1798592582679,
+    0,
+    1
+   ],
+   [
+    1798592643271,
+    0,
+    1
+   ],
+   [
+    1798592703224,
     0,
     1
    ]
   ],
   "Newark|2026-12-29": [
    [
-    1798589972439,
-    3,
-    4
-   ],
-   [
-    1798590032667,
-    3,
-    4
-   ],
-   [
-    1798590092547,
-    3,
-    4
-   ],
-   [
-    1798590152875,
-    3,
-    4
-   ],
-   [
-    1798590213105,
-    3,
-    4
-   ],
-   [
-    1798590272317,
-    3,
-    4
-   ],
-   [
     1798590332341,
     3,
     4
@@ -168195,42 +169566,42 @@
    ],
    [
     1798592316334,
+    1,
+    2
+   ],
+   [
+    1798592402712,
+    1,
+    2
+   ],
+   [
+    1798592463112,
+    1,
+    2
+   ],
+   [
+    1798592522670,
+    1,
+    2
+   ],
+   [
+    1798592582679,
+    1,
+    2
+   ],
+   [
+    1798592643271,
+    1,
+    2
+   ],
+   [
+    1798592703224,
     1,
     2
    ]
   ],
   "Detroit|2026-12-29": [
    [
-    1798589972439,
-    0,
-    1
-   ],
-   [
-    1798590032667,
-    0,
-    1
-   ],
-   [
-    1798590092547,
-    0,
-    1
-   ],
-   [
-    1798590152875,
-    0,
-    1
-   ],
-   [
-    1798590213105,
-    0,
-    1
-   ],
-   [
-    1798590272317,
-    0,
-    1
-   ],
-   [
     1798590332341,
     0,
     1
@@ -168397,42 +169768,42 @@
    ],
    [
     1798592316334,
+    0,
+    1
+   ],
+   [
+    1798592402712,
+    0,
+    1
+   ],
+   [
+    1798592463112,
+    0,
+    1
+   ],
+   [
+    1798592522670,
+    0,
+    1
+   ],
+   [
+    1798592582679,
+    0,
+    1
+   ],
+   [
+    1798592643271,
+    0,
+    1
+   ],
+   [
+    1798592703224,
     0,
     1
    ]
   ],
   "Washington DC|2026-12-29": [
    [
-    1798589972439,
-    98,
-    99
-   ],
-   [
-    1798590032667,
-    98,
-    99
-   ],
-   [
-    1798590092547,
-    98,
-    99
-   ],
-   [
-    1798590152875,
-    98,
-    99
-   ],
-   [
-    1798590213105,
-    98,
-    99
-   ],
-   [
-    1798590272317,
-    98,
-    99
-   ],
-   [
     1798590332341,
     98,
     99
@@ -168599,42 +169970,42 @@
    ],
    [
     1798592316334,
+    99,
+    100
+   ],
+   [
+    1798592402712,
+    99,
+    100
+   ],
+   [
+    1798592463112,
+    99,
+    100
+   ],
+   [
+    1798592522670,
+    99,
+    100
+   ],
+   [
+    1798592582679,
+    99,
+    100
+   ],
+   [
+    1798592643271,
+    99,
+    100
+   ],
+   [
+    1798592703224,
     99,
     100
    ]
   ],
   "Columbus, OH|2026-12-29": [
    [
-    1798589972439,
-    0,
-    1
-   ],
-   [
-    1798590032667,
-    0,
-    1
-   ],
-   [
-    1798590092547,
-    0,
-    1
-   ],
-   [
-    1798590152875,
-    0,
-    1
-   ],
-   [
-    1798590213105,
-    0,
-    1
-   ],
-   [
-    1798590272317,
-    0,
-    1
-   ],
-   [
     1798590332341,
     0,
     1
@@ -168801,42 +170172,42 @@
    ],
    [
     1798592316334,
+    0,
+    1
+   ],
+   [
+    1798592402712,
+    0,
+    1
+   ],
+   [
+    1798592463112,
+    0,
+    1
+   ],
+   [
+    1798592522670,
+    0,
+    1
+   ],
+   [
+    1798592582679,
+    0,
+    1
+   ],
+   [
+    1798592643271,
+    0,
+    1
+   ],
+   [
+    1798592703224,
     0,
     1
    ]
   ],
   "Cleveland|2026-12-29": [
    [
-    1798589972439,
-    0,
-    1
-   ],
-   [
-    1798590032667,
-    0,
-    1
-   ],
-   [
-    1798590092547,
-    0,
-    1
-   ],
-   [
-    1798590152875,
-    0,
-    1
-   ],
-   [
-    1798590213105,
-    0,
-    1
-   ],
-   [
-    1798590272317,
-    0,
-    1
-   ],
-   [
     1798590332341,
     0,
     1
@@ -169003,42 +170374,42 @@
    ],
    [
     1798592316334,
+    0,
+    1
+   ],
+   [
+    1798592402712,
+    0,
+    1
+   ],
+   [
+    1798592463112,
+    0,
+    1
+   ],
+   [
+    1798592522670,
+    0,
+    1
+   ],
+   [
+    1798592582679,
+    0,
+    1
+   ],
+   [
+    1798592643271,
+    0,
+    1
+   ],
+   [
+    1798592703224,
     0,
     1
    ]
   ],
   "Boston|2026-12-29": [
    [
-    1798589972439,
-    99,
-    100
-   ],
-   [
-    1798590032667,
-    99,
-    100
-   ],
-   [
-    1798590092547,
-    99,
-    100
-   ],
-   [
-    1798590152875,
-    99,
-    100
-   ],
-   [
-    1798590213105,
-    99,
-    100
-   ],
-   [
-    1798590272317,
-    99,
-    100
-   ],
-   [
     1798590332341,
     99,
     100
@@ -169205,42 +170576,42 @@
    ],
    [
     1798592316334,
+    99,
+    100
+   ],
+   [
+    1798592402712,
+    99,
+    100
+   ],
+   [
+    1798592463112,
+    99,
+    100
+   ],
+   [
+    1798592522670,
+    99,
+    100
+   ],
+   [
+    1798592582679,
+    99,
+    100
+   ],
+   [
+    1798592643271,
+    99,
+    100
+   ],
+   [
+    1798592703224,
     99,
     100
    ]
   ],
   "Atlanta|2026-12-29": [
    [
-    1798589972439,
-    0,
-    1
-   ],
-   [
-    1798590032667,
-    0,
-    1
-   ],
-   [
-    1798590092547,
-    0,
-    1
-   ],
-   [
-    1798590152875,
-    0,
-    1
-   ],
-   [
-    1798590213105,
-    0,
-    1
-   ],
-   [
-    1798590272317,
-    0,
-    1
-   ],
-   [
     1798590332341,
     0,
     1
@@ -169407,42 +170778,42 @@
    ],
    [
     1798592316334,
+    0,
+    1
+   ],
+   [
+    1798592402712,
+    0,
+    1
+   ],
+   [
+    1798592463112,
+    0,
+    1
+   ],
+   [
+    1798592522670,
+    0,
+    1
+   ],
+   [
+    1798592582679,
+    0,
+    1
+   ],
+   [
+    1798592643271,
+    0,
+    1
+   ],
+   [
+    1798592703224,
     0,
     1
    ]
   ],
   "St. Louis|2026-12-29": [
    [
-    1798589972439,
-    0,
-    1
-   ],
-   [
-    1798590032667,
-    0,
-    1
-   ],
-   [
-    1798590092547,
-    0,
-    1
-   ],
-   [
-    1798590152875,
-    0,
-    1
-   ],
-   [
-    1798590213105,
-    0,
-    1
-   ],
-   [
-    1798590272317,
-    0,
-    1
-   ],
-   [
     1798590332341,
     0,
     1
@@ -169609,42 +170980,42 @@
    ],
    [
     1798592316334,
+    0,
+    1
+   ],
+   [
+    1798592402712,
+    0,
+    1
+   ],
+   [
+    1798592463112,
+    0,
+    1
+   ],
+   [
+    1798592522670,
+    0,
+    1
+   ],
+   [
+    1798592582679,
+    0,
+    1
+   ],
+   [
+    1798592643271,
+    0,
+    1
+   ],
+   [
+    1798592703224,
     0,
     1
    ]
   ],
   "Springfield, MO|2026-12-29": [
    [
-    1798589972439,
-    0,
-    1
-   ],
-   [
-    1798590032667,
-    0,
-    1
-   ],
-   [
-    1798590092547,
-    0,
-    1
-   ],
-   [
-    1798590152875,
-    0,
-    1
-   ],
-   [
-    1798590213105,
-    0,
-    1
-   ],
-   [
-    1798590272317,
-    0,
-    1
-   ],
-   [
     1798590332341,
     0,
     1
@@ -169811,42 +171182,42 @@
    ],
    [
     1798592316334,
+    0,
+    1
+   ],
+   [
+    1798592402712,
+    0,
+    1
+   ],
+   [
+    1798592463112,
+    0,
+    1
+   ],
+   [
+    1798592522670,
+    0,
+    1
+   ],
+   [
+    1798592582679,
+    0,
+    1
+   ],
+   [
+    1798592643271,
+    0,
+    1
+   ],
+   [
+    1798592703224,
     0,
     1
    ]
   ],
   "San Antonio|2026-12-29": [
    [
-    1798589972439,
-    0,
-    1
-   ],
-   [
-    1798590032667,
-    0,
-    1
-   ],
-   [
-    1798590092547,
-    0,
-    1
-   ],
-   [
-    1798590152875,
-    0,
-    1
-   ],
-   [
-    1798590213105,
-    0,
-    1
-   ],
-   [
-    1798590272317,
-    0,
-    1
-   ],
-   [
     1798590332341,
     0,
     1
@@ -170013,42 +171384,42 @@
    ],
    [
     1798592316334,
+    0,
+    1
+   ],
+   [
+    1798592402712,
+    0,
+    1
+   ],
+   [
+    1798592463112,
+    0,
+    1
+   ],
+   [
+    1798592522670,
+    0,
+    1
+   ],
+   [
+    1798592582679,
+    0,
+    1
+   ],
+   [
+    1798592643271,
+    0,
+    1
+   ],
+   [
+    1798592703224,
     0,
     1
    ]
   ],
   "Oklahoma City|2026-12-29": [
    [
-    1798589972439,
-    0,
-    1
-   ],
-   [
-    1798590032667,
-    0,
-    1
-   ],
-   [
-    1798590092547,
-    0,
-    1
-   ],
-   [
-    1798590152875,
-    0,
-    1
-   ],
-   [
-    1798590213105,
-    0,
-    1
-   ],
-   [
-    1798590272317,
-    0,
-    1
-   ],
-   [
     1798590332341,
     0,
     1
@@ -170215,42 +171586,42 @@
    ],
    [
     1798592316334,
+    0,
+    1
+   ],
+   [
+    1798592402712,
+    0,
+    1
+   ],
+   [
+    1798592463112,
+    0,
+    1
+   ],
+   [
+    1798592522670,
+    0,
+    1
+   ],
+   [
+    1798592582679,
+    0,
+    1
+   ],
+   [
+    1798592643271,
+    0,
+    1
+   ],
+   [
+    1798592703224,
     0,
     1
    ]
   ],
   "New Orleans|2026-12-29": [
    [
-    1798589972439,
-    0,
-    1
-   ],
-   [
-    1798590032667,
-    0,
-    1
-   ],
-   [
-    1798590092547,
-    0,
-    1
-   ],
-   [
-    1798590152875,
-    0,
-    1
-   ],
-   [
-    1798590213105,
-    0,
-    1
-   ],
-   [
-    1798590272317,
-    0,
-    1
-   ],
-   [
     1798590332341,
     0,
     1
@@ -170417,42 +171788,42 @@
    ],
    [
     1798592316334,
+    0,
+    1
+   ],
+   [
+    1798592402712,
+    0,
+    1
+   ],
+   [
+    1798592463112,
+    0,
+    1
+   ],
+   [
+    1798592522670,
+    0,
+    1
+   ],
+   [
+    1798592582679,
+    0,
+    1
+   ],
+   [
+    1798592643271,
+    0,
+    1
+   ],
+   [
+    1798592703224,
     0,
     1
    ]
   ],
   "Milwaukee|2026-12-29": [
    [
-    1798589972439,
-    0,
-    1
-   ],
-   [
-    1798590032667,
-    0,
-    1
-   ],
-   [
-    1798590092547,
-    0,
-    1
-   ],
-   [
-    1798590152875,
-    0,
-    1
-   ],
-   [
-    1798590213105,
-    0,
-    1
-   ],
-   [
-    1798590272317,
-    0,
-    1
-   ],
-   [
     1798590332341,
     0,
     1
@@ -170619,42 +171990,42 @@
    ],
    [
     1798592316334,
+    0,
+    1
+   ],
+   [
+    1798592402712,
+    0,
+    1
+   ],
+   [
+    1798592463112,
+    0,
+    1
+   ],
+   [
+    1798592522670,
+    0,
+    1
+   ],
+   [
+    1798592582679,
+    0,
+    1
+   ],
+   [
+    1798592643271,
+    0,
+    1
+   ],
+   [
+    1798592703224,
     0,
     1
    ]
   ],
   "Minneapolis|2026-12-29": [
    [
-    1798589972439,
-    0,
-    1
-   ],
-   [
-    1798590032667,
-    0,
-    1
-   ],
-   [
-    1798590092547,
-    0,
-    1
-   ],
-   [
-    1798590152875,
-    0,
-    1
-   ],
-   [
-    1798590213105,
-    0,
-    1
-   ],
-   [
-    1798590272317,
-    0,
-    1
-   ],
-   [
     1798590332341,
     0,
     1
@@ -170821,42 +172192,42 @@
    ],
    [
     1798592316334,
+    0,
+    1
+   ],
+   [
+    1798592402712,
+    0,
+    1
+   ],
+   [
+    1798592463112,
+    0,
+    1
+   ],
+   [
+    1798592522670,
+    0,
+    1
+   ],
+   [
+    1798592582679,
+    0,
+    1
+   ],
+   [
+    1798592643271,
+    0,
+    1
+   ],
+   [
+    1798592703224,
     0,
     1
    ]
   ],
   "Houston|2026-12-29": [
    [
-    1798589972439,
-    0,
-    1
-   ],
-   [
-    1798590032667,
-    0,
-    1
-   ],
-   [
-    1798590092547,
-    0,
-    1
-   ],
-   [
-    1798590152875,
-    0,
-    1
-   ],
-   [
-    1798590213105,
-    0,
-    1
-   ],
-   [
-    1798590272317,
-    0,
-    1
-   ],
-   [
     1798590332341,
     0,
     1
@@ -171023,42 +172394,42 @@
    ],
    [
     1798592316334,
+    0,
+    1
+   ],
+   [
+    1798592402712,
+    0,
+    1
+   ],
+   [
+    1798592463112,
+    0,
+    1
+   ],
+   [
+    1798592522670,
+    0,
+    1
+   ],
+   [
+    1798592582679,
+    0,
+    1
+   ],
+   [
+    1798592643271,
+    0,
+    1
+   ],
+   [
+    1798592703224,
     0,
     1
    ]
   ],
   "Dallas|2026-12-29": [
    [
-    1798589972439,
-    0,
-    1
-   ],
-   [
-    1798590032667,
-    0,
-    1
-   ],
-   [
-    1798590092547,
-    0,
-    1
-   ],
-   [
-    1798590152875,
-    0,
-    1
-   ],
-   [
-    1798590213105,
-    0,
-    1
-   ],
-   [
-    1798590272317,
-    0,
-    1
-   ],
-   [
     1798590332341,
     0,
     1
@@ -171225,42 +172596,42 @@
    ],
    [
     1798592316334,
+    0,
+    1
+   ],
+   [
+    1798592402712,
+    0,
+    1
+   ],
+   [
+    1798592463112,
+    0,
+    1
+   ],
+   [
+    1798592522670,
+    0,
+    1
+   ],
+   [
+    1798592582679,
+    0,
+    1
+   ],
+   [
+    1798592643271,
+    0,
+    1
+   ],
+   [
+    1798592703224,
     0,
     1
    ]
   ],
   "College Station|2026-12-29": [
    [
-    1798589972439,
-    0,
-    1
-   ],
-   [
-    1798590032667,
-    0,
-    1
-   ],
-   [
-    1798590092547,
-    0,
-    1
-   ],
-   [
-    1798590152875,
-    0,
-    1
-   ],
-   [
-    1798590213105,
-    0,
-    1
-   ],
-   [
-    1798590272317,
-    0,
-    1
-   ],
-   [
     1798590332341,
     0,
     1
@@ -171427,42 +172798,42 @@
    ],
    [
     1798592316334,
+    0,
+    1
+   ],
+   [
+    1798592402712,
+    0,
+    1
+   ],
+   [
+    1798592463112,
+    0,
+    1
+   ],
+   [
+    1798592522670,
+    0,
+    1
+   ],
+   [
+    1798592582679,
+    0,
+    1
+   ],
+   [
+    1798592643271,
+    0,
+    1
+   ],
+   [
+    1798592703224,
     0,
     1
    ]
   ],
   "Chicago|2026-12-29": [
    [
-    1798589972439,
-    0,
-    1
-   ],
-   [
-    1798590032667,
-    0,
-    1
-   ],
-   [
-    1798590092547,
-    0,
-    1
-   ],
-   [
-    1798590152875,
-    0,
-    1
-   ],
-   [
-    1798590213105,
-    0,
-    1
-   ],
-   [
-    1798590272317,
-    0,
-    1
-   ],
-   [
     1798590332341,
     0,
     1
@@ -171629,42 +173000,42 @@
    ],
    [
     1798592316334,
+    0,
+    1
+   ],
+   [
+    1798592402712,
+    0,
+    1
+   ],
+   [
+    1798592463112,
+    0,
+    1
+   ],
+   [
+    1798592522670,
+    0,
+    1
+   ],
+   [
+    1798592582679,
+    0,
+    1
+   ],
+   [
+    1798592643271,
+    0,
+    1
+   ],
+   [
+    1798592703224,
     0,
     1
    ]
   ],
   "Austin|2026-12-29": [
    [
-    1798589972439,
-    0,
-    1
-   ],
-   [
-    1798590032667,
-    0,
-    1
-   ],
-   [
-    1798590092547,
-    0,
-    1
-   ],
-   [
-    1798590152875,
-    0,
-    1
-   ],
-   [
-    1798590213105,
-    0,
-    1
-   ],
-   [
-    1798590272317,
-    0,
-    1
-   ],
-   [
     1798590332341,
     0,
     1
@@ -171831,42 +173202,42 @@
    ],
    [
     1798592316334,
+    0,
+    1
+   ],
+   [
+    1798592402712,
+    0,
+    1
+   ],
+   [
+    1798592463112,
+    0,
+    1
+   ],
+   [
+    1798592522670,
+    0,
+    1
+   ],
+   [
+    1798592582679,
+    0,
+    1
+   ],
+   [
+    1798592643271,
+    0,
+    1
+   ],
+   [
+    1798592703224,
     0,
     1
    ]
   ],
   "Denver|2026-12-29": [
    [
-    1798589972439,
-    0,
-    1
-   ],
-   [
-    1798590032667,
-    0,
-    1
-   ],
-   [
-    1798590092547,
-    0,
-    1
-   ],
-   [
-    1798590152875,
-    0,
-    1
-   ],
-   [
-    1798590213105,
-    0,
-    1
-   ],
-   [
-    1798590272317,
-    0,
-    1
-   ],
-   [
     1798590332341,
     0,
     1
@@ -172033,42 +173404,42 @@
    ],
    [
     1798592316334,
+    0,
+    1
+   ],
+   [
+    1798592402712,
+    0,
+    1
+   ],
+   [
+    1798592463112,
+    0,
+    1
+   ],
+   [
+    1798592522670,
+    0,
+    1
+   ],
+   [
+    1798592582679,
+    0,
+    1
+   ],
+   [
+    1798592643271,
+    0,
+    1
+   ],
+   [
+    1798592703224,
     0,
     1
    ]
   ],
   "Albuquerque|2026-12-29": [
    [
-    1798589972439,
-    0,
-    1
-   ],
-   [
-    1798590032667,
-    0,
-    1
-   ],
-   [
-    1798590092547,
-    0,
-    1
-   ],
-   [
-    1798590152875,
-    0,
-    1
-   ],
-   [
-    1798590213105,
-    0,
-    1
-   ],
-   [
-    1798590272317,
-    0,
-    1
-   ],
-   [
     1798590332341,
     0,
     1
@@ -172235,42 +173606,42 @@
    ],
    [
     1798592316334,
+    0,
+    1
+   ],
+   [
+    1798592402712,
+    0,
+    1
+   ],
+   [
+    1798592463112,
+    0,
+    1
+   ],
+   [
+    1798592522670,
+    0,
+    1
+   ],
+   [
+    1798592582679,
+    0,
+    1
+   ],
+   [
+    1798592643271,
+    0,
+    1
+   ],
+   [
+    1798592703224,
     0,
     1
    ]
   ],
   "San Francisco|2026-12-29": [
    [
-    1798589972439,
-    99,
-    100
-   ],
-   [
-    1798590032667,
-    99,
-    100
-   ],
-   [
-    1798590092547,
-    99,
-    100
-   ],
-   [
-    1798590152875,
-    99,
-    100
-   ],
-   [
-    1798590213105,
-    99,
-    100
-   ],
-   [
-    1798590272317,
-    99,
-    100
-   ],
-   [
     1798590332341,
     99,
     100
@@ -172437,42 +173808,42 @@
    ],
    [
     1798592316334,
+    99,
+    100
+   ],
+   [
+    1798592402712,
+    99,
+    100
+   ],
+   [
+    1798592463112,
+    99,
+    100
+   ],
+   [
+    1798592522670,
+    99,
+    100
+   ],
+   [
+    1798592582679,
+    99,
+    100
+   ],
+   [
+    1798592643271,
+    99,
+    100
+   ],
+   [
+    1798592703224,
     99,
     100
    ]
   ],
   "Seattle|2026-12-29": [
    [
-    1798589972439,
-    99,
-    100
-   ],
-   [
-    1798590032667,
-    99,
-    100
-   ],
-   [
-    1798590092547,
-    99,
-    100
-   ],
-   [
-    1798590152875,
-    99,
-    100
-   ],
-   [
-    1798590213105,
-    99,
-    100
-   ],
-   [
-    1798590272317,
-    99,
-    100
-   ],
-   [
     1798590332341,
     99,
     100
@@ -172639,42 +174010,42 @@
    ],
    [
     1798592316334,
+    99,
+    100
+   ],
+   [
+    1798592402712,
+    99,
+    100
+   ],
+   [
+    1798592463112,
+    99,
+    100
+   ],
+   [
+    1798592522670,
+    99,
+    100
+   ],
+   [
+    1798592582679,
+    99,
+    100
+   ],
+   [
+    1798592643271,
+    99,
+    100
+   ],
+   [
+    1798592703224,
     99,
     100
    ]
   ],
   "San Diego|2026-12-29": [
    [
-    1798589972439,
-    99,
-    100
-   ],
-   [
-    1798590032667,
-    99,
-    100
-   ],
-   [
-    1798590092547,
-    99,
-    100
-   ],
-   [
-    1798590152875,
-    99,
-    100
-   ],
-   [
-    1798590213105,
-    99,
-    100
-   ],
-   [
-    1798590272317,
-    99,
-    100
-   ],
-   [
     1798590332341,
     99,
     100
@@ -172841,42 +174212,42 @@
    ],
    [
     1798592316334,
+    99,
+    100
+   ],
+   [
+    1798592402712,
+    99,
+    100
+   ],
+   [
+    1798592463112,
+    99,
+    100
+   ],
+   [
+    1798592522670,
+    99,
+    100
+   ],
+   [
+    1798592582679,
+    99,
+    100
+   ],
+   [
+    1798592643271,
+    99,
+    100
+   ],
+   [
+    1798592703224,
     99,
     100
    ]
   ],
   "Napa|2026-12-29": [
    [
-    1798589972439,
-    99,
-    100
-   ],
-   [
-    1798590032667,
-    99,
-    100
-   ],
-   [
-    1798590092547,
-    99,
-    100
-   ],
-   [
-    1798590152875,
-    99,
-    100
-   ],
-   [
-    1798590213105,
-    99,
-    100
-   ],
-   [
-    1798590272317,
-    99,
-    100
-   ],
-   [
     1798590332341,
     99,
     100
@@ -173043,42 +174414,42 @@
    ],
    [
     1798592316334,
+    99,
+    100
+   ],
+   [
+    1798592402712,
+    99,
+    100
+   ],
+   [
+    1798592463112,
+    99,
+    100
+   ],
+   [
+    1798592522670,
+    99,
+    100
+   ],
+   [
+    1798592582679,
+    99,
+    100
+   ],
+   [
+    1798592643271,
+    99,
+    100
+   ],
+   [
+    1798592703224,
     99,
     100
    ]
   ],
   "Las Vegas|2026-12-29": [
    [
-    1798589972439,
-    0,
-    1
-   ],
-   [
-    1798590032667,
-    0,
-    1
-   ],
-   [
-    1798590092547,
-    0,
-    1
-   ],
-   [
-    1798590152875,
-    0,
-    1
-   ],
-   [
-    1798590213105,
-    0,
-    1
-   ],
-   [
-    1798590272317,
-    0,
-    1
-   ],
-   [
     1798590332341,
     0,
     1
@@ -173245,42 +174616,42 @@
    ],
    [
     1798592316334,
+    0,
+    1
+   ],
+   [
+    1798592402712,
+    0,
+    1
+   ],
+   [
+    1798592463112,
+    0,
+    1
+   ],
+   [
+    1798592522670,
+    0,
+    1
+   ],
+   [
+    1798592582679,
+    0,
+    1
+   ],
+   [
+    1798592643271,
+    0,
+    1
+   ],
+   [
+    1798592703224,
     0,
     1
    ]
   ],
   "Los Angeles|2026-12-29": [
    [
-    1798589972439,
-    99,
-    100
-   ],
-   [
-    1798590032667,
-    99,
-    100
-   ],
-   [
-    1798590092547,
-    99,
-    100
-   ],
-   [
-    1798590152875,
-    99,
-    100
-   ],
-   [
-    1798590213105,
-    99,
-    100
-   ],
-   [
-    1798590272317,
-    99,
-    100
-   ],
-   [
     1798590332341,
     99,
     100
@@ -173447,6 +174818,36 @@
    ],
    [
     1798592316334,
+    99,
+    100
+   ],
+   [
+    1798592402712,
+    99,
+    100
+   ],
+   [
+    1798592463112,
+    99,
+    100
+   ],
+   [
+    1798592522670,
+    99,
+    100
+   ],
+   [
+    1798592582679,
+    99,
+    100
+   ],
+   [
+    1798592643271,
+    99,
+    100
+   ],
+   [
+    1798592703224,
     99,
     100
    ]
@@ -196604,8 +198005,8 @@
     "depth": null
    }
   },
-  "last": 1798592316334,
-  "outlookAt": "2026-12-29T19:01:10.537Z",
+  "last": 1798592643271,
+  "outlookAt": "2026-12-30T01:02:02.670Z",
   "sentNow": "dec20-first",
   "outlookDay": "2026-12-29"
  },
