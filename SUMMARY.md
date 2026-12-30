@@ -1,6 +1,6 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 29, 11:42 PM CT. Runs so far: 31465.
+Paper trading only: no real orders. Updated Dec 29, 11:48 PM CT. Runs so far: 31471.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
@@ -11,7 +11,7 @@ Paper trading only: no real orders. Updated Dec 29, 11:42 PM CT. Runs so far: 31
 | C_snipe | 15 | 8 | 7 | 88% | $-5.34 | -6.8% | 0 ($0.00) | $0.00 |
 | D_all | 222 | 222 | 118 | 53% | $-52.99 | -27.9% | 0 ($0.00) | $0.00 |
 | E_rainstart | 32 | 32 | 4 | 13% | $-169.28 | -55.6% | 0 ($0.00) | $0.00 |
-| F_radar_dry | 9 | 8 | 6 | 75% | $-10.13 | -13.1% | 1 ($10.03) | $0.87 |
+| F_radar_dry | 9 | 9 | 7 | 78% | $-9.16 | -10.5% | 0 ($0.00) | $0.00 |
 | G_agree_eve | 28 | 28 | 10 | 36% | $-99.03 | -42.0% | 0 ($0.00) | $0.00 |
 | G_agree_eve_exit | 28 | 28 | 10 | 36% | $-54.30 | -23.0% | 0 ($0.00) | $0.00 |
 | H_radar_incoming | 15 | 15 | 3 | 20% | $-58.15 | -39.5% | 0 ($0.00) | $0.00 |
@@ -49,7 +49,6 @@ Paper trading only: no real orders. Updated Dec 29, 11:42 PM CT. Runs so far: 31
 | N_consensus | Washington DC | 2026-12-29 | YES | 84¢ | 11 | wet consensus: our model 88%, NWS 85%, NBM 94%, ensemble 96%, up to 0.20 in; YES only 85¢ |
 | X_morning_gap | Pittsburgh | 2026-12-29 | NO | 42¢ | 23 | NBM station forecast 39.5% and 0.02 in for the rest of the day (run 12Z); YES bid 54c, NO 46c |
 | T_afternoon_trace | New York City | 2026-12-29 | NO | 95¢ | 10 | afternoon official report says T (as of 0400 PM); no rain now, nearest >150 km, nowcast 0%, forecasts 0.00 in, NWS 17%; NO 95c |
-| F_radar_dry | Trenton | 2026-12-29 | NO | 90.5¢ | 11 | 5.9 h left, nothing reported or measured, no rain on radar within 100 km; past dry days rained later 9.1% (radar-clear counted 5%); v2 13%, NWS 24%; fair 95¢ vs ask 90¢ |
 | T_afternoon_trace | Pittsburgh | 2026-12-29 | NO | 71¢ | 14 | afternoon official report says 0.00 (as of 0400 PM); no rain now, nearest 54 km, nowcast 0%, forecasts 0.00 in, NWS 17%; NO 78c |
 | N_consensus_loose | Pittsburgh | 2026-12-29 | NO | 87¢ | 11 | dry consensus: our model 8%, NWS 15%, NBM 4%, 0.00 in; NO only 87¢ |
 
@@ -57,6 +56,7 @@ Paper trading only: no real orders. Updated Dec 29, 11:42 PM CT. Runs so far: 31
 
 | Book | City | Day | Side | Price | Official report | Result | Profit |
 |---|---|---|---|---|---|---|---|
+| F_radar_dry | Trenton | 2026-12-29 | NO | 90.5¢ | 0.00 in | won | $0.97 |
 | N_consensus_loose | Seattle | 2026-12-28 | YES | 85¢ | 0.10 in | won | $1.55 |
 | N_consensus | Seattle | 2026-12-28 | YES | 85¢ | 0.10 in | won | $1.55 |
 | X_morning_gap | Seattle | 2026-12-28 | NO | 14¢ | 0.10 in | lost | $-9.80 |
@@ -81,7 +81,6 @@ Paper trading only: no real orders. Updated Dec 29, 11:42 PM CT. Runs so far: 31
 | N_split | Detroit | 2026-12-27 | YES | 84¢ | 0.00 in | lost | $-4.25 |
 | N_value | Detroit | 2026-12-27 | YES | 84¢ | 0.00 in | lost | $-9.35 |
 | N_consensus_loose | Detroit | 2026-12-27 | YES | 84¢ | 0.00 in | lost | $-9.35 |
-| X_morning_gap | Lexington | 2026-12-27 | NO | 30¢ | 0.02 in | lost | $-10.39 |
 
 ## Scoreboard: our model vs NWS vs the market
 
@@ -130,7 +129,7 @@ Minutes between an airport reading and the bot receiving it (median across stati
 | Feed | Runs | Typical delay | Slow runs (90th percentile) |
 |---|---|---|---|
 | MADIS 5-minute | 10025 | 14 min | 18 min |
-| Synoptic (5-minute) | 1038 | 7 min | 7 min |
+| Synoptic (5-minute) | 1032 | 7 min | 7 min |
 
 ## Speed race: first 0.01 in vs Kalshi
 
@@ -230,17 +229,17 @@ No settled city-days yet.
 
 When our model and the opening price differed by 10+ points (329 city-days): our model right 295, opening price right 222.
 
-## Data sources (last run, Dec 29, 11:42 PM CT)
+## Data sources (last run, Dec 29, 11:48 PM CT)
 
-- Kalshi: 61 city-day markets from 469 listed
+- Kalshi: 62 city-day markets from 461 listed
 - REFS ensemble (recorded only): 51 airports, run 12-30T00Z, read 3.7 h after
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 28 min ago
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 14 min ago
 - Synoptic: 1-minute: 53 stations, 0 readings this run, 6 errors; precip fields: none
 - Synoptic regular stations (no 1-minute): KCLE KDTW KMCO KNYC
 - Synoptic message: HTTP 403
 - Synoptic weather phrases (last hour): none
-- Radar: ok: 51 airports, image 5 min old
+- Radar: cached: image 6 min old
 - MRMS rain rate: ok: 51 airports, grid 4 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
 - Order books: 13/13
