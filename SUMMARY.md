@@ -1,6 +1,6 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 31, 6:51 AM CT. Runs so far: 33322.
+Paper trading only: no real orders. Updated Dec 31, 6:56 AM CT. Runs so far: 33327.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
@@ -135,7 +135,7 @@ For city-days where the bot was watching before Kalshi's YES bid reached 90¢. N
 | Upwind airport reports rain (from Dec 15) | 49 | -134 | 43 of 49 |
 | Rain-start report (any feed) | 51 | -14 | 28 of 51 |
 | Radar 30+ dBZ over the airport | 43 | -7 | 27 of 43 |
-| Hourly reports (0.01 in) | 47 | 42 | 1 of 47 |
+| Hourly reports (0.01 in) | 48 | 42 | 1 of 48 |
 | MADIS 5-minute (0.01 in) | 47 | 22 | 2 of 47 |
 | Synoptic 5-minute (0.01 in) | 12 | 12 | 0 of 12 |
 
@@ -224,18 +224,18 @@ No settled city-days yet.
 
 When our model and the opening price differed by 10+ points (331 city-days): our model right 296, opening price right 223.
 
-## Data sources (last run, Dec 31, 6:51 AM CT)
+## Data sources (last run, Dec 31, 6:56 AM CT)
 
-- Kalshi: 81 city-day markets from 506 listed
+- Kalshi: 81 city-day markets from 484 listed
 - REFS ensemble (recorded only): 51 airports, run 12-31T06Z, read 3.3 h after
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 16 min ago
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 17 min ago
 - Synoptic: 1-minute: 53 stations, 0 readings this run, 6 errors; precip fields: none
 - Synoptic regular stations (no 1-minute): KCLE KDTW KMCO KNYC
 - Synoptic message: HTTP 403
 - Synoptic weather phrases (last hour): none
 - Radar: cached: image 4 min old
-- MRMS rain rate: ok: 51 airports, grid 4 min old
+- MRMS rain rate: cached: grid 5 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
 - Order books: 23/23
 
