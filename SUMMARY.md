@@ -1,6 +1,6 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Dec 30, 6:57 PM CT. Runs so far: 32610.
+Paper trading only: no real orders. Updated Dec 30, 7:01 PM CT. Runs so far: 32614.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
@@ -32,7 +32,7 @@ Paper trading only: no real orders. Updated Dec 30, 6:57 PM CT. Runs so far: 326
 | P_fade_trace_tp | 1 | 1 | 0 | 0% | $-10.04 | -100.0% | 0 ($0.00) | $0.00 |
 | Q_fade_nws | 11 | 11 | 6 | 55% | $-22.37 | -25.3% | 0 ($0.00) | $0.00 |
 | T_afternoon_trace | 14 | 14 | 9 | 64% | $-38.66 | -29.4% | 0 ($0.00) | $0.00 |
-| X_morning_gap | 18 | 15 | 6 | 40% | $-25.02 | -18.9% | 3 ($21.42) | $-6.62 |
+| X_morning_gap | 18 | 15 | 6 | 40% | $-25.02 | -18.9% | 3 ($21.42) | $-6.66 |
 | X_nbm_dry | 6 | 5 | 4 | 80% | $-0.54 | -1.1% | 1 ($9.70) | $3.17 |
 
 ## Open positions
@@ -230,17 +230,17 @@ No settled city-days yet.
 
 When our model and the opening price differed by 10+ points (331 city-days): our model right 296, opening price right 223.
 
-## Data sources (last run, Dec 30, 6:57 PM CT)
+## Data sources (last run, Dec 30, 7:01 PM CT)
 
-- Kalshi: 80 city-day markets from 491 listed
+- Kalshi: 81 city-day markets from 484 listed
 - REFS ensemble (recorded only): 51 airports, run 12-30T18Z, read 3.4 h after
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 17 min ago
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 17 min ago
 - Synoptic: 1-minute: 53 stations, 0 readings this run, 3 errors; precip fields: none
 - Synoptic regular stations (no 1-minute): KCLE KDTW KMCO KNYC
 - Synoptic message: HTTP 403
 - Synoptic weather phrases (last hour): none
-- Radar: cached: image 4 min old
+- Radar: ok: 51 airports, image 4 min old
 - MRMS rain rate: ok: 51 airports, grid 3 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
 - Order books: 11/11
