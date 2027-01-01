@@ -1,6 +1,6 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Jan 1, 9:59 AM CT. Runs so far: 34937.
+Paper trading only: no real orders. Updated Jan 1, 10:05 AM CT. Runs so far: 34943.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
@@ -23,9 +23,9 @@ Paper trading only: no real orders. Updated Jan 1, 9:59 AM CT. Runs so far: 3493
 | L_fade_high | 11 | 11 | 2 | 18% | $-21.72 | -39.0% | 0 ($0.00) | $0.00 |
 | M_open | 7 | 7 | 1 | 14% | $-16.35 | -26.4% | 0 ($0.00) | $0.00 |
 | N_consensus | 38 | 37 | 31 | 84% | $2.51 | 0.8% | 1 ($9.51) | $0.33 |
-| N_consensus_loose | 46 | 41 | 33 | 80% | $-12.48 | -3.4% | 5 ($39.29) | $-2.36 |
-| N_split | 27 | 22 | 13 | 59% | $-28.44 | -29.2% | 5 ($19.22) | $-1.08 |
-| N_value | 22 | 17 | 11 | 65% | $-31.70 | -20.9% | 5 ($39.29) | $-2.36 |
+| N_consensus_loose | 46 | 41 | 33 | 80% | $-12.48 | -3.4% | 5 ($39.29) | $-2.47 |
+| N_split | 28 | 22 | 13 | 59% | $-28.44 | -29.2% | 6 ($23.75) | $-1.40 |
+| N_value | 22 | 17 | 11 | 65% | $-31.70 | -20.9% | 5 ($39.29) | $-2.47 |
 | O_fade_dry | 9 | 9 | 4 | 44% | $-10.07 | -31.4% | 0 ($0.00) | $0.00 |
 | P_fade_nbm_hold | 20 | 20 | 9 | 45% | $-45.19 | -26.4% | 0 ($0.00) | $0.00 |
 | P_fade_nbm_tp | 24 | 24 | 17 | 71% | $-35.97 | -17.5% | 0 ($0.00) | $0.00 |
@@ -58,6 +58,7 @@ Paper trading only: no real orders. Updated Jan 1, 9:59 AM CT. Runs so far: 3493
 | N_value | San Francisco | 2027-01-02 | YES | 83¢ | 11.05 | wet consensus: our model 87%, NWS 97%, NBM 100%, up to 0.11 in; YES only 84¢ |
 | N_split | San Francisco | 2027-01-02 | YES | 83¢ | 5.05 | wet consensus: our model 87%, NWS 97%, NBM 100%, up to 0.11 in; YES only 84¢ |
 | X_morning_gap | San Francisco | 2027-01-01 | NO | 21¢ | 7 | NBM station forecast 68.1% and 0.08 in for the rest of the day (run 12Z); YES bid 79c, NO 21c |
+| N_split | San Francisco | 2027-01-02 | YES | 74¢ | 6 | resting limit 74c filled (second half): wet consensus: our model 87%, NWS 97%, NBM 100%, up to 0.11 in; YES only 84¢ |
 
 ## Last settled trades
 
@@ -239,17 +240,17 @@ No settled city-days yet.
 
 When our model and the opening price differed by 10+ points (357 city-days): our model right 316, opening price right 236.
 
-## Data sources (last run, Jan 1, 9:59 AM CT)
+## Data sources (last run, Jan 1, 10:05 AM CT)
 
-- Kalshi: 80 city-day markets from 323 listed
+- Kalshi: 81 city-day markets from 334 listed
 - REFS ensemble (recorded only): 51 airports, run 01-01T12Z, read 3.8 h after
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 14 min ago
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 15 min ago
 - Synoptic: 1-minute: 53 stations, 0 readings this run, 6 errors; precip fields: none
 - Synoptic regular stations (no 1-minute): KCLE KDTW KMCO KNYC
 - Synoptic message: HTTP 403
 - Synoptic weather phrases (last hour): none
-- Radar: ok: 51 airports, image 1 min old
+- Radar: cached: image 2 min old
 - MRMS rain rate: ok: 51 airports, grid 4 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
 - Order books: 38/38
