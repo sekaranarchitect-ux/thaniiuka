@@ -1,6 +1,6 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Jan 1, 7:56 AM CT. Runs so far: 34815.
+Paper trading only: no real orders. Updated Jan 1, 8:01 AM CT. Runs so far: 34820.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
@@ -23,9 +23,9 @@ Paper trading only: no real orders. Updated Jan 1, 7:56 AM CT. Runs so far: 3481
 | L_fade_high | 11 | 11 | 2 | 18% | $-21.72 | -39.0% | 0 ($0.00) | $0.00 |
 | M_open | 7 | 7 | 1 | 14% | $-16.35 | -26.4% | 0 ($0.00) | $0.00 |
 | N_consensus | 38 | 37 | 31 | 84% | $2.51 | 0.8% | 1 ($9.51) | $-0.03 |
-| N_consensus_loose | 46 | 41 | 33 | 80% | $-12.48 | -3.4% | 5 ($39.29) | $-3.33 |
-| N_split | 27 | 22 | 13 | 59% | $-28.44 | -29.2% | 5 ($19.22) | $-1.63 |
-| N_value | 22 | 17 | 11 | 65% | $-31.70 | -20.9% | 5 ($39.29) | $-3.33 |
+| N_consensus_loose | 46 | 41 | 33 | 80% | $-12.48 | -3.4% | 5 ($39.29) | $-3.53 |
+| N_split | 27 | 22 | 13 | 59% | $-28.44 | -29.2% | 5 ($19.22) | $-1.76 |
+| N_value | 22 | 17 | 11 | 65% | $-31.70 | -20.9% | 5 ($39.29) | $-3.53 |
 | O_fade_dry | 9 | 9 | 4 | 44% | $-10.07 | -31.4% | 0 ($0.00) | $0.00 |
 | P_fade_nbm_hold | 20 | 20 | 9 | 45% | $-45.19 | -26.4% | 0 ($0.00) | $0.00 |
 | P_fade_nbm_tp | 24 | 24 | 17 | 71% | $-35.97 | -17.5% | 0 ($0.00) | $0.00 |
@@ -238,7 +238,7 @@ No settled city-days yet.
 
 When our model and the opening price differed by 10+ points (354 city-days): our model right 315, opening price right 235.
 
-## Data sources (last run, Jan 1, 7:56 AM CT)
+## Data sources (last run, Jan 1, 8:01 AM CT)
 
 - Kalshi: 81 city-day markets from 327 listed
 - REFS ensemble (recorded only): 51 airports, run 01-01T06Z, read 3.4 h after
@@ -249,8 +249,8 @@ When our model and the opening price differed by 10+ points (354 city-days): our
 - Synoptic message: HTTP 403
 - Synoptic weather phrases (last hour): none
 - Radar: cached: image 3 min old
-- MRMS rain rate: ok: 51 airports, grid 3 min old
+- MRMS rain rate: ok: 51 airports, grid 4 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
-- Order books: 38/38
+- Order books: 37/37
 
 Full detail: data/trades.csv. Every Kalshi price the bot saw: data/prices/.
