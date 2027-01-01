@@ -1,6 +1,6 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Jan 1, 8:12 AM CT. Runs so far: 34831.
+Paper trading only: no real orders. Updated Jan 1, 8:18 AM CT. Runs so far: 34837.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
@@ -23,9 +23,9 @@ Paper trading only: no real orders. Updated Jan 1, 8:12 AM CT. Runs so far: 3483
 | L_fade_high | 11 | 11 | 2 | 18% | $-21.72 | -39.0% | 0 ($0.00) | $0.00 |
 | M_open | 7 | 7 | 1 | 14% | $-16.35 | -26.4% | 0 ($0.00) | $0.00 |
 | N_consensus | 38 | 37 | 31 | 84% | $2.51 | 0.8% | 1 ($9.51) | $0.09 |
-| N_consensus_loose | 46 | 41 | 33 | 80% | $-12.48 | -3.4% | 5 ($39.29) | $-3.30 |
-| N_split | 27 | 22 | 13 | 59% | $-28.44 | -29.2% | 5 ($19.22) | $-1.66 |
-| N_value | 22 | 17 | 11 | 65% | $-31.70 | -20.9% | 5 ($39.29) | $-3.30 |
+| N_consensus_loose | 46 | 41 | 33 | 80% | $-12.48 | -3.4% | 5 ($39.29) | $-3.27 |
+| N_split | 27 | 22 | 13 | 59% | $-28.44 | -29.2% | 5 ($19.22) | $-1.64 |
+| N_value | 22 | 17 | 11 | 65% | $-31.70 | -20.9% | 5 ($39.29) | $-3.27 |
 | O_fade_dry | 9 | 9 | 4 | 44% | $-10.07 | -31.4% | 0 ($0.00) | $0.00 |
 | P_fade_nbm_hold | 20 | 20 | 9 | 45% | $-45.19 | -26.4% | 0 ($0.00) | $0.00 |
 | P_fade_nbm_tp | 24 | 24 | 17 | 71% | $-35.97 | -17.5% | 0 ($0.00) | $0.00 |
@@ -202,10 +202,10 @@ Brier score, lower is better.
 
 | Input and time | City-days | New input | NBM station | Market |
 |---|---|---|---|---|
-| REFS, 7 PM evening before | 224 | 0.042 | 0.048 | 0.041 |
-| Corrected NBM, 7 PM evening before | 224 | 0.045 | 0.048 | 0.041 |
-| REFS, 7 PM evening before, market 10-90¢ | 43 | 0.188 | 0.206 | 0.189 |
-| Corrected NBM, 7 PM evening before, market 10-90¢ | 43 | 0.205 | 0.206 | 0.189 |
+| REFS, 7 PM evening before | 254 | 0.038 | 0.043 | 0.036 |
+| Corrected NBM, 7 PM evening before | 254 | 0.040 | 0.043 | 0.036 |
+| REFS, 7 PM evening before, market 10-90¢ | 44 | 0.187 | 0.203 | 0.187 |
+| Corrected NBM, 7 PM evening before, market 10-90¢ | 44 | 0.201 | 0.203 | 0.187 |
 
 ### Dry air on high-forecast, cheap YES days (recorded from Dec 27, no bets)
 
@@ -216,7 +216,7 @@ No settled city-days yet.
 | Rule | Days | Won | Per contract | Days in profit |
 |---|---|---|---|---|
 | NO when evening YES is 20-40¢ | Dec 8-21 (looked at first) | 32/41 | 5.2¢ | 8 of 13 |
-| NO when evening YES is 20-40¢ | Dec 22 on (new days) | 16/24 | -5.7¢ | 2 of 8 |
+| NO when evening YES is 20-40¢ | Dec 22 on (new days) | 17/25 | -4.4¢ | 3 of 9 |
 | YES when our evening model is 70%+ and YES costs 88¢ or less | Dec 8-21 (looked at first) | 18/19 | 12.2¢ | 9 of 10 |
 | YES when our evening model is 70%+ and YES costs 88¢ or less | Dec 22 on (new days) | 11/14 | -2.9¢ | 3 of 6 |
 | YES when evening YES costs 80-97¢ (history: 337/361, +2.7¢) | Dec 8-21 (looked at first) | 27/28 | 7.2¢ | 10 of 11 |
@@ -238,19 +238,19 @@ No settled city-days yet.
 
 When our model and the opening price differed by 10+ points (354 city-days): our model right 315, opening price right 235.
 
-## Data sources (last run, Jan 1, 8:12 AM CT)
+## Data sources (last run, Jan 1, 8:18 AM CT)
 
-- Kalshi: 81 city-day markets from 326 listed
+- Kalshi: 81 city-day markets from 340 listed
 - REFS ensemble (recorded only): 51 airports, run 01-01T06Z, read 3.4 h after
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 17 min ago
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 8 min ago
 - Synoptic: 1-minute: 53 stations, 0 readings this run, 6 errors; precip fields: none
 - Synoptic regular stations (no 1-minute): KCLE KDTW KMCO KNYC
 - Synoptic message: HTTP 403
 - Synoptic weather phrases (last hour): none
-- Radar: cached: image 4 min old
+- Radar: cached: image 6 min old
 - MRMS rain rate: ok: 51 airports, grid 3 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
-- Order books: 37/37
+- Order books: 36/36
 
 Full detail: data/trades.csv. Every Kalshi price the bot saw: data/prices/.
