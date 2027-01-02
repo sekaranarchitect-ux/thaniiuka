@@ -1,6 +1,6 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Jan 2, 5:57 AM CT. Runs so far: 36119.
+Paper trading only: no real orders. Updated Jan 2, 6:03 AM CT. Runs so far: 36124.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
@@ -22,10 +22,10 @@ Paper trading only: no real orders. Updated Jan 2, 5:57 AM CT. Runs so far: 3611
 | K_radar_swing_2m | 46 | 46 | 15 | 33% | $-56.11 | -13.3% | 0 ($0.00) | $0.00 |
 | L_fade_high | 11 | 11 | 2 | 18% | $-21.72 | -39.0% | 0 ($0.00) | $0.00 |
 | M_open | 7 | 7 | 1 | 14% | $-16.35 | -26.4% | 0 ($0.00) | $0.00 |
-| N_consensus | 42 | 37 | 31 | 84% | $2.51 | 0.8% | 5 ($48.76) | $-8.69 |
-| N_consensus_loose | 55 | 42 | 33 | 79% | $-13.15 | -3.6% | 13 ($114.57) | $-15.92 |
-| N_split | 34 | 23 | 13 | 57% | $-29.11 | -29.7% | 11 ($51.74) | $-10.11 |
-| N_value | 26 | 18 | 11 | 61% | $-32.37 | -21.2% | 8 ($77.84) | $-17.29 |
+| N_consensus | 42 | 37 | 31 | 84% | $2.51 | 0.8% | 5 ($48.76) | $-8.97 |
+| N_consensus_loose | 55 | 42 | 33 | 79% | $-13.15 | -3.6% | 13 ($114.57) | $-16.54 |
+| N_split | 34 | 23 | 13 | 57% | $-29.11 | -29.7% | 11 ($51.74) | $-10.87 |
+| N_value | 26 | 18 | 11 | 61% | $-32.37 | -21.2% | 8 ($77.84) | $-18.03 |
 | O_fade_dry | 9 | 9 | 4 | 44% | $-10.07 | -31.4% | 0 ($0.00) | $0.00 |
 | P_fade_nbm_hold | 20 | 20 | 9 | 45% | $-45.19 | -26.4% | 0 ($0.00) | $0.00 |
 | P_fade_nbm_tp | 24 | 24 | 17 | 71% | $-35.97 | -17.5% | 0 ($0.00) | $0.00 |
@@ -33,7 +33,7 @@ Paper trading only: no real orders. Updated Jan 2, 5:57 AM CT. Runs so far: 3611
 | Q_fade_nws | 11 | 11 | 6 | 55% | $-22.37 | -25.3% | 0 ($0.00) | $0.00 |
 | T_afternoon_trace | 16 | 16 | 11 | 69% | $-37.46 | -24.9% | 0 ($0.00) | $0.00 |
 | X_morning_gap | 19 | 18 | 8 | 44% | $-27.26 | -18.7% | 1 ($9.74) | $2.14 |
-| X_nbm_dry | 10 | 5 | 4 | 80% | $-0.54 | -1.1% | 4 ($39.23) | $2.35 |
+| X_nbm_dry | 10 | 5 | 4 | 80% | $-0.54 | -1.1% | 4 ($39.23) | $2.83 |
 
 ## Open positions
 
@@ -166,13 +166,13 @@ For city-days where the bot was watching before Kalshi's YES bid reached 90¢. N
 
 | Source | City-days | Median minutes vs market | Saw it first |
 |---|---|---|---|
-| Radar nowcast: 60%+ within 60 min (from Dec 15) | 49 | -54 | 38 of 49 |
-| Upwind airport reports rain (from Dec 15) | 51 | -133 | 44 of 51 |
-| Rain-start report (any feed) | 54 | -11 | 30 of 54 |
-| Radar 30+ dBZ over the airport | 47 | -9 | 31 of 47 |
-| Hourly reports (0.01 in) | 50 | 41 | 0 of 50 |
-| MADIS 5-minute (0.01 in) | 49 | 22 | 2 of 49 |
-| Synoptic 5-minute (0.01 in) | 9 | 12 | 0 of 9 |
+| Radar nowcast: 60%+ within 60 min (from Dec 15) | 43 | -34 | 32 of 43 |
+| Upwind airport reports rain (from Dec 15) | 44 | -125 | 37 of 44 |
+| Rain-start report (any feed) | 46 | -9 | 24 of 46 |
+| Radar 30+ dBZ over the airport | 42 | -7 | 27 of 42 |
+| Hourly reports (0.01 in) | 43 | 41 | 0 of 43 |
+| MADIS 5-minute (0.01 in) | 42 | 27 | 2 of 42 |
+| Synoptic 5-minute (0.01 in) | 2 | 8 | 0 of 2 |
 
 ## Afternoon vs final official reports
 
@@ -262,9 +262,9 @@ No settled city-days yet.
 
 When our model and the opening price differed by 10+ points (357 city-days): our model right 316, opening price right 236.
 
-## Data sources (last run, Jan 2, 5:57 AM CT)
+## Data sources (last run, Jan 2, 6:03 AM CT)
 
-- Kalshi: 81 city-day markets from 339 listed
+- Kalshi: 81 city-day markets from 334 listed
 - REFS ensemble (recorded only): 51 airports, run 01-02T06Z, read 3.3 h after
 - Airport reports: 53/53
 - MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 18 min ago
@@ -272,8 +272,8 @@ When our model and the opening price differed by 10+ points (357 city-days): our
 - Synoptic regular stations (no 1-minute): KCLE KDTW KMCO KNYC
 - Synoptic message: HTTP 403
 - Synoptic weather phrases (last hour): none
-- Radar: ok: 51 airports, image 5 min old
-- MRMS rain rate: ok: 51 airports, grid 3 min old
+- Radar: cached: image 5 min old
+- MRMS rain rate: ok: 51 airports, grid 4 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
 - Order books: 39/39
 
