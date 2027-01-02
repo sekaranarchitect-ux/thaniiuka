@@ -1,6 +1,6 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Jan 2, 2:56 AM CT. Runs so far: 35938.
+Paper trading only: no real orders. Updated Jan 2, 3:02 AM CT. Runs so far: 35944.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
@@ -23,26 +23,23 @@ Paper trading only: no real orders. Updated Jan 2, 2:56 AM CT. Runs so far: 3593
 | L_fade_high | 11 | 11 | 2 | 18% | $-21.72 | -39.0% | 0 ($0.00) | $0.00 |
 | M_open | 7 | 7 | 1 | 14% | $-16.35 | -26.4% | 0 ($0.00) | $0.00 |
 | N_consensus | 39 | 37 | 31 | 84% | $2.51 | 0.8% | 2 ($18.86) | $-3.26 |
-| N_consensus_loose | 51 | 41 | 33 | 80% | $-12.48 | -3.4% | 10 ($83.24) | $-14.73 |
-| N_split | 31 | 22 | 13 | 59% | $-28.44 | -29.2% | 9 ($38.49) | $-8.85 |
-| N_value | 24 | 17 | 11 | 65% | $-31.70 | -20.9% | 7 ($58.76) | $-14.71 |
+| N_consensus_loose | 51 | 42 | 33 | 79% | $-13.15 | -3.6% | 9 ($82.57) | $-12.13 |
+| N_split | 31 | 23 | 13 | 57% | $-29.11 | -29.7% | 8 ($37.82) | $-7.34 |
+| N_value | 24 | 18 | 11 | 61% | $-32.37 | -21.2% | 6 ($58.09) | $-12.22 |
 | O_fade_dry | 9 | 9 | 4 | 44% | $-10.07 | -31.4% | 0 ($0.00) | $0.00 |
 | P_fade_nbm_hold | 20 | 20 | 9 | 45% | $-45.19 | -26.4% | 0 ($0.00) | $0.00 |
 | P_fade_nbm_tp | 24 | 24 | 17 | 71% | $-35.97 | -17.5% | 0 ($0.00) | $0.00 |
 | P_fade_trace_tp | 1 | 1 | 0 | 0% | $-10.04 | -100.0% | 0 ($0.00) | $0.00 |
 | Q_fade_nws | 11 | 11 | 6 | 55% | $-22.37 | -25.3% | 0 ($0.00) | $0.00 |
-| T_afternoon_trace | 16 | 15 | 10 | 67% | $-37.92 | -26.9% | 1 ($9.54) | $0.26 |
-| X_morning_gap | 19 | 17 | 7 | 41% | $-32.70 | -22.7% | 2 ($11.30) | $7.44 |
-| X_nbm_dry | 10 | 5 | 4 | 80% | $-0.54 | -1.1% | 4 ($39.23) | $-0.01 |
+| T_afternoon_trace | 16 | 16 | 11 | 69% | $-37.46 | -24.9% | 0 ($0.00) | $0.00 |
+| X_morning_gap | 19 | 18 | 8 | 44% | $-27.26 | -18.7% | 1 ($9.74) | $2.14 |
+| X_nbm_dry | 10 | 5 | 4 | 80% | $-0.54 | -1.1% | 4 ($39.23) | $0.10 |
 
 ## Open positions
 
 | Book | City | Day | Side | Price | Contracts | Why |
 |---|---|---|---|---|---|---|
 | X_morning_gap | San Diego | 2026-12-28 | NO | 80¢ | 12 | NBM station forecast 10% and 0.00 in for the rest of the day (run 12Z); YES bid 20c, NO 80c |
-| N_consensus_loose | San Francisco | 2027-01-01 | YES | 81¢ | 0.82 | wet consensus: our model 78%, NWS 81%, NBM 68%, up to 0.34 in; YES only 81¢ |
-| N_value | San Francisco | 2027-01-01 | YES | 81¢ | 0.82 | wet consensus: our model 78%, NWS 81%, NBM 68%, up to 0.34 in; YES only 81¢ |
-| N_split | San Francisco | 2027-01-01 | YES | 81¢ | 0.82 | wet consensus: our model 78%, NWS 81%, NBM 68%, up to 0.34 in; YES only 81¢ |
 | N_consensus | Philadelphia | 2027-01-02 | YES | 78¢ | 12 | wet consensus: our model 83%, NWS 85%, NBM 73%, ensemble 96%, up to 0.11 in; YES only 78¢ |
 | N_consensus_loose | New York City | 2027-01-02 | YES | 61¢ | 16 | wet consensus: our model 77%, NWS 83%, NBM 67%, up to 0.06 in; YES only 62¢ |
 | N_consensus_loose | Newark | 2027-01-02 | YES | 74¢ | 13 | wet consensus: our model 81%, NWS 89%, NBM 75%, up to 0.06 in; YES only 74¢ |
@@ -56,7 +53,6 @@ Paper trading only: no real orders. Updated Jan 2, 2:56 AM CT. Runs so far: 3593
 | N_consensus_loose | San Francisco | 2027-01-02 | YES | 83¢ | 11.05 | wet consensus: our model 87%, NWS 97%, NBM 100%, up to 0.11 in; YES only 84¢ |
 | N_value | San Francisco | 2027-01-02 | YES | 83¢ | 11.05 | wet consensus: our model 87%, NWS 97%, NBM 100%, up to 0.11 in; YES only 84¢ |
 | N_split | San Francisco | 2027-01-02 | YES | 83¢ | 5.05 | wet consensus: our model 87%, NWS 97%, NBM 100%, up to 0.11 in; YES only 84¢ |
-| X_morning_gap | San Francisco | 2027-01-01 | NO | 21¢ | 7 | NBM station forecast 68.1% and 0.08 in for the rest of the day (run 12Z); YES bid 79c, NO 21c |
 | N_split | San Francisco | 2027-01-02 | YES | 74¢ | 6 | resting limit 74c filled (second half): wet consensus: our model 87%, NWS 97%, NBM 100%, up to 0.11 in; YES only 84¢ |
 | N_consensus_loose | Napa | 2027-01-02 | YES | 81¢ | 12 | wet consensus: our model 95%, NWS 98%, NBM 100%, up to 0.23 in; YES only 81¢ |
 | N_value | Napa | 2027-01-02 | YES | 81¢ | 12 | wet consensus: our model 95%, NWS 98%, NBM 100%, up to 0.23 in; YES only 81¢ |
@@ -72,13 +68,17 @@ Paper trading only: no real orders. Updated Jan 2, 2:56 AM CT. Runs so far: 3593
 | N_consensus_loose | Cleveland | 2027-01-02 | NO | 90¢ | 11 | dry consensus: our model 2%, NWS 1%, NBM 2%, 0.00 in; NO only 90¢ |
 | X_nbm_dry | Cleveland | 2027-01-02 | NO | 90¢ | 11 | NBM station forecast 1% and 0.00 in for the day (run 00Z); YES bid 10c, NO 90c |
 | N_split | Trenton | 2027-01-02 | YES | 69.9¢ | 7 | resting limit 70c filled (second half): wet consensus: our model 84%, NWS 88%, NBM 71%, up to 0.07 in; YES only 79¢ |
-| T_afternoon_trace | San Francisco | 2027-01-01 | NO | 95¢ | 10 | afternoon official report says T (as of 0400 PM); no rain now, nearest 33 km, nowcast 0%, forecasts 0.00 in, NWS 14%; NO 95c |
 | N_consensus | Napa | 2027-01-02 | YES | 84¢ | 11 | wet consensus: our model 86%, NWS 86%, NBM 88%, ensemble 94%, up to 0.13 in; YES only 84¢ |
 
 ## Last settled trades
 
 | Book | City | Day | Side | Price | Official report | Result | Profit |
 |---|---|---|---|---|---|---|---|
+| T_afternoon_trace | San Francisco | 2027-01-01 | NO | 95¢ | T in | won | $0.46 |
+| X_morning_gap | San Francisco | 2027-01-01 | NO | 21¢ | T in | won | $5.44 |
+| N_split | San Francisco | 2027-01-01 | YES | 81¢ | T in | lost | $-0.67 |
+| N_value | San Francisco | 2027-01-01 | YES | 81¢ | T in | lost | $-0.67 |
+| N_consensus_loose | San Francisco | 2027-01-01 | YES | 81¢ | T in | lost | $-0.67 |
 | N_split | Las Vegas | 2026-12-31 | YES | 62¢ | T in | lost | $-5.10 |
 | N_consensus | Las Vegas | 2026-12-31 | YES | 62¢ | T in | lost | $-10.19 |
 | N_split | Las Vegas | 2026-12-31 | YES | 73¢ | T in | lost | $-4.47 |
@@ -99,11 +99,6 @@ Paper trading only: no real orders. Updated Jan 2, 2:56 AM CT. Runs so far: 3593
 | T_afternoon_trace | New York City | 2026-12-29 | NO | 95¢ | T in | won | $0.46 |
 | F_radar_dry | Trenton | 2026-12-29 | NO | 90.5¢ | 0.00 in | won | $0.97 |
 | N_consensus_loose | Seattle | 2026-12-28 | YES | 85¢ | 0.10 in | won | $1.55 |
-| N_consensus | Seattle | 2026-12-28 | YES | 85¢ | 0.10 in | won | $1.55 |
-| X_morning_gap | Seattle | 2026-12-28 | NO | 14¢ | 0.10 in | lost | $-9.80 |
-| X_morning_gap | Los Angeles | 2026-12-28 | NO | 29¢ | 0.04 in | lost | $-10.36 |
-| N_split | Los Angeles | 2026-12-28 | YES | 79¢ | 0.04 in | won | $1.19 |
-| N_value | Los Angeles | 2026-12-28 | YES | 79.2¢ | 0.04 in | won | $2.36 |
 
 ## Scoreboard: our model vs NWS vs the market
 
@@ -163,8 +158,8 @@ For city-days where the bot was watching before Kalshi's YES bid reached 90¢. N
 | Upwind airport reports rain (from Dec 15) | 48 | -133 | 42 of 48 |
 | Rain-start report (any feed) | 52 | -10 | 28 of 52 |
 | Radar 30+ dBZ over the airport | 45 | -9 | 30 of 45 |
-| Hourly reports (0.01 in) | 47 | 39 | 0 of 47 |
-| MADIS 5-minute (0.01 in) | 46 | 22 | 2 of 46 |
+| Hourly reports (0.01 in) | 48 | 39 | 0 of 48 |
+| MADIS 5-minute (0.01 in) | 47 | 22 | 2 of 47 |
 | Synoptic 5-minute (0.01 in) | 9 | 12 | 0 of 9 |
 
 ## Afternoon vs final official reports
@@ -255,17 +250,17 @@ No settled city-days yet.
 
 When our model and the opening price differed by 10+ points (357 city-days): our model right 316, opening price right 236.
 
-## Data sources (last run, Jan 2, 2:56 AM CT)
+## Data sources (last run, Jan 2, 3:02 AM CT)
 
-- Kalshi: 42 city-day markets from 284 listed
+- Kalshi: 42 city-day markets from 298 listed
 - REFS ensemble (recorded only): 51 airports, run 01-02T00Z, read 3.8 h after
 - Airport reports: 53/53
-- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 1 (still to backfill 0), stations 51, newest obs 16 min ago
+- MADIS 5-minute: hf: no data for KMCO KNYC; hf: files fetched 0 (still to backfill 0), stations 51, newest obs 17 min ago
 - Synoptic: 1-minute: 53 stations, 0 readings this run, 6 errors; precip fields: none
 - Synoptic regular stations (no 1-minute): KCLE KDTW KMCO KNYC
 - Synoptic message: HTTP 403
 - Synoptic weather phrases (last hour): none
-- Radar: ok: 51 airports, image 3 min old
+- Radar: cached: image 4 min old
 - MRMS rain rate: ok: 51 airports, grid 3 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
 - Order books: 23/23
