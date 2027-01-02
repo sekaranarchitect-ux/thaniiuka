@@ -1,6 +1,6 @@
 # Rain paper bot — results
 
-Paper trading only: no real orders. Updated Jan 2, 6:31 AM CT. Runs so far: 36152.
+Paper trading only: no real orders. Updated Jan 2, 6:36 AM CT. Runs so far: 36157.
 
 | Book | Trades | Closed (settled or sold) | Won / sold at profit | Win rate | Profit | Return on stake | Open (cost) | Open, marked at bid |
 |---|---|---|---|---|---|---|---|---|
@@ -22,10 +22,10 @@ Paper trading only: no real orders. Updated Jan 2, 6:31 AM CT. Runs so far: 3615
 | K_radar_swing_2m | 46 | 46 | 15 | 33% | $-56.11 | -13.3% | 0 ($0.00) | $0.00 |
 | L_fade_high | 11 | 11 | 2 | 18% | $-21.72 | -39.0% | 0 ($0.00) | $0.00 |
 | M_open | 7 | 7 | 1 | 14% | $-16.35 | -26.4% | 0 ($0.00) | $0.00 |
-| N_consensus | 42 | 37 | 31 | 84% | $2.51 | 0.8% | 5 ($48.76) | $-0.28 |
-| N_consensus_loose | 55 | 42 | 33 | 79% | $-13.15 | -3.6% | 13 ($114.57) | $-11.16 |
-| N_split | 34 | 23 | 13 | 57% | $-29.11 | -29.7% | 11 ($51.74) | $-5.77 |
-| N_value | 26 | 18 | 11 | 61% | $-32.37 | -21.2% | 8 ($77.84) | $-12.61 |
+| N_consensus | 42 | 37 | 31 | 84% | $2.51 | 0.8% | 5 ($48.76) | $-0.80 |
+| N_consensus_loose | 55 | 42 | 33 | 79% | $-13.15 | -3.6% | 13 ($114.57) | $-11.41 |
+| N_split | 34 | 23 | 13 | 57% | $-29.11 | -29.7% | 11 ($51.74) | $-6.14 |
+| N_value | 26 | 18 | 11 | 61% | $-32.37 | -21.2% | 8 ($77.84) | $-13.25 |
 | O_fade_dry | 9 | 9 | 4 | 44% | $-10.07 | -31.4% | 0 ($0.00) | $0.00 |
 | P_fade_nbm_hold | 20 | 20 | 9 | 45% | $-45.19 | -26.4% | 0 ($0.00) | $0.00 |
 | P_fade_nbm_tp | 24 | 24 | 17 | 71% | $-35.97 | -17.5% | 0 ($0.00) | $0.00 |
@@ -262,7 +262,7 @@ No settled city-days yet.
 
 When our model and the opening price differed by 10+ points (357 city-days): our model right 316, opening price right 236.
 
-## Data sources (last run, Jan 2, 6:31 AM CT)
+## Data sources (last run, Jan 2, 6:36 AM CT)
 
 - Kalshi: 81 city-day markets from 334 listed
 - REFS ensemble (recorded only): 51 airports, run 01-02T06Z, read 3.3 h after
@@ -273,7 +273,7 @@ When our model and the opening price differed by 10+ points (357 city-days): our
 - Synoptic message: HTTP 403
 - Synoptic weather phrases (last hour): none
 - Radar: cached: image 3 min old
-- MRMS rain rate: no newer grid (4 min old)
+- MRMS rain rate: ok: 51 airports, grid 3 min old
 - Rain-start history: table ready (39 airports, built 2026-12-10)
 - Order books: 40/40
 
